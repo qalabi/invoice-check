@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فحص الفاتورة قبل الإرسال — بروتوتايب</title>
+<title>فحص الفاتورة قبل الإرسال — أداة على ملفاتك</title>
+<meta name="description" content="أداة تفحص شيت الفاتورة الإلكترونية قبل رفعها: أكواد الأصناف، الرقم الضريبي، حساب السطور والضريبة، وإجماليات الفاتورة. الملف بيتقرا في المتصفح.">
 <style>
 :root{
   --ink:#152430; --ink2:#4a5c6b; --line:#dde4ea; --bg:#eef2f6; --card:#fff;
@@ -196,6 +197,110 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
   .sumrow .s{min-width:0;flex:1 1 45%}
 }
 
+
+/* ---------- upload screen ---------- */
+.drop{border:2px dashed #c3d2dc;border-radius:14px;background:#fbfcfd;padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;outline:none}
+.drop:hover,.drop.over{border-color:var(--brand);background:#f3faf9}
+.drop .ic{width:52px;height:52px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;font-weight:700}
+.drop h3{margin:0 0 4px;font-size:16px}
+.drop p{margin:0;color:var(--ink2);font-size:12.5px}
+.drop .pick{margin-top:14px}
+.samples{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 16px}
+.checks li{display:flex;gap:8px;font-size:12.8px;align-items:flex-start;line-height:1.5}
+.checks li b{font-weight:700}
+.checks .n{flex:0 0 18px;height:18px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.fileinfo{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.fileinfo .fname{font-weight:700}
+.tag{font-size:11px;background:#f2f5f8;color:var(--ink2);padding:3px 8px;border-radius:6px;font-weight:700}
+/* ---------- mapping ---------- */
+.mapgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:16px}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;padding:16px}
+.mapf label{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px;font-weight:700}
+.mapf.req label::after{content:" *";color:var(--red)}
+.mapf select,.mapf input{width:100%;font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.mapf select:focus,.mapf input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,91,86,.09)}
+.mapf select.ok{border-color:#bfe0dc;background:#f7fcfb}
+.mapf .hint{font-size:11px;color:var(--ink2);margin-top:3px}
+.mapf .hint.bad{color:var(--red)}
+.badge-src{font-size:10px;color:var(--brand);background:var(--brand-soft);padding:1px 6px;border-radius:5px;margin-right:4px;font-weight:700}
+.subsec{padding:14px 16px 0}
+.subsec h2.sec{display:flex;align-items:center;gap:8px}
+.mapfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:#fbfcfd;border-radius:0 0 12px 12px}
+.err{color:var(--red);font-size:12.5px;font-weight:700}
+/* ---------- misc ---------- */
+.hidden{display:none!important}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);align-items:center}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1000px){ .checks{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:760px){
+  .mapgrid,.hgrid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+  .checks{grid-template-columns:1fr}
+  .drop{padding:22px 14px}
+  .samples{gap:8px}
+  .samples .btn{flex:1 1 auto;justify-content:center}
+  .mapfoot{padding:12px}
+  .mapfoot .btn{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:520px){ .mapgrid,.hgrid{grid-template-columns:1fr} }
+
+/* ---------- stats row (5 cards) ---------- */
+.stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+/* ---------- review paper: cards on phone ---------- */
+.paper .cards{display:none}
+.paper .cards .fc{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:8px;background:#fff}
+.paper .cards .fc .h{font-weight:700;font-size:12.5px;margin-bottom:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.paper .cards .fc .w{font-size:12px;color:#2c3d4a;margin-bottom:4px}
+.paper .cards .fc .f{font-size:11.5px;color:var(--green);background:var(--green-bg);border-radius:6px;padding:4px 8px;display:inline-block}
+.paper .cards .cl{border-bottom:1px solid #eef2f5;padding:6px 0;font-size:12px;display:flex;justify-content:space-between;gap:8px}
+.paper .cards h3.pt{margin-top:12px}
+.only-phone{display:none}
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .issue{flex-wrap:wrap}
+  .issue .act{flex:1 1 100%;margin-top:8px}
+  .issue .act .btn{width:100%;justify-content:center}
+  #s-sheet .c-unit,#s-sheet .c-disc{display:none}
+  #s-sheet table.grid{min-width:470px}
+  #s-sheet .c-status{position:sticky;left:0;background:#fff;box-shadow:7px 0 9px -7px rgba(20,40,60,.22);width:84px;min-width:84px;max-width:84px}
+  #s-sheet tr.flag .c-status{background:#fdf6f5}
+  #s-sheet tr.flag.b .c-status{background:#fdfaf2}
+  #s-sheet tr.hl .c-status{background:#eaf4f2}
+  .only-phone{display:block}
+  .review-wrap{overflow:visible}
+  .paper .table-wrap{display:none}
+  .paper .cards{display:block}
+  .paper .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+  .paper .paper table{min-width:0}
+  .paper .ph{flex-direction:column;gap:8px}
+  .paper h1{font-size:16px}
+  .paper .sumrow .s{min-width:0;flex:1 1 44%}
+  .paper .sign{grid-template-columns:1fr;gap:16px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  .paper .table-wrap{display:block!important}
+  .paper .cards{display:none!important}
+  .only-phone{display:none!important}
+  .app footer{display:none!important}
+  .paper .sign{page-break-inside:avoid;break-inside:avoid}
+  .paper .pfoot{page-break-inside:avoid;break-inside:avoid}
+  .paper h3.pt{page-break-after:avoid;break-after:avoid}
+  .paper table.mini tr{page-break-inside:avoid;break-inside:avoid}
+  .paper .ph{page-break-after:avoid;break-after:avoid}
+}
+
+/* ---------- tablet widths: let the top bar wrap before it overflows ---------- */
+@media (max-width:1023px){
+  .topbar{flex-wrap:wrap;gap:8px;padding:10px 2px}
+  .brand{flex:1 1 100%;min-width:0}
+  .steps{flex:1 1 100%;justify-content:flex-start;overflow-x:auto;gap:4px;padding-bottom:2px}
+  .step{padding:5px 10px;font-size:12px;white-space:nowrap}
+  .step span{width:18px;height:18px;font-size:10.5px}
+  .env{font-size:10.5px;padding:4px 9px;order:2}
+}
+
 </style>
 </head>
 <body>
@@ -205,336 +310,1095 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
       <div class="logo">ف</div>
       <div>
         <div class="bname">فحص قبل الإرسال</div>
-        <div class="bsub">مكتب النيل للمحاسبة والمراجعة</div>
+        <div class="bsub">فحص فاتورة إلكترونية على ملفك</div>
       </div>
     </div>
     <nav class="steps">
-      <div class="step active" data-go="view-sheet"><span>1</span> الشيت</div>
-      <div class="step locked" data-go="view-issues"><span>2</span> نتائج الفحص</div>
-      <div class="step locked" data-go="view-review"><span>3</span> ورقة المراجعة</div>
+      <div class="step active" data-go="upload"><span>1</span> الملف</div>
+      <div class="step locked" data-go="map"><span>2</span> الأعمدة</div>
+      <div class="step locked" data-go="sheet"><span>3</span> الشيت</div>
+      <div class="step locked" data-go="issues"><span>4</span> النتائج</div>
+      <div class="step locked" data-go="review"><span>5</span> ورقة المراجعة</div>
     </nav>
-    <div class="env">نسخة تجريبية — بيانات وهمية</div>
+    <div class="env">بياناتك بتتقرا في المتصفح بس</div>
   </header>
 
-  <!-- ================= 1. الشيت ================= -->
-  <section id="s-sheet" class="screen on">
+  <!-- ================= 1. الملف ================= -->
+  <section id="s-upload" class="screen on">
+    <div class="card" style="padding:18px 18px 20px">
+      <div style="margin-bottom:14px">
+        <h1 style="font-size:17px;margin:0 0 3px">افحص شيت الفاتورة قبل ما ترفعها</h1>
+        <div class="muted" style="font-size:12.5px">ارفع ملف Excel أو CSV من عندك، والأداة تفحص الأكواد والحسابات وتطلّعلك ورقة مراجعة تطبعها PDF.</div>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختيار ملف الفاتورة">
+        <div class="ic">↑</div>
+        <h3>اسحب ملف الفاتورة هنا</h3>
+        <p>Excel أو CSV — xlsx / xls / csv</p>
+        <button class="btn primary pick" id="pick" type="button">اختار ملف من جهازك</button>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+      </div>
+      <div class="samples">
+        <span class="muted" style="font-size:12.5px">مش عندك ملف جاهز؟</span>
+        <button class="btn sm" id="dlXlsx" type="button">نزّل نموذج Excel</button>
+        <button class="btn sm" id="dlCsv" type="button">نزّل نموذج CSV</button>
+        <span class="muted" style="font-size:11.5px">نموذج فيه أخطاء متعمّدة، عشان تشوف الأداة وهي بتشتغل.</span>
+      </div>
+      <div id="loadErr" class="err" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px;padding:16px 18px">
+      <h2 class="sec">إيه اللي بيتفحص في كل سطر</h2>
+      <ul class="checks">
+        <li><span class="n">1</span><span><b>كود الصنف ناقص</b> — خانة الكود فاضية.</span></li>
+        <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكتر من سطر في نفس الفاتورة.</span></li>
+        <li><span class="n">3</span><span><b>طول الكود</b> — مش 13 رقم.</span></li>
+        <li><span class="n">4</span><span><b>رقم التحقق (GS1)</b> — آخر رقم مش مطابق لحساب GS1.</span></li>
+        <li><span class="n">5</span><span><b>حروف أو رموز في الكود</b> — حرف O بدل صفر، مسافة، شرطة.</span></li>
+        <li><span class="n">6</span><span><b>الرقم الضريبي للعميل</b> — مش 9 أرقام.</span></li>
+        <li><span class="n">7</span><span><b>إجمالي السطر</b> — مش مطابق للكمية × السعر − الخصم.</span></li>
+        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — مش 14% من السطر.</span></li>
+        <li><span class="n">9</span><span><b>إجماليات الفاتورة</b> — مش مطابقة لمجموع السطور.</span></li>
+      </ul>
+      <div class="note">
+        <div>ℹ</div>
+        <div>الأداة <b>مش</b> بتتأكد إن الكود بتاع الصنف الصح. ده محتاج دليل أصناف GS1 مصر الرسمي، ولسه معندناش.</div>
+      </div>
+      <div class="note" style="background:#f7f9fb;border-color:var(--line);color:var(--ink2);margin-top:8px">
+        <div>🔒</div>
+        <div>الملف بيتقرا جوه المتصفح بس. مفيش حاجة بتترفع على أي سيرفر، والبيانات مش بتسيب جهازك.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. الأعمدة ================= -->
+  <section id="s-map" class="screen">
+    <div class="card">
+      <div class="fileinfo">
+        <div>
+          <div class="fname" id="mapFile">—</div>
+          <div class="muted" style="font-size:11.5px" id="mapMeta">—</div>
+        </div>
+        <div style="flex:1"></div>
+        <div id="sheetWrap" class="mapf hidden" style="min-width:190px">
+          <label>الشيت</label>
+          <select id="sheetSel"></select>
+        </div>
+        <button class="btn sm" id="btnOther" type="button">ملف تاني</button>
+      </div>
+
+      <div class="subsec">
+        <h2 class="sec">الأعمدة في ملفك <span class="muted" style="font-weight:400;font-size:12px">— قولّي كل خانة في الأداة تقرا من أي عمود</span></h2>
+        <div class="muted" style="font-size:12px" id="mapRemembered"></div>
+      </div>
+      <div class="mapgrid" id="mapGrid"></div>
+
+      <div class="subsec" style="border-top:1px solid var(--line);padding-top:14px">
+        <h2 class="sec">بيانات الفاتورة</h2>
+        <div class="muted" style="font-size:12px">اللي جبته من الملف علّمت عليه «من الملف». عدّل اللي محتاج تعديل.</div>
+      </div>
+      <div class="hgrid" id="hdrGrid"></div>
+
+      <div class="mapfoot">
+        <button class="btn primary" id="btnMapGo" type="button">كمّل للشيت</button>
+        <button class="btn ghost" id="btnBackUp" type="button">ارجع للملف</button>
+        <span class="err" id="mapErr" style="margin-right:auto"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. الشيت ================= -->
+  <section id="s-sheet" class="screen">
+    <div class="note hidden" id="rememberNote" style="margin:0 0 12px">
+      <div>✓</div>
+      <div>استخدمت تعيين الأعمدة اللي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، دوس «تعديل الأعمدة».</div>
+    </div>
     <div class="card invhead">
       <div class="row1">
         <div>
           <h1>الفاتورة الإلكترونية — فحص قبل الإرسال</h1>
-          <div class="sub">مراجعة بيانات السطور قبل رفعها على بوابة مصلحة الضرائب المصرية</div>
+          <div class="sub" id="sheetSub">مراجعة بيانات السطور قبل رفعها على بوابة مصلحة الضرائب المصرية</div>
         </div>
         <div class="chip info">فاتورة إلكترونية — شركات</div>
       </div>
-      <div class="fields">
-        <div class="f"><div class="k">العميل</div><div class="v">شركة الدلتا للتوريدات الصناعية</div></div>
-        <div class="f bad"><div class="k">رقم التسجيل الضريبي</div><div class="v num">214-875-96</div></div>
-        <div class="f"><div class="k">رقم الفاتورة</div><div class="v num">INV-2026-0417</div></div>
-        <div class="f"><div class="k">تاريخ الفاتورة</div><div class="v num">2026-12-02</div></div>
-      </div>
+      <div class="fields" id="hdrFields"></div>
     </div>
 
     <div class="card">
       <div class="toolbar">
         <h2 class="sec">سطور الفاتورة</h2>
-        <span class="chip info" id="lineCount">15 سطر</span>
+        <span class="chip info" id="lineCount">—</span>
         <div class="grow"></div>
         <div class="filters" id="filters">
-          <button class="on" data-f="all">الكل</button>
-          <button data-f="bad">فيها مشاكل</button>
-          <button data-f="ok">سليمة</button>
+          <button class="on" data-f="all" type="button">الكل</button>
+          <button data-f="bad" type="button">فيها مشاكل</button>
+          <button data-f="ok" type="button">سليمة</button>
         </div>
-        <button class="btn primary" id="btnCheck">افحص الشيت</button>
+        <button class="btn" id="btnEdit" type="button">تعديل الأعمدة</button>
+        <button class="btn primary" id="btnCheck" type="button">افحص الشيت</button>
       </div>
-      <table class="grid">
-        <thead>
-          <tr>
-            <th style="width:42px">#</th>
-            <th style="width:150px">كود الصنف (GS1)</th>
-            <th>وصف الصنف</th>
-            <th style="width:96px">الوحدة</th>
-            <th class="c" style="width:74px">الكمية</th>
-            <th class="money" style="width:104px">سعر الوحدة</th>
-            <th class="c" style="width:74px">الخصم</th>
-            <th class="money" style="width:108px">الإجمالي</th>
-            <th style="width:132px">الحالة</th>
-          </tr>
-        </thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <div class="totals">
-        <div class="box"><div class="k">الإجمالي قبل الضريبة</div><div class="v num">170,880.00</div></div>
-        <div class="box"><div class="k">ضريبة القيمة المضافة 14%</div><div class="v num">23,923.20</div></div>
-        <div class="box"><div class="k">الإجمالي المستحق</div><div class="v num">194,803.20 ج.م</div></div>
-        <div class="box" style="border-left:0"><div class="k">حالة الملف</div><div class="v" id="fileState">لسه ما اتفحصش</div></div>
+      <div class="only-phone muted" style="font-size:11.5px;padding:8px 14px 0">اسحب الجدول لليسار تشوف باقي الأعمدة.</div>
+      <div style="overflow-x:auto">
+        <table class="grid" id="grid">
+          <thead id="gridHead"></thead>
+          <tbody id="rows"></tbody>
+        </table>
       </div>
+      <div class="totals" id="totals"></div>
     </div>
 
     <div class="checkbar" id="checkbar">
       <div class="txt">
-        <b>الفحص بيدور على 4 حاجات:</b> كود ناقص، كود مكرر في نفس الفاتورة، كود مش بتاع الصنف، وكود شكله صح بس رقم التحقق غلط.
+        <b>الفحص بيدور على 9 حاجات:</b> كود ناقص، كود مكرر، طول الكود، رقم التحقق، حروف أو رموز في الكود، الرقم الضريبي، إجمالي السطر، ضريبة السطر، وإجماليات الفاتورة.
         <div class="bar" id="bar"><i></i></div>
       </div>
-      <button class="btn primary" id="btnCheck2">افحص 15 سطر</button>
+      <button class="btn primary" id="btnCheck2" type="button">افحص الشيت</button>
     </div>
+    <div class="muted" style="font-size:11.5px;margin:8px 4px 0">أرقام السطور دي هي أرقام الصفوف في ملفك بالظبط، عشان تلاقيها بسرعة في Excel.</div>
   </section>
 
-  <!-- ================= 2. نتائج الفحص ================= -->
+  <!-- ================= 4. نتائج الفحص ================= -->
   <section id="s-issues" class="screen">
-    <div class="stats">
-      <div class="stat"><div class="k">إجمالي السطور</div><div class="v num">15</div></div>
-      <div class="stat red"><div class="k">سطور فيها مشاكل</div><div class="v num">7</div></div>
-      <div class="stat green"><div class="k">سطور سليمة</div><div class="v num">8</div></div>
-      <div class="stat amber"><div class="k">ملاحظات على بيانات الفاتورة</div><div class="v num">1</div></div>
-    </div>
+    <div class="stats" id="stats"></div>
 
-    <div style="display:flex;align-items:center;gap:10px;margin:0 2px 10px">
-      <h2 class="sec">المشاكل بالتفصيل</h2>
-      <span class="chip bad">8 ملاحظة</span>
+    <div style="display:flex;align-items:center;gap:10px;margin:0 2px 10px;flex-wrap:wrap">
+      <h2 class="sec">الملاحظات بالتفصيل</h2>
+      <span class="chip bad" id="issueCount">—</span>
       <div style="flex:1"></div>
-      <span class="muted" style="font-size:12px">اتفحصت في <span class="num">2026-12-02 14:12</span></span>
+      <span class="muted" style="font-size:12px" id="checkedAt"></span>
     </div>
 
     <div id="issues"></div>
 
     <div class="note">
       <div>ℹ</div>
-      <div>الأداة بتفحص <b>شكل البيانات</b> قبل الإرسال بس. التحقق من إن رقم التسجيل مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه، بيفضل شغل المحاسب على بوابة الضرائب.</div>
+      <div>الأداة بتفحص <b>شكل البيانات والحسابات</b> بس. التحقق من إن الكود بتاع الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — دول على المحاسب وعلى بوابة الضرائب.</div>
     </div>
 
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button class="btn primary" data-go="view-review">اعمل ورقة المراجعة</button>
-      <button class="btn" data-go="view-sheet">ارجع للشيت</button>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn primary" data-go="review" type="button">اعمل ورقة المراجعة</button>
+      <button class="btn" data-go="sheet" type="button">ارجع للشيت</button>
+      <button class="btn ghost" data-go="upload" type="button">افحص ملف تاني</button>
     </div>
   </section>
 
-  <!-- ================= 3. ورقة المراجعة ================= -->
+  <!-- ================= 5. ورقة المراجعة ================= -->
   <section id="s-review" class="screen">
     <div class="toolbar noprint" style="background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:14px">
       <h2 class="sec">ورقة المراجعة</h2>
-      <span class="chip warn">هتبقى جاهزة بعد تصحيح 7 سطور</span>
+      <span class="chip warn" id="revChip">—</span>
       <div class="grow"></div>
-      <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
-      <button class="btn ghost" data-go="view-issues">ارجع للنتائج</button>
+      <button class="btn" onclick="window.print()" type="button">طباعة / حفظ PDF</button>
+      <button class="btn ghost" data-go="issues" type="button">ارجع للنتائج</button>
     </div>
     <div class="review-wrap"><div class="paper" id="paper"></div></div>
   </section>
+
+  <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
+    <div>فحص قبل الإرسال — أداة لفحص شيت الفاتورة قبل رفعها على بوابة الضرائب.</div>
+    <div>للتواصل: <a href="mailto:dxm9611+invoices@gmail.com" style="color:var(--brand);font-weight:700;text-decoration:none;direction:ltr;display:inline-block">dxm9611+invoices@gmail.com</a></div>
+  </footer>
 </div>
+
+<script src="xlsx.full.min.js"></script>
 <script>
-const LINES = [
- {n:1,  code:"6221031100017", desc:"أسمنت بورتلاندي — شيكارة 50 كجم", unit:"شيكارة", qty:40,  price:185.00},
- {n:2,  code:"6221031100024", desc:"حديد تسليح 12 مم", unit:"طن", qty:2, price:38500.00},
- {n:3,  code:"6221031100031", desc:"رمل بناء مغسول", unit:"متر مكعب", qty:12, price:420.00},
- {n:4,  code:"6221031100048", desc:"طوب طفلي مثقب", unit:"ألف طوبة", qty:5, price:3200.00},
- {n:5,  code:"6221031100055", desc:"دهان بلاستيك أبيض 20 لتر", unit:"برميل", qty:6, price:1450.00},
- {n:6,  code:"", desc:"سيراميك أرضيات 60×60 سم", unit:"متر مربع", qty:85, price:275.00,
-   issue:{sev:"bad", chip:"كود ناقص",
-     why:"خانة كود الصنف فاضية. البوابة مش بتقبل سطر من غير كود صنف، والفاتورة بترجع كلها.",
-     fix:"حدّد الكود من دليل أصناف الشركة. أقرب كود: <span class='code'>6221031100062</span> (سيراميك أرضيات)."}},
- {n:7,  code:"6221031100079", desc:"ورق طباعة A4 — 80 جم", unit:"رزمة", qty:30, price:95.00},
- {n:8,  code:"6221031100086", desc:"حبر طابعة أسود — خرطوشة", unit:"خرطوشة", qty:4, price:780.00},
- {n:9,  code:"6221031100055", desc:"كابل كهرباء 3 أطراف 2.5 مم", unit:"متر", qty:200, price:34.50,
-   issue:{sev:"bad", chip:"كود غلط",
-     why:"الكود ده مسجّل في دليل الأصناف باسم «دهان بلاستيك أبيض 20 لتر»، والسطر ده كابل كهرباء. البوابة هتقرا السطر كصنف تاني.",
-     fix:"استخدم كود الكابل: <span class='code'>6221031100093</span>."}},
- {n:10, code:"62210311001O9", desc:"لمبة LED 12 وات", unit:"قطعة", qty:50, price:68.00,
-   issue:{sev:"bad", chip:"كود غير صالح",
-     why:"الكود فيه حرف <b>O</b> بدل الرقم <b>0</b>. أكواد الأصناف أرقام بس (13 رقم) — البوابة بترفضه.",
-     fix:"بدّل الـ O بصفر: <span class='code'>6221031100109</span>."}},
- {n:11, code:"6221031100116", desc:"ماسورة PVC 2 بوصة", unit:"متر", qty:60, price:46.00,
-   issue:{sev:"warn", chip:"كود مكرر",
-     why:"نفس الكود ونفس الصنف ونفس الكمية متسجلين كمان في السطر 12. أغلب الحالات إدخال مزدوج.",
-     fix:"لو الكمية اتسجلت مرتين، اشيل السطر 12."}},
- {n:12, code:"6221031100116", desc:"ماسورة PVC 2 بوصة", unit:"متر", qty:60, price:46.00,
-   issue:{sev:"warn", chip:"كود مكرر",
-     why:"السطر ده مكرر مع السطر 11 (نفس الكود ونفس الكمية).",
-     fix:"لو ده سطر زيادة احذفه، ولو الكمية كبيرة فعلاً اجمعها في سطر واحد."}},
- {n:13, code:"6221031100124", desc:"صاج مجلفن 1 مم", unit:"متر مربع", qty:25, price:310.00,
-   issue:{sev:"bad", chip:"كود غير صالح",
-     why:"الكود 13 رقم بس رقم التحقق (آخر رقم) غلط. البوابة بترفضه من غير ما تقول السبب، والسطر يضيع وقت في المراجعة.",
-     fix:"الكود الصح: <span class='code'>6221031100123</span>."}},
- {n:14, code:"", desc:"مسامير صاج 5 سم", unit:"كيلو", qty:15, price:55.00,
-   issue:{sev:"bad", chip:"كود ناقص",
-     why:"خانة كود الصنف فاضية.",
-     fix:"أقرب كود في الدليل: <span class='code'>6221031100130</span> (مسامير صاج)."}},
- {n:15, code:"6221099000014", desc:"خدمة نقل وتوريد", unit:"نقلة", qty:2, price:1500.00}
+/* ============================================================
+   فحص قبل الإرسال — أداة فحص شيت الفاتورة قبل رفعها
+   كل الحسابات في المتصفح. مفيش أي رفع لأي سيرفر.
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const $$ = sel => Array.prototype.slice.call(document.querySelectorAll(sel));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = n => (n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const round2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+/* ---------- normalization ---------- */
+const AR_DIGITS = /[\u0660-\u0669]/g, FA_DIGITS = /[\u06F0-\u06F9]/g;
+const toLatinDigits = s => String(s).replace(AR_DIGITS, d => String(d.charCodeAt(0) - 0x0660)).replace(FA_DIGITS, d => String(d.charCodeAt(0) - 0x06F0));
+function normTxt(v){
+  return String(v == null ? '' : v).toLowerCase()
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/\s+/g, ' ').trim();
+}
+/* number from any cell text: arabic digits, commas, currency, parentheses */
+function toNum(v){
+  if (v == null) return null;
+  let s = toLatinDigits(String(v)).trim();
+  if (!s) return null;
+  s = s.replace(/[\u066B]/g, '.').replace(/[\u066C]/g, '').replace(/\u00A0/g, ' ');
+  const neg = /^\(.*\)$/.test(s);
+  s = s.replace(/[()]/g, '');
+  s = s.replace(/[^0-9.\-]/g, '');
+  if (!s || s === '-' || s === '.' || !/^-?\d*\.?\d+$/.test(s)) return null;
+  const n = parseFloat(s);
+  if (isNaN(n)) return null;
+  return neg ? -n : n;
+}
+
+/* ---------- GS1 check digit (GTIN-13) ---------- */
+function gtinCheckDigit(d12){
+  let sum = 0;
+  for (let i = 0; i < 12; i++) sum += (i % 2 === 0 ? 1 : 3) * Number(d12[i]);
+  return (10 - (sum % 10)) % 10;
+}
+
+/* ---------- code analysis ---------- */
+function analyzeCode(raw){
+  const orig = String(raw == null ? '' : raw).trim();
+  const out = {empty: !orig, orig, clean:'', letters:'', hadO:false, hadSep:false, ok:false, correct:''};
+  if (!orig) return out;
+  let t = toLatinDigits(orig);
+  out.hadO = /[Oo]/.test(t);
+  out.hadSep = /[\s\u00A0\-_.\u2010-\u2015\u2212\u066B]/.test(t);
+  t = t.replace(/[Oo]/g, '0').replace(/[Il|]/g, '1')
+       .replace(/[\s\u00A0\-_.\u2010-\u2015\u2212\u066B]/g, '');
+  out.clean = t;
+  out.letters = t.replace(/[0-9]/g, '');
+  if (!out.letters && /^[0-9]{13}$/.test(t)){
+    const cd = gtinCheckDigit(t.slice(0, 12));
+    out.ok = (cd === Number(t[12]));
+    out.correct = t.slice(0, 12) + cd;
+  }
+  return out;
+}
+
+/* ---------- state ---------- */
+const FIELDS = [
+  {k:'code',      label:'كود الصنف', req:true},
+  {k:'desc',      label:'وصف الصنف', req:false},
+  {k:'unit',      label:'الوحدة', req:false},
+  {k:'qty',       label:'الكمية', req:true},
+  {k:'price',     label:'سعر الوحدة', req:true},
+  {k:'discount',  label:'الخصم', req:false},
+  {k:'lineTotal', label:'إجمالي السطر', req:false},
+  {k:'lineVat',   label:'ضريبة السطر', req:false},
+  {k:'taxNo',     label:'الرقم الضريبي (لو في عمود)', req:false}
 ];
-const HEADER_ISSUE = {sev:"warn", chip:"بيانات ناقصة",
-  why:"رقم التسجيل الضريبي للعميل 8 أرقام بدل 9 (الشكل الصح 3-3-3). البوابة بترفض الفاتورة كلها بسبب الرقم ده.",
-  fix:"اطلب الرقم الصح من العميل (9 أرقام) وحدّثه قبل الإرسال."};
+const HDR_FIELDS = [
+  {k:'invoiceNo',   label:'رقم الفاتورة'},
+  {k:'date',        label:'تاريخ الفاتورة'},
+  {k:'customer',    label:'اسم العميل'},
+  {k:'taxNo',       label:'الرقم الضريبي للعميل'},
+  {k:'vatRate',     label:'نسبة الضريبة %'},
+  {k:'statedNet',   label:'الإجمالي قبل الضريبة (من الملف)'},
+  {k:'statedVat',   label:'ضريبة القيمة المضافة (من الملف)'},
+  {k:'statedGross', label:'الإجمالي المستحق (من الملف)'}
+];
+const S = {
+  fileName:'', sheets:[], si:0, headerRow:0, headers:[], data:[], rowsOffset:0,
+  mapping:{}, hdr:{vatRate:14}, hdrSrc:{}, lines:[], findings:[], checked:false,
+  filter:'all', checkedAt:''
+};
+const LS_KEY = 'invoiceCheck.mapping.v2';
 
-const fmt = n => n.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
-const totalOf = l => l.qty * l.price;
-const flagged = LINES.filter(l => l.issue);
-const clean = LINES.filter(l => !l.issue);
-let checked = false, filter = "all";
+/* ---------- column guessing ---------- */
+function guessField(head){
+  const h = normTxt(head);
+  if (!h) return null;
+  const has = (...ws) => ws.some(w => h.includes(normTxt(w)));
+  if (has('باركود','بار كود','barcode','gtin','ean','كود الصنف','كود صنف','كود المنتج','item code','item no','sku','upc')) return 'code';
+  if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return 'taxNo';
+  if (has('ضريبة السطر','ضريبه السطر','vat','tax','ضريبة','ضريبه')) return 'lineVat';
+  if (has('خصم','discount')) return 'discount';
+  if (has('اجمالي','total','amount','قيمة','قيمه','net')) return 'lineTotal';
+  if (has('كمية','كميه','عدد','qty','quantity','quant')) return 'qty';
+  if (has('سعر','price','rate')) return 'price';
+  if (has('وحدة','وحده','unit','uom')) return 'unit';
+  if (has('كود','code')) return 'code';
+  if (has('وصف','بيان','صنف','description','desc','item','product','اسم الصنف')) return 'desc';
+  return null;
+}
 
-function statusCell(l){
-  if(!checked) return '<span class="muted" style="font-size:12px">—</span>';
-  if(!l.issue) return '<span class="chip ok">سليم</span>';
-  return '<span class="chip ' + (l.issue.sev === "bad" ? "bad" : "warn") + '">' + l.issue.chip + '</span>';
+/* ---------- table detection ---------- */
+function detectTable(rows){
+  let best = -1, bestScore = 0;
+  const limit = Math.min(rows.length, 30);
+  for (let i = 0; i < limit; i++){
+    const cells = (rows[i] || []).map(c => normTxt(c)).filter(Boolean);
+    if (cells.length < 3) continue;
+    const seen = {}; let score = 0;
+    cells.forEach(c => { const f = guessField(c); if (f && !seen[f]) { seen[f] = 1; score++; } });
+    if (score > bestScore) { bestScore = score; best = i; }
+  }
+  if (best < 0 || bestScore < 3) return null;
+  const headers = (rows[best] || []).map((c, i) => String(c == null ? '' : c).trim() || ('عمود ' + (i + 1)));
+  const data = [];
+  let blankRun = 0;
+  for (let i = best + 1; i < rows.length; i++){
+    const r = rows[i] || [];
+    const nonEmpty = r.filter(c => String(c == null ? '' : c).trim() !== '');
+    if (!nonEmpty.length){ blankRun++; if (blankRun >= 3) break; else continue; }
+    blankRun = 0;
+    const joined = normTxt(nonEmpty.join(' '));
+    if (nonEmpty.length <= 3 && /(اجمالي|الاجمالي|total|subtotal)/.test(joined) && !/^[0-9]/.test(normTxt(nonEmpty[0]))) break;
+    data.push({rowNo: i + 1 + S.rowsOffset, cells: r});
+  }
+  return {headerRow: best, headers, data};
 }
-function renderRows(){
-  const tb = document.getElementById("rows");
-  tb.innerHTML = LINES.filter(l => filter === "all" || (filter === "bad" ? l.issue : !l.issue)).map(l => {
-    const cls = checked && l.issue ? (l.issue.sev === "warn" ? "flag b" : "flag") : "";
-    const code = l.code ? '<span class="code">' + l.code + '</span>'
-                        : '<span class="code miss">— فاضي —</span>';
-    return '<tr id="r' + l.n + '" class="' + cls + '">'
-      + '<td class="c muted">' + l.n + '</td>'
-      + '<td>' + code + '</td>'
-      + '<td class="desc">' + l.desc + '</td>'
-      + '<td class="muted">' + l.unit + '</td>'
-      + '<td class="c num">' + l.qty + '</td>'
-      + '<td class="money">' + fmt(l.price) + '</td>'
-      + '<td class="c muted">—</td>'
-      + '<td class="money">' + fmt(totalOf(l)) + '</td>'
-      + '<td>' + statusCell(l) + '</td></tr>';
-  }).join("");
+
+/* ---------- header block (key/value rows above the table) ---------- */
+const HKEYS = [
+  ['taxNo',       ['الرقم الضريبي للعميل','الرقم الضريبي','رقم التسجيل الضريبي','التسجيل الضريبي','tax registration','trn','tax no','vat no']],
+  ['invoiceNo',   ['رقم الفاتورة','فاتورة رقم','invoice no','invoice #','invoice number']],
+  ['date',        ['تاريخ الفاتورة','تاريخ','date']],
+  ['customer',    ['اسم العميل','العميل','customer','client']],
+  ['statedNet',   ['اجمالي قبل الضريبة','الاجمالي قبل الضريبة','صافي الفاتورة','subtotal','net total','total before tax']],
+  ['statedVat',   ['ضريبة القيمة المضافة','قيمة الضريبة','مبلغ الضريبة','vat total','vat amount','total vat']],
+  ['statedGross', ['اجمالي مستحق','الاجمالي المستحق','اجمالي الفاتورة','الاجمالي الكلي','grand total','total due','total']]
+];
+function findHeaderValues(rows, upto){
+  const out = {}, src = {};
+  for (let i = 0; i < upto; i++){
+    const r = rows[i] || [];
+    for (let c = 0; c < r.length; c++){
+      const t = normTxt(r[c]).replace(/[.:\-\u2013\u2014\s]+$/, '');
+      if (!t || t.length > 40) continue;
+      for (let h = 0; h < HKEYS.length; h++){
+        const key = HKEYS[h][0], kws = HKEYS[h][1];
+        if (out[key] !== undefined) continue;
+        const hit = kws.some(k => { const kk = normTxt(k); return t === kk || t.startsWith(kk + ' ') || t.startsWith(kk + ':') || t.startsWith(kk + ' :'); });
+        if (!hit) continue;
+        let v = '';
+        for (let d = c + 1; d < r.length; d++){ const x = String(r[d] == null ? '' : r[d]).trim(); if (x !== ''){ v = x; break; } }
+        if (!v) for (let d = c - 1; d >= 0; d--){ const x = String(r[d] == null ? '' : r[d]).trim(); if (x !== ''){ v = x; break; } }
+        if (!v) continue;
+        if (kws.some(k => normTxt(v).startsWith(normTxt(k)))) continue;
+        out[key] = v; src[key] = true;
+      }
+    }
+  }
+  return {out, src};
 }
-function renderIssues(){
-  const items = [];
-  items.push('<div class="issue warn"><div class="ico">!</div><div class="body">'
-    + '<div class="t">بيانات الفاتورة <span class="ln">رقم التسجيل الضريبي للعميل</span>'
-    + '<span class="chip warn">' + HEADER_ISSUE.chip + '</span></div>'
-    + '<div class="why">' + HEADER_ISSUE.why + '</div>'
-    + '<div class="fix"><b>الإجراء:</b> ' + HEADER_ISSUE.fix + '</div></div>'
-    + '<div class="act"><button class="btn sm" onclick="go(\'view-sheet\')">روح لبيانات الفاتورة</button></div></div>');
-  flagged.forEach(l => {
-    items.push('<div class="issue ' + (l.issue.sev === "bad" ? "bad" : "warn") + '"><div class="ico">'
-      + (l.issue.sev === "bad" ? "×" : "!") + '</div><div class="body">'
-      + '<div class="t">السطر ' + l.n + ' — ' + l.desc + ' <span class="ln">' + (l.code || "بدون كود") + '</span>'
-      + '<span class="chip ' + (l.issue.sev === "bad" ? "bad" : "warn") + '">' + l.issue.chip + '</span></div>'
-      + '<div class="why">' + l.issue.why + '</div>'
-      + '<div class="fix"><b>الإجراء:</b> ' + l.issue.fix + '</div>'
-      + '</div><div class="act"><button class="btn sm" onclick="showLine(' + l.n + ')">وريني السطر</button></div></div>');
+
+/* ---------- mapping memory ---------- */
+function signature(headers){ return headers.map(h => normTxt(h)).join('|').slice(0, 400); }
+function saveMapping(sig, m){
+  try { const all = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); all[sig] = m; localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch(e){}
+}
+function loadMapping(sig){
+  try { const all = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); const m = all[sig]; return m && typeof m === 'object' ? m : null; } catch(e){ return null; }
+}
+
+/* ---------- file loading ---------- */
+async function loadFile(file){
+  $('loadErr').textContent = '';
+  const name = file.name || 'ملف';
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (['xlsx','xls','csv'].indexOf(ext) < 0){ $('loadErr').textContent = 'الملف لازم يكون xlsx أو xls أو csv.'; return; }
+  try {
+    const buf = await file.arrayBuffer();
+    let wb;
+    if (ext === 'csv'){
+      let txt = new TextDecoder('utf-8').decode(buf);
+      if (txt.indexOf('\uFFFD') >= 0){ try { txt = new TextDecoder('windows-1256').decode(buf); } catch(e){} }
+      wb = XLSX.read(txt.replace(/^\uFEFF/, ''), {type:'string', raw:false});
+    } else {
+      wb = XLSX.read(new Uint8Array(buf), {type:'array', cellDates:true});
+    }
+    S.fileName = name;
+    S.sheets = wb.SheetNames.map(n => {
+      const ws = wb.Sheets[n];
+      const rng = ws && ws['!ref'] ? XLSX.utils.decode_range(ws['!ref']) : {s:{r:0}};
+      const rows = XLSX.utils.sheet_to_json(ws, {header:1, raw:false, defval:'', blankrows:true});
+      return {name:n, rows, offset: rng.s.r};
+    }).filter(s => s.rows.some(r => (r || []).some(c => String(c == null ? '' : c).trim() !== '')));
+    if (!S.sheets.length){ $('loadErr').textContent = 'الملف فاضي — مفيش فيه بيانات.'; return; }
+    let picked = -1;
+    for (let i = 0; i < S.sheets.length; i++){ if (pickSheet(i, true)){ picked = i; break; } }
+    if (picked < 0){
+      $('loadErr').textContent = 'مفيش شيت فيه جدول سطور. لازم يكون فيه صف عناوين فيه كود / وصف / كمية / سعر.';
+      S.sheets = []; S.lines = []; setSteps();
+      return;
+    }
+    pickSheet(picked);
+    if (S.remembered && S.mapping.code !== '' && S.mapping.code != null && buildLines()){
+      saveMapping(signature(S.headers), S.mapping);
+      $('rememberNote').classList.remove('hidden');
+      go('sheet');
+    } else {
+      $('rememberNote').classList.add('hidden');
+      go('map');
+    }
+  } catch (err){
+    console.error(err);
+    $('loadErr').textContent = 'مش قادر أقرا الملف ده. جرّب ملف xlsx أو csv تاني.';
+  }
+}
+
+function pickSheet(i, quiet){
+  S.si = i;
+  const sh = S.sheets[i];
+  S.rowsOffset = sh.offset || 0;
+  const t = detectTable(sh.rows);
+  if (!t){
+    if (!quiet) $('loadErr').textContent = 'مش لاقي جدول سطور في الشيت «' + sh.name + '». جرّب شيت تاني من القائمة.';
+    return false;
+  }
+  $('loadErr').textContent = '';
+  S.headerRow = t.headerRow; S.headers = t.headers; S.data = t.data;
+  S.lines = []; S.checked = false;
+
+  const sig = signature(S.headers);
+  const saved = loadMapping(sig);
+  const auto = {};
+  S.headers.forEach((h, idx) => { const f = guessField(h); if (f && auto[f] === undefined) auto[f] = idx; });
+  if (saved){
+    const m = {};
+    Object.keys(saved).forEach(k => { const v = saved[k]; if (v === '' || v == null) m[k] = ''; else if (Number(v) >= 0 && Number(v) < S.headers.length) m[k] = Number(v); });
+    S.mapping = m; S.remembered = true;
+  } else {
+    S.mapping = auto; S.remembered = false;
+  }
+  const hv = findHeaderValues(sh.rows, t.headerRow);
+  S.hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:14, statedNet:'', statedVat:'', statedGross:''}, hv.out);
+  S.hdrSrc = hv.src;
+  renderFileInfo(); renderMap(); renderHdrForm();
+  return true;
+}
+
+function renderFileInfo(){
+  const sh = S.sheets[S.si];
+  $('mapFile').textContent = S.fileName;
+  $('mapMeta').textContent = 'شيت «' + sh.name + '» · ' + S.data.length + ' سطر بيانات · ' + S.headers.length + ' عمود';
+  const sel = $('sheetSel');
+  if (S.sheets.length > 1){
+    $('sheetWrap').classList.remove('hidden');
+    sel.innerHTML = S.sheets.map((s, i) => '<option value="' + i + '"' + (i === S.si ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('');
+    sel.onchange = () => { if (!pickSheet(Number(sel.value))) sel.value = String(S.si); };
+  } else {
+    $('sheetWrap').classList.add('hidden');
+  }
+  $('mapRemembered').textContent = S.remembered ? 'استخدمت تعيين الأعمدة اللي حفظته قبل كده لنفس العناوين — عدّله لو محتاج.' : '';
+}
+
+function renderMap(){
+  const grid = $('mapGrid');
+  grid.innerHTML = FIELDS.map(f => {
+    const cur = S.mapping[f.k];
+    const opts = ['<option value="">— مش موجود —</option>'].concat(S.headers.map((h, i) => {
+      const sel = (cur !== '' && cur != null && Number(cur) === i) ? ' selected' : '';
+      return '<option value="' + i + '"' + sel + '>' + esc(h) + '</option>';
+    })).join('');
+    const hint = f.k === 'code' ? '<div class="hint">لازم تحدده — من غيره مفيش فحص.</div>'
+               : (f.k === 'qty' || f.k === 'price') ? '<div class="hint">من غيره مش هقدر أفحص الحسابات.</div>' : '';
+    return '<div class="mapf' + (f.req ? ' req' : '') + '"><label for="m_' + f.k + '">' + esc(f.label) + '</label>'
+      + '<select id="m_' + f.k + '" data-f="' + f.k + '" class="' + ((cur !== '' && cur != null) ? 'ok' : '') + '">' + opts + '</select>' + hint + '</div>';
+  }).join('');
+  grid.querySelectorAll('select').forEach(s => {
+    s.onchange = () => { S.mapping[s.dataset.f] = s.value === '' ? '' : Number(s.value); s.classList.toggle('ok', s.value !== ''); updateMapErr(); };
   });
-  document.getElementById("issues").innerHTML = items.join("");
+  updateMapErr();
+}
+
+function updateMapErr(){
+  const has = k => S.mapping[k] !== '' && S.mapping[k] != null;
+  let msg = '';
+  if (!has('code')) msg = 'حدد عمود كود الصنف الأول.';
+  else if (!has('qty') || !has('price')) msg = 'مفيش عمود كمية أو سعر — الفحص هيشتغل على الأكواد بس.';
+  $('mapErr').textContent = msg;
+  $('mapErr').style.color = has('code') ? 'var(--amber)' : 'var(--red)';
+  $('btnMapGo').disabled = !has('code');
+  $('btnMapGo').style.opacity = has('code') ? 1 : .55;
+}
+
+function renderHdrForm(){
+  const grid = $('hdrGrid');
+  grid.innerHTML = HDR_FIELDS.map(f => {
+    const badge = S.hdrSrc[f.k] ? '<span class="badge-src">من الملف</span>' : '';
+    const val = S.hdr[f.k] == null ? '' : String(S.hdr[f.k]);
+    const type = f.k === 'vatRate' ? 'number' : 'text';
+    const extra = f.k === 'vatRate' ? ' step="0.01" min="0" max="100"' : '';
+    return '<div class="mapf"><label for="h_' + f.k + '">' + badge + esc(f.label) + '</label>'
+      + '<input id="h_' + f.k + '" data-h="' + f.k + '" type="' + type + '"' + extra + ' value="' + esc(val) + '"></div>';
+  }).join('');
+  grid.querySelectorAll('input').forEach(inp => {
+    inp.oninput = () => {
+      const k = inp.dataset.h;
+      S.hdr[k] = inp.value;
+      S.hdrSrc[k] = false;
+      const lab = inp.parentNode.querySelector('.badge-src');
+      if (lab) lab.remove();
+      if (S.checked){ runChecks(); }
+    };
+  });
+}
+
+/* ---------- lines ---------- */
+function buildLines(){
+  const m = S.mapping;
+  const val = (row, k) => {
+    const idx = m[k];
+    if (idx === '' || idx == null) return '';
+    const v = row[idx];
+    return String(v == null ? '' : v).trim();
+  };
+  const lines = [];
+  S.data.forEach(d => {
+    const code = val(d.cells, 'code');
+    const desc = val(d.cells, 'desc');
+    const unit = val(d.cells, 'unit');
+    const qty = toNum(val(d.cells, 'qty'));
+    const price = toNum(val(d.cells, 'price'));
+    const disc = toNum(val(d.cells, 'discount'));
+    const lt = toNum(val(d.cells, 'lineTotal'));
+    const lv = toNum(val(d.cells, 'lineVat'));
+    if (!code && !desc && qty == null && price == null && lt == null) return;
+    lines.push({rowNo: d.rowNo, code, desc, unit, qty, price, disc: disc == null ? 0 : disc,
+                lt, lv, taxNo: val(d.cells, 'taxNo')});
+  });
+  S.lines = lines;
+  if (!S.hdr.taxNo){
+    const fromLine = lines.map(l => l.taxNo).filter(Boolean)[0];
+    if (fromLine){ S.hdr.taxNo = fromLine; S.hdrSrc.taxNo = true; }
+  }
+  return lines.length;
+}
+
+function vatRate(){ const r = toNum(S.hdr.vatRate); return (r == null || r <= 0) ? 14 : r; }
+
+/* ---------- navigation ---------- */
+function go(name){
+  const map = {upload:'s-upload', map:'s-map', sheet:'s-sheet', issues:'s-issues', review:'s-review'};
+  const id = map[name] || 's-upload';
+  $$('.screen').forEach(s => s.classList.remove('on'));
+  $(id).classList.add('on');
+  $$('.step').forEach(st => st.classList.remove('active'));
+  const st = document.querySelector('.step[data-go="' + name + '"]');
+  if (st) st.classList.add('active');
+  setSteps();
+  if (name === 'sheet') renderSheet();
+  if (name === 'issues') renderIssues();
+  if (name === 'review') renderPaper();
+  window.scrollTo(0, 0);
+}
+function setSteps(){
+  const has = {upload:true, map:S.sheets.length > 0, sheet:S.lines.length > 0, issues:S.checked, review:S.checked};
+  $$('.step').forEach(st => st.classList.toggle('locked', !has[st.dataset.go]));
+}
+function bindGo(){ $$('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); }); }
+
+/* ============================================================
+   الفحص نفسه
+   ============================================================ */
+function codeFinding(l){
+  const a = analyzeCode(l.code);
+  if (a.empty) return {sev:'bad', type:'كود ناقص',
+    why:'خانة كود الصنف فاضية. البوابة مش بتقبل سطر من غير كود صنف، والفاتورة بترجع كلها.',
+    fix:'اكتب كود الصنف من دليل أصناف الشركة.'};
+  if (a.letters) return {sev:'bad', type:'كود فيه حروف',
+    why:'الكود فيه حروف (' + a.letters + ') — أكواد الأصناف أرقام بس، 13 رقم.',
+    fix:'راجع الكود من دليل الأصناف واكتبه أرقام بس.'};
+  if (a.clean.length !== 13) return {sev:'bad', type:'طول الكود غلط',
+    why:'الكود ' + a.clean.length + ' رقم بدل 13.',
+    fix:'راجع الكود: لازم يكون 13 رقم بالظبط.'};
+  if (a.hadO || a.hadSep){
+    const what = a.hadO ? 'حرف O بدل صفر' : 'مسافة أو شرطة';
+    if (!a.ok) return {sev:'bad', type:'كود غير صالح',
+      why:'الكود فيه ' + what + '، وبعد التصحيح رقم التحقق برضه غلط.',
+      fix:'الكود الصح: ' + a.correct};
+    return {sev:'bad', type:'شكل الكود',
+      why:'الكود فيه ' + what + '. البوابة بترفضه كده حتى لو الأرقام صح.',
+      fix:'اكتبه من غير حروف ولا مسافات: ' + a.clean};
+  }
+  if (!a.ok) return {sev:'bad', type:'رقم التحقق غلط',
+    why:'الكود 13 رقم، بس آخر رقم (رقم التحقق) مش مطابق لحساب GS1. البوابة بترفضه من غير ما تقول السبب.',
+    fix:'الكود الصح: ' + a.correct};
+  return null;
+}
+
+function lineNet(l){ return l.lt != null ? l.lt : (l.qty != null && l.price != null ? round2(l.qty * l.price - l.disc) : 0); }
+
+function runChecks(){
+  const findings = [], notes = [];
+  const rate = vatRate() / 100;
+  const rv = vatRate();
+
+  /* --- بيانات الفاتورة --- */
+  const taxRaw = String(S.hdr.taxNo == null ? '' : S.hdr.taxNo).trim();
+  const taxDigits = toLatinDigits(taxRaw).replace(/[^0-9]/g, '');
+  if (!taxRaw){
+    findings.push({scope:'header', sev:'warn', type:'الرقم الضريبي مش موجود',
+      why:'مفيش رقم تسجيل ضريبي للعميل في الملف. البوابة محتاجاه في كل فاتورة.',
+      fix:'اكتبه في بيانات الفاتورة (خطوة الأعمدة) قبل الإرسال.'});
+  } else if (taxDigits.length !== 9){
+    findings.push({scope:'header', sev:'bad', type:'الرقم الضريبي غلط',
+      why:'الرقم فيه ' + taxDigits.length + ' أرقام بدل 9 (الشكل الصح 3-3-3). البوابة بترفض الفاتورة كلها.',
+      fix:'اطلب الرقم الصح من العميل (9 أرقام) وحدّثه قبل الإرسال.'});
+  }
+
+  /* --- تكرار الأكواد --- */
+  const groups = {};
+  S.lines.forEach(l => {
+    const a = analyzeCode(l.code);
+    if (a.clean && a.clean.length >= 10){ (groups[a.clean] = groups[a.clean] || []).push(l.rowNo); }
+  });
+
+  /* --- السطور --- */
+  S.lines.forEach(l => {
+    const cf = codeFinding(l);
+    if (cf) findings.push(Object.assign({scope:'line', row:l.rowNo, desc:l.desc}, cf));
+
+    const g = groups[analyzeCode(l.code).clean];
+    if (g && g.length > 1){
+      const others = g.filter(r => r !== l.rowNo).join('، ');
+      findings.push({scope:'line', row:l.rowNo, desc:l.desc, sev:'warn', type:'كود مكرر',
+        why:'نفس الكود متكرر في السطر ' + others + ' كمان.',
+        fix:'لو الصنف اتسجل مرتين، اشيل السطر الزيادة أو اجمع الكميات في سطر واحد.'});
+    }
+
+    if (l.qty == null || l.price == null){
+      findings.push({scope:'line', row:l.rowNo, desc:l.desc, sev:'bad', type:'أرقام ناقصة',
+        why:'الكمية أو سعر الوحدة مش رقم (أو فاضي)، فمش قادر أحسب إجمالي السطر.',
+        fix:'اكتب الكمية والسعر أرقام.'});
+    } else {
+      const net = round2(l.qty * l.price - l.disc);
+      if (l.lt != null){
+        const eqNet = Math.abs(l.lt - net) <= 0.02;
+        const eqGross = l.lv != null && Math.abs(l.lt - (net + l.lv)) <= 0.02;
+        if (!eqNet && !eqGross){
+          findings.push({scope:'line', row:l.rowNo, desc:l.desc, sev:'bad', type:'إجمالي السطر غلط',
+            why:'المسجل ' + money(l.lt) + '، والصح ' + l.qty + ' × ' + money(l.price) + (l.disc ? ' − خصم ' + money(l.disc) : '') + ' = ' + money(net) + '.',
+            fix:'خلي الإجمالي ' + money(net) + ' أو راجع الكمية والسعر.'});
+        }
+      }
+      if (l.lv != null){
+        const base = (l.lt != null && Math.abs(l.lt - net) <= 0.02) ? l.lt : net;
+        const exp = round2(base * rate);
+        if (Math.abs(l.lv - exp) > 0.02){
+          findings.push({scope:'line', row:l.rowNo, desc:l.desc, sev:'bad', type:'الضريبة مش ' + rv + '%',
+            why:'الضريبة المسجلة ' + money(l.lv) + '، و' + rv + '% من ' + money(base) + ' = ' + money(exp) + '.',
+            fix:'خلي الضريبة ' + money(exp) + '.'});
+        }
+      }
+    }
+  });
+
+  /* --- إجماليات الفاتورة --- */
+  const sumNet = round2(S.lines.reduce((a, l) => a + lineNet(l), 0));
+  const withVat = S.lines.filter(l => l.lv != null);
+  const expVat = round2(sumNet * rate);
+  const sumVat = (withVat.length === S.lines.length && S.lines.length) ? round2(withVat.reduce((a, l) => a + l.lv, 0)) : expVat;
+  const statedNet = toNum(S.hdr.statedNet), statedVat = toNum(S.hdr.statedVat), statedGross = toNum(S.hdr.statedGross);
+
+  if (statedNet != null && Math.abs(statedNet - sumNet) > 0.05){
+    findings.push({scope:'header', sev:'bad', type:'إجمالي الفاتورة مش مطابق',
+      why:'المكتوب في الفاتورة ' + money(statedNet) + '، ومجموع السطور ' + money(sumNet) + ' — الفرق ' + money(round2(statedNet - sumNet)) + '.',
+      fix:'راجع الإجمالي في الفاتورة أو السطور اللي فيه.'});
+  }
+  if (statedVat != null && Math.abs(statedVat - sumVat) > 0.05){
+    findings.push({scope:'header', sev:'bad', type:'ضريبة الفاتورة مش مطابقة',
+      why:'الضريبة المكتوبة ' + money(statedVat) + '، والصح ' + money(sumVat) + ' (' + rv + '% من ' + money(sumNet) + ').',
+      fix:'خلي ضريبة الفاتورة ' + money(sumVat) + '.'});
+  }
+  if (statedGross != null){
+    const expGross = round2((statedNet != null ? statedNet : sumNet) + (statedVat != null ? statedVat : expVat));
+    if (Math.abs(statedGross - expGross) > 0.05){
+      findings.push({scope:'header', sev:'bad', type:'الإجمالي المستحق مش مطابق',
+        why:'المكتوب ' + money(statedGross) + '، والصح ' + money(expGross) + ' (إجمالي قبل الضريبة + الضريبة).',
+        fix:'راجع الإجمالي المستحق في الفاتورة.'});
+    }
+  }
+  if (statedNet == null && statedVat == null && statedGross == null){
+    notes.push('الملف مش فيه إجماليات فاتورة (قبل الضريبة / الضريبة / المستحق)، فمقارنة الإجماليات مااتعملتش. الأداة حسبت الإجمالي من السطور.');
+  }
+  if (!withVat.length && S.lines.length){
+    notes.push('مفيش عمود ضريبة على السطر، فالضريبة اتفحصت على مستوى إجمالي الفاتورة بس.');
+  }
+
+  findings.sort((a, b) => {
+    if (a.scope !== b.scope) return a.scope === 'header' ? -1 : 1;
+    return (a.row || 0) - (b.row || 0);
+  });
+
+  S.findings = findings;
+  S.notes = notes;
+  S.sumNet = sumNet; S.sumVat = sumVat; S.expVat = expVat;
+  S.stated = {net: statedNet, vat: statedVat, gross: statedGross};
+  return findings;
+}
+
+function findingsForRow(row){ return S.findings.filter(f => f.scope === 'line' && f.row === row); }
+
+/* ============================================================
+   الشيت
+   ============================================================ */
+function renderSheet(){
+  const hasVat = S.mapping.lineVat !== '' && S.mapping.lineVat != null;
+  $('lineCount').textContent = S.lines.length + ' سطر';
+  $('sheetSub').textContent = 'من ملف: ' + S.fileName;
+  const taxDigits = toLatinDigits(String(S.hdr.taxNo || '')).replace(/[^0-9]/g, '');
+  const taxBad = String(S.hdr.taxNo || '').trim() && taxDigits.length !== 9;
+  $('hdrFields').innerHTML = [
+    ['العميل', S.hdr.customer || '—', false],
+    ['رقم التسجيل الضريبي', S.hdr.taxNo || '—', taxBad],
+    ['رقم الفاتورة', S.hdr.invoiceNo || '—', false],
+    ['تاريخ الفاتورة', S.hdr.date || '—', false]
+  ].map(f => '<div class="f' + (f[2] ? ' bad' : '') + '"><div class="k">' + esc(f[0]) + '</div><div class="v num">' + esc(f[1]) + '</div></div>').join('');
+
+  $('gridHead').innerHTML = '<tr>'
+    + '<th style="width:56px">السطر</th><th style="width:150px">كود الصنف (GS1)</th><th>وصف الصنف</th>'
+    + '<th class="c-unit" style="width:92px">الوحدة</th><th class="c" style="width:72px">الكمية</th>'
+    + '<th class="money" style="width:104px">سعر الوحدة</th><th class="c c-disc" style="width:80px">الخصم</th>'
+    + '<th class="money" style="width:110px">إجمالي السطر</th>'
+    + (hasVat ? '<th class="money" style="width:110px">ضريبة السطر</th>' : '')
+    + '<th class="c-status" style="width:160px">الحالة</th></tr>';
+
+  const list = S.lines.filter(l => {
+    if (S.filter === 'all') return true;
+    const fs = findingsForRow(l.rowNo);
+    if (S.filter === 'ok') return !fs.length;
+    return fs.length > 0;
+  });
+
+  $('rows').innerHTML = list.map(l => {
+    const fs = findingsForRow(l.rowNo);
+    const worst = fs.some(f => f.sev === 'bad') ? 'bad' : (fs.length ? 'warn' : '');
+    const cls = S.checked && worst ? (worst === 'warn' ? 'flag b' : 'flag') : '';
+    const a = analyzeCode(l.code);
+    const codeCell = l.code ? '<span class="code">' + esc(l.code) + '</span>' : '<span class="code miss">— فاضي —</span>';
+    const narrow = window.matchMedia('(max-width:760px)').matches;
+    let status = '<span class="muted" style="font-size:12px">—</span>';
+    if (S.checked){
+      if (!fs.length) status = '<span class="chip ok">سليم</span>';
+      else {
+        const label = narrow ? (worst === 'bad' ? 'خطأ' : 'ملاحظة') : (fs[0].type + (fs.length > 1 ? ' +' + (fs.length - 1) : ''));
+        status = '<span class="chip ' + (worst === 'bad' ? 'bad' : 'warn') + '">' + esc(label) + '</span>';
+      }
+    }
+    return '<tr id="r' + l.rowNo + '" class="' + cls + '">'
+      + '<td class="c muted">' + l.rowNo + '</td>'
+      + '<td>' + codeCell + '</td>'
+      + '<td class="desc">' + esc(l.desc || '—') + '</td>'
+      + '<td class="muted c-unit">' + esc(l.unit || '—') + '</td>'
+      + '<td class="c num">' + (l.qty == null ? '—' : l.qty) + '</td>'
+      + '<td class="money">' + (l.price == null ? '—' : money(l.price)) + '</td>'
+      + '<td class="c muted c-disc">' + (l.disc ? money(l.disc) : '—') + '</td>'
+      + '<td class="money">' + (l.lt == null ? '—' : money(l.lt)) + '</td>'
+      + (hasVat ? '<td class="money">' + (l.lv == null ? '—' : money(l.lv)) + '</td>' : '')
+      + '<td class="c-status">' + status + '</td></tr>';
+  }).join('');
+
+  const sumNet = S.checked ? S.sumNet : round2(S.lines.reduce((a, l) => a + lineNet(l), 0));
+  const sumVat = S.checked ? S.sumVat : round2(sumNet * vatRate() / 100);
+  const badRows = S.checked ? S.lines.filter(l => findingsForRow(l.rowNo).length).length : 0;
+  $('totals').innerHTML =
+      '<div class="box"><div class="k">الإجمالي قبل الضريبة</div><div class="v num">' + money(sumNet) + '</div></div>'
+    + '<div class="box"><div class="k">ضريبة القيمة المضافة ' + vatRate() + '%</div><div class="v num">' + money(sumVat) + '</div></div>'
+    + '<div class="box"><div class="k">الإجمالي المستحق</div><div class="v num">' + money(round2(sumNet + sumVat)) + ' ج.م</div></div>'
+    + '<div class="box" style="border-left:0"><div class="k">حالة الملف</div><div class="v" id="fileState">'
+    + (S.checked ? (badRows ? '<span style="color:var(--red)">' + badRows + ' سطور محتاجة تصحيح</span>' : '<span style="color:var(--green)">مفيش مشاكل</span>') : 'لسه ما اتفحصش')
+    + '</div></div>';
+}
+
+/* ============================================================
+   النتائج
+   ============================================================ */
+function renderIssues(){
+  const lineBad = S.lines.filter(l => findingsForRow(l.rowNo).some(f => f.sev === 'bad')).length;
+  const lineWarn = S.lines.filter(l => { const fs = findingsForRow(l.rowNo); return fs.length && !fs.some(f => f.sev === 'bad'); }).length;
+  const clean = S.lines.length - lineBad - lineWarn;
+  const hdrCount = S.findings.filter(f => f.scope === 'header').length;
+  $('stats').innerHTML =
+      '<div class="stat"><div class="k">إجمالي السطور</div><div class="v num">' + S.lines.length + '</div></div>'
+    + '<div class="stat red"><div class="k">سطور فيها أخطاء</div><div class="v num">' + lineBad + '</div></div>'
+    + '<div class="stat amber"><div class="k">سطور فيها ملاحظات بس</div><div class="v num">' + lineWarn + '</div></div>'
+    + '<div class="stat green"><div class="k">سطور سليمة</div><div class="v num">' + clean + '</div></div>'
+    + '<div class="stat amber"><div class="k">ملاحظات على بيانات الفاتورة</div><div class="v num">' + hdrCount + '</div></div>';
+  $('issueCount').textContent = S.findings.length + ' ملاحظة';
+  $('checkedAt').textContent = 'اتفحصت في ' + S.checkedAt;
+
+  const items = S.findings.map(f => {
+    const isH = f.scope === 'header';
+    const title = isH ? 'بيانات الفاتورة' : ('السطر ' + f.row + (f.desc ? ' — ' + esc(f.desc) : ''));
+    const ln = isH ? 'على مستوى الفاتورة' : ('صف ' + f.row + ' في ملفك');
+    return '<div class="issue ' + (f.sev === 'bad' ? 'bad' : 'warn') + '">'
+      + '<div class="ico">' + (f.sev === 'bad' ? '×' : '!') + '</div>'
+      + '<div class="body"><div class="t">' + title + ' <span class="ln">' + ln + '</span>'
+      + '<span class="chip ' + (f.sev === 'bad' ? 'bad' : 'warn') + '">' + esc(f.type) + '</span></div>'
+      + '<div class="why">' + esc(f.why) + '</div>'
+      + '<div class="fix"><b>الإجراء:</b> ' + esc(f.fix) + '</div></div>'
+      + '<div class="act">' + (isH
+          ? '<button class="btn sm" data-go="map" type="button">روح لبيانات الفاتورة</button>'
+          : '<button class="btn sm" onclick="showLine(' + f.row + ')" type="button">وريني السطر</button>')
+      + '</div></div>';
+  });
+  if (!items.length){
+    items.push('<div class="issue" style="border-color:#bfe0dc;background:#f7fcfb"><div class="ico" style="background:var(--green-bg);color:var(--green)">✓</div>'
+      + '<div class="body"><div class="t">مفيش ملاحظات</div><div class="why">كل السطور عدّت الفحص: الأكواد سليمة، الحسابات مطابقة، وبيانات الفاتورة مظبوطة.</div></div></div>');
+  }
+  (S.notes || []).forEach(n => {
+    items.push('<div class="note" style="margin-top:10px"><div>ℹ</div><div>' + esc(n) + '</div></div>');
+  });
+  $('issues').innerHTML = items.join('');
+  bindGo();
+}
+
+function showLine(row){
+  S.filter = 'all';
+  $$('#filters button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
+  go('sheet');
+  const tr = $('r' + row);
+  if (tr){
+    tr.classList.add('hl', 'pulse');
+    tr.scrollIntoView({block:'center'});
+    setTimeout(() => tr.classList.remove('hl'), 2200);
+  }
+}
+
+/* ============================================================
+   ورقة المراجعة
+   ============================================================ */
+function nowStr(){
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 function renderPaper(){
-  const rows = flagged.map(l => '<tr><td class="c">' + l.n + '</td><td>' + l.desc + '</td>'
-    + '<td><span class="code">' + (l.code || "—") + '</span></td>'
-    + '<td><span class="chip ' + (l.issue.sev === "bad" ? "bad" : "warn") + '">' + l.issue.chip + '</span></td>'
-    + '<td style="font-size:11.5px">' + l.issue.fix.replace(/<b>|<\/b>/g,"") + '</td></tr>').join("");
-  const cleanRows = clean.map(l => '<tr><td class="c">' + l.n + '</td><td>' + l.desc + '</td>'
-    + '<td><span class="code">' + l.code + '</span></td><td class="c num">' + l.qty + '</td>'
-    + '<td class="money">' + fmt(totalOf(l)) + '</td></tr>').join("");
-  document.getElementById("paper").innerHTML = `
+  const badCount = S.findings.filter(f => f.sev === 'bad').length;
+  const stamp = S.findings.length
+    ? '<div class="stamp">محتاجة تصحيح<small>' + S.findings.length + ' ملاحظة</small></div>'
+    : '<div class="stamp" style="border-color:var(--green);color:var(--green)">جاهزة للمراجعة<small>مفيش ملاحظات</small></div>';
+  $('revChip').textContent = S.findings.length ? ('محتاجة تصحيح ' + S.findings.length + ' ملاحظة') : 'مفيش ملاحظات';
+  $('revChip').className = 'chip ' + (S.findings.length ? 'warn' : 'ok');
+
+  const rows = S.findings.map(f => {
+    const isH = f.scope === 'header';
+    return '<tr><td class="c">' + (isH ? '—' : f.row) + '</td>'
+      + '<td>' + (isH ? 'بيانات الفاتورة' : esc(f.desc || '—')) + '</td>'
+      + '<td class="c"><span class="chip ' + (f.sev === 'bad' ? 'bad' : 'warn') + '">' + esc(f.type) + '</span></td>'
+      + '<td style="font-size:11.5px">' + esc(f.why) + '</td>'
+      + '<td style="font-size:11.5px">' + esc(f.fix) + '</td></tr>';
+  }).join('') || '<tr><td colspan="5" style="text-align:center;padding:14px">مفيش ملاحظات — كل السطور عدّت الفحص.</td></tr>';
+
+  const cleanRows = S.lines.filter(l => !findingsForRow(l.rowNo).length).map(l =>
+      '<tr><td class="c">' + l.rowNo + '</td><td>' + esc(l.desc || '—') + '</td>'
+    + '<td><span class="code">' + esc(l.code || '—') + '</span></td>'
+    + '<td class="c num">' + (l.qty == null ? '—' : l.qty) + '</td>'
+    + '<td class="money">' + (l.lt == null ? '—' : money(l.lt)) + '</td></tr>').join('')
+    || '<tr><td colspan="5" style="text-align:center;padding:14px">مفيش سطور سليمة.</td></tr>';
+
+  const lineBad = S.lines.filter(l => findingsForRow(l.rowNo).some(f => f.sev === 'bad')).length;
+  const lineWarn = S.lines.filter(l => { const fs = findingsForRow(l.rowNo); return fs.length && !fs.some(f => f.sev === 'bad'); }).length;
+  const hdrCount = S.findings.filter(f => f.scope === 'header').length;
+  const ref = 'CHK-' + String(S.checkedAt).replace(/[^0-9]/g, '').slice(0, 12);
+
+  const cardFindings = S.findings.map(f => {
+    const isH = f.scope === 'header';
+    return '<div class="fc"><div class="h">' + (isH ? 'بيانات الفاتورة' : 'السطر ' + f.row)
+      + '<span class="chip ' + (f.sev === 'bad' ? 'bad' : 'warn') + '">' + esc(f.type) + '</span></div>'
+      + '<div class="w">' + esc(f.why) + '</div>'
+      + '<div class="f">' + esc(f.fix) + '</div></div>';
+  }).join('') || '<div class="fc"><div class="h">مفيش ملاحظات</div><div class="w">كل السطور عدّت الفحص.</div></div>';
+  const cardClean = S.lines.filter(l => !findingsForRow(l.rowNo).length).map(l =>
+      '<div class="cl"><div>' + l.rowNo + ' — ' + esc(l.desc || '—') + '</div>'
+    + '<div class="code">' + esc(l.code || '—') + '</div></div>').join('')
+    || '<div class="cl">مفيش سطور سليمة.</div>';
+
+  $('paper').innerHTML = `
    <div class="ph">
      <div>
        <h1>ورقة مراجعة فاتورة قبل الإرسال</h1>
-       <div class="ref">مرجع الفحص <span class="num">CHK-2026-12-02-0417</span> · اتعملت على شيت الفاتورة قبل الرفع على البوابة</div>
+       <div class="ref">مرجع الفحص <span class="num">${esc(ref)}</span> · الملف: ${esc(S.fileName)} · ${esc(S.checkedAt)}</div>
      </div>
-     <div class="stamp">محتاجة تصحيح<small>7 سطور من 15</small></div>
+     ${stamp}
    </div>
    <div class="pgrid">
-     <div><div class="k">المُصدر</div><div class="v">شركة النور للصناعات المعدنية</div></div>
-     <div><div class="k">العميل</div><div class="v">شركة الدلتا للتوريدات الصناعية</div></div>
-     <div><div class="k">رقم الفاتورة</div><div class="v num">INV-2026-0417</div></div>
-     <div><div class="k">تاريخ الفاتورة</div><div class="v num">2026-12-02</div></div>
+     <div><div class="k">العميل</div><div class="v">${esc(S.hdr.customer || '—')}</div></div>
+     <div><div class="k">رقم الفاتورة</div><div class="v num">${esc(S.hdr.invoiceNo || '—')}</div></div>
+     <div><div class="k">تاريخ الفاتورة</div><div class="v num">${esc(S.hdr.date || '—')}</div></div>
+     <div><div class="k">الرقم الضريبي للعميل</div><div class="v num">${esc(S.hdr.taxNo || '—')}</div></div>
      <div><div class="k">نوع المستند</div><div class="v">فاتورة إلكترونية — شركات</div></div>
-     <div><div class="k">رقم التسجيل الضريبي للعميل</div><div class="v num" style="color:var(--red)">214-875-96</div></div>
-     <div><div class="k">الإجمالي قبل الضريبة</div><div class="v num">170,880.00</div></div>
-     <div><div class="k">الإجمالي المستحق (مع 14%)</div><div class="v num">194,803.20 ج.م</div></div>
+     <div><div class="k">الإجمالي قبل الضريبة (من السطور)</div><div class="v num">${money(S.sumNet)}</div></div>
+     <div><div class="k">ضريبة القيمة المضافة ${vatRate()}%</div><div class="v num">${money(S.sumVat)}</div></div>
+     <div><div class="k">الإجمالي المستحق</div><div class="v num">${money(round2(S.sumNet + S.sumVat))} ج.م</div></div>
    </div>
    <h3 class="pt">ملخص الفحص</h3>
    <div class="sumrow">
-     <div class="s"><div class="k">سطور الفاتورة</div><div class="v num">15</div></div>
-     <div class="s"><div class="k">سطور سليمة</div><div class="v num" style="color:var(--green)">8</div></div>
-     <div class="s"><div class="k">سطور محتاجة تصحيح</div><div class="v num" style="color:var(--red)">7</div></div>
-     <div class="s"><div class="k">ملاحظة على بيانات الفاتورة</div><div class="v num" style="color:var(--amber)">1</div></div>
+     <div class="s"><div class="k">سطور الفاتورة</div><div class="v num">${S.lines.length}</div></div>
+     <div class="s"><div class="k">سطور فيها أخطاء</div><div class="v num" style="color:var(--red)">${lineBad}</div></div>
+     <div class="s"><div class="k">سطور فيها ملاحظات بس</div><div class="v num" style="color:var(--amber)">${lineWarn}</div></div>
+     <div class="s"><div class="k">سطور سليمة</div><div class="v num" style="color:var(--green)">${S.lines.length - lineBad - lineWarn}</div></div>
+     <div class="s"><div class="k">ملاحظات على بيانات الفاتورة</div><div class="v num" style="color:var(--amber)">${hdrCount}</div></div>
    </div>
-   <h3 class="pt">السطور اللي محتاجة تصحيح قبل الإرسال</h3>
+   <div class="table-wrap">
+   <h3 class="pt">الملاحظات والإجراء المطلوب (${S.findings.length})</h3>
    <table class="mini">
-     <thead><tr><th style="width:46px">السطر</th><th>الصنف</th><th style="width:136px">الكود المسجل</th><th style="width:112px">المشكلة</th><th style="width:300px">الإجراء المطلوب</th></tr></thead>
+     <thead><tr><th style="width:50px">السطر</th><th style="width:150px">الصنف</th><th style="width:120px">الملاحظة</th><th style="width:290px">السبب</th><th>الإجراء</th></tr></thead>
      <tbody>${rows}</tbody>
    </table>
+   </div>
+   <div class="table-wrap">
    <h3 class="pt">السطور السليمة — جاهزة للإرسال</h3>
    <table class="mini">
-     <thead><tr><th style="width:46px">السطر</th><th>الصنف</th><th style="width:150px">كود الصنف</th><th style="width:70px">الكمية</th><th style="width:110px">الإجمالي</th></tr></thead>
+     <thead><tr><th style="width:50px">السطر</th><th>الصنف</th><th style="width:150px">كود الصنف</th><th style="width:70px">الكمية</th><th style="width:110px">إجمالي السطر</th></tr></thead>
      <tbody>${cleanRows}</tbody>
    </table>
+   </div>
+   <div class="cards">
+     <h3 class="pt">الملاحظات والإجراء المطلوب (${S.findings.length})</h3>
+     ${cardFindings}
+     <h3 class="pt">السطور السليمة — جاهزة للإرسال</h3>
+     ${cardClean}
+   </div>
    <div class="sign">
      <div class="s"><div class="line"></div><div class="k">اسم المراجع</div></div>
      <div class="s"><div class="line"></div><div class="k">التوقيع</div></div>
      <div class="s"><div class="line"></div><div class="k">تاريخ المراجعة</div></div>
    </div>
    <div class="pfoot">
-     <div>الفحص بيغطي شكل البيانات: كود ناقص، كود مكرر، كود مش بتاع الصنف، رقم تحقق غلط، وشكل رقم التسجيل الضريبي.</div>
-     <div>التحقق من التسجيل على البوابة ورفع الفاتورة مسؤولية المحاسب.</div>
+     <div>الفحص بيغطي شكل البيانات والحسابات: كود ناقص، كود مكرر، طول الكود، رقم التحقق، حروف أو رموز في الكود، الرقم الضريبي، إجمالي السطر، ضريبة السطر، وإجماليات الفاتورة.</div>
+     <div>التحقق من إن الكود بتاع الصنف الصح محتاج دليل أصناف GS1 مصر. رفع الفاتورة على البوابة مسؤولية المحاسب.</div>
    </div>`;
 }
-function setChecked(){
-  checked = true;
-  renderRows();
-  document.getElementById("fileState").innerHTML = '<span style="color:var(--red)">7 سطور محتاجة تصحيح</span>';
-  const cb = document.getElementById("checkbar");
-  cb.classList.add("scan");
-  cb.querySelector(".txt").innerHTML = '<b>خلص الفحص:</b> 7 سطور فيهم مشاكل من 15 — كودين ناقصين، كودين مكررين، كود غلط، وكودين شكلهم غير صالح.'
-    + '<br><span style="color:var(--ink2);font-size:12.5px">الأكواد دي هي اللي بترجع الفاتورة من البوابة. صحّحها قبل الرفع.</span>';
-  document.getElementById("btnCheck2").outerHTML = '<button class="btn primary" data-go="view-issues">شوف المشاكل (8)</button>';
-  document.querySelector('.step[data-go="view-issues"]').classList.remove("locked");
-  document.querySelector('.step[data-go="view-review"]').classList.remove("locked");
-  bindGo();
+
+/* ============================================================
+   النموذج التجريبي
+   ============================================================ */
+function mkCode(seq){
+  const base = '622103110' + String(seq).padStart(3, '0');
+  return base + gtinCheckDigit(base);
 }
-function go(name){
-  document.querySelectorAll(".screen").forEach(s => s.classList.remove("on"));
-  const map = {"view-sheet":"s-sheet", "view-checked":"s-sheet", "view-issues":"s-issues", "view-review":"s-review"};
-  const el = document.getElementById(map[name] || "s-sheet");
-  el.classList.add("on");
-  document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
-  const stepName = (name === "view-checked") ? "view-sheet" : name;
-  const st = document.querySelector('.step[data-go="' + stepName + '"]');
-  if(st) st.classList.add("active");
-  window.scrollTo(0,0);
+function oCode(){
+  const c = mkCode(8);
+  const i = c.lastIndexOf('0');
+  return c.slice(0, i) + 'O' + c.slice(i + 1);
 }
-function bindGo(){
-  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+function buildSample(){
+  const items = [
+    {code:mkCode(1),  desc:'أسمنت بورتلاندي — شيكارة 50 كجم', unit:'شيكارة', qty:40,  price:185.00},
+    {code:mkCode(2),  desc:'حديد تسليح 12 مم', unit:'طن', qty:2, price:38500.00},
+    {code:mkCode(3),  desc:'رمل بناء مغسول', unit:'متر مكعب', qty:12, price:420.00, total:5400},
+    {code:mkCode(4),  desc:'طوب طفلي مثقب', unit:'ألف طوبة', qty:5, price:3200.00},
+    {code:mkCode(5),  desc:'دهان بلاستيك أبيض 20 لتر', unit:'برميل', qty:6, price:1450.00},
+    {code:'',         desc:'سيراميك أرضيات 60×60 سم', unit:'متر مربع', qty:85, price:275.00},
+    {code:mkCode(6),  desc:'ورق طباعة A4 — 80 جم', unit:'رزمة', qty:30, price:95.00},
+    {code:mkCode(7).slice(0, 12), desc:'حبر طابعة أسود — خرطوشة', unit:'خرطوشة', qty:4, price:780.00},
+    {code:mkCode(5),  desc:'كابل كهرباء 3 أطراف 2.5 مم', unit:'متر', qty:200, price:34.50},
+    {code:oCode(),    desc:'لمبة LED 12 وات', unit:'قطعة', qty:50, price:68.00},
+    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:46.00},
+    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:46.00},
+    {code:mkCode(10).slice(0, 12) + String((Number(mkCode(10)[12]) + 1) % 10), desc:'صاج مجلفن 1 مم', unit:'متر مربع', qty:25, price:310.00},
+    {code:mkCode(11), desc:'مسامير صاج 5 سم', unit:'كيلو', qty:15, price:55.00},
+    {code:mkCode(12), desc:'خدمة نقل وتوريد', unit:'نقلة', qty:2, price:1500.00, vat:360}
+  ];
+  const table = ['#', 'كود الصنف', 'وصف الصنف', 'الوحدة', 'الكمية', 'سعر الوحدة', 'الخصم', 'إجمالي السطر', 'ضريبة السطر'];
+  const rows = [];
+  let sum = 0;
+  items.forEach((it, i) => {
+    const net = it.total != null ? it.total : round2(it.qty * it.price);
+    const vat = it.vat != null ? it.vat : round2(it.qty * it.price * 0.14);
+    sum = round2(sum + net);
+    rows.push([i + 1, it.code, it.desc, it.unit, it.qty, it.price, '', net, vat]);
+  });
+  const statedNet = round2(sum - 120.5);
+  const statedVat = round2(statedNet * 0.14);
+  const statedGross = round2(statedNet + statedVat);
+  const head = [
+    ['فاتورة إلكترونية — نموذج تجريبي (بيانات وهمية، عشان تشوف الأداة شغالة)'],
+    ['رقم الفاتورة', 'INV-2026-0451'],
+    ['تاريخ الفاتورة', '2026-12-02'],
+    ['اسم العميل', 'شركة الدلتا للتوريدات الصناعية'],
+    ['الرقم الضريبي للعميل', '214-875-96'],
+    ['الإجمالي قبل الضريبة', statedNet],
+    ['ضريبة القيمة المضافة', statedVat],
+    ['الإجمالي المستحق', statedGross],
+    []
+  ];
+  return head.concat([table], rows);
 }
-function showLine(n){
-  filter = "all";
-  document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("on", b.dataset.f === "all"));
-  renderRows();
-  go("view-sheet");
-  const tr = document.getElementById("r" + n);
-  if(tr){
-    tr.classList.add("hl","pulse");
-    tr.scrollIntoView({block:"center"});
-    setTimeout(() => tr.classList.remove("hl"), 2200);
+function saveBlob(blob, name){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+}
+function downloadSample(kind){
+  const ws = XLSX.utils.aoa_to_sheet(buildSample());
+  ws['!cols'] = [{wch:6},{wch:18},{wch:34},{wch:12},{wch:9},{wch:12},{wch:9},{wch:14},{wch:12}];
+  if (kind === 'csv'){
+    const csv = '\uFEFF' + XLSX.utils.sheet_to_csv(ws);
+    saveBlob(new Blob([csv], {type:'text/csv;charset=utf-8'}), 'invoice-check-sample.csv');
+    return;
   }
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'الفاتورة');
+  const out = XLSX.write(wb, {type:'array', bookType:'xlsx'});
+  saveBlob(new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'invoice-check-sample.xlsx');
 }
+
+/* ============================================================
+   الأحداث
+   ============================================================ */
 function runCheck(){
-  if(checked){ go("view-issues"); return; }
-  const bar = document.querySelector("#bar i");
-  const b1 = document.getElementById("btnCheck"), b2 = document.getElementById("btnCheck2");
+  if (S.checked){ go('issues'); return; }
+  const bar = document.querySelector('#bar i');
+  const b1 = $('btnCheck'), b2 = $('btnCheck2');
   b1.disabled = b2.disabled = true;
   let p = 0;
   const t = setInterval(() => {
-    p += 7;
-    bar.style.width = Math.min(p,100) + "%";
-    if(p >= 100){
+    p += 9;
+    if (bar) bar.style.width = Math.min(p, 100) + '%';
+    if (p >= 100){
       clearInterval(t);
-      setTimeout(() => { setChecked(); }, 180);
+      setTimeout(() => { b1.disabled = b2.disabled = false; markChecked(); }, 120);
     }
-  }, 60);
+  }, 45);
 }
-document.getElementById("btnCheck").onclick = runCheck;
-document.getElementById("btnCheck2").onclick = runCheck;
-document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
-  filter = b.dataset.f;
-  document.querySelectorAll("#filters button").forEach(x => x.classList.remove("on"));
-  b.classList.add("on");
-  renderRows();
-});
-renderRows(); renderIssues(); renderPaper(); bindGo();
-(function route(){
-  const h = (location.hash || "#view-sheet").slice(1);
-  if(h === "view-checked"){ setChecked(); go("view-checked"); }
-  else if(h === "view-issues"){ setChecked(); go("view-issues"); }
-  else if(h === "view-review"){ setChecked(); go("view-review"); }
-  else go("view-sheet");
-})();
+function markChecked(){
+  S.checkedAt = nowStr();
+  runChecks();
+  S.checked = true;
+  const badRows = S.lines.filter(l => findingsForRow(l.rowNo).length).length;
+  const cb = $('checkbar');
+  cb.classList.add('scan');
+  cb.querySelector('.txt').innerHTML = '<b>خلص الفحص:</b> ' + S.findings.length + ' ملاحظة على ' + S.lines.length + ' سطر'
+    + (badRows ? ' — ' + badRows + ' سطر فيهم مشاكل.' : ' — مفيش مشاكل.')
+    + '<br><span style="color:var(--ink2);font-size:12.5px">كل ملاحظة مكتوب جنبها سببها والإجراء المطلوب. الملاحظات اللي على بيانات الفاتورة فوق في خطوة الأعمدة.</span>';
+  const b2 = $('btnCheck2');
+  b2.textContent = 'شوف الملاحظات (' + S.findings.length + ')';
+  b2.onclick = () => go('issues');
+  const b1 = $('btnCheck');
+  b1.textContent = 'النتائج (' + S.findings.length + ')';
+  b1.onclick = () => go('issues');
+  setSteps();
+  renderSheet();
+}
+function init(){
+  bindGo();
+  const drop = $('drop'), file = $('file');
+  $('pick').onclick = e => { e.stopPropagation(); file.click(); };
+  drop.onclick = () => file.click();
+  drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } };
+  ['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => { const f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) loadFile(f); });
+  file.onchange = () => { if (file.files && file.files[0]) loadFile(file.files[0]); file.value = ''; };
+  $('dlXlsx').onclick = () => downloadSample('xlsx');
+  $('dlCsv').onclick = () => downloadSample('csv');
+  $('btnMapGo').onclick = () => {
+    if (S.mapping.code === '' || S.mapping.code == null){ updateMapErr(); return; }
+    if (!buildLines()){ $('mapErr').textContent = 'مفيش سطور بيانات في الشيت ده.'; return; }
+    saveMapping(signature(S.headers), S.mapping);
+    S.checked = false; S.findings = [];
+    $('checkbar').classList.remove('scan');
+    $('btnCheck').textContent = 'افحص الشيت'; $('btnCheck').onclick = runCheck;
+    $('btnCheck2').textContent = 'افحص الشيت'; $('btnCheck2').onclick = runCheck;
+    setSteps(); go('sheet');
+  };
+  $('btnOther').onclick = () => { S.sheets = []; S.lines = []; S.checked = false; S.fileName = ''; setSteps(); file.click(); };
+  $('btnBackUp').onclick = () => go('upload');
+  $('btnEdit').onclick = () => go('map');
+  $('btnCheck').onclick = runCheck;
+  $('btnCheck2').onclick = runCheck;
+  $$('#filters button').forEach(b => {
+    b.onclick = () => { S.filter = b.dataset.f; $$('#filters button').forEach(x => x.classList.remove('on')); b.classList.add('on'); renderSheet(); };
+  });
+  setSteps();
+}
+document.addEventListener('DOMContentLoaded', init);
+
 </script>
-<div class="app"><p class="muted" style="font-size:11.5px;margin:0">للتواصل: <a href="mailto:dxm9611+invoices@gmail.com" dir="ltr">dxm9611+invoices@gmail.com</a></p></div>
 </body>
 </html>
