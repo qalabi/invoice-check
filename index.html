@@ -161,6 +161,41 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
   .screen.on{display:block!important}
 }
 
+/* ---------- phone / narrow screens ---------- */
+@media (max-width: 760px){
+  body{font-size:13px}
+  .app{padding:0 10px 16px}
+  .topbar{flex-wrap:wrap;gap:8px;padding:10px 2px}
+  .brand{min-width:0;flex:1 1 100%}
+  .bsub{font-size:11px}
+  .env{font-size:10.5px;padding:4px 9px}
+  .steps{flex:1 1 100%;justify-content:flex-start;overflow-x:auto;gap:4px;padding-bottom:2px}
+  .step{padding:5px 10px;font-size:12px;white-space:nowrap}
+  .step span{width:18px;height:18px;font-size:10.5px}
+  .invhead{padding:12px 12px}
+  .invhead .row1{flex-direction:column;align-items:stretch;gap:8px}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .f{padding:7px 9px}
+  .f .v{font-size:12.5px;word-break:break-word}
+  .toolbar{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .toolbar .grow{flex:1 1 100%;order:-1}
+  #s-sheet .card{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.grid{min-width:700px}
+  .totals{flex-wrap:wrap}
+  .totals .box{min-width:0;flex:1 1 50%;padding:10px 12px}
+  .checkbar{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .checkbar .btn{width:100%;justify-content:center}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .stat{padding:10px 12px}
+  .stat .v{font-size:18px}
+  .review-wrap{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .paper{max-width:none;min-width:0;padding:14px 12px}
+  .paper .ph{flex-direction:column;gap:8px}
+  .paper table{min-width:600px}
+  .sumrow{flex-wrap:wrap}
+  .sumrow .s{min-width:0;flex:1 1 45%}
+}
+
 </style>
 </head>
 <body>
