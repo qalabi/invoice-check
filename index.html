@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فحص الفواتير قبل الإرسال — أداة على ملفاتك</title>
-<meta name="description" content="أداة تفحص فواتيرك الإلكترونية قبل رفعها: أكواد الأصناف، بيانات السطور، الرقم الضريبي، الحسابات والضريبة، وإجماليات الفاتورة. الملفات بتتقرا في المتصفح.">
+<title>مدقّق — فحص الملفات قبل الإرسال</title>
+<meta name="description" content="مدقّق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
 <style>
 :root{
   --ink:#000; --ink2:#6C6C70; --ink3:#8E8E93; --line:#E5E5EA; --sep:#D1D1D6;
@@ -413,6 +413,57 @@ body.noscroll{overflow:hidden}
 #modeSeg .psegbtn{min-width:110px}
 @media (max-width:760px){ #modeSeg .psegbtn{min-width:0;font-size:12px} }
 
+
+/* ---------- وضع تحليل الشركة ---------- */
+#modeSeg{flex-wrap:wrap}
+.co-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.co-stat{background:#F7F7FA;border-radius:10px;padding:10px 12px}
+.co-stat .k{font-size:11.5px;color:var(--ink2)}
+.co-stat .v{font-size:17px;font-weight:600;margin-top:2px}
+.cohead{border-bottom:.5px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.cohead .cot{font-size:19px;font-weight:700}
+.cosub{font-size:13px;color:var(--ink2);margin-top:3px}
+.cosub2{font-size:12px;color:var(--ink2);margin-top:2px}
+.cosum{font-size:13.5px;line-height:1.95;margin:6px 0 2px}
+.cofind{border:.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:9px 0;break-inside:avoid;page-break-inside:avoid}
+.cofind.high{border-color:#f0c8c2;background:#FFFCFB}
+.cofind .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:13.5px}
+.cofind .h .sev{font-size:11px;font-weight:500;padding:2px 7px;border-radius:6px}
+.cofind .h .sev.high{background:#FFEBE9;color:#C0392B}
+.cofind .h .sev.med{background:#FFF4E0;color:#8A5A00}
+.cofind .h .sev.low{background:#EEF0F3;color:#5A6472}
+.cofind .rule{font-size:12px;color:var(--ink2);margin:5px 0 7px;line-height:1.85}
+.cfoot{font-size:12px;color:#3C3C43;margin-top:6px;line-height:1.75}
+.cobar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px;break-inside:avoid}
+.cobar .lbl{min-width:80px;color:var(--ink2)}
+.cobar .track{flex:1;height:9px;background:#F0F0F4;border-radius:5px;overflow:hidden;display:block}
+.cobar .fill{display:block;height:100%;background:#C0392B;border-radius:5px}
+.cobar .val{min-width:84px;text-align:left;font-variant-numeric:tabular-nums}
+.coacts{padding-inline-start:20px;margin:6px 0 0}
+.coacts li{margin:8px 0;break-inside:avoid}
+.coacts .at{font-size:13.5px;line-height:1.85}
+.coacts .am{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.conotes{margin:6px 0 0;padding-inline-start:20px;font-size:12.5px;line-height:1.95;color:#3C3C43}
+.corule{font-size:11.5px;color:var(--ink2);border-top:.5px solid var(--line);margin-top:14px;padding-top:9px;line-height:1.85}
+@media (max-width:760px){
+  .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .co-stats .co-stat:last-child{grid-column:1 / -1}
+  .cofind .h{font-size:13px}
+}
+@media print{
+  .cofind,.coacts li,.cobar,.co-stat{page-break-inside:avoid;break-inside:avoid}
+  .co-stats{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .co-stats .co-stat:last-child{grid-column:auto!important}
+  .cofind{background:#fff}
+  .cplan{background:#fff}
+}
+
+.coproblem{background:#FFF4E0;border:.5px solid #F3D9A8;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.9;margin:12px 0 4px;break-inside:avoid}
+.coproblem .lbl{display:inline-block;font-weight:700;font-size:12px;background:#8A5A00;color:#fff;border-radius:6px;padding:2px 8px;margin-inline-end:8px}
+.cplan{border:.5px solid var(--line);border-radius:10px;padding:10px 12px;margin:9px 0;break-inside:avoid;page-break-inside:avoid}
+.cplan .cph{font-weight:700;font-size:14px}
+.cplan .cpw{font-size:12px;color:var(--ink2);margin:4px 0 2px;line-height:1.8}
+
 </style>
 </head>
 <body>
@@ -421,11 +472,11 @@ body.noscroll{overflow:hidden}
     <div class="navrow">
       <div class="brand">
         <div class="logo">ف</div>
-        <div class="bname">فحص قبل الإرسال</div>
+        <div class="bname">مدقّق</div>
       </div>
       <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
     </div>
-    <h1 class="ltitle">فحص الفواتير</h1>
+    <h1 class="ltitle">مدقّق</h1>
     <div class="lsub">افحص فواتيرك الإلكترونية قبل رفعها على البوابة.</div>
     <div class="segrow">
       <nav class="steps" aria-label="خطوات الفحص">
@@ -437,6 +488,9 @@ body.noscroll{overflow:hidden}
         <div class="step locked" data-go="review" data-mode="invoice">المراجعة</div>
         <div class="step hidden" data-go="upload" data-mode="file">الملف</div>
         <div class="step hidden" data-go="file" data-mode="file">المتطلبات</div>
+        <div class="step hidden" data-go="upload" data-mode="co">الملف</div>
+        <div class="step hidden" data-go="co-map" data-mode="co">الأعمدة</div>
+        <div class="step hidden" data-go="co" data-mode="co">التحليل</div>
       </nav>
       <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
@@ -452,6 +506,7 @@ body.noscroll{overflow:hidden}
       <div class="pseg" id="modeSeg">
         <button type="button" class="psegbtn on" data-m="invoice">فحص فواتير</button>
         <button type="button" class="psegbtn" data-m="file">فحص ملف مقابل متطلباتك</button>
+        <button type="button" class="psegbtn" data-m="co">تحليل ملف شركة</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
     </div>
@@ -479,6 +534,22 @@ body.noscroll{overflow:hidden}
       <div class="note" style="margin-top:12px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
         <div>xlsx و xls و csv مدعومين. <b>PDF مش مدعوم لسه</b> — قراءة نص PDF جوه المتصفح من غير سيرفر مش موثوقة، فمش بنعملها نصّها.</div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="coHelpCard" style="margin-bottom:14px;padding:16px 18px">
+      <h2 class="sec">إيه اللي بيتحلل</h2>
+      <ul class="checks">
+        <li><span class="n">1</span><span><b>العجز والزيادة</b> — (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالفلوس، ومن أول جرد لآخر جرد.</span></li>
+        <li><span class="n">2</span><span><b>الأصناف المتكررة</b> — اللي عجزها طلع في أكتر من جرد، مرتبة بعدد الجردات وبالقيمة.</span></li>
+        <li><span class="n">3</span><span><b>التركيز</b> — العجز متجمّع في أي تصنيف أو مخزن، ونسبته من الإجمالي.</span></li>
+        <li><span class="n">4</span><span><b>التسعير</b> — أصناف بتتباع تحت التكلفة، أسعار اتغيرت بشكل حاد، والهامش لكل صنف.</span></li>
+        <li><span class="n">5</span><span><b>الموازنة</b> — الفعلي مقابل المخطط، وإجمالي العجز، والبنود اللي عليها أكبر فرق.</span></li>
+        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ مش مفهومة، وكود بأكتر من اسم.</span></li>
+      </ul>
+      <div class="note" style="margin-top:12px">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+        <div>كل حكم مكتوب جنبه الحساب اللي اتاخد منه والسطور اللي وراه. مفيش متوسط صناعة ولا مقارنة بشركات تانية، واللي الملف مافيهوش بياناته بيتكتب إنه مش متحسب. الملف بتاعك هو مصدر كل رقم في التقرير.</div>
       </div>
     </div>
 
@@ -513,6 +584,10 @@ body.noscroll{overflow:hidden}
         <button class="btn sm" id="dlTpl" type="button">قالب فاضي (Excel)</button>
         <button class="btn sm" id="dlXlsx" type="button">نموذج فيه أخطاء</button>
         <button class="btn sm" id="dlCsv" type="button">نموذج CSV</button>
+      </div>
+      <div class="samples hidden" id="coSampleRow">
+        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
+        <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
       </div>
       <div id="loadErr" class="err" style="margin-top:10px"></div>
     </div>
@@ -742,6 +817,48 @@ body.noscroll{overflow:hidden}
     </div>
   </section>
 
+
+  <!-- ================= وضع تحليل الشركة: الأعمدة ================= -->
+  <section id="s-co-map" class="screen">
+    <div class="card sheet">
+      <div class="fileinfo">
+        <div>
+          <div class="fname" id="coMapFile">—</div>
+          <div class="muted" style="font-size:11.5px" id="coMapMeta">—</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="mapf" style="min-width:180px;margin:0">
+          <label>الشيت</label>
+          <select id="coSheetSel"></select>
+        </div>
+        <button class="btn sm" data-go="upload" type="button">ملف تاني</button>
+      </div>
+      <div class="subsec">
+        <h2 class="sec">الأعمدة في ملفك <span class="muted" style="font-weight:400;font-size:12px">— قولّي كل خانة تقرا من أي عمود</span></h2>
+        <div class="muted" style="font-size:12px" id="coMapRemembered"></div>
+      </div>
+      <div class="mapgrid" id="coMapGrid"></div>
+      <div class="mapfoot">
+        <button class="btn primary" id="btnCoRun" type="button">حلّل الملف</button>
+        <button class="btn ghost" data-go="upload" type="button">ارجع للملف</button>
+        <span class="err" id="coMapErr" style="margin-right:auto"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= وضع تحليل الشركة: التقرير ================= -->
+  <section id="s-co" class="screen">
+    <div class="toolbar noprint bar-card">
+      <h2 class="sec">تحليل ملف الشركة</h2>
+      <span class="chip info" id="coChip">—</span>
+      <div class="grow"></div>
+      <button class="btn sm" data-go="co-map" type="button">الأعمدة</button>
+      <button class="btn" onclick="window.print()" type="button">طباعة / حفظ PDF</button>
+      <button class="btn ghost" data-go="upload" type="button">ملف تاني</button>
+    </div>
+    <div class="review-wrap"><div class="paper" id="coPaper"></div></div>
+  </section>
+
   <!-- ================= الأرشيف ================= -->
   <section id="s-archive" class="screen">
     <div class="toolbar noprint bar-card">
@@ -759,7 +876,7 @@ body.noscroll{overflow:hidden}
   </section>
 
   <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
-    <div>فحص قبل الإرسال — أداة لفحص فواتيرك قبل رفعها على بوابة الضرائب.</div>
+    <div>مدقّق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <div>للتواصل: <a href="mailto:dxm9611+invoices@gmail.com" style="color:var(--brand);font-weight:700;text-decoration:none;direction:ltr;display:inline-block">dxm9611+invoices@gmail.com</a></div>
   </footer>
 </div>
@@ -1141,6 +1258,7 @@ async function loadFiles(fileList){
   const files = Array.prototype.slice.call(fileList || []);
   if (!files.length) return;
   if (S.mode === 'file') return loadFileForReqs(files);
+  if (S.mode === 'co') return loadCoFile(files);
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
     const wb = await readWorkbook(files[i]);
@@ -1318,7 +1436,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -1334,6 +1452,8 @@ function go(name){
   if (name === 'review') renderPaper();
   if (name === 'archive') renderArchive();
   if (name === 'file') renderFileScreen();
+  if (name === 'co-map') renderCoMap();
+  if (name === 'co') renderCo();
   window.scrollTo(0, 0);
 }
 function setSteps(){
@@ -1345,7 +1465,9 @@ function setSteps(){
     sheet: !!(inv && inv.lines.length),
     issues: S.invoices.some(i => i.checked),
     review: !!(inv && inv.checked),
-    file: !!(S.file && S.file.sheets && S.file.sheets.length)
+    file: !!(S.file && S.file.sheets && S.file.sheets.length),
+    'co-map': !!S.co,
+    co: !!(S.co && S.co.res)
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -2351,7 +2473,7 @@ function profSyncUI(rebuild){
   const p = S.profile;
   const seg = PROFILES.map(x => '<button type="button" class="psegbtn' + (x.key === p.key ? ' on' : '') + '" data-p="' + x.key + '">' + esc(x.name) + '</button>').join('');
   ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) el.innerHTML = seg; });
-  $$('.psegbtn').forEach(btn => { btn.onclick = () => pickProfile(btn.dataset.p); });
+  ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) el.querySelectorAll('.psegbtn').forEach(btn => { btn.onclick = () => pickProfile(btn.dataset.p); }); });
   const chip = $('profChip');
   if (chip){ chip.textContent = profLabel(p) + (profBlank(p) ? ' · فاضي' : ''); chip.className = 'chip ' + (profBlank(p) ? 'warn' : 'info'); }
   const sum = $('profSum'); if (sum) sum.textContent = profShort(p);
@@ -2530,6 +2652,8 @@ function init(){
     go('file');
   };
   if ($('btnFileOther')) $('btnFileOther').onclick = () => { go('upload'); file.click(); };
+  if ($('btnCoRun')) $('btnCoRun').onclick = coRun;
+  if ($('dlCoSample')) $('dlCoSample').onclick = buildCoSample;
   setMode('invoice');
   $('btnProfEdit').onclick = openProf;
   if ($('btnProfClose')) $('btnProfClose').onclick = closeProf;
@@ -2950,27 +3074,964 @@ async function loadFileForReqs(fileList){
 
 /* ---------- تبديل الوضع ---------- */
 function setMode(m){
-  S.mode = (m === 'file') ? 'file' : 'invoice';
-  const fileMode = S.mode === 'file';
-  ['profCard'].forEach(id => { const el = $(id); if (el) el.classList.toggle('hidden', fileMode); });
-  ['checksCard', 'samplesRow'].forEach(id => { const el = $(id); if (el) el.classList.toggle('hidden', fileMode); });
-  ['reqCard', 'fileHelpCard'].forEach(id => { const el = $(id); if (el) el.classList.toggle('hidden', !fileMode); });
+  S.mode = (m === 'file' || m === 'co') ? m : 'invoice';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice';
+  const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
+  show('profCard', im); show('checksCard', im); show('samplesRow', im);
+  show('reqCard', fm); show('fileHelpCard', fm);
+  show('coHelpCard', cm); show('coSampleRow', cm);
   $$('#modeSeg .psegbtn').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   const mc = $('modeChip');
-  if (mc){ mc.textContent = fileMode ? 'فحص ملف مقابل متطلباتك' : 'فحص فواتير'; mc.className = 'chip ' + (fileMode ? 'info' : 'info'); }
+  const names = {invoice: 'فحص فواتير', file: 'فحص ملف مقابل متطلباتك', co: 'تحليل ملف شركة'};
+  if (mc){ mc.textContent = names[S.mode]; mc.className = 'chip info'; }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
-  if (ut) ut.textContent = fileMode ? 'ارفع الملف اللي عايز تفحصه' : 'ارفع ملفات الفواتير';
-  if (us) us.textContent = fileMode
-    ? 'ملف واحد في المرة. الأداة تقولك الملف ده إيه، وإيه اللي موجود فيه وإيه اللي ناقص وليه.'
-    : 'ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.';
-  if (dt) dt.textContent = fileMode ? 'اسحب الملف هنا' : 'اسحب ملفات الفواتير هنا';
-  if (ds) ds.textContent = fileMode ? 'Excel أو CSV — xlsx / xls / csv' : 'Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة';
+  if (ut) ut.textContent = cm ? 'ارفع ملف الشركة' : (fm ? 'ارفع الملف اللي عايز تفحصه' : 'ارفع ملفات الفواتير');
+  if (us) us.textContent = cm
+    ? 'ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه إزاي اتحسب.'
+    : (fm
+      ? 'ملف واحد في المرة. الأداة تقولك الملف ده إيه، وإيه الموجود فيه وإيه الناقص وليه.'
+      : 'ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.');
+  if (dt) dt.textContent = cm ? 'اسحب ملف الشركة هنا' : (fm ? 'اسحب الملف هنا' : 'اسحب ملفات الفواتير هنا');
+  if (ds) ds.textContent = cm ? 'Excel أو CSV — xlsx / xls / csv · ملف واحد' : (fm ? 'Excel أو CSV — xlsx / xls / csv' : 'Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة');
   const mn = $('modeNote');
-  if (mn) mn.textContent = fileMode
-    ? 'اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تقولك الملف ده إيه، وإيه اللي موجود وإيه اللي ناقص وليه.'
-    : 'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع ملف البلد وورقة المراجعة.';
+  if (mn) mn.textContent = cm
+    ? 'الوضع التالت: تحليل ملف شركة — جرد وتسعير وموازنة وأخطاء بيانات، وخطط مكتوبة لكل مشكلة.'
+    : (fm
+      ? 'اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تقولك الملف ده إيه، وإيه اللي موجود وإيه اللي ناقص وليه.'
+      : 'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع ملف البلد وورقة المراجعة.');
   setSteps();
   go('upload');
+}
+
+/* ============================================================
+   الوضع التالت: تحليل ملف شركة — جرد / تسعير / موازنة / أخطاء
+   كل حكم بيتحسب من الخلايا. اللي مش متحسب بيتقال إنه مش متحسب.
+   ============================================================ */
+
+const CO_ROLES = [
+  {k:'name',   label:'اسم الصنف',          hint:'زي ما هو مكتوب في الملف'},
+  {k:'code',   label:'كود الصنف',          hint:'بيمنع خلط الأصناف اللي اسمها متشابه'},
+  {k:'date',   label:'تاريخ الجرد',        hint:'من غيره مفيش تتبع من جرد للتاني'},
+  {k:'rec',    label:'الكمية المسجلة',     hint:'رصيد الدفاتر / النظام'},
+  {k:'cnt',    label:'الكمية المعدودة',    hint:'اللي اتعدّ في الجرد الفعلي'},
+  {k:'cost',   label:'تكلفة الوحدة',       hint:'بتحوّل العجز لفلوس'},
+  {k:'price',  label:'سعر البيع',          hint:'لفحص البيع تحت التكلفة'},
+  {k:'budget', label:'الموازنة (المخطط)',  hint:'للقسم اللي جنبه الفعلي'},
+  {k:'actual', label:'الفعلي (المصروف)',   hint:'للفرق عن الموازنة'},
+  {k:'cat',    label:'التصنيف',            hint:'لتجميع العجز بالفئة'},
+  {k:'loc',    label:'الموقع / المخزن',    hint:'لتجميع العجز بالمكان'}
+];
+
+const CO_KW = {
+  name:   ['اسم الصنف','اسم المنتج','الصنف','المنتج','البند','البيان','الوصف','item name','item','product','description'],
+  code:   ['كود الصنف','كود المنتج','الكود','كود','رمز','باركود','sku','item code','code','barcode'],
+  date:   ['تاريخ الجرد','تاريخ العد','تاريخ','يوم الجرد','الشهر','date','period'],
+  rec:    ['الكمية المسجلة','الكمية الدفترية','رصيد النظام','رصيد الدفاتر','المسجل','الدفتري','system qty','recorded','book qty','رصيد'],
+  cnt:    ['الكمية المعدودة','العدد الفعلي','الجرد الفعلي','المعدود','الفعلي بالعد','counted','physical','count'],
+  cost:   ['تكلفة الوحدة','تكلفة الشراء','التكلفة','تكلفة','cost','unit cost'],
+  price:  ['سعر البيع','سعر الوحدة','سعر','price','selling price','unit price'],
+  budget: ['الموازنة','الميزانية','المخطط','المستهدف','budget','plan','target'],
+  actual: ['الفعلي','المصروف','المنفق','actual','spent','expense'],
+  cat:    ['التصنيف','الفئة','المجموعة','النوع','category','group','type'],
+  loc:    ['الموقع','المخزن','الفرع','المستودع','location','warehouse','store','branch']
+};
+
+function coRoleScore(headNorm, k){
+  const kws = CO_KW[k] || [];
+  let best = 0;
+  for (let i = 0; i < kws.length; i++){
+    const w = normTxt(kws[i]);
+    if (!w) continue;
+    let sc = 0;
+    if (headNorm === w) sc = 100 + w.length;
+    else if (headNorm.indexOf(w) >= 0) sc = 50 + w.length;
+    else if (w.indexOf(headNorm) >= 0 && headNorm.length >= 3) sc = 20 + headNorm.length;
+    if (sc > best) best = sc;
+  }
+  return best;
+}
+
+function coAutoMap(headers){
+  const hn = headers.map(h => normTxt(h));
+  const cand = [];
+  CO_ROLES.forEach(r => {
+    hn.forEach((h, i) => {
+      const sc = coRoleScore(h, r.k);
+      if (sc > 0) cand.push({k: r.k, i: i, sc: sc});
+    });
+  });
+  cand.sort((a, b) => b.sc - a.sc);
+  const map = {}, usedCol = {};
+  cand.forEach(c => {
+    if (map[c.k] !== undefined) return;
+    if (usedCol[c.i]) return;
+    map[c.k] = c.i;
+    usedCol[c.i] = 1;
+  });
+  return map;
+}
+
+const LS_COMAP = 'invoiceCheck.comap.v1';
+function coSaveMap(sig, map){
+  try {
+    const all = JSON.parse(localStorage.getItem(LS_COMAP) || '{}');
+    all[sig] = map;
+    localStorage.setItem(LS_COMAP, JSON.stringify(all));
+  } catch(e){}
+}
+function coLoadMap(sig){
+  try {
+    const all = JSON.parse(localStorage.getItem(LS_COMAP) || '{}');
+    const m = all[sig];
+    if (!m || typeof m !== 'object') return null;
+    return m;
+  } catch(e){ return null; }
+}
+
+/* ---------- قيم وأرقام وتواريخ ---------- */
+function coVal(v){
+  if (v == null) return null;
+  const s = toLatinDigits(String(v)).trim();
+  if (!s) return null;
+  const strict = numStrict(s);
+  if (strict != null) return strict;
+  const m = s.match(/^[^0-9\-+]*([\-+]?[0-9][0-9,]*(?:\.[0-9]+)?)[^0-9]*$/);
+  if (!m) return null;
+  const n = parseFloat(m[1].replace(/,/g, ''));
+  return isNaN(n) ? null : n;
+}
+
+function coDate(v){
+  if (v == null) return null;
+  let s = toLatinDigits(String(v)).trim();
+  if (!s) return null;
+  let m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if (m) return coDateParts(+m[1], +m[2], +m[3], false);
+  m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);
+  if (m){
+    let a = +m[1], b = +m[2], y = +m[3];
+    if (y < 100) y += 2000;
+    if (a > 12 && b <= 12) return coDateParts(y, b, a, false);
+    if (b > 12 && a <= 12) return coDateParts(y, a, b, false);
+    return coDateParts(y, b, a, true);   // يوم/شهر هو الغالب في الملفات دي
+  }
+  m = s.match(/^(\d{1,2})\s+([A-Za-z\u0600-\u06FF]+)\s+(\d{4})/);
+  if (m) return null;   // أسماء شهور: منخدهاش عشان منخمنش
+  if (/^\d{5}(\.\d+)?$/.test(s)){
+    const n = parseFloat(s);
+    if (n > 20000 && n < 80000){
+      const d = new Date(Date.UTC(1899, 11, 30) + n * 86400000);
+      return coDateParts(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), false);
+    }
+  }
+  return null;
+}
+function coDateParts(y, mo, d, ambiguous){
+  if (!(y > 1900 && y < 2200) || !(mo >= 1 && mo <= 12) || !(d >= 1 && d <= 31)) return null;
+  const t = Date.UTC(y, mo - 1, d);
+  const key = y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+  return {key: key, t: t, y: y, mo: mo, d: d, ambiguous: !!ambiguous};
+}
+
+/* ---------- تحميل ملف الوضع التالت ---------- */
+async function loadCoFile(files){
+  $('loadErr').textContent = '';
+  const f = files[0];
+  if (!f) return;
+  if (files.length > 1) $('loadErr').textContent = 'الوضع ده بيحلل ملف واحد. هحلل أول ملف (' + f.name + ').';
+  const wb = await readWorkbook(f);
+  if (!wb || wb.error){ $('loadErr').textContent = (wb && wb.error) || 'مش قادر أقرا الملف.'; return; }
+  const sheets = [];
+  wb.sheets.forEach(sh => { const a = analyzeSheet(sh.name, sh.rows); if (a) sheets.push(a); });
+  if (!sheets.length){
+    $('loadErr').textContent = 'مفيش جدول مفهوم في الملف ده (مفيش صف عناوين وسطور بيانات تحته).';
+    return;
+  }
+  S.co = {name: wb.name || f.name, kind: (String(f.name).split('.').pop() || '').toLowerCase(), sheets: sheets, idx: 0, map: {}, remembered: false, res: null};
+  coPickSheet(0);
+  go('co-map');
+}
+
+function coPickSheet(i){
+  const co = S.co;
+  if (!co) return;
+  co.idx = i;
+  const sh = co.sheets[i];
+  const sig = 'co:' + signature(sh.headers);
+  const saved = coLoadMap(sig);
+  if (saved && Object.keys(saved).length){ co.map = {}; Object.keys(saved).forEach(k => { co.map[k] = saved[k]; }); co.remembered = true; }
+  else { co.map = coAutoMap(sh.headers); co.remembered = false; }
+  co.res = null;
+}
+
+function renderCoMap(){
+  const co = S.co;
+  if (!co) return;
+  const sh = co.sheets[co.idx];
+  $('coMapFile').textContent = co.name + ' — ' + sh.name;
+  $('coMapMeta').textContent = sh.rows + ' سطر بيانات · ' + sh.headers.length + ' عمود · العناوين في السطر ' + sh.headerRow;
+  const sel = $('coSheetSel');
+  sel.innerHTML = co.sheets.map((s, i) => '<option value="' + i + '"' + (i === co.idx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ' سطر)</option>').join('');
+  sel.onchange = () => { coPickSheet(Number(sel.value)); renderCoMap(); };
+  $('coMapRemembered').textContent = co.remembered
+    ? 'استخدمت تعيين الأعمدة اللي حفظته قبل كده لنفس العناوين — عدّله لو محتاج.'
+    : 'خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.';
+
+  const grid = $('coMapGrid');
+  grid.innerHTML = CO_ROLES.map(r => {
+    const cur = co.map[r.k];
+    const opts = ['<option value="">— مش في الملف —</option>'].concat(sh.headers.map((h, i) =>
+      '<option value="' + i + '"' + (cur != null && Number(cur) === i ? ' selected' : '') + '>' + esc(h) + '</option>')).join('');
+    return '<div class="mapf"><label for="cm_' + r.k + '">' + esc(r.label) + '</label>'
+      + '<select id="cm_' + r.k + '" data-f="' + r.k + '" class="' + (cur != null ? 'ok' : '') + '">' + opts + '</select>'
+      + (r.hint ? '<div class="hint">' + esc(r.hint) + '</div>' : '') + '</div>';
+  }).join('');
+  grid.querySelectorAll('select').forEach(s => {
+    s.onchange = () => {
+      const k = s.dataset.f;
+      co.map[k] = s.value === '' ? '' : Number(s.value);
+      s.classList.toggle('ok', s.value !== '');
+      coCheckMap();
+    };
+  });
+  coCheckMap();
+}
+
+function coCheckMap(){
+  const co = S.co;
+  if (!co) return;
+  const m = co.map || {};
+  const has = k => m[k] !== '' && m[k] != null;
+  const notes = [];
+  if (!has('name') && !has('code')) notes.push('حدد عمود اسم الصنف أو كوده — من غيرهم مفيش تحليل أصناف.');
+  if (!has('rec') || !has('cnt')) notes.push('محتاج الكمية المسجلة والمعدودة عشان العجز والزيادة. من غيرهم هيفحص التسعير والموازنة بس.');
+  if (!has('cost') && !has('price')) notes.push('مفيش تكلفة ولا سعر — العجز هيتحسب بالوحدات بس من غير فلوس.');
+  if (!has('date')) notes.push('مفيش تاريخ جرد — مفيش تتبع من جرد للتاني.');
+  const err = $('coMapErr');
+  err.textContent = notes.join(' ');
+  err.style.color = (has('name') || has('code')) ? 'var(--amber)' : 'var(--red)';
+  const ok = has('name') || has('code');
+  $('btnCoRun').disabled = !ok;
+  $('btnCoRun').style.opacity = ok ? 1 : .55;
+}
+
+/* ---------- الحساب ---------- */
+function coRows(){
+  const co = S.co, sh = co.sheets[co.idx], m = co.map || {};
+  const cell = (d, k) => {
+    const i = m[k];
+    if (i == null || i === '') return '';
+    const v = (d.cells || [])[i];
+    return v == null ? '' : String(v).trim();
+  };
+  return sh.data.map(d => {
+    const o = {
+      rowNo: d.rowNo, name: cell(d, 'name'), code: cell(d, 'code'), cat: cell(d, 'cat'), loc: cell(d, 'loc'),
+      dateRaw: cell(d, 'date'), rec: coVal(cell(d, 'rec')), cnt: coVal(cell(d, 'cnt')),
+      cost: coVal(cell(d, 'cost')), price: coVal(cell(d, 'price')),
+      budget: coVal(cell(d, 'budget')), actual: coVal(cell(d, 'actual'))
+    };
+    const dt = coDate(o.dateRaw);
+    o.date = dt ? dt.key : ''; o.dateT = dt ? dt.t : 0; o.dateAmbig = dt ? dt.ambiguous : false;
+    o.item = normTxt(o.code || '') || normTxt(o.name || '') || ('#' + o.rowNo);
+    o.label = o.name || o.code || ('سطر ' + o.rowNo);
+    return o;
+  });
+}
+
+function coUniq(arr){
+  const seen = {}, out = [];
+  arr.forEach(r => { if (!seen[r.item]){ seen[r.item] = 1; out.push(r); } });
+  return out;
+}
+function coSum(arr, f){ let s = 0; arr.forEach(x => { const v = f(x); if (v != null && !isNaN(v)) s += v; }); return s; }
+
+function coAnalyze(){
+  const co = S.co, m = co.map || {};
+  const has = k => m[k] !== '' && m[k] != null;
+  const rows = coRows();
+  const R = { n: rows.length, rows: rows, notes: [], findings: [], acts: [], dates: [], basis: 'none' };
+
+  const canQty = has('rec') && has('cnt');
+  const unitOf = r => (r.cost != null && r.cost > 0) ? r.cost : ((r.price != null && r.price > 0) ? r.price : null);
+  R.basis = has('cost') ? 'cost' : (has('price') ? 'price' : 'none');
+
+  /* العجز والزيادة */
+  const shortRows = [], surRows = [];
+  if (canQty){
+    rows.forEach(r => {
+      if (r.rec == null || r.cnt == null) return;
+      const d = r.rec - r.cnt;
+      r.diff = d;
+      const u = unitOf(r);
+      r.unit = u;
+      r.val = u == null ? null : Math.abs(d) * u;
+      if (d > 0) shortRows.push(r);
+      else if (d < 0) surRows.push(r);
+    });
+  }
+  R.canQty = canQty;
+  R.shortRows = shortRows; R.surRows = surRows;
+  R.shortU = coSum(shortRows, r => r.diff);
+  R.shortV = coSum(shortRows, r => r.val);
+  R.surU = coSum(surRows, r => -r.diff);
+  R.surV = coSum(surRows, r => r.val);
+
+  /* حسب تاريخ الجرد */
+  const byDate = {};
+  if (canQty){
+    rows.forEach(r => {
+      if (r.rec == null || r.cnt == null) return;
+      const k = r.date || '—';
+      if (!byDate[k]) byDate[k] = {key: k, t: r.dateT || 0, label: r.date || 'من غير تاريخ', n: 0, shortU: 0, shortV: 0, surU: 0, surV: 0, items: {}, amb: false};
+      const g = byDate[k];
+      g.n++;
+      if (r.dateAmbig) g.amb = true;
+      if (r.diff > 0){ g.shortU += r.diff; g.shortV += (r.val || 0); g.items[r.item] = 1; }
+      else if (r.diff < 0){ g.surU += -r.diff; g.surV += (r.val || 0); }
+    });
+  }
+  R.dates = Object.keys(byDate).map(k => byDate[k]).sort((a, b) => a.t - b.t);
+
+  /* الأصناف المتكررة */
+  const byItem = {};
+  if (canQty){
+    shortRows.forEach(r => {
+      const k = r.item;
+      if (!byItem[k]) byItem[k] = {item: k, label: r.label, code: r.code, times: {}, units: 0, value: 0, rows: [], dates: {}};
+      const g = byItem[k];
+      g.times[r.date || ('row' + r.rowNo)] = 1;
+      g.units += r.diff;
+      g.value += (r.val || 0);
+      if (g.rows.length < 20) g.rows.push(r.rowNo);
+      if (r.date) g.dates[r.date] = 1;
+    });
+  }
+  R.repeat = Object.keys(byItem).map(k => byItem[k]).map(g => {
+    g.timesN = Object.keys(g.times).length;
+    g.datesN = Object.keys(g.dates).length;
+    return g;
+  }).filter(g => g.timesN > 1).sort((a, b) => (b.datesN - a.datesN) || (b.value - a.value) || (b.units - a.units));
+  R.itemsShort = Object.keys(byItem).length;
+  R.topItems = Object.keys(byItem).map(k => byItem[k]).sort((a, b) => (b.value - a.value) || (b.units - a.units)).slice(0, 8);
+
+  /* التركيز */
+  const conc = (field, list) => {
+    const g = {};
+    list.forEach(r => {
+      const k = String(r[field] || '').trim() || '—';
+      if (!g[k]) g[k] = {key: k, units: 0, value: 0, n: 0};
+      g[k].units += r.diff; g[k].value += (r.val || 0); g[k].n++;
+    });
+    const arr = Object.keys(g).map(k => g[k]).sort((a, b) => (b.value - a.value) || (b.units - a.units));
+    arr.forEach(x => { x.share = R.shortV > 0 ? (x.value / R.shortV * 100) : 0; });
+    return arr;
+  };
+  R.byCat = has('cat') ? conc('cat', shortRows) : null;
+  R.byLoc = has('loc') ? conc('loc', shortRows) : null;
+
+  /* التسعير */
+  R.canPrice = has('price');
+  R.below = [];
+  R.margins = [];
+  if (R.canPrice){
+    rows.forEach(r => {
+      if (r.price == null || r.price <= 0) return;
+      if (r.cost != null && r.cost > 0){
+        const mg = (r.price - r.cost) / r.price;
+        r.margin = mg;
+        R.margins.push(r);
+        if (r.price < r.cost) R.below.push(r);
+      }
+    });
+  }
+  const bi = {};
+  R.below.forEach(r => { if (!bi[r.item]) bi[r.item] = r; });
+  R.belowItems = Object.keys(bi).map(k => bi[k]).sort((a, b) => a.margin - b.margin);
+  R.avgMargin = R.margins.length ? R.margins.reduce((a, r) => a + r.margin, 0) / R.margins.length : null;
+  R.lowMargin = coUniq(R.margins.slice().sort((a, b) => a.margin - b.margin)).slice(0, 5);
+  const priceGroups = {};
+  if (R.canPrice){
+    rows.forEach(r => {
+      if (r.price == null || r.price <= 0) return;
+      if (!priceGroups[r.item]) priceGroups[r.item] = {item: r.item, label: r.label, min: r.price, max: r.price, rowMin: r.rowNo, rowMax: r.rowNo, n: 0};
+      const g = priceGroups[r.item];
+      g.n++;
+      if (r.price < g.min){ g.min = r.price; g.rowMin = r.rowNo; }
+      if (r.price > g.max){ g.max = r.price; g.rowMax = r.rowNo; }
+    });
+  }
+  R.priceJumps = Object.keys(priceGroups).map(k => priceGroups[k])
+    .filter(g => g.n > 1 && g.min > 0 && (g.max / g.min) >= 1.2)
+    .map(g => { g.ratio = g.max / g.min; g.pct = (g.ratio - 1) * 100; return g; })
+    .sort((a, b) => b.ratio - a.ratio);
+
+  /* الموازنة */
+  R.canBudget = has('budget') && has('actual');
+  R.bRows = [];
+  if (R.canBudget){
+    rows.forEach(r => {
+      if (r.budget == null && r.actual == null) return;
+      const b = r.budget == null ? 0 : r.budget;
+      const a = r.actual == null ? 0 : r.actual;
+      r.bDiff = a - b;
+      R.bRows.push(r);
+    });
+  }
+  R.bBudget = coSum(R.bRows, r => r.budget == null ? 0 : r.budget);
+  R.bActual = coSum(R.bRows, r => r.actual == null ? 0 : r.actual);
+  R.bDiff = R.bActual - R.bBudget;
+  R.bOver = R.bRows.filter(r => r.bDiff > 0).sort((a, b) => b.bDiff - a.bDiff);
+  R.bUnder = R.bRows.filter(r => r.bDiff < 0);
+  R.bTop = R.bOver.slice(0, 5);
+  R.bTopSum = coSum(R.bTop, r => r.bDiff);
+  R.bOverSum = coSum(R.bOver, r => r.bDiff);
+  R.bTopShare = R.bOverSum > 0 ? (R.bTopSum / R.bOverSum * 100) : 0;
+
+  /* أخطاء البيانات */
+  const errs = {dupes: [], blank: [], neg: [], dates: [], mismatch: [], badDate: []};
+  const keySeen = {};
+  rows.forEach(r => {
+    if (!r.name && !r.code) errs.blank.push(r);
+    else if (has('rec') && r.rec == null) errs.blank.push(r);
+    else if (has('cnt') && r.cnt == null) errs.blank.push(r);
+    if ((r.rec != null && r.rec < 0) || (r.cnt != null && r.cnt < 0)) errs.neg.push(r);
+    if (r.dateRaw && !r.date) errs.badDate.push(r);
+    if (r.code || r.name){
+      const k = r.item + '|' + (r.date || '');
+      if (keySeen[k]) errs.dupes.push(r);
+      else keySeen[k] = 1;
+    }
+  });
+  if (has('date')){
+    let prev = null;
+    rows.forEach(r => {
+      if (!r.dateT) return;
+      if (prev != null && r.dateT < prev) errs.dates.push(r);
+      prev = r.dateT;
+    });
+  }
+  if (has('code') && has('name')){
+    const codeNames = {};
+    rows.forEach(r => {
+      if (!r.code || !r.name) return;
+      if (!codeNames[r.code]) codeNames[r.code] = {};
+      codeNames[r.code][normTxt(r.name)] = r.name;
+    });
+    Object.keys(codeNames).forEach(c => {
+      const names = Object.keys(codeNames[c]);
+      if (names.length > 1) errs.mismatch.push({code: c, names: names.map(k => codeNames[c][k])});
+    });
+  }
+  R.errs = errs;
+
+  /* اللي ماتحسبش */
+  if (!canQty) R.notes.push('قسم العجز والزيادة ماتحسبش: لازم عمود الكمية المسجلة وعمود الكمية المعدودة.');
+  if (canQty && !has('date')) R.notes.push('مفيش عمود تاريخ جرد، فمفيش تتبع من أول جرد لآخره ولا مقارنة بين الجردات.');
+  if (canQty && R.basis === 'none') R.notes.push('العجز اتعدّ بالوحدات بس: مفيش عمود تكلفة ولا سعر يتحوّل بيه لفلوس.');
+  if (canQty && R.basis === 'price') R.notes.push('قيمة العجز اتحسبت بسعر البيع (مفيش عمود تكلفة) — دي قيمة بيع مش تكلفة.');
+  if (!R.canPrice) R.notes.push('فحص التسعير ماتحسبش: مفيش عمود سعر بيع.');
+  if (R.canPrice && !has('cost')) R.notes.push('الهامش والبيع تحت التكلفة ماتحسبوش: مفيش عمود تكلفة.');
+  if (!R.canBudget) R.notes.push('قسم الموازنة ماتحسبش: لازم عمود الموازنة وعمود الفعلي مع بعض.');
+  if (!has('cat')) R.notes.push('تجميع العجز بالتصنيف ماتحسبش: مفيش عمود تصنيف.');
+  if (!has('loc')) R.notes.push('تجميع العجز بالموقع ماتحسبش: مفيش عمود موقع أو مخزن.');
+
+  return R;
+}
+
+/* ---------- الأحكام والخطة ---------- */
+const coNF = n => money(n, 0);
+const coMF = n => money(n, 2);
+
+function coRowTable(headers, body){
+  return '<div class="table-wrap"><table class="mini"><thead><tr>' + headers.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + body + '</tbody></table></div>';
+}
+
+function coFindings(R){
+  const F = [];
+  const add = (sev, sec, title, rule, html, rows) => {
+    F.push({id: 'f' + (F.length + 1), sev: sev, sec: sec, title: title, rule: rule, html: html, rows: rows || []});
+  };
+  const topShare = (R.topItems.length && R.shortV > 0) ? (R.topItems[0].value / R.shortV * 100) : 0;
+
+  if (R.canQty && R.shortU > 0){
+    const body = R.topItems.slice(0, 6).map(it =>
+      '<tr><td>' + esc(it.label) + '</td><td>' + (it.code ? esc(it.code) : '—') + '</td><td>' + coNF(it.units) + '</td><td>' + coMF(it.value) + '</td><td>' + it.timesN + '</td></tr>').join('');
+    add('high', 'العجز',
+      'إجمالي العجز ' + coNF(R.shortU) + ' وحدة' + (R.basis !== 'none' ? ' بقيمة ' + coMF(R.shortV) : ''),
+      'الحكم: مجموع (الكمية المسجلة − الكمية المعدودة) لكل سطر فيه فرق موجب. المصدر: ' + R.shortRows.length + ' سطر في الملف.',
+      coRowTable(['الصنف', 'الكود', 'وحدات ناقصة', 'القيمة', 'عدد الجردات'], body) +
+      '<div class="cfoot">أعلى صنف بيمثل ' + coMF(topShare) + '% من قيمة العجز.</div>', R.shortRows.map(r => r.rowNo));
+  }
+
+  if (R.canQty && R.dates.length > 1){
+    const maxV = Math.max.apply(null, R.dates.map(d => d.shortV).concat([1]));
+    const bars = R.dates.map(d =>
+      '<div class="cobar"><span class="lbl">' + esc(d.label) + '</span><span class="track"><span class="fill" style="width:' + Math.max(2, Math.round(d.shortV / maxV * 100)) + '%"></span></span><span class="val">' + coMF(d.shortV) + '</span></div>').join('');
+    const first = R.dates[0], last = R.dates[R.dates.length - 1];
+    const dir = last.shortV > first.shortV ? 'زاد' : (last.shortV < first.shortV ? 'قل' : 'فضل زي ما هو');
+    add('med', 'العجز',
+      'العجز من أول جرد لآخر جرد: ' + dir,
+      'الحكم: قيمة العجز لكل تاريخ جرد على حدة، مرتبة بالتاريخ. المقارنة بين أول جرد (' + first.label + ') وآخر جرد (' + last.label + ').',
+      bars + '<div class="cfoot">أول جرد: ' + coMF(first.shortV) + ' · آخر جرد: ' + coMF(last.shortV) + ' · فرق ' + coMF(last.shortV - first.shortV) + '.</div>',
+      []);
+  }
+
+  if (R.repeat.length){
+    const body = R.repeat.slice(0, 8).map(g =>
+      '<tr><td>' + esc(g.label) + '</td><td>' + (g.code ? esc(g.code) : '—') + '</td><td>' + g.datesN + '</td><td>' + coNF(g.units) + '</td><td>' + coMF(g.value) + '</td></tr>').join('');
+    add('high', 'العجز',
+      plCount(R.repeat.length, 'صنف واحد اتكرر عجزه', 'صنفين اتكرر عجزهم', 'أصناف اتكرر عجزهم', 'صنف اتكرر عجزهم') + ' في أكتر من جرد',
+      'الحكم: نفس الصنف (بالكود لو موجود، وإلا بالاسم) طلع عليه عجز في أكتر من تاريخ جرد.',
+      coRowTable(['الصنف', 'الكود', 'جردات', 'وحدات', 'القيمة'], body), []);
+  }
+
+  if (R.canQty && R.surU > 0){
+    const body = R.surRows.slice(0, 8).map(r =>
+      '<tr><td>' + r.rowNo + '</td><td>' + esc(r.label) + '</td><td>' + coNF(-r.diff) + '</td><td>' + (r.val != null ? coMF(r.val) : '—') + '</td></tr>').join('');
+    add('med', 'العجز',
+      'زيادة في العدّ ' + coNF(R.surU) + ' وحدة في ' + R.surRows.length + ' سطر',
+      'الحكم: الكمية المعدودة أكبر من المسجلة. يعني إما استلام مش مسجل، أو خطأ في العدّ أو التسجيل.',
+      coRowTable(['السطر', 'الصنف', 'زيادة', 'القيمة'], body), R.surRows.map(r => r.rowNo));
+  }
+
+  const concBlock = (title, arr, rule) => {
+    if (!arr || !arr.length) return;
+    const body = arr.slice(0, 6).map(g =>
+      '<tr><td>' + esc(g.key) + '</td><td>' + coNF(g.units) + '</td><td>' + coMF(g.value) + '</td><td>' + coMF(g.share) + '%</td></tr>').join('');
+    add(arr[0].share >= 35 ? 'med' : 'low', 'التركيز', title, rule,
+      coRowTable(['المجموعة', 'وحدات', 'القيمة', 'نسبة من العجز'], body), []);
+  };
+  concBlock('العجز مركّز في: ' + (R.byCat && R.byCat[0] ? R.byCat[0].key : ''), R.byCat,
+    'الحكم: تجميع قيمة العجز على عمود التصنيف زي ما هو في الملف.');
+  concBlock('العجز مركّز في: ' + (R.byLoc && R.byLoc[0] ? R.byLoc[0].key : ''), R.byLoc,
+    'الحكم: تجميع قيمة العجز على عمود الموقع / المخزن زي ما هو في الملف.');
+
+  if (R.below.length){
+    const body = R.belowItems.slice(0, 10).map(r =>
+      '<tr><td>' + r.rowNo + '</td><td>' + esc(r.label) + '</td><td>' + coMF(r.price) + '</td><td>' + coMF(r.cost) + '</td><td>' + coMF(r.margin * 100) + '%</td></tr>').join('');
+    add('high', 'التسعير', plCount(R.belowItems.length, 'صنف واحد بيتباع تحت التكلفة', 'صنفين بيتباعوا تحت التكلفة', 'أصناف بتتباع تحت التكلفة', 'صنف بيتباع تحت التكلفة'),
+      'الحكم: سعر البيع أقل من تكلفة الوحدة في نفس السطر.',
+      coRowTable(['السطر', 'الصنف', 'سعر البيع', 'التكلفة', 'الهامش'], body), R.below.map(r => r.rowNo));
+  }
+
+  if (R.priceJumps.length){
+    const body = R.priceJumps.slice(0, 8).map(g =>
+      '<tr><td>' + esc(g.label) + '</td><td>' + coMF(g.min) + '</td><td>' + coMF(g.max) + '</td><td>' + coMF(g.pct) + '%</td></tr>').join('');
+    add('med', 'التسعير', plCount(R.priceJumps.length, 'صنف واحد سعره اتغير', 'صنفين سعرهم اتغير', 'أصناف سعرها اتغير', 'صنف سعرهم اتغير') + ' بشكل حاد',
+      'الحكم: نفس الصنف ليه أكتر من سعر في الملف، والفرق بين أقل سعر وأعلى سعر 20% أو أكتر.',
+      coRowTable(['الصنف', 'أقل سعر', 'أعلى سعر', 'الفرق'], body), []);
+  }
+
+  if (R.avgMargin != null && R.margins.length){
+    add(R.avgMargin < 0 ? 'high' : 'low', 'التسعير',
+      'متوسط الهامش ' + coMF(R.avgMargin * 100) + '% على ' + R.margins.length + ' سطر فيه سعر وتكلفة',
+      'الحكم: متوسط (سعر البيع − التكلفة) ÷ سعر البيع لكل سطر فيه السعر والتكلفة. ده متوسط بسيط لسطور الملف، مش متوسط للسوق.',
+      R.lowMargin.map(r => '<div class="cfoot">أقل هامش: ' + esc(r.label) + ' — ' + coMF(r.margin * 100) + '% (سطر ' + r.rowNo + ')</div>').join(''), []);
+  }
+
+  if (R.canBudget && R.bDiff > 0){
+    const body = R.bTop.map(r =>
+      '<tr><td>' + r.rowNo + '</td><td>' + esc(r.label) + '</td><td>' + coMF(r.budget) + '</td><td>' + coMF(r.actual) + '</td><td>' + coMF(r.bDiff) + '</td></tr>').join('');
+    add(R.bTopShare >= 50 ? 'high' : 'med', 'الموازنة',
+      'عجز في الموازنة ' + coMF(R.bDiff),
+      'الحكم: مجموع (الفعلي − الموازنة) لكل سطر، والمصروف فوق المخطط. الموازنة الكلية ' + coMF(R.bBudget) + ' والفعلي ' + coMF(R.bActual) + '.',
+      coRowTable(['السطر', 'البند', 'الموازنة', 'الفعلي', 'الفرق'], body) +
+      '<div class="cfoot">أعلى ' + R.bTop.length + ' سطر بيمثلوا ' + coMF(R.bTopShare) + '% من إجمالي الزيادة (' + coMF(R.bOverSum) + '). وفيه ' + R.bUnder.length + ' سطر مصروفه أقل من الموازنة.</div>',
+      R.bOver.map(r => r.rowNo));
+  } else if (R.canBudget && R.bDiff <= 0 && R.bRows.length){
+    add('low', 'الموازنة', 'مفيش عجز في الموازنة',
+      'الحكم: مجموع الفعلي (' + coMF(R.bActual) + ') أقل من أو يساوي مجموع الموازنة (' + coMF(R.bBudget) + ').', '', []);
+  }
+
+  const E = R.errs;
+  if (E.dupes.length){
+    add('low', 'أخطاء البيانات', E.dupes.length + ' سطر مكرر',
+      'الحكم: نفس الصنف (أو نفس الكود) في نفس تاريخ الجرد ظهر في أكتر من سطر.',
+      '<div class="cfoot">السطور: ' + E.dupes.slice(0, 12).map(r => r.rowNo).join('، ') + (E.dupes.length > 12 ? '…' : '') + '</div>', E.dupes.map(r => r.rowNo));
+  }
+  if (E.blank.length){
+    add('low', 'أخطاء البيانات', E.blank.length + ' سطر ناقص بيانات',
+      'الحكم: سطر مفيهوش اسم ولا كود صنف، أو الكمية اللي عليها الحساب فاضية.',
+      '<div class="cfoot">السطور: ' + E.blank.slice(0, 12).map(r => r.rowNo).join('، ') + (E.blank.length > 12 ? '…' : '') + '</div>', E.blank.map(r => r.rowNo));
+  }
+  if (E.neg.length){
+    add('low', 'أخطاء البيانات', E.neg.length + ' سطر بكمية سالبة',
+      'الحكم: الكمية المسجلة أو المعدودة فيها رقم أقل من صفر.',
+      '<div class="cfoot">السطور: ' + E.neg.slice(0, 12).map(r => r.rowNo).join('، ') + '</div>', E.neg.map(r => r.rowNo));
+  }
+  if (E.badDate.length){
+    add('low', 'أخطاء البيانات', E.badDate.length + ' سطر تاريخه مش مفهوم',
+      'الحكم: الخانة فيها قيمة لكن مش قادر أقراها كتاريخ، فالسطر ده مش داخل في التتبع بالتاريخ.',
+      '<div class="cfoot">السطور: ' + E.badDate.slice(0, 12).map(r => r.rowNo + ' («' + (r.dateRaw || '') + '»)').join('، ') + '</div>', E.badDate.map(r => r.rowNo));
+  }
+  if (E.dates.length){
+    add('low', 'أخطاء البيانات', E.dates.length + ' سطر تاريخه مش في ترتيبه',
+      'الحكم: تاريخ السطر أقدم من اللي قبله في الملف. مش غلط بالضرورة، بس ممكن يلخبط أي مقارنة بالترتيب.',
+      '<div class="cfoot">السطور: ' + E.dates.slice(0, 12).map(r => r.rowNo).join('، ') + '</div>', E.dates.map(r => r.rowNo));
+  }
+  if (E.mismatch.length){
+    add('med', 'أخطاء البيانات', E.mismatch.length + ' كود بأكتر من اسم',
+      'الحكم: نفس الكود ظهر باسم صنف مختلف. واحد منهم غالبًا غلط، وممكن يخلي العجز يتوزع على صنفين.',
+      E.mismatch.slice(0, 6).map(m => '<div class="cfoot">الكود ' + esc(m.code) + ': ' + m.names.map(nm => '«' + esc(nm) + '»').join(' / ') + '</div>').join(''), []);
+  }
+  return F;
+}
+
+function coActions(R, F){
+  const A = [];
+  const bySec = k => F.filter(f => f.sec === k);
+  const idOf = f => '#' + f.id;
+  if (R.repeat.length){
+    const top = R.repeat[0];
+    A.push({t: 'ابدأ بالأصناف اللي عجزها متكرر: راجع العدّ الفعلي لـ' + R.repeat.slice(0, 5).map(g => '«' + g.label + '»').join('، ') + ' في الجرد الجاي، وسجّل السبب (سرقة / تلف / استلام مش مسجل) جنب كل صنف.', src: bySec('العجز').filter(f => f.title.indexOf('اتكرر') >= 0).map(idOf).join(' '), m: 'قيمة عجز الأصناف دي في الجرد الجاي'});
+  }
+  if (R.below.length){
+    A.push({t: 'عدّل سعر ' + plCount(R.below.length, 'الصنف اللي بيتباع تحت التكلفة', 'الصنفين اللي بيتباعوا تحت التكلفة', 'الأصناف اللي بتتباع تحت التكلفة', 'الأصناف اللي بتتباع تحت التكلفة') + ' (أقل هامش: ' + coMF(R.below[0].margin * 100) + '%).', src: bySec('التسعير').filter(f => f.title.indexOf('تحت التكلفة') >= 0).map(idOf).join(' '), m: 'الهامش لكل صنف بعد التعديل'});
+  }
+  if (R.canBudget && R.bDiff > 0 && R.bTop.length){
+    A.push({t: 'حدّد سقف شهري للبنود اللي عليها أكبر فرق في الموازنة (' + R.bTop.slice(0, 3).map(r => '«' + r.label + '»').join('، ') + ')، وراجعهم كل شهر.', src: bySec('الموازنة').map(idOf).join(' '), m: 'الفرق بين الفعلي والموازنة كل شهر'});
+  }
+  if (R.canQty && R.dates.length > 1){
+    A.push({t: 'ثبّت طريقة العدّ: نفس الأصناف، نفس الترتيب، ونفس اليوم من كل شهر، عشان الأرقام تبقى قابلة للمقارنة من جرد للتاني.', src: bySec('العجز').filter(f => f.title.indexOf('من أول جرد') >= 0).map(idOf).join(' '), m: 'فرق العجز بين جرد وجرد'});
+  }
+  if (R.surU > 0){
+    A.push({t: 'راجع الزيادة في العدّ (' + coNF(R.surU) + ' وحدة): إما استلام مش متسجل في الدفاتر، أو خطأ في العدّ.', src: bySec('العجز').filter(f => f.title.indexOf('زيادة') >= 0).map(idOf).join(' '), m: 'عدد سطور الزيادة'});
+  }
+  if ((R.byLoc && R.byLoc.length && R.byLoc[0].share >= 50) || (R.byCat && R.byCat.length && R.byCat[0].share >= 50)){
+    const where = (R.byLoc && R.byLoc[0] && R.byLoc[0].share >= 50) ? ('«' + R.byLoc[0].key + '»') : ('تصنيف «' + R.byCat[0].key + '»');
+    A.push({t: 'ركّز المراجعة على ' + where + ': عليه أكتر من نص قيمة العجز، فمراجعة واحدة هناك تغطي أغلب المشكلة.', src: bySec('التركيز').map(idOf).join(' '), m: 'نصيب ' + where + ' من العجز'});
+  }
+  if (R.errs.dupes.length || R.errs.blank.length || R.errs.neg.length || R.errs.badDate.length || R.errs.mismatch.length){
+    A.push({t: 'نظّف الملف قبل الجرد الجاي: التكرارات والخلايا الفاضية والكميات السالبة والتواريخ غير المفهومة. الأداة بتقولك السطور بالرقم.', src: bySec('أخطاء البيانات').map(idOf).join(' '), m: 'عدد أخطاء البيانات في الملف'});
+  }
+  if (!A.length){
+    A.push({t: 'مفيش عجز ولا مشاكل تسعير ولا فرق موازنة في الملف ده. كمّل بنفس طريقة الجرد، وقارن بالجرد الجاي.', src: '—', m: 'نفس الأرقام في الجرد الجاي'});
+  }
+  return A;
+}
+
+/* ---------- التقرير ---------- */
+function coRun(){
+  const co = S.co;
+  if (!co) return;
+  const sh = co.sheets[co.idx];
+  const R = coAnalyze();
+  R.findings = coFindings(R);
+  R.plans = coPlans(R);
+  R.method = coMethod(R);
+  R.ambig = R.rows.some(r => r.dateAmbig);
+  co.res = R;
+  coSaveMap('co:' + signature(sh.headers), co.map);
+  renderCo();
+  go('co');
+}
+
+function coSummary(R){
+  const parts = [];
+  const dates = R.dates.filter(d => d.key !== '—');
+  parts.push('الملف فيه ' + coNF(R.n) + ' سطر' + (dates.length > 1 ? ' على ' + dates.length + ' جرد من ' + dates[0].label + ' لـ' + dates[dates.length - 1].label : (dates.length === 1 ? ' في جرد ' + dates[0].label : '')) + '.');
+  if (R.canQty){
+    if (R.shortU > 0){
+      parts.push('إجمالي العجز ' + coNF(R.shortU) + ' وحدة' + (R.basis !== 'none' ? ' بقيمة ' + coMF(R.shortV) : '') + ' في ' + R.shortRows.length + ' سطر.');
+      if (R.topItems.length) parts.push('أكبر صنف ناقص هو «' + R.topItems[0].label + '» بـ' + coNF(R.topItems[0].units) + ' وحدة' + (R.basis !== 'none' ? ' (' + coMF(R.topItems[0].value) + ')' : '') + '.');
+      if (R.repeat.length) parts.push(R.repeat.length + ' صنف عجزهم متكرر في أكتر من جرد، وده اللي يستاهل مراجعة الأول.');
+      if (R.dates.length > 1){
+        const f = R.dates[0], l = R.dates[R.dates.length - 1];
+        parts.push('قيمة العجز ' + (l.shortV > f.shortV ? 'زادت' : (l.shortV < f.shortV ? 'قلت' : 'فضلت زي ما هي')) + ' من ' + coMF(f.shortV) + ' لـ' + coMF(l.shortV) + '.');
+      }
+    } else {
+      parts.push('مفيش فرق بين الكمية المسجلة والمعدودة في أي سطر.');
+    }
+    if (R.surU > 0) parts.push('وفيه زيادة في العدّ ' + coNF(R.surU) + ' وحدة في ' + R.surRows.length + ' سطر.');
+  }
+  if (R.belowItems.length) parts.push(R.belowItems.length + ' صنف سعر بيعه أقل من تكلفته.');
+  if (R.avgMargin != null) parts.push('متوسط الهامش على السطور اللي فيها سعر وتكلفة ' + coMF(R.avgMargin * 100) + '%.');
+  if (R.canBudget){
+    if (R.bDiff > 0) parts.push('المصروف فوق الموازنة بـ' + coMF(R.bDiff) + '، وأكبر ' + R.bTop.length + ' بند بيمثلوا ' + coMF(R.bTopShare) + '% من الزيادة.');
+    else if (R.bRows.length) parts.push('المصروف في حدود الموازنة (فرق ' + coMF(R.bDiff) + ').');
+  }
+  const errN = R.errs.dupes.length + R.errs.blank.length + R.errs.neg.length + R.errs.badDate.length + R.errs.mismatch.length + R.errs.dates.length;
+  if (errN) parts.push('وفيه ' + errN + ' حاجة في الملف نفسه محتاجة تنظيف (تكرار، خانة فاضية، كمية سالبة، تاريخ مش مفهوم) — مذكورة تحت.');
+  return parts.join(' ');
+}
+
+function renderCo(){
+  const co = S.co, R = co && co.res;
+  if (!R) return;
+  const sh = co.sheets[co.idx];
+  const chip = $('coChip');
+  if (chip){
+    const bad = (R.canQty && R.shortU > 0) || R.below.length || (R.canBudget && R.bDiff > 0);
+    chip.textContent = bad ? 'فيه مشاكل محتاجة مراجعة' : 'مفيش مشاكل محسوبة';
+    chip.className = 'chip ' + (bad ? 'warn' : 'info');
+  }
+  const h = [];
+  /* ترويسة الورقة */
+  h.push('<div class="cohead"><div class="cot">تحليل ملف شركة</div>'
+    + '<div class="cosub">' + esc(co.name) + ' — شيت «' + esc(sh.name) + '»</div>'
+    + '<div class="cosub2">' + coNF(R.n) + ' سطر · ' + (R.dates.filter(d => d.key !== '—').length || '—') + ' جرد · كل الأرقام من الملف نفسه</div></div>');
+
+  /* أرقام فوق */
+  const tiles = [
+    ['سطور الملف', coNF(R.n)],
+    ['جردات', R.dates.filter(d => d.key !== '—').length || '—'],
+    ['وحدات ناقصة', R.canQty ? coNF(R.shortU) : '—'],
+    ['قيمة العجز', R.canQty ? (R.basis !== 'none' ? coMF(R.shortV) : 'بالوحدات بس') : '—'],
+    ['عجز الموازنة', R.canBudget ? coMF(R.bDiff) : '—']
+  ];
+  h.push('<div class="co-stats">' + tiles.map(t => '<div class="co-stat"><div class="k">' + t[0] + '</div><div class="v">' + t[1] + '</div></div>').join('') + '</div>');
+
+  /* المشكلة في سطرين قبل أي جدول */
+  h.push('<div class="coproblem"><span class="lbl">المشكلة</span>' + esc(coProblem(R)) + '</div>');
+
+  /* الخلاصة */
+  h.push('<h3 class="pt">الخلاصة</h3><p class="cosum">' + esc(coSummary(R)) + '</p>');
+  const others = co.sheets.filter((s, i) => i !== co.idx).map(s => '«' + s.name + '»');
+  if (others.length) h.push('<div class="cfoot">الملف فيه شيتات تانية: ' + esc(others.join('، ')) + ' — للتحليل بتاعهم ارجع لـ«الأعمدة» واختار الشيت.</div>');
+
+  /* الأحكام */
+  const secs = ['العجز', 'التركيز', 'التسعير', 'الموازنة', 'أخطاء البيانات'];
+  const sevTxt = {high: 'خطورة عالية', med: 'متوسط', low: 'بسيط'};
+  secs.forEach(sec => {
+    const list = R.findings.filter(f => f.sec === sec);
+    if (!list.length) return;
+    h.push('<h3 class="pt">' + (sec === 'العجز' ? 'العجز والزيادة' : sec === 'أخطاء البيانات' ? 'أخطاء البيانات' : sec) + '</h3>');
+    list.forEach(f => {
+      h.push('<div class="cofind ' + f.sev + '" id="' + f.id + '">'
+        + '<div class="h"><span class="t">' + esc(f.title) + '</span><span class="sev ' + f.sev + '">' + sevTxt[f.sev] + '</span></div>'
+        + '<div class="rule">' + esc(f.rule) + '</div>' + f.html + '</div>');
+    });
+  });
+
+  /* الخطط */
+  h.push('<h3 class="pt">الخطة — مقسومة على اللي بتعالجه</h3>');
+  (R.plans || []).forEach(p => {
+    h.push('<div class="cplan"><div class="cph">' + esc(p.title) + '</div><div class="cpw">' + esc(p.why) + '</div>');
+    h.push('<ol class="coacts">' + p.steps.map(s => '<li><div class="at">' + esc(s.t) + '</div>'
+      + '<div class="am">مين: ' + esc(s.who) + ' · تقيس بعدها: ' + esc(s.m) + '</div></li>').join('') + '</ol>');
+    h.push('</div>');
+  });
+  h.push('<h3 class="pt">طريقة الشغل — إزاي يتقسم العمل</h3>');
+  h.push('<ol class="coacts">' + (R.method || []).map(s => '<li><div class="at">' + esc(s.t) + '</div>'
+    + '<div class="am">' + esc(s.who) + '</div></li>').join('') + '</ol>');
+
+  /* اللي ماتحسبش */
+  if (R.notes.length || R.ambig){
+    h.push('<h3 class="pt">اللي ماتحسبش وليه</h3><ul class="conotes">'
+      + R.notes.map(n => '<li>' + esc(n) + '</li>').join('')
+      + (R.ambig ? '<li>التواريخ اللي شكلها يوم/شهر اتقريت على إنها يوم/شهر. لو ملفك شهر/يوم، رتّب التواريخ في الملف أو اكتبها سنة-شهر-يوم.</li>' : '')
+      + '</ul>');
+  }
+
+  h.push('<div class="corule">مفيش مقارنة بشركات تانية، ولا متوسط صناعة، ولا نسبة من عندنا: كل رقم فوق متحسب من سطور ملفك، وكل حكم مكتوب جنبه إزاي اتاخد. الحاجات اللي الملف مافيهاش بياناتها مكتوبة فوق إنها مش متحسبة. الأداة مابتعرفش سبب العجز من الملف لوحده — بتقولك فين وكام، والسبب انت اللي تسجله.</div>');
+  $('coPaper').innerHTML = h.join('');
+}
+
+/* ---------- الخطط الثلاث وطريقة الشغل ---------- */
+function coProblem(R){
+  const bits = [];
+  if (R.canQty && R.shortU > 0){
+    bits.push('عجز في المخزون ' + coNF(R.shortU) + ' وحدة' + (R.basis !== 'none' ? ' بقيمة ' + coMF(R.shortV) : '') + (R.repeat.length ? '، وأغلبه متكرر في ' + R.repeat.length + ' صنف' : ''));
+  }
+  if (R.belowItems.length) bits.push(R.belowItems.length + ' ' + (R.belowItems.length === 1 ? 'صنف' : (R.belowItems.length === 2 ? 'صنفين' : 'أصناف')) + ' بيتباع تحت التكلفة');
+  if (R.canBudget && R.bDiff > 0) bits.push('مصروف فوق الموازنة بـ' + coMF(R.bDiff));
+  if (!bits.length) return 'الملف مافيهوش عجز محسوب ولا بيع تحت التكلفة ولا فرق موازنة. المشكلة مش في الأرقام اللي في الملف — شوف اللي مش متحسب تحت.';
+  return bits.slice(0, 2).join('، و') + '.';
+}
+
+function coPlans(R){
+  const P = [];
+  const locs = (R.byLoc || []).filter(x => x.key !== '—').slice(0, 3).map(x => '«' + x.key + '»');
+  const locTxt = locs.length ? locs.join('، ') : '';
+
+  const s1 = [];
+  s1.push({t: 'ثبّت طريقة عدّ واحدة: نفس الأصناف، نفس اليوم من الشهر، نفس الترتيب. مفيش مقارنة بين جردين بطريقتين مختلفتين.',
+    who: 'اللي بيعدّ ينفّذ، والمحاسب يراجع الورقة قبل ما تتسجل.', m: 'هل الأرقام بقت قابلة للمقارنة من جرد للتاني (فرق العجز بين الجردين)'});
+  if (R.repeat.length){
+    s1.push({t: 'ابدأ بالأصناف اللي عجزها متكرر: ' + R.repeat.slice(0, 5).map(g => '«' + g.label + '»').join('، ') + '. عدّهم فعليًا وسجّل سبب كل فرق (سرقة / تلف / استلام مش مسجل / خطأ تسجيل) جنب السطر.',
+      who: 'مسؤول المخزن يسجّل السبب، والمحاسب يتأكد إن السبب مكتوب مش تقدير.', m: 'قيمة عجز الأصناف دي في الجرد الجاي'});
+  }
+  if (R.surU > 0){
+    s1.push({t: 'راجع الزيادة في العدّ (' + coNF(R.surU) + ' وحدة): إما استلام اتحسب مرتين، أو استلام مش متسجل في الدفاتر.',
+      who: 'أمين المخزن مع المشتريات.', m: 'عدد سطور الزيادة'});
+  }
+  if (locTxt){
+    s1.push({t: 'قلّل صلاحية الوصول للمخازن اللي عليها أكبر عجز (' + locTxt + '): اللي بيعدّ مايكونش هو اللي بيصرف.',
+      who: 'المدير يحدد صلاحيات الصرف لكل موقع.', m: 'قيمة العجز لكل موقع'});
+  }
+  s1.push({t: 'اعتماد مزدوج: كل جرد عليه توقيع اللي عدّ واللي راجع، والفرق فوق حد معين يتوقف ويتشرح قبل ما يتقفل.',
+    who: 'اللي عدّ + المراجع + المدير يعتمد.', m: 'عدد الفروق اللي اتقفلت من غير سبب مكتوب'});
+  P.push({key: 'short', title: 'خطة معالجة العجوزات',
+    why: (R.canQty && R.shortU > 0) ? 'مبنية على ' + R.shortRows.length + ' سطر عجز في الملف' + (R.repeat.length ? ' و' + R.repeat.length + ' صنف متكرر' : '') + '.' : 'مفيش عجز في الملف — الخطة دي وقائية عشان يفضل كده.',
+    steps: s1});
+
+  const s2 = [];
+  const best = coUniq((R.margins || []).slice().sort((a, b) => b.margin - a.margin)).slice(0, 5);
+  if (best.length){
+    s2.push({t: 'الأصناف دي أعلى هامش في ملفك: ' + best.map(r => '«' + r.label + '» (' + coMF(r.margin * 100) + '%)').join('، ') + '. لو بعت منها أكتر، كل وحدة بتجيب هامش أعلى من المتوسط.',
+      who: 'المبيعات تركز عليهم في العرض والزيارة.', m: 'الهامش الإجمالي الشهري'});
+  }
+  if (R.belowItems.length){
+    s2.push({t: 'الأصناف اللي بتتباع تحت التكلفة (' + R.belowItems.slice(0, 4).map(r => '«' + r.label + '»').join('، ') + '): قبل ما تبيع منها أكتر، عدّل السعر أو وقف البيع — كل وحدة زيادة بتخسّر.',
+      who: 'المدير يقرر السعر، والمبيعات تلتزم بالسعر الجديد.', m: 'الهامش لكل صنف منهم'});
+  }
+  s2.push({t: 'حدّد لكل صنف سعر أدنى مسموح (أرضية) ومحدش يبيع تحته من غير موافقة.',
+    who: 'المدير يحدد الأرضية، والمحاسب يراجع الفواتير اللي تحت الأرضية.', m: 'عدد السطور اللي اتباعت تحت الأرضية'});
+  s2.push({t: 'قيس كل شهر: متوسط الهامش، وعدد الأصناف اللي هامشها أقل من المتوسط.',
+    who: 'المحاسب يطلع الأرقام، والمدير يراجع.', m: 'متوسط الهامش ونصيب أعلى 5 أصناف من المبيعات'});
+  if (!best.length) s2.push({t: 'ملفك مافيهوش سعر وتكلفة مع بعض، فمش قادر أقولك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع ده.',
+    who: 'المحاسب.', m: 'الهامش لكل صنف'});
+  P.push({key: 'sales', title: 'خطة زيادة المبيعات',
+    why: R.margins.length ? 'مبنية على هامش كل صنف من السعر والتكلفة اللي في الملف. الملف مافيهوش كميات مبيعات، فمفيش تقدير للطلب — دي توصية هامش مش توقع مبيعات.' : 'مبنية على اللي في الملف؛ مفيش تكلفة، فالهامش مش محسوب.',
+    steps: s2});
+
+  const s3 = [];
+  if (R.belowItems.length){
+    s3.push({t: 'عدّل سعر ' + plCount(R.belowItems.length, 'الصنف الوحيد', 'الصنفين', 'أصناف', 'صنف') + ' اللي تحت التكلفة (أقل هامش ' + coMF(R.belowItems[0].margin * 100) + '%).',
+      who: 'المدير يعتمد السعر الجديد.', m: 'الهامش لكل صنف منهم'});
+  }
+  if (R.priceJumps.length){
+    s3.push({t: 'راجع قفزات السعر: ' + R.priceJumps.slice(0, 4).map(g => '«' + g.label + '» (' + coMF(g.pct) + '%)').join('، ') + '. لو مش مقصودة، فيه سطر بسعر غلط.',
+      who: 'المحاسب يقارن بفواتير الشراء.', m: 'عدد الأصناف اللي سعرها اتغير من غير سبب'});
+  }
+  if (R.canBudget && R.bDiff > 0 && R.bTop.length){
+    s3.push({t: 'حدّد سقف شهري للبنود اللي عليها أكبر فرق: ' + R.bTop.slice(0, 3).map(r => '«' + r.label + '» (' + coMF(r.bDiff) + ')').join('، ') + '.',
+      who: 'مسؤول كل بند يلتزم بالسقف، والمحاسب يراجع الفرق شهري.', m: 'الفرق بين الفعلي والموازنة لكل بند'});
+  }
+  if (R.lowMargin.length && R.avgMargin != null){
+    s3.push({t: 'الأصناف اللي هامشها أقل من المتوسط (' + coMF(R.avgMargin * 100) + '%): راجع تكلفة الشراء أو السعر — دي اللي بتاكل الربح.',
+      who: 'المشتريات تتفاوض على التكلفة، والمدير يقرر السعر.', m: 'متوسط الهامش الشهري'});
+  }
+  s3.push({t: 'قيس بعد كل خطوة: متوسط الهامش، وفرق الموازنة، وقيمة العجز. التلاتة دول هما اللي بيقولوا إذا كانت الخطة شغالة.',
+    who: 'المحاسب يطلع تقرير شهري صفحة واحدة.', m: 'التلاتة مع بعض كل شهر'});
+  P.push({key: 'profit', title: 'خطة زيادة الأرباح',
+    why: (R.belowItems.length || R.priceJumps.length || (R.canBudget && R.bDiff > 0)) ? 'مبنية على التسعير والموازنة اللي في الملف.' : 'مبنية على الهامش المحسوب من الملف.',
+    steps: s3});
+
+  return P;
+}
+
+function coMethod(R){
+  const locs = (R.byLoc || []).filter(x => x.key !== '—').slice(0, 3).map(x => x.key);
+  const M = [];
+  M.push({t: 'التقسيم: اللي بيعدّ هو اللي بيسجّل السبب، والمحاسب بيراجع الورقة، والمدير بيعتمد الفرق اللي فوق الحد. مفيش حد يعمل التلاتة لوحده.', who: 'عدّ / مراجعة / اعتماد'});
+  if (locs.length){
+    M.push({t: 'كل موقع ليه مسؤول عدّ لوحده (' + locs.join('، ') + ')، والأرقام بتتجمع في ورقة واحدة قبل المراجعة.', who: 'مسؤول لكل موقع'});
+  } else {
+    M.push({t: 'لو الملف مفيهوش عمود موقع، اقسم العدّ بالمخزن أو الرف، وحدد مسؤول لكل جزء قبل الجرد الجاي.', who: 'المدير يحدد'});
+  }
+  M.push({t: 'الترتيب: عدّ فعلي → تسجيل السبب → مراجعة المحاسب → اعتماد المدير → خطة الشهر الجاي. نفس الترتيب كل شهر.', who: 'خطوات متسلسلة'});
+  M.push({t: 'الموعد: جرد واحد في الشهر في يوم ثابت، والمراجعة في نفس الأسبوع، والتقرير قبل آخر الشهر.', who: 'مواعيد ثابتة'});
+  M.push({t: 'الورقة: استخدم نفس الأعمدة اللي في الملف ده كل مرة، عشان الأداة تقراها وتقارن من غير تعيين جديد.', who: 'قالب واحد ثابت'});
+  return M;
+}
+
+/* ---------- نموذج شركة تجريبية (بيانات وهمية، ثابتة) ---------- */
+function coRnd(seed){ let x = seed; return function(){ x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; }; }
+
+const CO_SAMPLE_ITEMS = [
+  ['مواد بناء', 'أسمنت 50 كجم|أسمنت مقاوم|رمل ناعم (م3)|رمل خشن (م3)|طوب أحمر (1000)|طوب أسمنتي (1000)|جير حي (كجم)|جبس أبيض (كجم)|حصى (م3)|سن (م3)|بلوك خفيف (عدد)|مونة جاهزة (شيكارة)', 40, 480],
+  ['حديد', 'حديد 8 مم (طن)|حديد 10 مم (طن)|حديد 12 مم (طن)|حديد 16 مم (طن)|حديد 20 مم (طن)|شبك حديد (م2)|مسامير 5 سم (كجم)|مسامير 10 سم (كجم)|زوايا حديد (م)|خوص حديد (م)|صاج مجلفن (م2)|أسياخ ربط (كجم)', 30, 2100],
+  ['دهانات', 'دهان أبيض 20 لتر|دهان بلاستيك 9 لتر|دهان زيت 9 لتر|أساس مائي 20 لتر|سيلر 20 لتر|معجون 25 كجم|تنر 4 لتر|فرشاة 4 بوصة|رول دهان|شريط لاصق|صنفرة (م2)|سبراي دهان', 60, 950],
+  ['كهرباء', 'أسلاك 1.5 (لفة)|أسلاك 2.5 (لفة)|أسلاك 4 (لفة)|كابل 2×4 (م)|مواسير PVC (عدد)|علب كهرباء (عدد)|مفاتيح (عدد)|برايز (عدد)|قواطع 16A|قواطع 32A|لوحة توزيع|لمبات LED', 50, 1400],
+  ['سباكة', 'مواسير PPR 20 (م)|مواسير PPR 25 (م)|كوع PPR 20|تي PPR 20|محبس 1/2|محبس 3/4|سيفون|خلاط حوض|خلاط دش|مواسير صرف 110 (م)|كوع صرف 110|غطاء صرف', 70, 620],
+  ['تشطيبات', 'بلاط سيراميك (م2)|بلاط بورسلين (م2)|سيراميك حائط (م2)|رخام (م2)|باركيه (م2)|أسقف جبس (م2)|كرانيش (م)|ورق حائط (لفة)|رمل تسوية (شيكارة)|غراء بلاط (شيكارة)|فواصل بلاط (عدد)|إسفنج عزل (لفة)', 45, 900],
+  ['عدد وأدوات', 'شاكوش|مفتاح إنجليزي|مفتاح فرنساوي|منشار حديد|منشار خشب|ميزان ماء|متر 5 م|جلخ|دريل|بنطة 6 مم|بنطة 10 مم|صنفرة كهرباء', 25, 2600],
+  ['مستلزمات موقع', 'خوذة أمان|قفاز عمل|كمامة|نظارة واقية|شريط تحذير (لفة)|مشمع بلاستيك (لفة)|أكياس رمل (100)|حبال (لفة)|سلم ألومنيوم|عربة يد|صندوق عدد|شنطة إسعاف', 20, 850]
+];
+
+function coSampleRows(){
+  const rng = coRnd(20261203);
+  const dates = ['2026-08-31', '2026-09-30', '2026-10-31', '2026-11-30'];
+  const locs = ['المخزن الرئيسي', 'مخزن الفرع', 'مخزن الموقع'];
+  const items = [];
+  let n = 0;
+  CO_SAMPLE_ITEMS.forEach(g => {
+    const cat = g[0], names = g[1].split('|'), lo = g[2], hi = g[3];
+    names.forEach((nm, j) => {
+      n++;
+      const cost = Math.round((lo + rng() * (hi - lo)) / 5) * 5 || lo;
+      const margin = 0.12 + rng() * 0.28;
+      let price = Math.round(cost * (1 + margin) / 5) * 5;
+      items.push({
+        code: 'SKU-' + (1000 + n), name: nm, cat: cat, loc: locs[n % 3],
+        base: 40 + Math.round(rng() * 760), cost: cost, price: price
+      });
+    });
+  });
+
+  /* أنماط العجز: متكرر كل جرد / غايب جرد وراجع / متقطع / زيادة */
+  const shortEvery = [], shortSkip = [], shortSome = [], surplus = [];
+  for (let i = 0; i < items.length; i++){
+    const p = rng();
+    if (p < 0.13) shortEvery.push(i);
+    else if (p < 0.24) shortSkip.push(i);
+    else if (p < 0.50) shortSome.push(i);
+    else if (p < 0.55) surplus.push(i);
+  }
+  /* أصناف بتتباع تحت التكلفة */
+  const below = [];
+  while (below.length < 6){ const k = Math.floor(rng() * items.length); if (below.indexOf(k) < 0) below.push(k); }
+  below.forEach(k => { items[k].price = Math.round(items[k].cost * 0.93 / 5) * 5 || items[k].cost - 5; });
+  /* قفزات سعر في آخر جردين */
+  const jumps = [];
+  while (jumps.length < 3){ const k = Math.floor(rng() * items.length); if (jumps.indexOf(k) < 0 && below.indexOf(k) < 0) jumps.push(k); }
+
+  const rows = [['كود الصنف', 'اسم الصنف', 'التصنيف', 'الموقع', 'تاريخ الجرد', 'الكمية المسجلة', 'الكمية المعدودة', 'تكلفة الوحدة', 'سعر البيع']];
+  dates.forEach((d, di) => {
+    items.forEach((it, ii) => {
+      const rec = it.base;
+      let short = 0;
+      if (shortEvery.indexOf(ii) >= 0) short = Math.max(1, Math.round(rec * (0.01 + 0.012 * di + rng() * 0.02)));
+      else if (shortSkip.indexOf(ii) >= 0) short = (di === 2) ? 0 : Math.max(1, Math.round(rec * (0.008 + rng() * 0.025)));
+      else if (shortSome.indexOf(ii) >= 0) short = (rng() < 0.45) ? Math.max(1, Math.round(rec * (0.005 + rng() * 0.03))) : 0;
+      let cnt = rec - short;
+      if (surplus.indexOf(ii) >= 0 && (di === 1 || di === 3)) cnt = rec + Math.max(1, Math.round(rec * (0.01 + rng() * 0.02)));
+      let price = it.price;
+      if (jumps.indexOf(ii) >= 0 && di >= 2) price = Math.round(price * 1.35 / 5) * 5;
+      rows.push([it.code, it.name, it.cat, it.loc, d, rec, cnt, it.cost, price]);
+    });
+  });
+
+  const budget = [['البند', 'الموازنة', 'الفعلي'],
+    ['إيجار المخزن', 14000, 14000],
+    ['رواتب وأجور', 96000, 112500],
+    ['كهرباء ومياه', 5200, 7400],
+    ['نقل وشحن', 18500, 26800],
+    ['صيانة معدات', 7000, 5200],
+    ['مصاريف إدارية', 4200, 4600],
+    ['تسويق', 9000, 9000],
+    ['تأمينات', 3800, 3800],
+    ['عمولات بيع', 11000, 9800],
+    ['مصاريف بنكية', 1200, 1650],
+    ['أدوات ومستهلكات', 4500, 5300],
+    ['صيانة سيارات', 3600, 2900]];
+
+  const readme = [['نموذج تجريبي — بيانات وهمية بالكامل'],
+    ['ده ملف شركة خيالية عشان تشوف شكل التحليل. مفيش شركة حقيقية وراه، ولا أرقام حقيقية.'],
+    ['شيت «الجرد»: 96 صنف × 4 جردات شهرية (8 / 9 / 10 / 11 من 2026).'],
+    ['فيه أصناف عجزها متكرر كل جرد، وأصناف غابت جرد ورجعت، وأصناف عجزها متقطع، وأصناف زيادتها في العدّ أكتر من المسجل.'],
+    ['وفيه 6 أصناف سعرها أقل من تكلفتها، و3 أصناف سعرها قفز في آخر جردين.'],
+    ['شيت «الموازنة»: 12 بند، والعجز مركّز في الرواتب والنقل والشحن والكهرباء.'],
+    ['اختار الشيت من الأداة بعد ما ترفع الملف، أو ارفع الملف في الوضع التالت «تحليل ملف شركة».']];
+
+  return {rows: rows, budget: budget, readme: readme};
+}
+
+function coSampleBook(){
+  const d = coSampleRows();
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d.rows), 'الجرد');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d.budget), 'الموازنة');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d.readme), 'اقرأني');
+  return wb;
+}
+
+function buildCoSample(){
+  const wb = coSampleBook();
+  const out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
+  saveBlob(new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'sample-company.xlsx');
 }
 
 </script>
