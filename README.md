@@ -1,3 +1,13 @@
+# مدقّق / Mudaqqiq
+
+ثلاث أوضاع في صفحة واحدة، عربي (افتراضي، RTL) وإنجليزي (LTR) بزر تبديل يفتكره المتصفح:
+1. فحص الفواتير (ملفات البلد، ورقة المراجعة، الأرشيف، القالب والنماذج) — زي ما هو.
+2. فحص ملف مقابل متطلباتك.
+3. تحليل ملف شركة (عجز/زيادة، تسعير، موازنة، أخطاء بيانات، خطة مقسمة + طريقة شغل، PDF، مثال بنقرة).
+
+Three modes on one page, Arabic (default, RTL) and English (LTR) with a remembered language switch. Nothing is uploaded; everything runs in the browser. Publish index.html and xlsx.full.min.js together at the repo root.
+
+---
 # مدقّق — فحص فواتيرك وملفاتك قبل ما تعتمدها
 
 صفحة واحدة (`index.html`) + مكتبة SheetJS محلية (`xlsx.full.min.js`). الأداة مابقتش مربوطة ببلد واحد: ملف البلد هو اللي بيحدد النسب والأطوال.
