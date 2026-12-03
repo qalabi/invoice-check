@@ -815,6 +815,110 @@ html[dir="rtl"] .co-stat .v{text-align:right}
 html[dir="ltr"] .co-stat .v{text-align:left}
 table.mini th{white-space:nowrap}
 
+/* ---------- قطع الغيار ---------- */
+.ptmin{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px}
+.ptminrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ptminrow label{margin:0;white-space:nowrap}
+.ptminrow input{width:110px;text-align:center}
+.ptsearch input{width:100%;font-size:15px;padding:12px 14px;border-radius:12px}
+.ptres .table-wrap{margin-top:8px}
+.ptlist{margin:8px 0 0;padding-inline-start:18px;color:#2B3440}
+.ptlist li{margin:6px 0;line-height:1.9;font-size:13.5px}
+.ptlink{white-space:nowrap;padding:6px 11px;font-size:12px;border-radius:8px;text-decoration:none}
+.ptlink:hover{background:var(--brand-soft);border-color:#E3CFAE;color:var(--brand2)}
+
+/* قطع الغيار على الموبايل: الجداول تظهر وتتمرر جوهري */
+@media (max-width:560px){
+  #partsPaper{overflow-x:hidden}
+  #partsPaper .table-wrap{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  #partsPaper table.mini{width:max-content;min-width:100%;font-size:12.5px}
+  #partsPaper table.mini th,#partsPaper table.mini td{padding:9px 9px}
+}
+
+/* ---------- اللاندينج: دروب زون واحد والباقي مطوي ---------- */
+.topbar .ltitle{display:none}
+.topbar .lsub{margin:10px 0 14px;font-size:15px;max-width:64ch;color:#DDE2E9}
+body.autoMode .topbar .steps{display:none}
+body.autoMode .topbar .segrow{justify-content:flex-end}
+.hero{margin-top:6px}
+.hero #uploadTitle{font-size:22px;font-weight:600;letter-spacing:0;margin:0 0 4px}
+.hero #uploadSub{font-size:13.5px;line-height:1.75}
+.hero .drop{padding:34px 18px;border-width:1.5px}
+.autorow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 2px 0}
+.morePanel{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.morePanel>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:600;color:var(--ink2);padding:6px 2px;border-radius:8px}
+.morePanel>summary::-webkit-details-marker{display:none}
+.morePanel>summary::after{content:"▾";font-size:11px;color:var(--ink3)}
+.morePanel[open]>summary::after{content:"▴"}
+.morePanel>summary:hover{color:var(--ink)}
+.moreBody{margin-top:10px}
+.moreBody .card{margin-bottom:12px}
+.autoNotice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--brand-soft);
+  border:1px solid #EDDFC8;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#5A4325}
+.autoNotice .anowhy{font-weight:500}
+@media (max-width:560px){
+  .hero #uploadTitle{font-size:19px}
+  .hero .drop{padding:26px 12px}
+  .autorow{gap:8px}
+}
+
+/* الهيرو على الديسكتوب: صندوق مركوز بعرض معقول */
+@media (min-width:901px){
+  .hero{padding:30px 26px 24px!important}
+  .hero .drop{max-width:620px;margin:0 auto;padding:30px 18px}
+  .hero #uploadTitle,.hero #uploadSub{text-align:center}
+  .hero #uploadSub{max-width:62ch;margin:0 auto}
+}
+
+/* ---------- الحكم: أول حاجة على شاشة النتيجة ---------- */
+.vcard{
+  margin:0 0 16px; padding:16px 18px 14px;
+  background:var(--card); border:var(--hair); border-radius:var(--radius);
+  border-inline-start:3px solid var(--ink3);
+  box-shadow:0 1px 2px rgba(15,22,32,.04);
+}
+.vcard.bad{border-inline-start-color:var(--red)}
+.vcard.warn{border-inline-start-color:var(--brand)}
+.vcard.ok{border-inline-start-color:var(--green)}
+.vk{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink3); margin-bottom:6px}
+html[dir="rtl"] .vk{letter-spacing:0}
+.vh{font-size:19px; line-height:1.45; font-weight:600; color:var(--ink)}
+.vcard.bad .vh{color:var(--red)}
+.vs{margin-top:6px; font-size:13.5px; line-height:1.7; color:var(--ink2)}
+.vacts{margin:12px 0 0; padding-inline-start:20px; font-size:13.5px; line-height:1.85; color:var(--ink)}
+.vacts li{margin-bottom:2px}
+.vacts li::marker{color:var(--brand); font-weight:600}
+.vfoot{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; padding-top:10px; border-top:1px solid var(--line)}
+.vcols{font-size:12px; color:var(--ink2)}
+.vnext{font-size:12.5px; color:var(--ink2)}
+@media (max-width:520px){
+  .vh{font-size:17px}
+  .vcard{padding:14px 14px 12px}
+  .vfoot{gap:8px}
+}
+
+/* ---------- تلخيص وتنضيف جوه شاشة النتيجة ---------- */
+.axblk{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.axrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.axl{font-size:12px;color:var(--ink2)}
+.axrow select{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-family:inherit;font-size:13px;color:var(--ink);max-width:46vw}
+.axsum{font-size:13.5px;line-height:1.75;color:var(--ink);margin:6px 0 12px}
+.axlist{margin:6px 0 0;padding-inline-start:20px;font-size:13px;line-height:1.8;color:var(--ink2)}
+.axlist li::marker{color:var(--brand)}
+table.axt{margin-top:10px}
+table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-nums}
+@media (max-width:520px){
+  .axrow select{max-width:100%;width:100%}
+  .axrow{gap:6px}
+}
+.axscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:10px}
+.axscroll table.axt{margin-top:0; min-width:100%}
+@media (max-width:520px){
+  table.axt{font-size:12px}
+  table.axt th,table.axt td{padding:7px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -833,8 +937,7 @@ table.mini th{white-space:nowrap}
         </div>
       </div>
     </div>
-    <h1 class="ltitle">مدقّق</h1>
-    <div class="lsub">تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.</div>
+    <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.</div>
     <div class="segrow">
       <nav class="steps" aria-label="خطوات الفحص">
         <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
@@ -854,13 +957,51 @@ table.mini th{white-space:nowrap}
         <div class="step hidden" data-go="budrep" data-mode="bud">التقرير</div>
         <div class="step hidden" data-go="upload" data-mode="any">الملف</div>
         <div class="step hidden" data-go="any" data-mode="any">التحليل</div>
+        <div class="step hidden" data-go="upload" data-mode="parts">الملف</div>
+        <div class="step hidden" data-go="parts" data-mode="parts">التحليل</div>
       </nav>
       <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
   </header>
 
+  <div class="autoNotice hidden" id="autoNotice"></div>
+
   <!-- ================= 1. الملف ================= -->
   <section id="s-upload" class="screen on">
+    <div class="card sheet hero" style="padding:26px 20px 22px">
+      <div style="margin-bottom:14px">
+        <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
+        <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختيار ملفات الفواتير">
+        <div class="ic">↑</div>
+        <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
+        <p id="dropSub">Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة</p>
+        <button class="btn primary pick" id="pick" type="button">اختار ملفات من جهازك</button>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
+      </div>
+      <div class="samples" id="samplesRow">
+        <span class="muted" style="font-size:12.5px">نزّل قالب فاضي واملا فيه، أو جرّب نموذج جاهز:</span>
+        <button class="btn sm" id="dlTpl" type="button">قالب فاضي (Excel)</button>
+        <button class="btn sm" id="dlXlsx" type="button">نموذج فيه أخطاء</button>
+        <button class="btn sm" id="dlCsv" type="button">نموذج CSV</button>
+      </div>
+      <div class="samples hidden" id="coSampleRow">
+        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
+        <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
+      </div>
+      <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
+    </div>
+
+    <div class="autorow" id="autoRow">
+      <span class="chip info" id="autoChip">تلقائي</span>
+      <span class="muted" id="autoWhy" style="font-size:12.5px">ارفع الملف وهو يختار الوضع المناسب لوحده.</span>
+      <div style="flex:1"></div>
+      <button class="btn ghost sm" id="btnModePanel" type="button">اختار الوضع بنفسك</button>
+    </div>
+    <details class="morePanel" id="morePanel">
+      <summary>الأوضاع الستة وإيه اللي بيتحقق منه</summary>
+      <div class="moreBody">
     <div class="card" style="margin-bottom:14px;padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec">إيه اللي تقدر تعمله هنا</h2>
@@ -874,6 +1015,7 @@ table.mini th{white-space:nowrap}
         <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
         <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
         <div class="what"><b>أي ملف</b><span>ترفع أي جدول باي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.</span></div>
+        <div class="what"><b>قطع الغيار</b><span>ترفع ملف المخزون وتشوف الناقص واللي تحت الحد، وقائمة طلب، وبحث عن أي صنف، وأعلى قيمة عندك.</span></div>
       </div>
       <div class="pseg" id="modeSeg">
         <button type="button" class="psegbtn on" data-m="invoice">فحص فواتير</button>
@@ -881,6 +1023,7 @@ table.mini th{white-space:nowrap}
         <button type="button" class="psegbtn" data-m="co">تحليل شركة</button>
         <button type="button" class="psegbtn" data-m="bud">التكلفة ودراسة الجدوى</button>
         <button type="button" class="psegbtn" data-m="any">أي ملف</button>
+        <button type="button" class="psegbtn" data-m="parts">قطع الغيار</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
     </div>
@@ -948,31 +1091,6 @@ table.mini th{white-space:nowrap}
         <div id="profNoteTxt">—</div>
       </div>
     </div>
-    <div class="card sheet" style="padding:22px 18px 20px">
-      <div style="margin-bottom:14px">
-        <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
-        <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
-      </div>
-      <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختيار ملفات الفواتير">
-        <div class="ic">↑</div>
-        <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
-        <p id="dropSub">Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة</p>
-        <button class="btn primary pick" id="pick" type="button">اختار ملفات من جهازك</button>
-        <input type="file" id="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
-      </div>
-      <div class="samples" id="samplesRow">
-        <span class="muted" style="font-size:12.5px">نزّل قالب فاضي واملا فيه، أو جرّب نموذج جاهز:</span>
-        <button class="btn sm" id="dlTpl" type="button">قالب فاضي (Excel)</button>
-        <button class="btn sm" id="dlXlsx" type="button">نموذج فيه أخطاء</button>
-        <button class="btn sm" id="dlCsv" type="button">نموذج CSV</button>
-      </div>
-      <div class="samples hidden" id="coSampleRow">
-        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
-        <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
-      </div>
-      <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
-    </div>
-
     <div class="card" id="checksCard" style="margin-top:14px;padding:16px 18px">
       <h2 class="sec">إيه اللي بيتفحص</h2>
       <ul class="checks">
@@ -997,6 +1115,8 @@ table.mini th{white-space:nowrap}
         <div>الملفات بتتقرا جوه المتصفح بس. مفيش حاجة بتترفع على أي سيرفر، والبيانات مش بتسيب جهازك.</div>
       </div>
     </div>
+      </div>
+    </details>
   </section>
 
   <!-- ================= 2. الأعمدة ================= -->
@@ -1132,6 +1252,7 @@ table.mini th{white-space:nowrap}
 
   <!-- ================= 5. النتائج ================= -->
   <section id="s-issues" class="screen">
+    <div id="verdict"></div>
     <div class="stats" id="stats"></div>
 
     <div style="display:flex;align-items:center;gap:10px;margin:0 2px 10px;flex-wrap:wrap">
@@ -1305,6 +1426,19 @@ table.mini th{white-space:nowrap}
       </div>
     </div>
     <div class="paper" id="anyPaper"></div>
+  </section>
+
+  <section id="s-parts" class="screen">
+    <div class="toolbar noprint" style="flex-wrap:wrap">
+      <button class="btn" id="btnPartsPrint" type="button">طباعة / PDF</button>
+      <button class="btn ghost" id="btnPartsOther" type="button">ملف تاني</button>
+      <div style="flex:1"></div>
+      <div class="mapf" style="min-width:180px;margin:0">
+        <label for="partsSheetSel">الشيت</label>
+        <select id="partsSheetSel"></select>
+      </div>
+    </div>
+    <div class="paper" id="partsPaper"></div>
   </section>
 
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
@@ -1676,6 +1810,12 @@ const EN = {
   'البيانات في المتصفح بس': 'Stays in your browser',
   'وضع الفحص': 'Check mode',
   'تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.': 'Check your invoices before you send them, analyse a company or factory file, and run a cost and feasibility study — all from your numbers.',
+  'ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.': 'Drop any file and the tool works out what it is and analyses it.',
+  'الأوضاع الستة وإيه اللي بيتحقق منه': 'The six modes and what each one checks',
+  'اختار الوضع بنفسك': 'Pick the mode yourself',
+  'ارفع الملف وهو يختار الوضع المناسب لوحده.': 'Drop the file and it picks the right mode by itself.',
+  'تلقائي': 'Automatic',
+  'ارفع الملف': 'Upload the file',
   'إيه اللي تقدر تعمله هنا': 'What you can do here',
   'ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.': 'Upload invoices before you send them and check codes, data and totals.',
   'متطلباتك': 'Your requirements',
@@ -1708,6 +1848,8 @@ const EN = {
   'هدف الربح السنوي': 'Annual profit target',
   'عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.': 'Have a production or cost file? Upload it and the tool works from it. No file? Enter the numbers you know and the report comes out the same.',
   'فحص فواتير': 'Invoice check',
+  'قطع الغيار': 'Spare parts',
+  'قطع الغيار — مخزون': 'Spare parts — stock',
   'فحص ملف مقابل متطلباتك': 'File vs your requirements',
   'تحليل ملف شركة': 'Company file analysis',
   'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.': 'The original mode: check one invoice or a batch, with the country profile and the review sheet.',
@@ -1908,6 +2050,7 @@ function refreshLang(){
     }
     if (S.mode === 'bud' && S.co && S.lastView === 'co-map') renderCoMap();
     if (S.mode === 'any' && S.any && S.lastView === 'any') renderAny();
+    if (S.mode === 'parts' && S.parts && S.lastView === 'parts') renderParts();
     if (S.mode === 'file' && S.file) renderFileScreen();
     if (S.mode === 'invoice' && S.invoices.length){
       if (S.lastView === 'batch') renderBatch();
@@ -2020,8 +2163,12 @@ async function loadFiles(fileList){
   $('loadErr').textContent = '';
   const files = Array.prototype.slice.call(fileList || []);
   if (!files.length) return;
+  const zips = files.filter(f => /\.zip$/i.test(f.name));
+  if (zips.length) return loadZipFile(zips[0]);
+  if (S.mode === 'auto') return autoLoad(files);
   if (S.mode === 'file') return loadFileForReqs(files);
   if (S.mode === 'any') return loadAnyFile(files);
+  if (S.mode === 'parts') return loadPartsFile(files);
   if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
@@ -2201,7 +2348,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', parts:'s-parts'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -2237,7 +2384,8 @@ function setSteps(){
     co: !!(S.co && S.co.res),
     bud: true,
     budrep: !!S.budRes,
-    any: !!(S.any && S.any.sheets && S.any.sheets.length)
+    any: !!(S.any && S.any.sheets && S.any.sheets.length),
+    parts: !!(S.parts && S.parts.sheets && S.parts.sheets.length)
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -3444,8 +3592,12 @@ function init(){
   });
   if ($('btnAnyPrint')) $('btnAnyPrint').onclick = () => window.print();
   if ($('btnAnyOther')) $('btnAnyOther').onclick = () => { go('upload'); file.click(); };
+  if ($('btnPartsPrint')) $('btnPartsPrint').onclick = () => window.print();
+  if ($('btnPartsOther')) $('btnPartsOther').onclick = () => { go('upload'); file.click(); };
   if ($('dlCoSample')) $('dlCoSample').onclick = buildCoSample;
-  setMode('invoice');
+  setMode('auto');
+  S.modeSet = false;
+  if ($('btnModePanel')) $('btnModePanel').onclick = () => openModePanel();
   $('btnProfEdit').onclick = openProf;
   if ($('btnProfClose')) $('btnProfClose').onclick = closeProf;
   if ($('btnProfDone')) $('btnProfDone').onclick = closeProf;
@@ -3866,27 +4018,40 @@ async function loadFileForReqs(fileList){
 
 /* ---------- تبديل الوضع ---------- */
 function setModeCopy(){
-  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any';
+  const au = S.mode === 'auto';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any', pm = S.mode === 'parts';
+  document.body.classList.toggle('autoMode', au);
+  if (au) showAutoNotice(null);
   const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
-  show('profCard', im); show('checksCard', im); show('samplesRow', im);
+  show('profCard', im && !au); show('checksCard', im && !au); show('samplesRow', im && !au);
   show('budTabCard', bm);
   show('reqCard', fm); show('fileHelpCard', fm);
   show('coHelpCard', cm); show('coSampleRow', cm);
   $$('#modeSeg .psegbtn').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   const mc = $('modeChip');
   if (mc){
-    mc.textContent = am ? T('تحليل أي ملف', 'Any file analysis')
+    mc.textContent = au ? T('تلقائي', 'Automatic')
+      : pm ? T('قطع الغيار', 'Spare parts')
+      : am ? T('تحليل أي ملف', 'Any file analysis')
       : bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
       : (cm ? T('تحليل ملف شركة', 'Company file analysis')
       : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
   }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
-  if (ut) ut.textContent = am ? T('ارفع أي ملف جدول', 'Upload any table file')
+  if (ut) ut.textContent = au ? T('ارفع الملف', 'Upload the file')
+    : pm ? T('ارفع ملف المخزون', 'Upload your stock file')
+    : am ? T('ارفع أي ملف جدول', 'Upload any table file')
     : bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
     : cm ? T('ارفع ملف الشركة', 'Upload the company file')
     : (fm ? T('ارفع الملف اللي عايز تفحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
-  if (us) us.textContent = am
+  if (us) us.textContent = au
+    ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.',
+        'Any Excel or CSV file — the tool works out what it is and gives you the result straight away.')
+    : pm
+    ? T('ملف واحد (xlsx / xls / csv) فيه اسم الصنف أو الكود، والكمية، والسعر. الأداة تصنّف الأصناف وتقولك الناقص واللي تحت الحد، وتطلعلك قائمة طلب ولينك بحث لكل صنف.',
+        'One file (xlsx / xls / csv) with the item name or code, the quantity and the price. It sorts the items, tells you what is out or below the limit, and gives you an order list with a search link for each item.')
+    : am
     ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا اللي فيه، تقولك فيه إيه، وتطلعلك خطة عمل من أرقامه.',
         'Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.')
     : bm
@@ -3900,15 +4065,23 @@ function setModeCopy(){
           'One file at a time. It tells you what the file is, what it has, what is missing and why.')
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
-  if (dt) dt.textContent = am ? T('اسحب أي ملف هنا', 'Drop any file here')
+  if (dt) dt.textContent = au ? T('اسحب الملف هنا', 'Drop the file here')
+    : pm ? T('اسحب ملف المخزون هنا', 'Drop your stock file here')
+    : am ? T('اسحب أي ملف هنا', 'Drop any file here')
     : bm ? T('اسحب ملف المصنع هنا', 'Drop the factory file here')
     : cm ? T('اسحب ملف الشركة هنا', 'Drop the company file here')
     : (fm ? T('اسحب الملف هنا', 'Drop the file here') : T('اسحب ملفات الفواتير هنا', 'Drop your invoices here'));
-  if (ds) ds.textContent = cm ? T('Excel أو CSV — xlsx / xls / csv · ملف واحد', 'Excel or CSV — xlsx / xls / csv · one file')
+  if (ds) ds.textContent = au ? T('xlsx / xls / csv · بيتقرا في المتصفح بس', 'xlsx / xls / csv · read in the browser only') : cm ? T('Excel أو CSV — xlsx / xls / csv · ملف واحد', 'Excel or CSV — xlsx / xls / csv · one file')
     : (fm ? T('Excel أو CSV — xlsx / xls / csv', 'Excel or CSV — xlsx / xls / csv')
       : T('Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة', 'Excel or CSV — xlsx / xls / csv · several files at once'));
   const mn = $('modeNote');
-  if (mn) mn.textContent = am
+  if (mn) mn.textContent = au
+    ? T('الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي تحت لو عايز تتحكم إنت.',
+        'Automatic: upload and the tool picks. Pick manually below if you want control.')
+    : pm
+    ? T('الوضع السادس: قطع الغيار — ملف مخزون يدخل، تصنيف وأصناف ناقصة وقائمة طلب وبحث. مفيش أسعار من النت: لينك بحث بتفتحه إنت.',
+        'Sixth mode: spare parts — a stock file in, a sort, the items that are out or short, an order list and a search. No prices from the internet: a search link you open yourself.')
+    : am
     ? T('الوضع الخامس: أي ملف — تحليل لأي جدول وخطة عمل من أرقامه، من غير تعيين أعمدة.',
         'Fifth mode: any file — an analysis of any table and a plan built from its numbers, with no column mapping.')
     : bm
@@ -3925,7 +4098,8 @@ function setModeCopy(){
 }
 
 function setMode(m){
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any') ? m : 'invoice';
+  S.modeSet = true;
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'parts' || m === 'auto' || m === 'invoice') ? m : 'auto';
   setModeCopy();
   setSteps();
   go('upload');
@@ -5888,6 +6062,13 @@ function renderAny(){
   parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
     + '<div class="cosub">' + esc(T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: P.rows, c: P.width})) + (dr ? '<span class="dtr">' + esc(dr) + '</span>' : '') + '</div></div>');
   if (purpose) parts.push('<div class="cosum">' + esc(purpose) + '</div>');
+  if (A.perFile && A.perFile.length){
+    parts.push('<h3 class="pt">' + esc(T('الملفات اللي جوه الملف', 'The files inside')) + '</h3>');
+    parts.push(anTable(A.perFile.map(f => [f.file, budInt(f.sheets), budInt(f.rows), budInt(f.cols)]),
+      [T('الملف', 'File'), T('شيتات', 'Sheets'), T('سطور', 'Rows'), T('أعمدة', 'Columns')]));
+    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('التحليل تحت مجمّع على كل الملفات. العمود اللي مش موجود في ملف بيسيب خانته فاضية.', 'The analysis below combines every file. A column that a file does not have is left blank for its rows.')) + '</div>');
+    if (A.skipped && A.skipped.length) parts.push('<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('اتخطى: ', 'Skipped: ') + A.skipped.slice(0, 8).join(' · ')) + '</div>');
+  }
   parts.push(tiles);
   parts.push('<h3 class="pt">' + esc(T('الخلاصة', 'The short version')) + '</h3>');
   parts.push('<div class="budverdict ' + (F.some(f => f.sev === 'high') ? 'bad' : (F.length ? '' : 'ok')) + '">'
@@ -6152,6 +6333,1321 @@ function anPlanSection(P, I){
   out.push('<div class="budverdict ' + (bad ? 'bad' : 'ok') + '"><div class="vt">' + esc(v1) + '</div>' + (v2 ? '<div class="vs">' + esc(v2) + '</div>' : '') + '</div>');
   return out.join('');
 }
+
+/* ============================================================
+   الوضع السادس: «قطع الغيار» — ملف مخزون يدخل، تصنيف وأصناف ناقصة
+   وقائمة طلب وبحث وأكثر حركة. كل رقم من خلايا الملف نفسه،
+   ومفيش سعر ولا توافر من النت: الأداة بتجهّز لينك بحث بتفتحه إنت.
+   ============================================================ */
+
+const PT_KW = {
+  name:  ['اسم الصنف','اسم القطعة','اسم','صنف','قطعة','وصف','بيان','منتج','item name','item','part name','part','description','product','name'],
+  code:  ['كود الصنف','كود القطعة','رقم القطعة','باركود','كود','رمز','part number','part no','partno','oem','sku','code','barcode','ref'],
+  qty:   ['الكمية المتاحة','الرصيد','رصيد','المخزون','كمية','متاح','موجود','عدد','on hand','available','stock','quantity','qty','balance','units'],
+  min:   ['الحد الأدنى','حد أدنى','الحد الادنى','حد الطلب','نقطة الطلب','الحد المطلوب','المطلوب','reorder point','reorder','minimum','min level','min','required'],
+  price: ['سعر الوحدة','سعر الشراء','سعر البيع','سعر','تكلفة','قيمة','unit price','price','cost','value','rate'],
+  sold:  ['الكمية المباعة','مبيعات','مباع','مبيع','صادر','منصرف','مستهلك','sold qty','sold','sales','issued','consumed'],
+  cat:   ['تصنيف','فئة','نوع','مجموعة','عائلة','category','type','group','family','class']
+};
+
+function ptPick(sh, kws, want, used){
+  for (let i = 0; i < kws.length; i++){
+    const k = normTxt(kws[i]);
+    for (let j = 0; j < sh.cols.length; j++){
+      const c = sh.cols[j];
+      if (used[c.i] || c.norm.indexOf(k) < 0) continue;
+      if (want === 'num' && !(c.filled && c.numeric >= c.filled * 0.6)) continue;
+      if (want === 'text' && c.filled && c.numeric > c.filled * 0.5) continue;
+      used[c.i] = true;
+      return c;
+    }
+  }
+  return null;
+}
+
+function ptCell(d, c){ return c ? String((d.cells || [])[c.i] == null ? '' : (d.cells || [])[c.i]).trim() : ''; }
+function ptNum(d, c){ if (!c) return null; const v = numOf(ptCell(d, c)); return v == null ? null : v; }
+
+function ptBuild(sh, optMin){
+  const used = {}, cols = {};
+  cols.name = ptPick(sh, PT_KW.name, 'text', used);
+  cols.code = ptPick(sh, PT_KW.code, null, used);
+  cols.qty  = ptPick(sh, PT_KW.qty, 'num', used);
+  cols.min  = ptPick(sh, PT_KW.min, 'num', used);
+  cols.price = ptPick(sh, PT_KW.price, 'num', used);
+  cols.sold = ptPick(sh, PT_KW.sold, 'num', used);
+  cols.cat  = ptPick(sh, PT_KW.cat, 'text', used);
+
+  if (!cols.qty){
+    return {sh: sh, cols: cols, error: 'noqty'};
+  }
+  if (!cols.name && !cols.code){
+    return {sh: sh, cols: cols, error: 'noname'};
+  }
+
+  const items = [];
+  sh.data.forEach(d => {
+    const nm = ptCell(d, cols.name) || ptCell(d, cols.code);
+    const code = ptCell(d, cols.code);
+    const qtyRaw = ptNum(d, cols.qty);
+    const qty = qtyRaw == null ? null : qtyRaw;
+    const minFromFile = ptNum(d, cols.min);
+    const min = minFromFile != null ? minFromFile : (optMin == null ? null : optMin);
+    const price = ptNum(d, cols.price);
+    const sold = ptNum(d, cols.sold);
+    const q0 = qty == null ? 0 : qty;
+    let status = 'ok';
+    if (qty == null || qty <= 0) status = 'out';
+    else if (min != null && qty < min) status = 'low';
+    const gap = (min != null && status !== 'ok') ? Math.max(0, min - q0) : null;
+    items.push({
+      rowNo: d.rowNo, name: nm || ('#' + d.rowNo), code: code, cat: ptCell(d, cols.cat),
+      qty: qty, min: min, minFromFile: minFromFile != null, price: price, sold: sold,
+      status: status, gap: gap,
+      value: price == null ? null : q0 * price,
+      orderValue: (gap != null && price != null) ? gap * price : null
+    });
+  });
+
+  const out = items.filter(i => i.status === 'out');
+  const low = items.filter(i => i.status === 'low');
+  const ok  = items.filter(i => i.status === 'ok');
+  const stockValue = items.reduce((a, i) => a + (i.value == null ? 0 : i.value), 0);
+  const priced = items.filter(i => i.price != null).length;
+  const orderValue = items.reduce((a, i) => a + (i.orderValue == null ? 0 : i.orderValue), 0);
+  const cats = {};
+  items.forEach(i => { const k = i.cat || ''; if (!k) return; cats[k] = cats[k] || {n: 0, out: 0, v: 0}; cats[k].n++; if (i.status !== 'ok') cats[k].out++; cats[k].v += (i.value == null ? 0 : i.value); });
+
+  return {sh: sh, cols: cols, items: items, out: out, low: low, ok: ok,
+    stockValue: stockValue, priced: priced, orderValue: orderValue, cats: cats,
+    hasMinCol: !!cols.min, hasSold: !!cols.sold, optMin: optMin};
+}
+
+function ptBuildAll(sheets, optMin){
+  const M = {items: [], out: [], low: [], ok: [], stockValue: 0, priced: 0, orderValue: 0,
+    cats: {}, hasMinCol: false, hasSold: false, perFile: {}, cols: null, sh: sheets[0], files: [], errors: []};
+  sheets.forEach(sh => {
+    const B = ptBuild(sh, optMin);
+    const f = sh.file || sh.name;
+    if (B.error){ M.errors.push({file: f, error: B.error}); return; }
+    if (!M.cols) M.cols = B.cols;
+    M.hasMinCol = M.hasMinCol || B.hasMinCol;
+    M.hasSold = M.hasSold || B.hasSold;
+    M.files.push(f);
+    M.perFile[f] = M.perFile[f] || {file: f, items: 0, out: 0, low: 0, value: 0};
+    B.items.forEach(it => {
+      it.file = f;
+      M.items.push(it);
+      M.perFile[f].items++;
+      if (it.status === 'out') M.perFile[f].out++;
+      if (it.status === 'low') M.perFile[f].low++;
+      M.perFile[f].value += (it.value == null ? 0 : it.value);
+    });
+    M.out = M.out.concat(B.out);
+    M.low = M.low.concat(B.low);
+    M.ok = M.ok.concat(B.ok);
+    M.stockValue += B.stockValue;
+    M.priced += B.priced;
+    M.orderValue += B.orderValue;
+    Object.keys(B.cats).forEach(k => {
+      M.cats[k] = M.cats[k] || {n: 0, out: 0, v: 0};
+      M.cats[k].n += B.cats[k].n; M.cats[k].out += B.cats[k].out; M.cats[k].v += B.cats[k].v;
+    });
+  });
+  if (!M.items.length && M.errors.length) return {error: M.errors[0].error, errors: M.errors, sh: sheets[0]};
+  return M;
+}
+
+function ptStatusChip(s){
+  if (s === 'out') return '<span class="chip bad">' + esc(T('ناقص', 'Out')) + '</span>';
+  if (s === 'low') return '<span class="chip warn">' + esc(T('أقل من الحد', 'Below the limit')) + '</span>';
+  return '<span class="chip ok">' + esc(T('متاح', 'In stock')) + '</span>';
+}
+
+function ptSearchUrl(it){
+  const q = [it.name, it.code].filter(Boolean).join(' ').trim();
+  if (!q) return '';
+  return 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(q);
+}
+function ptLinkCell(it){
+  const u = ptSearchUrl(it);
+  if (!u) return '—';
+  return '<a class="btn sm ptlink" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(T('ابحث عن سعر', 'Check price')) + '</a>';
+}
+
+function ptTable(rows, head){
+  return '<div class="table-wrap"><table class="mini"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i ? ' class="num"' : '') + '>' + (c && c.h != null ? c.h : esc(c)) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></div>';
+}
+
+function ptItemCount(n){ return T(plCount(n, 'صنف واحد', 'صنفين', 'أصناف', 'صنف'), pl(n, 'one item', 'items')); }
+
+/* ---------- التقرير ---------- */
+/* عدّ الأصناف بالعربي */
+function ptN(n){
+  if (n === 1) return T('صنف واحد', '1 item');
+  if (n === 2) return T('صنفين', '2 items');
+  if (n >= 3 && n <= 10) return T(n + ' أصناف', n + ' items');
+  return T(n + ' صنف', n + ' items');
+}
+function ptAdj(n, one, two, few, many){
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return few;
+  return many;
+}
+
+function renderParts(){
+  const A = S.parts;
+  if (!A || !A.sheets || !A.sheets.length) return;
+  const multi = !!A.multi && A.sheets.length > 1;
+  const sh = A.sheets[A.idx || 0];
+  const B = multi ? ptBuildAll(A.sheets, A.min == null ? null : A.min) : ptBuild(sh, A.min == null ? null : A.min);
+  const el = $('partsPaper');
+  if (!el) return;
+
+  if (B.error){
+    const heads = sh.headers.filter(h => String(h || '').trim()).map(h => '«' + h + '»').slice(0, 8).join('، ');
+    el.innerHTML = '<div class="cohead"><div class="cot">' + esc(A.name) + '</div>'
+      + '<div class="cosub">' + esc(T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: sh.rows, c: sh.width})) + '</div></div>'
+      + '<div class="budverdict bad"><div class="vt">' + esc(B.error === 'noqty'
+        ? T('مفيش عمود كمية في الملف ده', 'This file has no quantity column')
+        : T('مفيش عمود اسم صنف ولا كود', 'This file has no item name or code column')) + '</div>'
+      + '<div class="vs">' + esc(B.error === 'noqty'
+        ? T('وضع قطع الغيار محتاج عمود فيه الكمية أو الرصيد لكل صنف. الأعمدة اللي لقيتها: {h}. غيّر اسم العمود أو رتّب الملف وأعد الرفع.', 'Spare parts needs a column with the quantity or balance for each item. Columns I found: {h}. Rename the column or fix the file and upload again.', {h: heads || '—'})
+        : T('محتاج عمود فيه اسم الصنف أو الكود عشان أقدر أسمّي الأصناف. الأعمدة اللي لقيتها: {h}.', 'I need a column with the item name or code so I can name the items. Columns I found: {h}.', {h: heads || '—'})) + '</div></div>';
+    bindPartsScreen();
+    return;
+  }
+
+  const parts = [];
+  parts.push('<div class="cohead"><div class="cot">' + esc(A.name) + '</div>'
+    + '<div class="cosub">' + esc(multi
+      ? T('{f} ملف · {s} شيت · {r} صنف', '{f} files · {s} sheets · {r} items', {f: B.files ? B.files.length : A.sheets.length, s: A.sheets.length, r: B.items.length})
+      : T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: sh.rows, c: sh.width})) + '</div></div>');
+  const oN = B.out.length, lN = B.low.length;
+  const arOut = ptN(oN) + ' ' + ptAdj(oN, 'رصيده صفر أو فاضي', 'رصيدهم صفر أو فاضي', 'رصيدها صفر أو فاضي', 'رصيده صفر أو فاضي');
+  const arLow = ptN(lN) + ' تحت الحد';
+  const enOut = (oN === 1 ? '1 item has' : oN + ' items have') + ' a zero or blank balance';
+  const verdict = B.out.length
+    ? T(arOut + ' — دول أول حاجة تتعامل معاها.' + (lN ? ' وجنبهم ' + arLow + '.' : ''),
+        enOut + ' — deal with those first.' + (lN ? ' Next to them, ' + lN + ' sit below the limit.' : ''))
+    : B.low.length
+    ? T('مفيش صنف ناقص. ' + arLow + ' اللي بتقارن بيه.', 'Nothing is out. ' + lN + ' sit below the limit in use.')
+    : (B.hasMinCol
+      ? T('كل الأصناف عندها رصيد فوق الحد اللي في الملف. الخطوة اللي بعده: راجع الحركة والتصنيف تحت.', 'Every item sits above the limit in the file. Next: look at movement and categories below.')
+      : T('كل الأصناف عندها رصيد أكبر من صفر. الملف مافيهوش عمود حد أدنى، فمفيش مقارنة بالحد — لو عندك حد لكل صنف اكتبه تحت.', 'Every item has a balance above zero. The file has no minimum column, so nothing is compared against a limit — if you have one, type it below.'));
+  parts.push('<div class="cosum">' + esc(verdict) + '</div>');
+
+  /* كروت الأرقام */
+  parts.push('<div class="co-stats">'
+    + '<div class="co-stat"><div class="k">' + esc(T('أصناف في الملف', 'Items in the file')) + '</div><div class="v num">' + esc(budInt(B.items.length)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('ناقص', 'Out')) + '</div><div class="v num red">' + esc(budInt(B.out.length)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('أقل من الحد', 'Below the limit')) + '</div><div class="v num">' + esc(budInt(B.low.length)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('قيمة المخزون', 'Stock value')) + '</div><div class="v num">' + esc(money(B.stockValue)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('من غير سعر', 'No price')) + '</div><div class="v num">' + esc(budInt(B.items.length - B.priced)) + '</div></div>'
+    + '</div>');
+  parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('قيمة المخزون = كمية كل صنف × السعر اللي في ملفك. الأصناف اللي مالهاش سعر في الملف مابتتحسبش في القيمة.', 'Stock value = each item\'s quantity × the price in your file. Items with no price in the file are not counted in the value.')) + '</div>');
+
+  if (multi){
+    const pf = Object.keys(B.perFile).map(k => B.perFile[k]);
+    parts.push('<h3 class="pt">' + esc(T('الملفات اللي جوه الملف', 'The files inside')) + '</h3>');
+    parts.push(ptTable(pf.map(f => [f.file, budInt(f.items), budInt(f.out), budInt(f.low), money(f.value)]),
+      [T('الملف', 'File'), T('أصناف', 'Items'), T('ناقص', 'Out'), T('أقل من الحد', 'Below'), T('قيمته', 'Value')]));
+    if (B.errors && B.errors.length){
+      parts.push('<div class="note" style="margin-top:10px"><div>ℹ</div><div>' + esc(T('ملفات اتخطت لإن مفيش فيها عمود كمية أو اسم صنف: {l}', 'Files skipped because they have no quantity or item column: {l}', {l: B.errors.map(e => e.file).join(' · ')})) + '</div></div>');
+    }
+  }
+
+  /* الحد الأدنى */
+  if (!B.hasMinCol){
+    parts.push('<div class="note noprint ptmin"><div>' + esc(T('الملف مافيهوش عمود حد أدنى، فالأداة مابتقولكش لوحدها إيه اللي أقل من اللازم — بتقولك الناقص بس. لو عندك حد لكل صنف اكتبه هنا والأداة تقارن بيه.', 'The file has no minimum column, so on its own it can only tell you what is out, not what is below the level you want. If you have a minimum per item, type it here and it compares against it.')) + '</div>'
+      + '<div class="ptminrow"><label for="ptMin">' + esc(T('الحد الأدنى لكل صنف', 'Minimum per item')) + '</label>'
+      + '<input type="number" id="ptMin" min="0" step="1" value="' + esc(A.min == null ? '' : A.min) + '" placeholder="' + esc(T('مثال: 5', 'e.g. 5')) + '">'
+      + '<button class="btn sm" id="ptMinGo" type="button">' + esc(T('طبّق', 'Apply')) + '</button>'
+      + '<span class="hint">' + esc(T('الرقم ده بتاعك إنت، مش من الملف.', 'This number is yours, not from the file.')) + '</span></div></div>');
+  } else {
+    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('الحد الأدنى اللي بتقارن بيه جاي من عمود «{c}» في ملفك.', 'The minimum I compare against comes from your file\'s "{c}" column.', {c: B.cols.min.name})) + '</div>');
+  }
+
+  /* اللي محتاج طلب */
+  parts.push('<h3 class="pt">' + esc(T('اللي محتاج طلب', 'What needs ordering')) + '</h3>');
+  const short = B.out.concat(B.low).sort((a, b) => (a.status === b.status ? ((b.orderValue || 0) - (a.orderValue || 0)) : (a.status === 'out' ? -1 : 1)));
+  if (!short.length){
+    parts.push('<div class="note"><div>✓</div><div>' + esc(B.hasMinCol
+      ? T('مفيش صنف ناقص ولا صنف تحت الحد الأدنى اللي في الملف.', 'Nothing is out and nothing sits below the minimum in the file.')
+      : T('مفيش صنف ناقص في الملف (كل الأصناف فيها رصيد أكبر من صفر). مفيش عمود حد أدنى، فمفيش مقارنة بالحد.', 'Nothing is out — every item has a balance above zero. There is no minimum column, so there is nothing to compare against a limit.')) + '</div></div>');
+  } else {
+    const head = [T('الصنف', 'Item'), T('سعره في السوق', 'Market price'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('الحد', 'Limit'), T('الناقص', 'Short by'), T('قيمته بسعر الملف', 'Value at your price')];
+    const rows = short.slice(0, 20).map(i => {
+      const base = [i.name, {h: ptLinkCell(i)}, i.code || '—',
+        i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty), i.min == null ? '—' : budInt(i.min),
+        i.gap == null ? '—' : budInt(i.gap), i.orderValue == null ? '—' : money(i.orderValue)];
+      return multi ? base.concat([i.file || '—']) : base;
+    });
+    parts.push(ptTable(rows, multi ? head.concat([T('الملف', 'File')]) : head));
+    if (short.length > 20) parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أول 20 صنف من {n}.', 'The first 20 of {n}.', {n: short.length})) + '</div>');
+    parts.push('<div class="note" style="margin-top:10px"><div>ⓘ</div><div>' + esc(T('الصفحة مابتجيبش أسعار ولا توافر من النت. عمود «قيمته بسعر الملف» محسوب من سعر ملفك، ولينك «ابحث عن سعر» بيفتحلك بحث Google Shopping بالاسم والكود عشان تشوف السعر والتوافر بنفسك.', 'This page does not fetch prices or availability from the internet. "Value at your price" is computed from your file\'s price, and "Check price" opens a Google Shopping search on the name and code so you can look up price and availability yourself.')) + '</div></div>');
+  }
+
+  /* الأكثر حركة */
+  parts.push('<h3 class="pt">' + esc(T('الأكثر حركة', 'What moves most')) + '</h3>');
+  if (B.hasSold){
+    const top = B.items.filter(i => i.sold != null).sort((a, b) => b.sold - a.sold).slice(0, 8);
+    if (top.length){
+      parts.push(ptTable(top.map(i => [i.name, {h: ptStatusChip(i.status)}, i.code || '—', budInt(i.sold), i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty)]),
+        [T('الصنف', 'Item'), T('الحالة', 'Status'), T('الكود', 'Code'), T('المباع', 'Sold'), T('المتاح', 'On hand')]));
+      parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('الترتيب بعمود «{c}» من ملفك — ده اللي الملف بيقوله عن الحركة، مش حساب مني.', 'Ranked by your file\'s "{c}" column — that is what the file says about movement, not something I worked out.', {c: B.cols.sold.name})) + '</div>');
+    } else {
+      parts.push('<div class="note"><div>ℹ</div><div>' + esc(T('عمود «{c}» موجود بس فاضي في كل السطور.', 'The "{c}" column is there but empty on every row.', {c: B.cols.sold.name})) + '</div></div>');
+    }
+  } else {
+    const top = B.items.filter(i => i.value != null).sort((a, b) => b.value - a.value).slice(0, 8);
+    parts.push('<div class="note"><div>ℹ</div><div>' + esc(T('ملفك مافيهوش عمود مبيعات، فالأداة مش هتقولك الأكثر بيعاً — ده محتاج أرقام بيع. اللي أقدر أقوله من ملفك: أعلى قيمة مخزون عندك.', 'Your file has no sales column, so I will not call anything a best seller — that needs sales figures. What I can say from your file is where your stock value sits.')) + '</div></div>');
+    if (top.length){
+      parts.push(ptTable(top.map(i => [i.name, i.code || '—', budInt(i.qty == null ? 0 : i.qty), i.price == null ? '—' : money(i.price), {h: '<b>' + esc(money(i.value)) + '</b>'}]),
+        [T('الصنف', 'Item'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('السعر', 'Price'), T('قيمته', 'Value')]));
+      parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('القيمة = الكمية × السعر، من خلايا ملفك.', 'Value = quantity × price, from your file\'s cells.')) + '</div>');
+    }
+  }
+
+  /* بحث */
+  parts.push('<h3 class="pt">' + esc(T('ابحث عن صنف', 'Search for an item')) + '</h3>');
+  parts.push('<div class="noprint ptsearch"><input type="text" id="ptSearch" autocomplete="off" placeholder="' + esc(T('اكتب اسم الصنف أو الكود', 'Type an item name or code')) + '"><div class="ptres" id="ptRes"></div></div>');
+
+  /* التصنيف */
+  if (Object.keys(B.cats).length){
+    const keys = Object.keys(B.cats).sort((a, b) => B.cats[b].v - B.cats[a].v).slice(0, 10);
+    parts.push('<h4 class="bsub">' + esc(T('التصنيف', 'By category')) + '</h4>');
+    parts.push(ptTable(keys.map(k => [k, budInt(B.cats[k].n), budInt(B.cats[k].out), money(B.cats[k].v)]),
+      [T('التصنيف', 'Category'), T('أصناف', 'Items'), T('ناقص أو تحت الحد', 'Out or below'), T('قيمته', 'Value')]));
+    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('من عمود «{c}» في ملفك.', 'From your file\'s "{c}" column.', {c: B.cols.cat.name})) + '</div>');
+  }
+
+  /* الطريقة */
+  parts.push('<h3 class="pt">' + esc(T('الطريقة', 'How this was worked out')) + '</h3>');
+  const how = [];
+  how.push(T('الكمية من عمود «{c}»، والسعر من «{p}»، والاسم من «{n}».', 'Quantity from "{c}", price from "{p}", name from "{n}".', {c: B.cols.qty.name, p: B.cols.price ? B.cols.price.name : '—', n: (B.cols.name || B.cols.code).name}));
+  how.push(T('الخانة الفاضية مش صفر: الصنف اللي كميته فاضية بيتحسب «ناقص» ومكتوب جنبه فاضي، مش صفر.', 'An empty cell is not zero: an item with a blank quantity counts as out and is shown as blank, not zero.'));
+  how.push(B.hasMinCol
+    ? T('«أقل من الحد» = الكمية أقل من عمود «{c}» في نفس السطر. الناقص = الحد − الكمية.', '"Below the limit" = the quantity is under the "{c}" value on the same row. Short by = limit − quantity.', {c: B.cols.min.name})
+    : T('مفيش عمود حد أدنى في الملف، فمفيش حكم بالحد. لو كتبت رقم في «الحد الأدنى لكل صنف» الأداة بتقارن بيه وبتقولك إنه رقمك إنت.', 'There is no minimum column, so nothing is judged against a limit. If you type a number under "Minimum per item", it compares against that and says the number is yours.'));
+  how.push(T('مفيش سعر ولا توافر بيتمنوا من النت: الأداة مابتعملش أي طلب ولا بتجيب سعر. لينك البحث بيفتح Google Shopping في تاب جديد وإنت اللي بتشوف.', 'No price or availability is fetched from the internet: the tool makes no request and gets no price. The search link opens Google Shopping in a new tab and you look at it yourself.'));
+  parts.push('<ul class="ptlist">' + how.map(h => '<li>' + esc(h) + '</li>').join('') + '</ul>');
+
+  parts.push('<div class="pfoot"><div>' + esc(T('الملف بيتقرا في المتصفح بس ومش بيترفع لأي سيرفر، والأرقام كلها من خلاياه. لو عندك ملف مبيعات جنبه، ارفعه وأنا أرتّب الأكثر بيعاً منه.', 'The file is read in the browser only and is never uploaded, and every figure comes from its cells. If you have a sales file alongside it, upload it and I will rank best sellers from that.')) + '</div></div>');
+
+  el.innerHTML = parts.join('');
+  const sel = $('partsSheetSel');
+  if (sel && multi){ sel.innerHTML = ''; if (sel.closest('.mapf')) sel.closest('.mapf').classList.add('hidden'); }
+  else if (sel){
+    sel.innerHTML = A.sheets.map((s, i) => '<option value="' + i + '"' + (i === (A.idx || 0) ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ')</option>').join('');
+    sel.onchange = () => { A.idx = Number(sel.value); renderParts(); };
+  }
+  bindPartsScreen();
+  ptSearchRender();
+}
+
+/* ---------- البحث ---------- */
+function ptSearchRender(){
+  const box = $('ptRes');
+  const A = S.parts;
+  if (!box || !A || !A.sheets) return;
+  const multi = !!A.multi && A.sheets.length > 1;
+  const sh = A.sheets[A.idx || 0];
+  const B = multi ? ptBuildAll(A.sheets, A.min == null ? null : A.min) : ptBuild(sh, A.min == null ? null : A.min);
+  if (B.error) return;
+  const inp = $('ptSearch');
+  const q = normTxt((inp && inp.value) || '');
+  if (!q){ box.innerHTML = '<div class="hint" style="margin-top:8px">' + esc(T('اكتب حرفين على الأقل. البحث في الملف اللي رفعته بس.', 'Type at least two letters. The search only covers the file you uploaded.')) + '</div>'; return; }
+  if (q.length < 2){ box.innerHTML = ''; return; }
+  const hits = B.items.filter(i => normTxt(i.name).indexOf(q) >= 0 || normTxt(i.code).indexOf(q) >= 0);
+  if (!hits.length){
+    box.innerHTML = '<div class="note" style="margin-top:10px"><div>✕</div><div>' + esc(T('مفيش صنف بالاسم أو الكود ده في ملفك.', 'Nothing in your file matches that name or code.')) + '</div></div>';
+    return;
+  }
+  const rows = hits.slice(0, 6).map(i => {
+    const base = [i.name, {h: ptStatusChip(i.status)}, {h: ptLinkCell(i)}, i.code || '—',
+      i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty), i.min == null ? '—' : budInt(i.min), i.price == null ? '—' : money(i.price)];
+    return multi ? base.concat([i.file || '—']) : base;
+  });
+  box.innerHTML = '<div class="muted" style="font-size:12px;margin:10px 0 6px">' + esc(T('موجود في ملفك: {n}.', 'In your file: {n}.', {n: ptItemCount(hits.length)})) + '</div>'
+    + ptTable(rows, [T('الصنف', 'Item'), T('الحالة', 'Status'), T('سعره في السوق', 'Market price'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('الحد', 'Limit'), T('السعر', 'Price')].concat(multi ? [T('الملف', 'File')] : []));
+}
+
+function bindPartsScreen(){
+  const inp = $('ptSearch');
+  if (inp){ inp.oninput = ptSearchRender; inp.onkeydown = e => { if (e.key === 'Enter') ptSearchRender(); }; }
+  const go2 = $('ptMinGo');
+  if (go2) go2.onclick = () => {
+    const v = $('ptMin').value.trim();
+    const n = v === '' ? null : numOf(v);
+    S.parts.min = (n == null || n < 0) ? null : n;
+    renderParts();
+  };
+}
+
+/* ---------- الرفع ---------- */
+async function loadPartsFile(files){
+  $('loadErr').textContent = '';
+  const f = files[0];
+  if (!f) return;
+  if (files.length > 1) $('loadErr').textContent = T('الوضع ده بيقرا ملف واحد. هقرا أول ملف ({n}).', 'This mode reads one file. Reading the first one ({n}).', {n: f.name});
+  const wb = await readWorkbook(f);
+  if (!wb || wb.error){ $('loadErr').textContent = (wb && wb.error) || T('مش قادر أقرا الملف.', 'I cannot read this file.'); return; }
+  const sheets = [];
+  wb.sheets.forEach(sh => { const a = analyzeSheet(sh.name, sh.rows); if (a && a.data.length) sheets.push(a); });
+  if (!sheets.length){
+    $('loadErr').textContent = T('مفيش جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.', 'No readable table in this file. It needs a header row with data under it.');
+    return;
+  }
+  S.parts = {name: wb.name || f.name, sheets: sheets, idx: 0, min: null};
+  renderParts();
+  go('parts');
+}
+
+/* ============================================================
+   الوضع التلقائي: الملف يدخل، والأداة تعرف نوعه لوحدها وتشغّل
+   التحليل المناسب على طول. الاختيار اليدوي باقي زي ما هو تحت.
+   ============================================================ */
+
+const AUTO_INV_W  = ['فاتورة','فواتير','invoice','bill'];
+const AUTO_TAX_W  = ['ضريبة','vat','tax'];
+const AUTO_CUST_W = ['عميل','customer'];
+const AUTO_STOCK_W = ['مخزون','رصيد','stock','inventory','on hand','المتاح','متاح','available'];
+const AUTO_MIN_W  = ['حد أدنى','الحد الأدنى','نقطة الطلب','reorder','min level'];
+const AUTO_CO_W   = ['جرد','عجز','معدود','مسجل','stocktake','variance','shortage'];
+const AUTO_BUD_W  = ['موازنة','budget','الفعلي','actual'];
+
+function autoHas(hs, list){ return list.some(k => hs.indexOf(normTxt(k)) >= 0); }
+
+function autoPickMode(wb, fname){
+  let best = {mode: 'any', score: 0, why: T('جدول بيانات عام', 'a general data table')};
+  const take = (mode, score, why) => { if (score > best.score) best = {mode: mode, score: score, why: why}; };
+
+  (wb.sheets || []).forEach(sh => {
+    let a = null;
+    try { a = analyzeSheet(sh.name, sh.rows); } catch (e) { a = null; }
+    if (!a || !a.data.length) return;
+    let P = null;
+    try { P = anProfile(a); } catch (e) { P = null; }
+    const hs = ' ' + (a.headers || []).map(h => normTxt(h)).join(' ') + ' ';
+    const shn = normTxt(sh.name);
+    const qtyCols = P ? P.qty.length : 0;
+    const hasQty = qtyCols > 0;
+    const hasMoney = !!(P && P.money.length);
+    const hasCode = !!(P && P.idCol);
+    const hasDate = !!(P && P.dates.length);
+    const hasCust = autoHas(hs, AUTO_CUST_W);
+
+    let inv = 0;
+    if (autoHas(hs, AUTO_INV_W) || shn.indexOf(normTxt('فاتورة')) >= 0 || shn.indexOf('invoice') >= 0) inv += 4;
+    if (autoHas(hs, AUTO_TAX_W)) inv += 3;
+    if (hasCust && hasQty && hasMoney) inv += 2;
+    if (hasCode && hasQty && hasMoney) inv += 1;
+    if (inv && !(hasQty && hasMoney)) inv = 0;
+
+    let prt = 0;
+    if (autoHas(hs, AUTO_STOCK_W)) prt += 4;
+    if (autoHas(hs, AUTO_MIN_W)) prt += 2;
+    if (hasQty) prt += 2;
+    if (hasCode) prt += 1;
+    if (hasDate && hasCust) prt -= 3;
+
+    let co = 0;
+    if (autoHas(hs, AUTO_CO_W)) co += 4;
+    if (autoHas(hs, AUTO_BUD_W) || shn.indexOf(normTxt('موازنة')) >= 0) co += 2;
+    if (qtyCols >= 2) co += 2;
+    if (hasDate && hasCust) co -= 1;
+
+    take('invoice', inv, T('الملف فيه فواتير', 'the file holds invoices'));
+    take('co', co, T('الملف فيه جرد وعجز وموازنة', 'the file holds a stock count and a budget'));
+    take('parts', prt, T('الملف فيه مخزون وأصناف', 'the file holds stock and items'));
+  });
+
+  if (best.score < 4) return {mode: 'any', score: best.score, why: T('جدول بيانات عام', 'a general data table')};
+  return {mode: best.mode, score: best.score, why: best.why};
+}
+
+function autoLabel(m){
+  if (m === 'invoice') return T('فحص فواتير', 'Invoice check');
+  if (m === 'parts') return T('قطع الغيار', 'Spare parts');
+  if (m === 'co') return T('تحليل شركة', 'Company analysis');
+  if (m === 'bud') return T('التكلفة ودراسة الجدوى', 'Cost and feasibility');
+  if (m === 'file') return T('متطلباتك', 'Your requirements');
+  return T('تحليل عام', 'General analysis');
+}
+
+function showAutoNotice(pick, name){
+  const el = $('autoNotice');
+  if (!el) return;
+  if (!pick){
+    el.classList.add('hidden');
+    el.innerHTML = '';
+    return;
+  }
+  el.classList.remove('hidden');
+  el.innerHTML = '<span class="chip info">' + esc(T('تلقائي', 'Automatic')) + '</span>'
+    + '<span class="anowhy">' + esc(T('عرفته: {m} — {w}.', 'Picked: {m} — {w}.', {m: autoLabel(pick.mode), w: pick.why})) + '</span>'
+    + '<div style="flex:1"></div>'
+    + '<button class="btn ghost sm" id="btnAutoChange" type="button">' + esc(T('مش ده؟ غيّر الوضع', 'Not this? Change the mode')) + '</button>';
+  const b = $('btnAutoChange');
+  if (b) b.onclick = () => openModePanel();
+}
+
+function openModePanel(){
+  const d = $('morePanel');
+  if (d){ d.open = true; }
+  const seg = $('modeSeg');
+  if (seg) seg.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+async function autoRun(pick, files){
+  S.mode = (pick.mode === 'invoice' || pick.mode === 'parts' || pick.mode === 'co' || pick.mode === 'any') ? pick.mode : 'any';
+  try { setModeCopy(); setSteps(); } catch (e) {}
+  showAutoNotice(pick);
+  if (S.mode === 'parts') return loadPartsFile(files);
+  if (S.mode === 'co') return loadCoFile(files);
+  if (S.mode === 'any') return loadAnyFile(files);
+  await loadFiles(files);
+  if (!S.invoices || !S.invoices.length){
+    S.mode = 'any';
+    try { setModeCopy(); setSteps(); } catch (e) {}
+    return loadAnyFile(files);
+  }
+}
+
+async function autoLoad(files){
+  $('loadErr').textContent = '';
+  const f = files[0];
+  if (!f) return;
+  const wb = await readWorkbook(f);
+  if (!wb || wb.error){
+    $('loadErr').textContent = (wb && wb.error) || T('مش قادر أقرا الملف.', 'I cannot read this file.');
+    return;
+  }
+  const pick = autoPickMode(wb, f.name);
+  return autoRun(pick, files);
+}
+
+/* ============================================================
+   ملف واحد جواه ملفات: نفتح الـ zip في المتصفح، نطلّع منه
+   كل xlsx / xls / csv، ونعمل تحليل واحد مجمّع + سطر لكل ملف.
+   مفيش سيرفر ومفيش رفع: كل حاجة بتتحل جوه الصفحة.
+   ============================================================ */
+
+function zipU16(dv, o){ return dv.getUint16(o, true); }
+function zipU32(dv, o){ return dv.getUint32(o, true); }
+
+function zipEntries(buf){
+  const dv = new DataView(buf);
+  let eocd = -1;
+  const min = Math.max(0, buf.byteLength - 66000);
+  for (let i = buf.byteLength - 22; i >= min; i--){
+    if (dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if (eocd < 0) return null;
+  const count = zipU16(dv, eocd + 10);
+  let off = zipU32(dv, eocd + 16);
+  const out = [];
+  for (let k = 0; k < count; k++){
+    if (off + 46 > buf.byteLength || dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = zipU16(dv, off + 10);
+    const csize = zipU32(dv, off + 20);
+    const usize = zipU32(dv, off + 24);
+    const nameLen = zipU16(dv, off + 28);
+    const extraLen = zipU16(dv, off + 30);
+    const cmtLen = zipU16(dv, off + 32);
+    const lho = zipU32(dv, off + 42);
+    let name = '';
+    try { name = new TextDecoder('utf-8').decode(new Uint8Array(buf, off + 46, nameLen)); }
+    catch (e) { name = ''; }
+    off += 46 + nameLen + extraLen + cmtLen;
+    if (!name || name.slice(-1) === '/') continue;
+    if (lho + 30 > buf.byteLength) continue;
+    const lnameLen = zipU16(dv, lho + 26);
+    const lextraLen = zipU16(dv, lho + 28);
+    const start = lho + 30 + lnameLen + lextraLen;
+    if (start + csize > buf.byteLength) continue;
+    out.push({name: name, method: method, data: new Uint8Array(buf, start, csize), size: usize});
+  }
+  return out;
+}
+
+async function zipInflate(u8){
+  if (typeof DecompressionStream === 'undefined') throw new Error('no-inflate');
+  const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+function zipBaseName(p){
+  const parts = String(p).split('/');
+  return parts[parts.length - 1];
+}
+function zipIsSheet(n){ return /\.(xlsx|xlsm|xls|csv)$/i.test(n); }
+function zipSkipName(n){
+  const b = zipBaseName(n);
+  return /^\./.test(b) || /^__MACOSX\//.test(n) || /^~\$/.test(b) || /\.DS_Store$/i.test(b);
+}
+
+/* يرجّع {files:[File], skipped:[أسماء], failed:bool} */
+async function expandZip(file){
+  const buf = await file.arrayBuffer();
+  const entries = zipEntries(buf);
+  if (!entries) return {files: [], skipped: [], failed: true};
+  const files = [], skipped = [];
+  for (let i = 0; i < entries.length; i++){
+    const e = entries[i];
+    if (zipSkipName(e.name)) continue;
+    if (!zipIsSheet(e.name)){ skipped.push(zipBaseName(e.name)); continue; }
+    let bytes = e.data;
+    if (e.method === 8){
+      try { bytes = await zipInflate(e.data); }
+      catch (err) { skipped.push(zipBaseName(e.name)); continue; }
+    } else if (e.method !== 0){
+      skipped.push(zipBaseName(e.name));
+      continue;
+    }
+    const name = zipBaseName(e.name);
+    const type = /\.csv$/i.test(name) ? 'text/csv' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+    try { files.push(new File([bytes], name, {type: type})); }
+    catch (err) { files.push(new Blob([bytes], {type: type})); files[files.length - 1].name = name; }
+  }
+  return {files: files, skipped: skipped, failed: false};
+}
+
+/* ---------- تحليل ملفات متعددة ---------- */
+async function autoLoadMulti(files){
+  const wbs = [];
+  for (let i = 0; i < files.length; i++){
+    const wb = await readWorkbook(files[i]);
+    if (wb && !wb.error) wbs.push({wb: wb, name: wb.name || files[i].name});
+  }
+  if (!wbs.length){
+    $('loadErr').textContent = T('مفيش ملف جدول مفهوم جوه الملف المضغوط.', 'No readable spreadsheet inside the archive.');
+    return;
+  }
+  let pick = {mode: 'any', score: 0, why: T('جداول بيانات', 'data tables')};
+  wbs.forEach(w => {
+    const p = autoPickMode(w.wb, w.name);
+    if ((p.score || 0) > (pick.score || 0)) pick = p;
+    else if (!pick.score && p.mode === 'any') pick = p;
+  });
+  S.autoPick = pick;
+  S.mode = (pick.mode === 'invoice' || pick.mode === 'parts') ? pick.mode : 'any';
+  try { setModeCopy(); setSteps(); } catch (e) {}
+  showAutoNotice(pick);
+  if (S.mode === 'parts') return loadPartsMulti(files);
+  if (S.mode === 'invoice'){
+    await loadFiles(files);
+    if (S.invoices && S.invoices.length) return;
+    S.mode = 'any';
+    try { setModeCopy(); setSteps(); } catch (e) {}
+  }
+  return loadAnyMulti(files);
+}
+
+/* دمج كل الشيتات في جدول واحد بعناوين موحّدة */
+function anyMergeSheets(wbs){
+  const heads = [];
+  const addHead = h => { const k = normTxt(h); if (!k) return; if (!heads.some(x => x.k === k)) heads.push({k: k, name: String(h).trim()}); };
+  wbs.forEach(w => w.wb.sheets.forEach(sh => {
+    const a = analyzeSheet(sh.name, sh.rows);
+    if (a) a.headers.forEach(addHead);
+  }));
+  const sheets = [];
+  wbs.forEach(w => {
+    (w.wb.sheets || []).forEach(sh => {
+      const a = analyzeSheet(sh.name, sh.rows);
+      if (!a || !a.data.length) return;
+      const data = a.data.map(d => {
+        const cells = heads.map(h => {
+          const idx = (a.headers || []).findIndex(x => normTxt(x) === h.k);
+          return idx < 0 ? '' : (d.cells || [])[idx];
+        });
+        return {cells: cells, rowNo: d.rowNo};
+      });
+      sheets.push({name: sh.name, file: w.name, headers: heads.map(h => h.name), data: data, rows: data.length, width: heads.length});
+    });
+  });
+  return sheets;
+}
+
+async function loadAnyMulti(files){
+  const wbs = [];
+  for (let i = 0; i < files.length; i++){
+    const wb = await readWorkbook(files[i]);
+    if (wb && !wb.error) wbs.push({wb: wb, name: wb.name || files[i].name});
+  }
+  const sheets = anyMergeSheets(wbs);
+  if (!sheets.length){
+    $('loadErr').textContent = T('مفيش جدول مفهوم في الملفات دي.', 'No readable table in these files.');
+    return;
+  }
+  const perFile = wbs.map(w => {
+    let rows = 0, cols = 0, sheetsN = 0;
+    (w.wb.sheets || []).forEach(sh => { const a = analyzeSheet(sh.name, sh.rows); if (a && a.data.length){ rows += a.data.length; cols = Math.max(cols, a.headers.length); sheetsN++; } });
+    return {file: w.name, rows: rows, cols: cols, sheets: sheetsN};
+  });
+  S.any = {name: S.archiveName || wbs[0].name, sheets: sheets, idx: 0, perFile: perFile, skipped: S.archiveSkipped || []};
+  renderAny();
+  go('any');
+}
+
+/* ---------- قطع الغيار: دمج كل الملفات ---------- */
+async function loadPartsMulti(files){
+  const sheets = [];
+  for (let i = 0; i < files.length; i++){
+    const wb = await readWorkbook(files[i]);
+    if (!wb || wb.error) continue;
+    (wb.sheets || []).forEach(sh => {
+      const a = analyzeSheet(sh.name, sh.rows);
+      if (a && a.data.length){ a.file = wb.name || files[i].name; sheets.push(a); }
+    });
+  }
+  if (!sheets.length){
+    $('loadErr').textContent = T('مفيش جدول مخزون مفهوم في الملفات دي.', 'No readable stock table in these files.');
+    return;
+  }
+  S.parts = {name: S.archiveName || sheets[0].file, sheets: sheets, idx: 0, min: null, multi: true,
+    skipped: S.archiveSkipped || []};
+  renderParts();
+  go('parts');
+}
+
+/* ---------- نقطة الدخول ---------- */
+async function loadZipFile(file){
+  $('loadErr').textContent = '';
+  let res = null;
+  try { res = await expandZip(file); }
+  catch (e) { res = {files: [], skipped: [], failed: true}; }
+  if (!res || res.failed){
+    $('loadErr').textContent = T('مش قادر أفتح الملف المضغوط ده. جرّب zip عادي (مش rar ولا 7z).', 'I cannot open this archive. Try a plain zip (not rar or 7z).');
+    return;
+  }
+  if (!res.files.length){
+    $('loadErr').textContent = T('الملف المضغوط مافيهوش أي xlsx أو xls أو csv جواه.', 'The archive holds no xlsx, xls or csv files.');
+    return;
+  }
+  S.archiveName = String(file.name).replace(/\.zip$/i, '');
+  S.archiveSkipped = res.skipped;
+  if (res.skipped.length) $('loadErr').textContent = T('اتخطى: ', 'Skipped: ') + res.skipped.slice(0, 6).join(' · ');
+  return autoLoadMulti(res.files);
+}
+
+/* ============================================================
+   صفر إدخال + الحكم
+   1) الأداة تعرف أعمدة الملف لوحدها من غير ما تسأل.
+   2) بعد الرفع بتفحص على طول وبتوصل للنتيجة، مش لشاشة إعدادات.
+   3) أول حاجة على شاشة النتيجة: الحكم — إيه الغلط، بيكلّفك قد إيه،
+      تبدأ بإيه، وبعده إيه. الاختيار اليدوي باقي زي ما هو تحت.
+   ============================================================ */
+
+/* ---------- 1. قاموس الأعمدة ---------- */
+const AF_KEYS = {
+  code:      ['كود الصنف','كود','الكود','رمز الصنف','رمز','باركود','رقم الصنف','sku','item code','itemcode','code','product code','barcode'],
+  desc:      ['وصف الصنف','وصف','الوصف','بيان','اسم الصنف','الصنف','الاسم','description','desc','item name','product name','item','product','name'],
+  unit:      ['وحدة القياس','وحدة','الوحدة','unit','uom','measure'],
+  qty:       ['الكمية','كمية','الكميه','العدد','عدد','qty','qnty','quantity','quant'],
+  price:     ['سعر الوحدة','سعر الوحده','سعر','السعر','price','unit price','rate'],
+  discount:  ['الخصم','خصم','discount','disc'],
+  lineTotal: ['إجمالي السطر','اجمالي السطر','إجمالي البند','قيمة السطر','إجمالي','اجمالي','القيمة','line total','linetotal','total','amount','net','subtotal'],
+  lineVat:   ['ضريبة السطر','الضريبة','ضريبة','vat','tax'],
+  taxNo:     ['الرقم الضريبي','رقم التسجيل الضريبي','رقم ضريبي','tax number','tax no','vat no','trn','tin']
+};
+
+function afHit(h, list){
+  let sc = 0;
+  for (let i = 0; i < list.length; i++){
+    const n = normTxt(list[i]);
+    if (!n) continue;
+    if (h === n) return 100;
+    if (h.indexOf(n) === 0) sc = Math.max(sc, 60);
+    else if (h.indexOf(n) >= 0) sc = Math.max(sc, 30);
+  }
+  return sc;
+}
+
+function afColStats(inv, i){
+  const vals = inv.data.map(d => (d.cells || [])[i]);
+  const filled = vals.filter(v => v != null && String(v).trim() !== '');
+  const nums = filled.map(toNum).filter(v => v != null);
+  const uniq = {};
+  filled.forEach(v => { uniq[String(v).trim()] = 1; });
+  const ints = nums.filter(v => Math.abs(v - Math.round(v)) < 1e-9).length;
+  const decs = nums.length - ints;
+  return {
+    filled: filled.length, total: vals.length, nums: nums.length,
+    numericShare: filled.length ? nums.length / filled.length : 0,
+    distinct: Object.keys(uniq).length,
+    distinctShare: filled.length ? Object.keys(uniq).length / filled.length : 0,
+    intShare: nums.length ? ints / nums.length : 0,
+    decShare: nums.length ? decs / nums.length : 0,
+    avgLen: filled.length ? filled.reduce((a, v) => a + String(v).trim().length, 0) / filled.length : 0
+  };
+}
+
+/* يعرف الأعمدة من اسم العمود الأول، وبعدها من شكل البيانات */
+function autoFillMapping(inv){
+  if (!inv || !inv.headers || !inv.data || !inv.data.length) return inv;
+  const hs = inv.headers.map(h => normTxt(h));
+  const taken = {};
+  Object.keys(inv.mapping || {}).forEach(k => {
+    const v = inv.mapping[k];
+    if (v !== '' && v != null) taken[Number(v)] = k;
+  });
+  const guess = {};
+  const order = ['code','desc','unit','qty','price','discount','lineVat','lineTotal','taxNo'];
+  order.forEach(k => {
+    if (inv.mapping[k] !== '' && inv.mapping[k] != null) return;
+    let best = 0, bi = -1;
+    hs.forEach((h, i) => {
+      if (!h || taken[i]) return;
+      const sc = afHit(h, AF_KEYS[k] || []);
+      if (sc > best){ best = sc; bi = i; }
+    });
+    if (bi >= 0 && best >= 30){ inv.mapping[k] = bi; taken[bi] = k; guess[k] = bi; }
+  });
+
+  /* شكل البيانات: لما الاسم ميقولش */
+  const stats = inv.headers.map((h, i) => afColStats(inv, i));
+  const freeCols = () => inv.headers.map((h, i) => i).filter(i => !taken[i]);
+
+  const needShape = k => inv.mapping[k] === '' || inv.mapping[k] == null;
+
+  if (needShape('code')){
+    let bi = -1, bs = 0;
+    freeCols().forEach(i => {
+      const s = stats[i];
+      if (!s.filled || s.numericShare > 0.5 || s.avgLen < 3) return;
+      const sc = s.distinctShare;
+      if (sc > bs && s.filled >= inv.data.length * 0.7){ bs = sc; bi = i; }
+    });
+    if (bi >= 0 && bs >= 0.85){ inv.mapping.code = bi; taken[bi] = 'code'; guess.code = bi; }
+  }
+  if (needShape('desc')){
+    let bi = -1, bl = 0;
+    freeCols().forEach(i => {
+      const s = stats[i];
+      if (!s.filled || s.numericShare > 0.5) return;
+      if (s.avgLen > bl){ bl = s.avgLen; bi = i; }
+    });
+    if (bi >= 0 && bl >= 5){ inv.mapping.desc = bi; taken[bi] = 'desc'; guess.desc = bi; }
+  }
+  if (needShape('qty')){
+    let bi = -1, bs = 0;
+    freeCols().forEach(i => {
+      const s = stats[i];
+      if (!s.nums || s.numericShare < 0.8 || s.intShare < 0.8) return;
+      if (s.intShare > bs){ bs = s.intShare; bi = i; }
+    });
+    if (bi >= 0){ inv.mapping.qty = bi; taken[bi] = 'qty'; guess.qty = bi; }
+  }
+  if (needShape('price')){
+    let bi = -1, bs = 0;
+    freeCols().forEach(i => {
+      const s = stats[i];
+      if (!s.nums || s.numericShare < 0.8) return;
+      if (s.decShare > bs && s.decShare >= 0.4){ bs = s.decShare; bi = i; }
+    });
+    if (bi >= 0){ inv.mapping.price = bi; taken[bi] = 'price'; guess.price = bi; }
+  }
+  /* إجمالي السطر من الحساب: كمية × سعر */
+  if (needShape('lineTotal') && inv.mapping.qty !== '' && inv.mapping.price !== '' && inv.mapping.qty != null && inv.mapping.price != null){
+    const qi = Number(inv.mapping.qty), pi = Number(inv.mapping.price);
+    let bi = -1, bs = 0;
+    freeCols().forEach(i => {
+      const s = stats[i];
+      if (!s.nums || s.numericShare < 0.8) return;
+      let hit = 0, n = 0;
+      inv.data.forEach(d => {
+        const q = toNum((d.cells || [])[qi]), p = toNum((d.cells || [])[pi]), v = toNum((d.cells || [])[i]);
+        if (q == null || p == null || v == null) return;
+        n++;
+        if (Math.abs(q * p - v) <= Math.max(0.02, Math.abs(q * p) * 0.02)) hit++;
+      });
+      if (!n) return;
+      const sc = hit / n;
+      if (sc > bs && sc >= 0.7){ bs = sc; bi = i; }
+    });
+    if (bi >= 0){ inv.mapping.lineTotal = bi; taken[bi] = 'lineTotal'; guess.lineTotal = bi; }
+  }
+
+  inv.needsMap = false;
+  inv.autoMap = Object.keys(guess).map(k => ({k: k, name: String(inv.headers[guess[k]] || '')}));
+  if (inv.autoMap.length) inv.remembered = false;
+  return inv;
+}
+
+/* ---------- 2. ربط: قبل الإنشاء وبعد الفحص ---------- */
+const _mkInvoice = makeInvoice;
+makeInvoice = function(){
+  const inv = _mkInvoice.apply(null, arguments);
+  try { autoFillMapping(inv); if (!inv.needsMap) buildLines(inv); } catch (e) {}
+  return inv;
+};
+
+const _runChecks = runChecks;
+runChecks = function(inv){
+  const out = _runChecks.apply(null, arguments);
+  try {
+    if (inv && inv.mapping && (inv.mapping.code === '' || inv.mapping.code == null)){
+      const keep = inv.findings.filter(f => !/(كود|code)/i.test(String(f.type || '')));
+      const dropped = inv.findings.length - keep.length;
+      inv.findings = keep;
+      if (dropped){
+        inv.notes = inv.notes || [];
+        inv.notes.push(T('الملف مافيهوش عمود كود أصناف واضح، ففحوص الأكواد (التكرار والطول ورقم التحقق) اتخطت. لو عندك عمود كود، غيّر الأعمدة من زرار «غيّر الأعمدة» اللي تحت الحكم.', 'The file has no clear item-code column, so the code checks (duplicates, length, check digit) were skipped. If you do have a code column, change the columns with the "Change columns" button under the verdict.'));
+      }
+    }
+  } catch (e) {}
+  return out;
+};
+
+/* بعد الرفع: الفحص بيشتغل لوحده والنتيجة هي اللي تظهر */
+const _loadFiles = loadFiles;
+loadFiles = async function(){
+  try { const v = $('verdict'); if (v) v.innerHTML = ''; } catch (e) {}
+  const out = await _loadFiles.apply(null, arguments);
+  try { autoCheckAfterLoad(); } catch (e) {}
+  return out;
+};
+
+function autoCheckAfterLoad(){
+  if (S.mode !== 'invoice' && S.mode !== 'auto') return;
+  const on = document.querySelector('.screen.on');
+  const id = on ? on.id : '';
+  if (id !== 's-sheet' && id !== 's-batch' && id !== 's-map') return;
+  const ready = (S.invoices || []).filter(i => !i.needsMap);
+  if (!ready.length) return;
+  checkAll();
+}
+
+/* عدّ عربي مظبوط */
+const VW = {
+  rows: n => plCount(n, 'سطر واحد', 'سطرين', 'سطور', 'سطر'),
+  rowsEn: n => n === 1 ? '1 row' : n + ' rows',
+  rowsAdj: n => (n === 2 ? 'محتاجين تصحيح' : (n >= 3 && n <= 10 ? 'محتاجة تصحيح' : 'محتاج تصحيح')),
+  invs: n => plCount(n, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'),
+  invsEn: n => n === 1 ? '1 invoice' : n + ' invoices',
+  notes: n => plCount(n, 'ملاحظة واحدة', 'ملاحظتين', 'ملاحظات', 'ملاحظة'),
+  notesEn: n => n === 1 ? '1 note' : n + ' notes'
+};
+
+/* ---------- 3. الحكم على الفواتير ---------- */
+function invValues(inv){
+  const badSet = {}, warnSet = {};
+  inv.findings.forEach(f => {
+    if (f.scope !== 'line' || f.row == null) return;
+    if (f.sev === 'bad') badSet[f.row] = 1; else warnSet[f.row] = 1;
+  });
+  const val = l => (l.lt != null ? l.lt : ((l.qty != null && l.price != null) ? l.qty * l.price : null));
+  let total = 0, totalKnown = 0, badVal = 0, badKnown = 0, badNoVal = 0;
+  inv.lines.forEach(l => {
+    const v = val(l);
+    if (v != null){ total += v; totalKnown++; }
+    if (badSet[l.rowNo]){
+      if (v != null){ badVal += v; badKnown++; } else badNoVal++;
+    }
+  });
+  return {
+    inv: inv, badRows: Object.keys(badSet).length,
+    warnRows: Object.keys(warnSet).filter(r => !badSet[r]).length,
+    total: total, totalKnown: totalKnown, badVal: badVal, badKnown: badKnown, badNoVal: badNoVal
+  };
+}
+
+function verdictInvData(){
+  const list = (S.invoices || []).filter(i => i.checked);
+  const use = list.length ? list : (S.invoices || []).filter(i => !i.needsMap);
+  if (!use.length) return null;
+  const rows = use.map(invValues);
+  const byType = {};
+  let headerBad = 0, headerWarn = 0, lines = 0;
+  rows.forEach(r => {
+    lines += r.inv.lines.length;
+    r.inv.findings.forEach(f => {
+      if (f.scope !== 'line'){ if (f.sev === 'bad') headerBad++; else headerWarn++; return; }
+      const g = byType[f.type] = byType[f.type] || {n: 0, bad: 0, rows: {}};
+      g.n++; if (f.sev === 'bad') g.bad++;
+      g.rows[f.row] = 1;
+    });
+  });
+  Object.keys(byType).forEach(k => { byType[k].rowCount = Object.keys(byType[k].rows).length; });
+  const types = Object.keys(byType).map(k => ({type: k, n: byType[k].n, bad: byType[k].bad, rows: byType[k].rowCount}))
+    .sort((a, b) => (b.bad - a.bad) || (b.rows - a.rows));
+  return {
+    invs: use.length, lines: lines, rows: rows,
+    badRows: rows.reduce((a, r) => a + r.badRows, 0),
+    warnRows: rows.reduce((a, r) => a + r.warnRows, 0),
+    badVal: rows.reduce((a, r) => a + r.badVal, 0),
+    badKnown: rows.reduce((a, r) => a + r.badKnown, 0),
+    totalVal: rows.reduce((a, r) => a + r.total, 0),
+    headerBad: headerBad, headerWarn: headerWarn,
+    types: types, first: rows[0].inv
+  };
+}
+
+function renderVerdictInv(){
+  const el = $('verdict');
+  if (!el) return;
+  const D = verdictInvData();
+  if (!D){ el.innerHTML = ''; return; }
+  const inv0 = D.first;
+  const money0 = n => moneyC(inv0, n);
+  const cur = curOf(inv0);
+  const share = D.totalVal > 0 && D.badKnown ? (D.badVal / D.totalVal) : null;
+
+  let kind = 'ok', head = '', sub = '';
+  if (D.badRows || D.headerBad){
+    kind = 'bad';
+    if (D.badRows){
+      head = D.invs > 1
+        ? T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل ما تتبعت، في ' + VW.invs(D.invs) + '.',
+            VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send them, across ' + VW.invsEn(D.invs) + '.')
+        : T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل ما تتبعت.',
+            VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send it.');
+    } else {
+      head = T(VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
+        VW.notesEn(D.headerBad) + (D.headerBad === 1 ? ' in the invoice details needs' : ' in the invoice details need') + ' fixing before you send.');
+    }
+    sub = D.badKnown && share != null
+      ? T('السطور دي قيمتها {v} من {t} في الملف — يعني {p} من قيمة الفواتير.', 'Those rows carry {v} of {t} in the file — {p} of the invoices value.', {v: money0(D.badVal), t: money0(D.totalVal), p: budShare(share)})
+      : T('مش كل السطور اللي عليها أخطاء فيها إجمالي أو كمية وسعر، فمش كلها ليها قيمة تتحسب.', 'Not every flagged row has a line total or a quantity and price, so not all of them have a value to count.');
+  } else if (D.warnRows || D.headerWarn){
+    kind = 'warn';
+    const w = D.warnRows + D.headerWarn;
+    head = T('مفيش حاجة بتوقف القبول. ' + VW.notes(w) + ' تستاهل نظرة قبل الإرسال.',
+      'Nothing blocks acceptance. ' + VW.notesEn(w) + ' worth a look before sending.');
+    sub = T('الملاحظات دي مش أخطاء حساب، لكنها بتخلي الفاتورة أضعف في المراجعة.', 'These are not arithmetic errors, but they make the invoice weaker under review.');
+  } else {
+    kind = 'ok';
+    head = T('الملف عدّى الفحص. جاهز للإرسال.', 'The file passed. Ready to send.');
+    sub = D.totalVal > 0 ? T('قيمة الفواتير {t}. مفيش سطر فيه خطأ حساب ولا بيانات ناقصة.', 'The invoices come to {t}. No row has an arithmetic error or missing data.', {t: money0(D.totalVal)}) : '';
+  }
+
+  /* الترتيب: إيه اللي تبدأ بيه */
+  const steps = [];
+  D.types.filter(t => t.bad).slice(0, 2).forEach(t => {
+    steps.push(T('«' + t.type + '» — ' + VW.rows(t.rows) + '. دي اللي بتوقف القبول، ابدأ بيها.', '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. These block acceptance, start here.'));
+  });
+  if (D.headerBad) steps.push(T(VW.notes(D.headerBad) + ' على بيانات الفاتورة نفسها (رقم أو تاريخ أو رقم ضريبي).', VW.notesEn(D.headerBad) + ' on the invoice details themselves (number, date or tax number).'));
+  D.types.filter(t => !t.bad).slice(0, 2).forEach(t => {
+    steps.push(T('«' + t.type + '» — ' + VW.rows(t.rows) + '. تحسين، مش شرط قبول.', '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. A tidy-up, not a condition for acceptance.'));
+  });
+
+  const cols = (inv0.autoMap || []).map(g => {
+    const lbl = {code: T('الكود', 'Code'), desc: T('الوصف', 'Description'), unit: T('الوحدة', 'Unit'), qty: T('الكمية', 'Quantity'), price: T('السعر', 'Price'), discount: T('الخصم', 'Discount'), lineTotal: T('إجمالي السطر', 'Line total'), lineVat: T('الضريبة', 'VAT'), taxNo: T('الرقم الضريبي', 'Tax number')}[g.k] || g.k;
+    return lbl + ' ← «' + g.name + '»';
+  });
+
+  el.innerHTML = '<div class="vcard ' + kind + '">'
+    + '<div class="vk">' + esc(T('الحكم', 'The verdict')) + '</div>'
+    + '<div class="vh">' + esc(head) + '</div>'
+    + (sub ? '<div class="vs">' + esc(sub) + '</div>' : '')
+    + (steps.length ? '<ol class="vacts">' + steps.slice(0, 3).map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '')
+    + '<div class="vfoot">'
+    + (cols.length ? '<span class="vcols">' + esc(T('عرفت الأعمدة لوحدي: ', 'Columns I worked out myself: ')) + esc(cols.join(' · ')) + '</span>' : '')
+    + (cols.length ? '<button class="btn ghost sm" id="btnFixCols" type="button">' + esc(T('غيّر الأعمدة', 'Change columns')) + '</button>' : '')
+    + '<div style="flex:1"></div>'
+    + '<span class="vnext">' + esc(T('الخطوة اللي بعده: ورقة المراجعة تطلع للمحاسب.', 'Next: the review sheet goes to the accountant.')) + '</span>'
+    + '</div></div>';
+
+  const b = $('btnFixCols');
+  if (b) b.onclick = () => { S.cur = S.invoices.indexOf(inv0) >= 0 ? S.invoices.indexOf(inv0) : 0; go('map'); };
+}
+
+const _renderIssues = renderIssues;
+renderIssues = function(){
+  const r = _renderIssues.apply(null, arguments);
+  try { renderVerdictInv(); } catch (e) {}
+  return r;
+};
+
+/* ---------- 4. الحكم على «أي ملف» ---------- */
+const _renderAny = renderAny;
+renderAny = function(){
+  const r = _renderAny.apply(null, arguments);
+  try { renderVerdictAny(); } catch (e) {}
+  return r;
+};
+
+function renderVerdictAny(){
+  const A = S.any;
+  const el = $('anyPaper');
+  if (!A || !el || !A.P) return;
+  const F = A.F || [];
+  const high = F.filter(f => f.sev === 'high');
+  const med = F.filter(f => f.sev === 'med');
+  let kind = 'ok', head = '', sub = '';
+  if (high.length){
+    kind = 'bad';
+    head = T('{n} حاجة في الملف ده بتغيّر أي رقم هتحسبه من غير ما تعدّها.', '{n} things in this file change any number you calculate unless you deal with them.', {n: high.length});
+    sub = T('أولها: {t}.', 'First: {t}.', {t: high[0].title});
+  } else if (med.length){
+    kind = 'warn';
+    head = T('الحساب ماشي، بس {n} حاجة بتخلي أرقامك أقل دقة.', 'The maths holds, but {n} things make your numbers less reliable.', {n: med.length});
+    sub = T('أولها: {t}.', 'First: {t}.', {t: med[0].title});
+  } else {
+    kind = 'ok';
+    head = T('الملف نضيف من ناحية البيانات: مفيش تكرار، ولا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.', 'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
+    sub = T('الخطوة اللي بعده: قوللي عايز تعرف إيه منه، وأنا أحسبه من نفس الأرقام.', 'Next: tell me what you want out of it and I work it out from the same numbers.');
+  }
+  let plan = [];
+  try { plan = anPlan(A.P, F).slice(0, 3); } catch (e) { plan = []; }
+  el.insertAdjacentHTML('afterbegin', '<div class="vcard ' + kind + '">'
+    + '<div class="vk">' + esc(T('الحكم', 'The verdict')) + '</div>'
+    + '<div class="vh">' + esc(head) + '</div>'
+    + (sub ? '<div class="vs">' + esc(sub) + '</div>' : '')
+    + (plan.length ? '<ol class="vacts">' + plan.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '')
+    + '</div>');
+}
+
+/* الرجوع لشاشة الرفع = البدء من جديد بالوضع التلقائي.
+   لو المستخدم اختار وضع بنفسه، setMode بيمسح autoPicked فاختياره بيفضل. */
+const _go = go;
+go = function(name){
+  try {
+    if (name === 'upload' && !S.modeSet){
+      S.mode = 'auto';
+      setModeCopy(); setSteps();
+    }
+  } catch (e) {}
+  return _go.apply(null, arguments);
+};
+
+/* تحليل الشركة: التحليل بيشتغل لوحده بالتعيين اللي عرفه، وشاشة الأعمدة باقية للتعديل */
+const _loadCoFile = loadCoFile;
+loadCoFile = async function(){
+  const out = await _loadCoFile.apply(null, arguments);
+  try {
+    if (S.mode === 'co' && S.co && S.co.sheets && S.co.sheets.length){
+      const keys = Object.keys(S.co.map || {});
+      if (keys.length >= 2) coRun();
+    }
+  } catch (e) {}
+  return out;
+};
+
+/* ============================================================
+   حاجات إكسل مش بيعملها من غير معادلة أو Pivot أو أداة تانية:
+   1) تلخيص بأي عمود بضغطة: مجموع ونسبة وعدد، ورسم من نفس الأرقام.
+   2) تنضيف: سطور مكررة، مسافات وحروف مخفية، نص وأرقام مخلوطة،
+      ونسخة منضّفة تتنزّل من المتصفح.
+   الاتنين جوه شاشة النتيجة نفسها، مفيش شاشة جديدة.
+   ============================================================ */
+
+function axNum(v){ const n = numOf(String(v == null ? '' : v).trim()); return n; }
+
+function axSheet(){
+  const A = S.any;
+  if (!A || !A.sheets || !A.sheets.length) return null;
+  return A.sheets[A.idx || 0];
+}
+
+/* ---------- 1. تلخيص من غير Pivot ---------- */
+function axGroupCols(sh){
+  const out = [];
+  (sh.cols || []).forEach(c => {
+    if (c.filled < 2) return;
+    const numericShare = c.filled ? c.numeric / c.filled : 0;
+    if (numericShare < 0.8) out.push({i: c.i, name: c.name, kind: 'text'});
+  });
+  return out;
+}
+function axValueCols(sh){
+  let P = null;
+  try { P = anProfile(sh); } catch (e) { P = null; }
+  const dateI = {}, moneyI = {};
+  if (P){ (P.dates || []).forEach(c => { dateI[c.i] = 1; }); (P.money || []).forEach(c => { moneyI[c.i] = 1; }); }
+  const out = [];
+  (sh.cols || []).forEach(c => {
+    if (c.filled < 2 || dateI[c.i]) return;
+    const numericShare = c.filled ? c.numeric / c.filled : 0;
+    if (numericShare >= 0.8) out.push({i: c.i, name: c.name, kind: 'num', money: !!moneyI[c.i]});
+  });
+  out.sort((a, b) => (b.money ? 1 : 0) - (a.money ? 1 : 0));
+  return out;
+}
+function axGroups(n){
+  if (n === 1) return T('مجموعة واحدة', '1 group');
+  if (n === 2) return T('مجموعتين', '2 groups');
+  if (n >= 3 && n <= 10) return T(n + ' مجموعات', n + ' groups');
+  return T(n + ' مجموعة', n + ' groups');
+}
+
+function axSummarize(gi, vi){
+  const sh = axSheet();
+  if (!sh) return null;
+  const g = {};
+  let total = 0, filled = 0, rows = 0;
+  sh.data.forEach(d => {
+    const cells = d.cells || [];
+    let key = gi == null ? '' : String(cells[gi] == null ? '' : cells[gi]).trim();
+    if (key === '') key = T('(فاضي)', '(blank)');
+    const v = vi == null ? null : axNum(cells[vi]);
+    rows++;
+    const e = g[key] = g[key] || {key: key, n: 0, sum: 0, hasSum: 0};
+    e.n++;
+    if (v != null){ e.sum += v; e.hasSum++; total += v; filled++; }
+  });
+  const list = Object.keys(g).map(k => g[k]).sort((a, b) => (vi == null ? b.n - a.n : b.sum - a.sum));
+  return {list: list, total: total, filled: filled, rows: rows, groups: list.length, vi: vi, gi: gi};
+}
+
+function axBars(list, total, useSum){
+  const top = list.slice(0, 8);
+  if (!top.length) return '';
+  const max = Math.max.apply(null, top.map(x => useSum ? x.sum : x.n)) || 1;
+  const H = 128, W = 640, bw = Math.floor((W - 8) / top.length) - 8;
+  let bars = '';
+  top.forEach((x, i) => {
+    const val = useSum ? x.sum : x.n;
+    const h = Math.max(2, Math.round((val / max) * (H - 30)));
+    const x0 = 4 + i * (bw + 8);
+    bars += '<rect x="' + x0 + '" y="' + (H - 22 - h) + '" width="' + bw + '" height="' + h + '" rx="3" fill="#A8763C" opacity="' + (i === 0 ? 1 : 0.55) + '"></rect>';
+    const lbl = String(x.key).length > 9 ? String(x.key).slice(0, 8) + '…' : String(x.key);
+    bars += '<text x="' + (x0 + bw / 2) + '" y="' + (H - 8) + '" font-size="9" fill="#5C6675" text-anchor="middle">' + esc(lbl) + '</text>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" role="img" style="display:block">' + bars + '</svg>';
+}
+
+function axSummaryHTML(){
+  const sh = axSheet();
+  if (!sh) return '';
+  const gcols = axGroupCols(sh), vcols = axValueCols(sh);
+  if (!gcols.length && !vcols.length) return '';
+  const st = (S.ax = S.ax || {});
+  if (st.gi === undefined) st.gi = gcols.length ? gcols[0].i : null;
+  if (st.vi === undefined) st.vi = vcols.length ? vcols[0].i : null;
+  if (st.gi != null && !gcols.some(c => c.i === st.gi)) st.gi = gcols.length ? gcols[0].i : null;
+  if (st.vi != null && !vcols.some(c => c.i === st.vi)) st.vi = vcols.length ? vcols[0].i : null;
+  const S2 = axSummarize(st.gi, st.vi);
+  if (!S2) return '';
+  const useSum = st.vi != null;
+  const gname = st.gi == null ? '—' : (sh.headers[st.gi] || '—');
+  const vname = st.vi == null ? '—' : (sh.headers[st.vi] || '—');
+  const rows = S2.list.slice(0, 12).map(x => {
+    const val = useSum ? money(x.sum) : budInt(x.n);
+    const share = useSum ? (S2.total ? x.sum / S2.total : 0) : (S2.rows ? x.n / S2.rows : 0);
+    return '<tr><td>' + esc(x.key) + '</td><td class="num">' + esc(budInt(x.n)) + '</td><td class="num">' + esc(val) + '</td><td class="num">' + esc(budShare(share)) + '</td></tr>';
+  }).join('');
+
+  return '<div class="axblk">'
+    + '<h3 class="pt">' + esc(T('لخّص الملف من غير Pivot', 'Summarise the file without a pivot table')) + '</h3>'
+    + '<div class="axrow">'
+    + '<label class="axl">' + esc(T('جمّع بالعمود', 'Group by')) + '</label>'
+    + '<select id="axG">' + (gcols.length ? gcols.map(c => '<option value="' + c.i + '"' + (c.i === st.gi ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') : '<option value="">—</option>') + '</select>'
+    + '<label class="axl">' + esc(T('اجمع', 'Total')) + '</label>'
+    + '<select id="axV">' + (vcols.length ? vcols.map(c => '<option value="' + c.i + '"' + (c.i === st.vi ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') : '<option value="">—</option>') + '</select>'
+    + '</div>'
+    + '<div class="axsum">' + esc(useSum
+      ? T('{g} اتقسّم على ' + axGroups(S2.groups) + '. إجمالي «' + vname + '» {t}، وأكبر مجموعة «{k}» لوحدها {p}.',
+          '{g} splits into ' + budInt(S2.groups) + ' groups. The total of "' + vname + '" is {t}, and the largest group "' + '{k}' + '" alone is {p}.',
+          {g: gname, t: money(S2.total), k: S2.list.length ? S2.list[0].key : '—', p: budShare(S2.total ? (S2.list[0] ? S2.list[0].sum / S2.total : 0) : 0)})
+      : T('{g} اتقسّم على ' + axGroups(S2.groups) + '، وأكبر مجموعة فيها {n} سطر.', '{g} splits into ' + budInt(S2.groups) + ' groups; the biggest has {n} rows.', {g: gname, n: S2.list.length ? S2.list[0].n : 0}))
+    + '</div>'
+    + axBars(S2.list, S2.total, useSum)
+    + '<div class="axscroll"><table class="grid axt"><thead><tr><th>' + esc(gname) + '</th><th class="num">' + esc(T('سطور', 'Rows')) + '</th><th class="num">' + esc(useSum ? vname : T('عدد', 'Count')) + '</th><th class="num">' + esc(T('نسبته', 'Share')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + (S2.list.length > 12 ? '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('باقي ' + budInt(S2.list.length - 12) + ' مجموعة في الملف، مش معروضة هنا.', budInt(S2.list.length - 12) + ' more groups are in the file, not shown here.')) + '</div>' : '')
+    + '</div>';
+}
+
+/* ---------- 2. تنضيف ---------- */
+function axCleanScan(){
+  const sh = axSheet();
+  if (!sh) return null;
+  const seen = {}, dups = [];
+  let hidden = 0, hiddenCells = [], mixed = 0, empty = 0;
+  sh.data.forEach(d => {
+    const cells = d.cells || [];
+    const sig = cells.map(c => String(c == null ? '' : c).trim()).join('\u0001');
+    if (seen[sig]) dups.push(d.rowNo); else seen[sig] = 1;
+    cells.forEach((c, i) => {
+      const raw = c == null ? '' : String(c);
+      const t = raw.trim();
+      if (t === ''){ empty++; return; }
+      if (raw !== t || /[\u200b-\u200f\u00a0\u202a-\u202e]/.test(raw)){
+        hidden++;
+        if (hiddenCells.length < 3) hiddenCells.push(T('سطر ' + d.rowNo + ' عمود «' + (sh.headers[i] || '') + '»', 'row ' + d.rowNo + ', column "' + (sh.headers[i] || '') + '"'));
+      }
+    });
+  });
+  (sh.cols || []).forEach(c => {
+    if (c.filled >= 4 && c.numeric > 0 && c.numeric < c.filled) mixed++;
+  });
+  return {dups: dups, hidden: hidden, hiddenCells: hiddenCells, mixed: mixed, empty: empty, rows: sh.data.length};
+}
+
+function axCleanHTML(){
+  const C = axCleanScan();
+  if (!C) return '';
+  const nothing = !C.dups.length && !C.hidden && !C.mixed;
+  const lines = [];
+  if (C.dups.length) lines.push(T(budInt(C.dups.length) + ' سطر مكرر بالظبط (أولهم سطر ' + C.dups[0] + ') — بيتحسب مرتين في أي مجموع.', budInt(C.dups.length) + ' rows repeat exactly (first at row ' + C.dups[0] + ') — they count twice in any total.'));
+  if (C.hidden) lines.push(T(budInt(C.hidden) + ' خانة فيها مسافة زيادة أو حرف مخفي — بتمنع المطابقة والتجميع.', budInt(C.hidden) + ' cells carry a stray space or a hidden character — they break matching and grouping.'));
+  if (C.mixed) lines.push(T(budInt(C.mixed) + ' عمود فيه أرقام ونص مخلوطين — أي معادلة عليه بتتخطى النص من غير ما تقول.', budInt(C.mixed) + ' columns mix numbers and text — any formula on them drops the text silently.'));
+  return '<div class="axblk">'
+    + '<h3 class="pt">' + esc(T('نضّف الملف من غير معادلات', 'Clean the file without formulas')) + '</h3>'
+    + (nothing
+      ? '<div class="axsum">' + esc(T('مفيش تكرار ولا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف زي ما هو.', 'No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.')) + '</div>'
+      : '<ul class="axlist">' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>')
+    + '<div class="axrow" style="margin-top:10px">'
+    + '<button class="btn" id="axDl" type="button">' + esc(T('نزّل نسخة منضّفة (CSV)', 'Download the cleaned copy (CSV)')) + '</button>'
+    + '<span class="muted" style="font-size:12px">' + esc(T('من غير سطور مكررة، ومن غير مسافات زيادة. بيتعمل في المتصفح، الملف ما بيطلعش من جهازك.', 'No duplicate rows, no stray spaces. It is made in the browser; the file never leaves your device.')) + '</span>'
+    + '</div></div>';
+}
+
+function axDownloadClean(){
+  const sh = axSheet();
+  if (!sh) return;
+  const seen = {};
+  const out = [sh.headers.map(h => String(h == null ? '' : h).trim())];
+  sh.data.forEach(d => {
+    const cells = (d.cells || []).map(c => String(c == null ? '' : c).replace(/[\u200b-\u200f\u00a0\u202a-\u202e]/g, '').trim());
+    const sig = cells.join('\u0001');
+    if (seen[sig]) return;
+    seen[sig] = 1;
+    out.push(cells);
+  });
+  const csv = out.map(r => r.map(v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v).join(',')).join('\r\n');
+  const blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cleaned-' + String(sh.name || 'file').replace(/[^\w\-]+/g, '-').slice(0, 40) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+/* ---------- دمجها في شاشة «أي ملف» ---------- */
+const _renderAny2 = renderAny;
+renderAny = function(){
+  const r = _renderAny2.apply(null, arguments);
+  try {
+    const el = $('anyPaper');
+    if (!el || !axSheet()) return r;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = axSummaryHTML() + axCleanHTML();
+    el.appendChild(wrap);
+    const g = $('axG'), v = $('axV');
+    if (g) g.onchange = () => { S.ax.gi = Number(g.value); renderAny(); };
+    if (v) v.onchange = () => { S.ax.vi = v.value === '' ? null : Number(v.value); renderAny(); };
+    const dl = $('axDl');
+    if (dl) dl.onclick = axDownloadClean;
+  } catch (e) {}
+  return r;
+};
+
+/* التلخيص والتنضيف بيتعادوا مع كل شيت جديد */
+const _loadAnyFile2 = loadAnyFile;
+loadAnyFile = async function(){
+  S.ax = {};
+  const r = await _loadAnyFile2.apply(null, arguments);
+  try { if (typeof renderAny === 'function') renderAny(); } catch (e) {}
+  return r;
+};
 
 </script>
 </body>
