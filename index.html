@@ -11,6 +11,8 @@
 <link rel="preload" href="brand/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="brand/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>مدقّق — فحص الملفات قبل الإرسال</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <meta name="description" content="مدقّق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
 <style>
 /* IBM Plex Sans Arabic (SIL OFL), self-hosted subsets */
@@ -492,6 +494,19 @@ html[dir="ltr"] table.mini th,html[dir="ltr"] table.mini td{text-align:left}
 html[dir="ltr"] .cobar .val{text-align:right}
 html[dir="ltr"] .cohead,html[dir="ltr"] .cosub,html[dir="ltr"] .cosub2{text-align:left}
 html[dir="ltr"] .coproblem{text-align:left}
+
+/* ---------- phone: the two bars must not squeeze or overlap ---------- */
+@media (max-width:560px){
+  .segrow{gap:8px}
+  .steps{flex:1 1 100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;gap:4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 auto;font-size:12px;padding:7px 12px;gap:0;
+    white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
+  #modeSeg{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:4px}
+  #modeSeg .psegbtn{flex:0 0 auto;width:100%;min-width:0;white-space:normal;
+    text-align:center;font-size:13px;padding:8px 10px;line-height:1.35}
+}
 
 </style>
 </head>
