@@ -553,55 +553,55 @@ html[dir="ltr"] .coproblem{text-align:left}
    مابتلمسش أي منطق ومابتغيّرش أي ID أو كلاس.
    ============================================================ */
 :root{
-  --ink:#0F1620; --ink2:#5C6675; --ink3:#8A929E;
-  --line:#E7E1D7; --sep:#DCD4C7;
-  --bg:#F7F4EF; --card:#FFFFFF;
-  --brand:#A8763C; --brand2:#8C5E2B; --brand-soft:#F7EEDF;
+  --ink:#0B2B26; --ink2:#5C6675; --ink3:#8A929E;
+  --line:#DCE5DE; --sep:#CDD8D0;
+  --bg:#F3F6F2; --card:#FFFFFF;
+  --brand:#C2993F; --brand2:#9A7625; --brand-soft:#F6F0DB;
   --red:#A62A22; --red-bg:#FBEDEA;
   --amber:#8A5A00; --amber-bg:#FBF2E1;
   --green:#1E6B4F; --green-bg:#EAF5EF;
   --blue:#2B5F8A;
-  --track:#F0EBE2;
+  --track:#E7EEE9;
   --radius:16px;
   --sf:"IBM Plex Sans Arabic","SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
-  --shadow:0 1px 2px rgba(15,22,32,.05), 0 18px 40px -32px rgba(15,22,32,.45);
+  --shadow:0 1px 2px rgba(11,43,38,.05), 0 18px 40px -32px rgba(11,43,38,.45);
   --hair:1px solid var(--line);
 }
 html[dir="ltr"]{--sf:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
 
 body{background:var(--bg);color:var(--ink);
-  background-image:radial-gradient(1200px 380px at 50% -140px, #FFFDF8 0%, rgba(255,253,248,0) 70%)}
+  background-image:radial-gradient(1200px 380px at 50% -140px, #FAFDF9 0%, rgba(255,253,248,0) 70%)}
 .app{max-width:1100px;padding:0 20px 44px}
 
 /* ---------- الهيدر: شريط غامق، عنوان كبير، خط نحاسي رفيع ---------- */
 .topbar{
   margin:0 -20px 22px; padding:16px 20px 20px;
-  background:linear-gradient(180deg,#141D29 0%,#0F1620 100%);
+  background:linear-gradient(180deg,#10403A 0%,#0B2B26 100%);
   color:#fff; border-radius:0 0 26px 26px;
-  box-shadow:0 24px 48px -34px rgba(15,22,32,.7);
+  box-shadow:0 24px 48px -34px rgba(11,43,38,.7);
   position:relative; overflow:hidden;
 }
 .topbar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;
-  background:linear-gradient(90deg,rgba(168,118,60,0) 0%,#A8763C 22%,#C79A5C 50%,#A8763C 78%,rgba(168,118,60,0) 100%)}
+  background:linear-gradient(90deg,rgba(194,153,63,0) 0%,#C2993F 22%,#D9B65C 50%,#C2993F 78%,rgba(194,153,63,0) 100%)}
 .navrow{min-height:40px}
 .logo{width:34px;height:34px;flex:0 0 34px;border-radius:10px;
-  background:linear-gradient(155deg,#D9AE72 0%,#A8763C 55%,#8C5E2B 100%);
-  color:#12181F;font-weight:700;font-size:17px;
+  background:linear-gradient(155deg,#EBCB7A 0%,#C2993F 55%,#9A7625 100%);
+  color:#0B2B26;font-weight:700;font-size:17px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px -8px rgba(0,0,0,.6)}
 .bname{color:#fff;font-weight:600;letter-spacing:.1px;font-size:15.5px}
 .ltitle{font-size:38px;line-height:1.12;letter-spacing:-1px;font-weight:700;margin:14px 0 6px;color:#fff}
-.lsub{font-size:14.5px;line-height:1.75;color:#C3C8D1;max-width:60ch;margin-bottom:16px}
-.topbar .btn.link{color:#D5D9E0;font-weight:500}
+.lsub{font-size:14.5px;line-height:1.75;color:#BCD0CB;max-width:60ch;margin-bottom:16px}
+.topbar .btn.link{color:#D3E2DE;font-weight:500}
 .topbar .btn.link:hover{color:#fff}
 .langsw{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px}
-.lbtn{color:#C3C8D1;border-radius:999px;font-size:12px;font-weight:600;padding:5px 11px}
-.lbtn.on{background:#fff;color:#0F1620;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lbtn{color:#BCD0CB;border-radius:999px;font-size:12px;font-weight:600;padding:5px 11px}
+.lbtn.on{background:#fff;color:#0B2B26;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .topbar .steps{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:3px}
-.topbar .step{color:#AEB6C1;font-weight:500}
-.topbar .step.active{background:#fff;color:#0F1620;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-.topbar .step.done{color:#E8EBEF}
+.topbar .step{color:#A5BFB9;font-weight:500}
+.topbar .step.active{background:#fff;color:#0B2B26;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.topbar .step.done{color:#E4EEEB}
 .topbar .step.locked{opacity:.35}
-.topbar .env{color:#9AA3AE;border-color:rgba(255,255,255,.14);background:transparent}
+.topbar .env{color:#8FAEA7;border-color:rgba(255,255,255,.14);background:transparent}
 
 /* ---------- الكروت ---------- */
 .card{background:var(--card);border:var(--hair);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -612,27 +612,27 @@ h2.sec{margin:0 0 2px}
 .muted{color:var(--ink2)}
 
 /* ---------- شريط الأوضاع ---------- */
-.pseg{background:var(--track);border-radius:12px;padding:4px;gap:4px;border:1px solid #E9E3D8}
+.pseg{background:var(--track);border-radius:12px;padding:4px;gap:4px;border:1px solid #DCE5DF}
 .psegbtn{color:#4B5462;font-weight:600;font-size:13px;border-radius:9px;padding:8px 12px}
-.psegbtn.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,22,32,.10),0 1px 0 rgba(15,22,32,.04);font-weight:700}
+.psegbtn.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(11,43,38,.10),0 1px 0 rgba(11,43,38,.04);font-weight:700}
 .psegbtn:hover{color:var(--ink)}
 
 /* ---------- الأزرار ---------- */
 .btn{border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;
-  box-shadow:0 1px 1px rgba(15,22,32,.04);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .06s ease}
-.btn:hover{border-color:var(--sep);background:#FCFAF6}
+  box-shadow:0 1px 1px rgba(11,43,38,.04);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .06s ease}
+.btn:hover{border-color:var(--sep);background:#F7FAF8}
 .btn:active{transform:translateY(.5px)}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -16px rgba(15,22,32,.9)}
-.btn.primary:hover{background:#1B2634;border-color:#1B2634}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -16px rgba(11,43,38,.9)}
+.btn.primary:hover{background:#14504A;border-color:#14504A}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--ink2);box-shadow:none}
-.btn.ghost:hover{background:#F3EFE8;color:var(--ink)}
+.btn.ghost:hover{background:#ECF2ED;color:var(--ink)}
 .btn.link{background:transparent;border:0;box-shadow:none;color:var(--blue)}
 .btn.sm{font-size:12.5px}
 
 /* ---------- الشرائح ---------- */
 .chip{border-radius:999px;font-weight:600;font-size:11.5px;letter-spacing:.2px;
-  background:#F3EFE8;color:#4B5462;border:1px solid #EAE4D9}
-.chip.info{background:var(--brand-soft);color:#7A5323;border-color:#EDDFC8}
+  background:#ECF2ED;color:#4B5462;border:1px solid #DCE5DF}
+.chip.info{background:var(--brand-soft);color:#665014;border-color:#E8DCB2}
 .chip.bad{background:var(--red-bg);color:var(--red);border-color:#F2D9D4}
 .chip.warn{background:var(--amber-bg);color:var(--amber);border-color:#F0E1C6}
 .chip.ok{background:var(--green-bg);color:var(--green);border-color:#D5E9DE}
@@ -641,18 +641,18 @@ h2.sec{margin:0 0 2px}
 input[type="text"],input[type="number"],select,textarea{
   border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
   padding:10px 12px;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
-input:focus,select:focus,textarea:focus{outline:0;border-color:#C6A578;box-shadow:0 0 0 3px rgba(168,118,60,.16)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#C6A578;box-shadow:0 0 0 3px rgba(194,153,63,.16)}
 .mapf label,label{color:var(--ink2);font-weight:600;font-size:12px;letter-spacing:.1px}
 .mapf .hint,.hint{color:var(--ink3)}
 
 /* ---------- الجداول: صفوف بخطوط أفقية بس ---------- */
 .table-wrap{border:var(--hair);border-radius:14px;overflow:hidden;background:#fff}
 table.mini{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
-table.mini th{background:#F8F4EC;color:#6A5340;font-size:11px;font-weight:700;letter-spacing:.6px;
+table.mini th{background:#F1F5F1;color:#6A5340;font-size:11px;font-weight:700;letter-spacing:.6px;
   text-transform:none;padding:11px 12px;border:0;border-bottom:1px solid var(--line);text-align:start}
 table.mini td{padding:11px 12px;border:0;border-bottom:1px solid #F1ECE3;color:#232B36;vertical-align:middle}
 table.mini tr:last-child td{border-bottom:0}
-table.mini tbody tr:hover td{background:#FCFAF6}
+table.mini tbody tr:hover td{background:#F7FAF8}
 table.mini td.num,table.mini th:not(:first-child){font-variant-numeric:tabular-nums}
 table.mini td:first-child{font-weight:600;color:var(--ink)}
 table.mini.issues{border-radius:0}
@@ -672,22 +672,22 @@ html[dir="ltr"] table.mini th{text-align:left}
 .paper h3.pt,.paper h2.pt{font-size:15px;font-weight:700;letter-spacing:.1px;color:var(--ink);
   margin:26px 0 10px;padding-inline-start:12px;position:relative}
 .paper h3.pt::before{content:"";position:absolute;inset-inline-start:0;top:.32em;bottom:.32em;width:3px;border-radius:2px;
-  background:linear-gradient(180deg,#C79A5C,#8C5E2B)}
+  background:linear-gradient(180deg,#D9B65C,#9A7625)}
 .paper .bsub{font-size:12.5px;letter-spacing:.4px;color:#7A6551;font-weight:700;margin:18px 0 8px}
 .cohead{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
 .cohead .cot{font-size:25px;font-weight:700;letter-spacing:-.6px;color:var(--ink)}
 .cohead .cosub{color:var(--ink2);font-size:13px}
-.cosum{font-size:14px;line-height:1.85;color:#2B3440}
+.cosum{font-size:14px;line-height:1.85;color:#23403A}
 
 /* ---------- الحكم والملاحظات ---------- */
-.budverdict{border-radius:14px;background:#F8F4EC;border:1px solid var(--line);border-inline-start:4px solid var(--sep);padding:16px 18px}
+.budverdict{border-radius:14px;background:#F1F5F1;border:1px solid var(--line);border-inline-start:4px solid var(--sep);padding:16px 18px}
 .budverdict.ok{background:var(--green-bg);border-color:#D8EADF;border-inline-start-color:var(--green)}
 .budverdict.bad{background:var(--red-bg);border-color:#F0D8D3;border-inline-start-color:var(--red)}
 .budverdict .vt{font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-.2px}
 .budverdict .vs{color:#3B4653;font-size:13.5px}
 .cofind{background:#fff;border:var(--hair);border-radius:14px;padding:14px 16px;margin:10px 0}
 .cofind .h{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.cofind .b{color:#2B3440;font-size:13.5px;line-height:1.8;margin-top:6px}
+.cofind .b{color:#23403A;font-size:13.5px;line-height:1.8;margin-top:6px}
 .cofind .m{color:var(--ink3);font-size:11.5px;margin-top:6px}
 .note{background:#FBF7F0;border:1px solid #EFE6D7;border-radius:12px;color:#5A4A38}
 
@@ -696,8 +696,8 @@ html[dir="ltr"] table.mini th{text-align:left}
 .budchartbox h4{font-size:13px;font-weight:700;color:#3B4653;letter-spacing:.1px}
 .bsum{color:var(--ink2);font-size:12.5px;line-height:1.7}
 .budpaths li{font-size:13.5px}
-.budpaths .pf{background:var(--brand-soft);color:#7A5323;border-radius:6px}
-.budmust li{font-size:13.5px;color:#2B3440}
+.budpaths .pf{background:var(--brand-soft);color:#665014;border-radius:6px}
+.budmust li{font-size:13.5px;color:#23403A}
 .pfoot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--ink3);font-size:12px;line-height:1.8}
 
 /* ---------- أسفل الصفحة ---------- */
@@ -822,7 +822,7 @@ table.mini th{white-space:nowrap}
 .ptminrow input{width:110px;text-align:center}
 .ptsearch input{width:100%;font-size:15px;padding:12px 14px;border-radius:12px}
 .ptres .table-wrap{margin-top:8px}
-.ptlist{margin:8px 0 0;padding-inline-start:18px;color:#2B3440}
+.ptlist{margin:8px 0 0;padding-inline-start:18px;color:#23403A}
 .ptlist li{margin:6px 0;line-height:1.9;font-size:13.5px}
 .ptlink{white-space:nowrap;padding:6px 11px;font-size:12px;border-radius:8px;text-decoration:none}
 .ptlink:hover{background:var(--brand-soft);border-color:#E3CFAE;color:var(--brand2)}
@@ -855,7 +855,7 @@ body.autoMode .topbar .segrow{justify-content:flex-end}
 .moreBody{margin-top:10px}
 .moreBody .card{margin-bottom:12px}
 .autoNotice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--brand-soft);
-  border:1px solid #EDDFC8;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#5A4325}
+  border:1px solid #E8DCB2;border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:#5A4325}
 .autoNotice .anowhy{font-weight:500}
 @media (max-width:560px){
   .hero #uploadTitle{font-size:19px}
@@ -876,7 +876,7 @@ body.autoMode .topbar .segrow{justify-content:flex-end}
   margin:0 0 16px; padding:16px 18px 14px;
   background:var(--card); border:var(--hair); border-radius:var(--radius);
   border-inline-start:3px solid var(--ink3);
-  box-shadow:0 1px 2px rgba(15,22,32,.04);
+  box-shadow:0 1px 2px rgba(11,43,38,.04);
 }
 .vcard.bad{border-inline-start-color:var(--red)}
 .vcard.warn{border-inline-start-color:var(--brand)}
@@ -7524,7 +7524,7 @@ function axBars(list, total, useSum){
     const val = useSum ? x.sum : x.n;
     const h = Math.max(2, Math.round((val / max) * (H - 30)));
     const x0 = 4 + i * (bw + 8);
-    bars += '<rect x="' + x0 + '" y="' + (H - 22 - h) + '" width="' + bw + '" height="' + h + '" rx="3" fill="#A8763C" opacity="' + (i === 0 ? 1 : 0.55) + '"></rect>';
+    bars += '<rect x="' + x0 + '" y="' + (H - 22 - h) + '" width="' + bw + '" height="' + h + '" rx="3" fill="#C2993F" opacity="' + (i === 0 ? 1 : 0.55) + '"></rect>';
     const lbl = String(x.key).length > 9 ? String(x.key).slice(0, 8) + '…' : String(x.key);
     bars += '<text x="' + (x0 + bw / 2) + '" y="' + (H - 8) + '" font-size="9" fill="#5C6675" text-anchor="middle">' + esc(lbl) + '</text>';
   });
