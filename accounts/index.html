@@ -1,0 +1,124 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>شجرة الحسابات</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(../brand/fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(../brand/fonts/plex-lat-500.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(../brand/fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(../brand/fonts/plex-lat-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+:root{--sf:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif;--navy:#141D29;--navy2:#1B2634;--brass:#A8763C;--brass2:#8C5E2B;--paper:#F7F4EF;--card:#fff;--ink:#0F1620;--ink2:#5C6675;--line:#E7E1D7;--sep:#DCD4C7;--soft:#F7EEDF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sf);background:var(--paper);color:var(--ink);line-height:1.6;font-size:15px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--brass);padding:22px 16px 20px}
+.wrap{max-width:1120px;margin:0 auto}
+.back{display:inline-block;color:#D9B98A;font-size:13px;margin-bottom:6px}
+.top h1{font-size:24px;font-weight:700;letter-spacing:0}
+.top p{color:#C9CFD8;font-size:14px;margin-top:4px}
+main{padding:22px 14px 40px}
+.root{display:block;max-width:420px;margin:0 auto;background:var(--navy2);color:#fff;border:1px solid var(--brass);border-radius:16px;padding:16px 18px;text-align:center;position:relative}
+.root b{display:block;font-size:17px;font-weight:600}
+.root span{display:block;font-size:13px;color:#C9CFD8;margin-top:2px}
+.stem{width:2px;height:22px;background:var(--brass);margin:0 auto}
+.cols{display:grid;grid-template-columns:1fr;gap:26px}
+.col{position:relative}
+.head{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--sep);border-top:3px solid var(--brass);border-radius:14px;padding:12px 14px}
+.head .ic{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);color:var(--brass2);display:grid;place-items:center;font-weight:700;font-size:15px}
+.head h2{font-size:16px;font-weight:600;line-height:1.3}
+.head small{display:block;font-size:12.5px;color:var(--ink2);font-weight:400}
+ul.leaves{list-style:none;margin:0;padding:10px 22px 0 0;position:relative}
+ul.leaves::before{content:"";position:absolute;right:11px;top:0;bottom:26px;width:2px;background:var(--sep)}
+ul.leaves li{position:relative;margin-top:8px}
+ul.leaves li::before{content:"";position:absolute;right:-11px;top:50%;width:11px;height:2px;background:var(--sep)}
+.leaf{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;min-height:48px;transition:border-color .15s,box-shadow .15s}
+a.leaf:hover,a.leaf:focus-visible{border-color:var(--brass);box-shadow:0 1px 0 var(--brass);outline:none}
+.leaf .t{min-width:0}
+.leaf .n{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.leaf .d{display:block;font-size:12.5px;color:var(--ink2);line-height:1.4}
+.leaf .h{direction:ltr;unicode-bidi:isolate;font-size:12px;color:var(--brass2);font-weight:500;white-space:nowrap;flex:none}
+.leaf.priv{background:#FBF9F5;border-style:dashed}
+.tag{display:inline-block;font-size:11.5px;color:var(--brass2);background:var(--soft);border-radius:999px;padding:0 8px;margin-inline-start:6px;font-weight:500;vertical-align:1px}
+.alias .h{color:var(--ink2)}
+.foot{max-width:1120px;margin:26px auto 0;color:var(--ink2);font-size:13px;text-align:center}
+@media(min-width:880px){
+ .top{padding:30px 24px 26px}.back{display:inline-block;color:#D9B98A;font-size:13px;margin-bottom:6px}
+.top h1{font-size:30px}
+ main{padding:30px 24px 56px}
+ .cols{grid-template-columns:repeat(3,1fr);gap:22px;position:relative;padding-top:22px}
+ .cols::before{content:"";position:absolute;top:0;right:16.66%;left:16.66%;height:2px;background:var(--brass)}
+ .col::before{content:"";position:absolute;top:-22px;right:50%;width:2px;height:22px;background:var(--brass)}
+ .stem{height:0}
+}
+@media(max-width:879px){
+ .cols::before{display:none}
+ .col::before{display:none}
+ .stem{display:block}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../">← مدقّق</a>
+<h1>شجرة الحسابات</h1>
+<p>كل حساب وكل موقع، وإيه اللي بيربطهم ببعض</p>
+</div></header>
+<main><div class="wrap">
+<div class="root"><b>البريد الأساسي</b><span>هو اللي بيجمع كل الحسابات تحته</span></div>
+<div class="stem"></div>
+<div class="cols">
+
+<section class="col">
+<div class="head"><div class="ic">@</div><h2>عناوين فرعية للمشاريع<small>كل مشروع له عنوان لاستقبال الطلبات</small></h2></div>
+<ul class="leaves">
+<li><a class="leaf alias" href="https://qalabi.github.io/clinic-directory/"><span class="t"><span class="n">العيادات</span><span class="d">دليل العيادات</span></span><span class="h">+clinics</span></a></li>
+<li><a class="leaf alias" href="https://qalabi.github.io/store/"><span class="t"><span class="n">المتجر</span><span class="d">متجر التصاميم</span></span><span class="h">+store</span></a></li>
+<li><a class="leaf alias" href="https://qalabi.github.io/capontra-site/"><span class="t"><span class="n">كابونترا</span><span class="d">المستثمرين والمؤسسين والبنوك</span></span><span class="h">+capontra</span></a></li>
+<li><div class="leaf alias priv"><span class="t"><span class="n">الحرفيين</span><span class="d">الموقع لسه ما اتنشرش</span></span><span class="h">+crafts</span></div></li>
+<li><a class="leaf alias" href="https://qalabi.github.io/invoice-check/"><span class="t"><span class="n">الفواتير</span><span class="d">مدقّق</span></span><span class="h">+invoices</span></a></li>
+<li><a class="leaf alias" href="https://qalabi.github.io/qalabi/"><span class="t"><span class="n">القوالب</span><span class="d">قالبي</span></span><span class="h">+templates</span></a></li>
+</ul>
+</section>
+
+<section class="col">
+<div class="head"><div class="ic">&lt;/&gt;</div><h2>جيت هوب<small>الحساب qalabi، كل موقع في مستودع</small></h2></div>
+<ul class="leaves">
+<li><a class="leaf" href="https://github.com/qalabi/invoice-check"><span class="t"><span class="n">مدقّق</span><span class="d">فحص الفواتير والملفات</span></span><span class="h">invoice-check</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/jobs-site"><span class="t"><span class="n">موقع الوظائف</span><span class="d">وظائف من مصادر مفتوحة</span></span><span class="h">jobs-site</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/clinic-directory"><span class="t"><span class="n">دليل العيادات</span><span class="d">القاهرة</span></span><span class="h">clinic-directory</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/clinic-directory-arab"><span class="t"><span class="n">دليل العيادات العربي</span><span class="d">العالم العربي</span></span><span class="h">clinic-directory-arab</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/clinic-directory-world"><span class="t"><span class="n">دليل العيادات العالمي</span><span class="d">دول العالم</span></span><span class="h">clinic-directory-world</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/store"><span class="t"><span class="n">المتجر</span><span class="d">تصاميم ملابس</span></span><span class="h">store</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/books-forum"><span class="t"><span class="n">منتدى الكتب</span><span class="d">منشورات ومنتديات لكل كتاب</span></span><span class="h">books-forum</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/qalabi"><span class="t"><span class="n">قالبي</span><span class="d">قوالب مواقع وحزم موارد</span></span><span class="h">qalabi</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/capontra-site"><span class="t"><span class="n">كابونترا</span><span class="d">موقع كابونترا</span></span><span class="h">capontra-site</span></a></li>
+<li><a class="leaf" href="https://github.com/qalabi/updates"><span class="t"><span class="n">التحديثات</span><span class="d">اقتراحات لكل موقع</span></span><span class="h">updates</span></a></li>
+<li><a class="leaf priv" href="https://github.com/qalabi/qalabi-projects"><span class="t"><span class="n">كل المشاريع<span class="tag">خاص</span></span><span class="d">الكود الأصلي، مش ظاهر للعامة</span></span><span class="h">qalabi-projects</span></a></li>
+</ul>
+</section>
+
+<section class="col">
+<div class="head"><div class="ic">◎</div><h2>السوشيال<small>خمس حسابات، كل واحد مستقل</small></h2></div>
+<ul class="leaves">
+<li><a class="leaf" href="https://www.youtube.com/@CjCb-m4r"><span class="t"><span class="n">يوتيوب: فكرة</span><span class="d">شورتس وفيديوهات</span></span><span class="h">@CjCb-m4r</span></a></li>
+<li><a class="leaf" href="https://www.instagram.com/a5ve_1/"><span class="t"><span class="n">إنستجرام</span><span class="d">للتكليب على Whop</span></span><span class="h">a5ve_1</span></a></li>
+<li><a class="leaf" href="https://www.pinterest.com/okxbiybt/"><span class="t"><span class="n">بنترست: Luxe Picks</span><span class="d">بوردات اختيارات فاخرة</span></span><span class="h">okxbiybt</span></a></li>
+<li><a class="leaf" href="https://www.snapchat.com/add/nakeed.3ye"><span class="t"><span class="n">سناب شات</span><span class="d">سبوتلايت</span></span><span class="h">nakeed.3ye</span></a></li>
+<li><a class="leaf" href="https://whop.com/"><span class="t"><span class="n">Whop</span><span class="d">Content Rewards، مرتبط بإنستجرام a5ve_1</span></span><span class="h">whop.com</span></a></li>
+</ul>
+</section>
+
+</div>
+<p class="foot">كل حساب مستقل عن التاني. البريد الأساسي هو اللي بيجمعهم.</p>
+</div></main>
+</body>
+</html>
