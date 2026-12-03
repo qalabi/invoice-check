@@ -346,6 +346,9 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
   .only-desk{display:none!important}
   .review-wrap{overflow:visible}
   .paper .table-wrap{display:none}
+  #budPaper .table-wrap{display:block}
+  #budPaper table.mini{font-size:11.5px}
+  #budPaper table.mini th,#budPaper table.mini td{padding:6px 7px}
   .paper .cards{display:block}
   .paper .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
   .paper .paper table{min-width:0}
@@ -370,6 +373,7 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
   .paper .sign{page-break-inside:avoid;break-inside:avoid}
   .paper .pfoot{page-break-inside:avoid;break-inside:avoid}
   .paper h3.pt{page-break-after:avoid;break-after:avoid}
+  .paper .budchartbox{page-break-inside:avoid;break-inside:avoid}
   .paper table.mini tr{page-break-inside:avoid;break-inside:avoid}
   .paper .ph{page-break-after:avoid;break-after:avoid}
   .paper table.mini th{background:#F2F2F2}
@@ -474,6 +478,8 @@ body.noscroll{overflow:hidden}
   .cofind,.coacts li,.cobar,.co-stat{page-break-inside:avoid;break-inside:avoid}
   .co-stats{grid-template-columns:repeat(5,minmax(0,1fr))!important}
   .co-stats .co-stat:last-child{grid-column:auto!important}
+  #budPaper .co-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #budPaper .co-stat .v{font-size:15px}
   .cofind{background:#fff}
   .cplan{background:#fff}
 }
@@ -503,10 +509,47 @@ html[dir="ltr"] .coproblem{text-align:left}
   .steps::-webkit-scrollbar{display:none}
   .step{flex:0 0 auto;font-size:12px;padding:7px 12px;gap:0;
     white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none}
-  #modeSeg{display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:4px}
-  #modeSeg .psegbtn{flex:0 0 auto;width:100%;min-width:0;white-space:normal;
-    text-align:center;font-size:13px;padding:8px 10px;line-height:1.35}
+  #modeSeg{display:flex;flex-direction:row;flex-wrap:wrap;width:100%;gap:6px}
+  #modeSeg .psegbtn{flex:0 1 auto;width:auto;min-width:0;white-space:nowrap;
+    text-align:center;font-size:12.5px;padding:8px 11px;line-height:1.35}
 }
+
+/* ---------- وضع «من غير ملف» ---------- */
+.whatgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:10px 0 2px}
+.whatgrid .what{font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.whatgrid .what b{color:var(--ink);font-weight:600;margin-inline-end:5px}
+@media (max-width:560px){ .whatgrid{grid-template-columns:1fr;gap:2px} .whatgrid .what{font-size:12px;line-height:1.55} }
+.budgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.budgrid .mapf.wide{grid-column:span 3}
+.budgrid .mapf{min-width:0}
+.budtot{font-size:13px;color:var(--ink2);margin:8px 0 2px}
+.budverdict{border-radius:12px;padding:14px 16px;margin:12px 0;background:#F2F2F7;border-inline-start:4px solid var(--ink2)}
+.budverdict.ok{background:#F0FAF5;border-inline-start-color:var(--green)}
+.budverdict.bad{background:#FFF3F2;border-inline-start-color:var(--red)}
+.budverdict .vt{font-size:16px;font-weight:600;line-height:1.5}
+.budverdict .vs{font-size:13.5px;color:#3C3C43;margin-top:6px;line-height:1.7}
+.budcharts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 4px}
+.budchartbox{background:#F7F7FA;border-radius:12px;padding:12px 12px 10px;min-width:0}
+.budchartbox h4{margin:0 0 8px;font-size:13px;font-weight:600}
+.budchart{display:block;overflow:hidden}
+.bsum{font-size:12.5px;color:#3C3C43;margin-top:8px;line-height:1.6}
+.budpaths{margin:8px 0 4px;padding-inline-start:20px}
+.budpaths li{margin-bottom:10px;font-size:13.5px;line-height:1.7}
+.budpaths .pf{font-size:11.5px;color:var(--ink2);margin-top:3px;white-space:normal;display:block;line-height:1.55;overflow-wrap:anywhere}
+.budmust{margin:8px 0 4px;padding-inline-start:20px}
+.budmust li{font-size:13.5px;line-height:1.8;margin-bottom:4px}
+.bsub{font-size:13px;font-weight:600;margin:12px 0 6px;color:var(--ink2)}
+@media (max-width:760px){
+  .budgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .budgrid .mapf.wide{grid-column:span 2}
+  .budcharts{grid-template-columns:1fr}
+}
+@media (max-width:420px){ .budgrid{grid-template-columns:1fr} .budgrid .mapf.wide{grid-column:span 1} }
+#budPaper{max-width:100%;overflow-x:hidden}
+#budPaper .table-wrap{max-width:100%;overflow-x:auto}
+#budPaper table.mini{min-width:0;width:100%}
+#budPaper .co-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){ #budPaper .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 </style>
 </head>
@@ -527,7 +570,7 @@ html[dir="ltr"] .coproblem{text-align:left}
       </div>
     </div>
     <h1 class="ltitle">مدقّق</h1>
-    <div class="lsub">افحص فواتيرك الإلكترونية قبل رفعها على البوابة.</div>
+    <div class="lsub">تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.</div>
     <div class="segrow">
       <nav class="steps" aria-label="خطوات الفحص">
         <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
@@ -541,6 +584,10 @@ html[dir="ltr"] .coproblem{text-align:left}
         <div class="step hidden" data-go="upload" data-mode="co">الملف</div>
         <div class="step hidden" data-go="co-map" data-mode="co">الأعمدة</div>
         <div class="step hidden" data-go="co" data-mode="co">التحليل</div>
+        <div class="step hidden" data-go="upload" data-mode="bud">الملف</div>
+        <div class="step hidden" data-go="co-map" data-mode="bud">الأعمدة</div>
+        <div class="step hidden" data-go="bud" data-mode="bud">الأرقام</div>
+        <div class="step hidden" data-go="budrep" data-mode="bud">التقرير</div>
       </nav>
       <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
@@ -550,13 +597,22 @@ html[dir="ltr"] .coproblem{text-align:left}
   <section id="s-upload" class="screen on">
     <div class="card" style="margin-bottom:14px;padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec">وضع الفحص</h2>
+        <h2 class="sec">إيه اللي تقدر تعمله هنا</h2>
         <span class="chip info" id="modeChip">فحص فواتير</span>
+      </div>
+      <div class="whatgrid" id="whatGrid">
+        <div class="what"><b>فحص فواتير</b><span>ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.</span></div>
+        <div class="what"><b>متطلباتك</b><span>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</span></div>
+        <div class="what"><b>تحليل شركة</b><span>ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.</span></div>
+        <div class="what"><b>تحليل مصنع</b><span>ترفع ملف الإنتاج وتعرف تكلفة الوحدة وربحها ونقطة التعادل لكل منتج.</span></div>
+        <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
+        <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
       </div>
       <div class="pseg" id="modeSeg">
         <button type="button" class="psegbtn on" data-m="invoice">فحص فواتير</button>
-        <button type="button" class="psegbtn" data-m="file">فحص ملف مقابل متطلباتك</button>
-        <button type="button" class="psegbtn" data-m="co">تحليل ملف شركة</button>
+        <button type="button" class="psegbtn" data-m="file">متطلباتك</button>
+        <button type="button" class="psegbtn" data-m="co">تحليل شركة</button>
+        <button type="button" class="psegbtn" data-m="bud">التكلفة ودراسة الجدوى</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
     </div>
@@ -587,6 +643,13 @@ html[dir="ltr"] .coproblem{text-align:left}
       </div>
     </div>
 
+    <div class="card hidden" id="budTabCard" style="margin-bottom:14px;padding:12px 16px">
+      <div class="pseg" id="coTab">
+        <button type="button" class="psegbtn on" data-cot="file">من ملف مصنع</button>
+        <button type="button" class="psegbtn" data-cot="manual">من غير ملف — أرقام قليلة</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.</div>
+    </div>
     <div class="card hidden" id="coHelpCard" style="margin-bottom:14px;padding:16px 18px">
       <h2 class="sec">إيه اللي بيتحلل</h2>
       <ul class="checks">
@@ -603,16 +666,16 @@ html[dir="ltr"] .coproblem{text-align:left}
       </div>
     </div>
 
-    <div class="card" id="profCard" style="margin-bottom:14px;padding:16px 18px">
+    <div class="card" id="profCard" style="margin-bottom:14px;padding:12px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec">ملف البلد</h2>
+        <h2 class="sec" style="margin:0">ملف البلد</h2>
         <span class="chip info" id="profChip">—</span>
+        <div class="muted" style="font-size:12.5px" id="profSum">—</div>
         <div style="flex:1"></div>
-        <button class="btn sm" id="btnProfEdit" type="button">تعديل المعايير</button>
+        <button class="btn sm" id="btnProfEdit" type="button">تغيير الدولة أو المعايير</button>
       </div>
-      <div class="pseg" id="profSeg"></div>
-      <div class="muted" style="font-size:12.5px;margin-top:8px" id="profSum">—</div>
-      <div class="note" id="profNote" style="margin-top:10px">
+      <div class="pseg hidden" id="profSeg"></div>
+      <div class="note hidden" id="profNote" style="margin-top:10px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
         <div id="profNoteTxt">—</div>
       </div>
@@ -888,6 +951,16 @@ html[dir="ltr"] .coproblem{text-align:left}
         <div class="muted" style="font-size:12px" data-dyn id="coMapRemembered"></div>
       </div>
       <div class="mapgrid" data-dyn id="coMapGrid"></div>
+      <div id="budFileExtra" class="hidden" style="margin-top:14px">
+        <h2 class="sec">التكاليف اللي مش في الملف</h2>
+        <div class="muted" style="font-size:12px">الملف بيديك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.</div>
+        <div class="budgrid" style="margin-top:8px">
+          <div class="mapf"><label for="bf_fixed">تكاليف شهرية ثابتة</label><input id="bf_fixed" type="number" step="any" min="0" inputmode="decimal"><div class="hint">إيجار ومرتبات وأي حاجة بتدفعها كل شهر ومش بتتغير مع الكمية.</div></div>
+          <div class="mapf"><label for="bf_one">تكاليف مرة واحدة</label><input id="bf_one" type="number" step="any" min="0" inputmode="decimal"><div class="hint">تأسيس ومعدات وتراخيص.</div></div>
+          <div class="mapf"><label for="bf_cash">الكاش اللي معاك</label><input id="bf_cash" type="number" step="any" min="0" inputmode="decimal"></div>
+          <div class="mapf"><label for="bf_goal">هدف الربح السنوي</label><input id="bf_goal" type="number" step="any" min="0" inputmode="decimal"></div>
+        </div>
+      </div>
       <div class="mapfoot">
         <button class="btn primary" id="btnCoRun" type="button">حلّل الملف</button>
         <button class="btn ghost" data-go="upload" type="button">ارجع للملف</button>
@@ -925,7 +998,35 @@ html[dir="ltr"] .coproblem{text-align:left}
     <div class="review-wrap"><div class="paper" id="archivePaper"></div></div>
   </section>
 
-  <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
+  
+  <!-- ================= من غير ملف ================= -->
+  <section id="s-bud" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">موازنة المشروع من أرقامك</h2>
+        <span class="chip info" id="budChip">من غير ملف</span>
+        <div style="flex:1"></div>
+        <button class="btn sm primary" id="btnBudRun" type="button">احسب</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">اكتب اللي تعرفه بس. الباقي سيبه فاضي والأداة تقولك ناقص إيه.</div>
+      <div id="budForm"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px">
+      <button class="btn primary" id="btnBudRun2" type="button">احسب وشوف التقرير</button>
+      <button class="btn ghost" id="btnBudBack" type="button">رجوع للملف</button>
+    </div>
+  </section>
+
+  <section id="s-budrep" class="screen">
+    <div class="toolbar noprint" style="flex-wrap:wrap">
+      <button class="btn" id="btnBudPrint" type="button">طباعة / PDF</button>
+      <button class="btn ghost" id="btnBudEdit" type="button">تعديل الأرقام</button>
+      <button class="btn ghost" id="btnBudFile" type="button">عندي ملف بدل الأرقام</button>
+    </div>
+    <div class="paper" id="budPaper"></div>
+  </section>
+
+<footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقّق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
   </footer>
 </div>
@@ -1266,6 +1367,20 @@ function hLabel(f){ return (typeof isEN === 'function' && isEN()) ? (HDR_EN[f.k]
 
 /* قاموس النصوص الثابتة في الصفحة (مفتاحه النص العربي زي ما هو) */
 const EN = {
+  'الأرقام': 'Numbers',
+  'التقرير': 'Report',
+  'من ملف': 'From a file',
+  'من غير ملف — أرقام قليلة': 'No file: a few numbers',
+  'عندك ملف جرد أو موازنة؟ ارفعه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.': 'Have an inventory or budget file? Upload it. Not? Enter the numbers you know and the report comes out the same.',
+  'موازنة المشروع من أرقامك': 'Your project budget from your numbers',
+  'من غير ملف': 'No file',
+  'احسب': 'Calculate',
+  'اكتب اللي تعرفه بس. الباقي سيبه فاضي والأداة تقولك ناقص إيه.': 'Write only what you know. Leave the rest empty and the tool tells you what is missing.',
+  'احسب وشوف التقرير': 'Calculate and see the report',
+  'رجوع للملف': 'Back to the file',
+  'تعديل الأرقام': 'Edit the numbers',
+  'عندي ملف بدل الأرقام': 'I have a file instead',
+  'طباعة / PDF': 'Print / PDF',
   'مدقّق': 'Mudaqqiq',
   'الأرشيف': 'Archive',
   'افحص فواتيرك الإلكترونية قبل رفعها على البوابة.': 'Check your files before you submit them.',
@@ -1279,6 +1394,31 @@ const EN = {
   'التحليل': 'Analysis',
   'البيانات في المتصفح بس': 'Stays in your browser',
   'وضع الفحص': 'Check mode',
+  'تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.': 'Check your invoices before you send them, analyse a company or factory file, and run a cost and feasibility study — all from your numbers.',
+  'إيه اللي تقدر تعمله هنا': 'What you can do here',
+  'ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.': 'Upload invoices before you send them and check codes, data and totals.',
+  'متطلباتك': 'Your requirements',
+  'تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.': 'Write what you need, one line per item, and check any file against it.',
+  'تحليل شركة': 'Company analysis',
+  'ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.': 'Upload the company file and see shortages, surpluses, pricing, budget and data errors.',
+  'تحليل مصنع': 'Factory analysis',
+  'ترفع ملف الإنتاج وتعرف تكلفة الوحدة وربحها ونقطة التعادل لكل منتج.': 'Upload the production file and get unit cost, profit and break-even for each product.',
+  'حساب التكلفة': 'Cost calculation',
+  'تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.': 'Work out a product cost and profit from your numbers or a file, with the formula beside every figure.',
+  'دراسة جدوى': 'Feasibility study',
+  'تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.': 'Enter the project numbers and see whether it works and what breaks it.',
+  'التكلفة ودراسة الجدوى': 'Cost and feasibility',
+  'تغيير الدولة أو المعايير': 'Change country or parameters',
+  'من ملف مصنع': 'From a factory file',
+  'التكاليف اللي مش في الملف': 'Costs that are not in the file',
+  'الملف بيديك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.': 'The file gives you items, quantities, prices and unit cost. Rent and fixed salaries go here.',
+  'تكاليف شهرية ثابتة': 'Fixed monthly costs',
+  'إيجار ومرتبات وأي حاجة بتدفعها كل شهر ومش بتتغير مع الكمية.': 'Rent, salaries and anything you pay every month that does not change with volume.',
+  'تكاليف مرة واحدة': 'One-off costs',
+  'تأسيس ومعدات وتراخيص.': 'Setup, equipment and licences.',
+  'الكاش اللي معاك': 'Cash you have',
+  'هدف الربح السنوي': 'Annual profit target',
+  'عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.': 'Have a production or cost file? Upload it and the tool works from it. No file? Enter the numbers you know and the report comes out the same.',
   'فحص فواتير': 'Invoice check',
   'فحص ملف مقابل متطلباتك': 'File vs your requirements',
   'تحليل ملف شركة': 'Company file analysis',
@@ -1478,6 +1618,7 @@ function refreshLang(){
     if (S.mode === 'co' && S.co){
       if (S.co.res) renderCo(); else renderCoMap();
     }
+    if (S.mode === 'bud' && S.co && S.lastView === 'co-map') renderCoMap();
     if (S.mode === 'file' && S.file) renderFileScreen();
     if (S.mode === 'invoice' && S.invoices.length){
       if (S.lastView === 'batch') renderBatch();
@@ -1487,6 +1628,8 @@ function refreshLang(){
       if (S.lastView === 'review') renderPaper();
     }
     if (S.lastView === 'archive') renderArchive();
+    if (S.lastView === 'bud') renderBudForm();
+    if (S.lastView === 'budrep') renderBudRep();
     if (typeof profSyncUI === 'function') profSyncUI(true);
   } catch(e){}
 }
@@ -1589,7 +1732,7 @@ async function loadFiles(fileList){
   const files = Array.prototype.slice.call(fileList || []);
   if (!files.length) return;
   if (S.mode === 'file') return loadFileForReqs(files);
-  if (S.mode === 'co') return loadCoFile(files);
+  if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
     const wb = await readWorkbook(files[i]);
@@ -1768,7 +1911,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -1786,6 +1929,8 @@ function go(name){
   if (name === 'file') renderFileScreen();
   if (name === 'co-map') renderCoMap();
   if (name === 'co') renderCo();
+  if (name === 'bud') renderBudForm();
+  if (name === 'budrep') renderBudRep();
   window.scrollTo(0, 0);
 }
 function setSteps(){
@@ -1799,7 +1944,9 @@ function setSteps(){
     review: !!(inv && inv.checked),
     file: !!(S.file && S.file.sheets && S.file.sheets.length),
     'co-map': !!S.co,
-    co: !!(S.co && S.co.res)
+    co: !!(S.co && S.co.res),
+    bud: true,
+    budrep: !!S.budRes
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -2990,6 +3137,20 @@ function init(){
   };
   if ($('btnFileOther')) $('btnFileOther').onclick = () => { go('upload'); file.click(); };
   if ($('btnCoRun')) $('btnCoRun').onclick = coRun;
+  if ($('btnBudRun')) $('btnBudRun').onclick = budRun;
+  if ($('btnBudRun2')) $('btnBudRun2').onclick = budRun;
+  if ($('btnBudPrint')) $('btnBudPrint').onclick = () => window.print();
+  if ($('btnBudEdit')) $('btnBudEdit').onclick = () => go('bud');
+  if ($('btnBudBack')) $('btnBudBack').onclick = () => go('upload');
+  if ($('btnBudFile')) $('btnBudFile').onclick = () => { S.coTab = 'file'; go('upload'); };
+  $$('#coTab .psegbtn').forEach(btn => {
+    btn.onclick = () => {
+      $$('#coTab .psegbtn').forEach(x => x.classList.remove('on'));
+      btn.classList.add('on');
+      S.coTab = btn.dataset.cot;
+      go(btn.dataset.cot === 'manual' ? 'bud' : 'upload');
+    };
+  });
   if ($('dlCoSample')) $('dlCoSample').onclick = buildCoSample;
   setMode('invoice');
   $('btnProfEdit').onclick = openProf;
@@ -3412,22 +3573,28 @@ async function loadFileForReqs(fileList){
 
 /* ---------- تبديل الوضع ---------- */
 function setModeCopy(){
-  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud';
   const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
   show('profCard', im); show('checksCard', im); show('samplesRow', im);
+  show('budTabCard', bm);
   show('reqCard', fm); show('fileHelpCard', fm);
   show('coHelpCard', cm); show('coSampleRow', cm);
   $$('#modeSeg .psegbtn').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   const mc = $('modeChip');
   if (mc){
-    mc.textContent = cm ? T('تحليل ملف شركة', 'Company file analysis')
-      : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check'));
+    mc.textContent = bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
+      : (cm ? T('تحليل ملف شركة', 'Company file analysis')
+      : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
   }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
-  if (ut) ut.textContent = cm ? T('ارفع ملف الشركة', 'Upload the company file')
+  if (ut) ut.textContent = bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
+    : cm ? T('ارفع ملف الشركة', 'Upload the company file')
     : (fm ? T('ارفع الملف اللي عايز تفحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
-  if (us) us.textContent = cm
+  if (us) us.textContent = bm
+    ? T('ملف واحد (xlsx / xls / csv) فيه أصناف وكميات وأسعار وتكلفة الوحدة. الأداة تحسب تكلفة الوحدة وربحها ونقطة التعادل لكل منتج، وبنفس شكل التقرير.',
+        'One file (xlsx / xls / csv) with items, quantities, prices and unit cost. It works out unit cost, contribution and break-even per product, in the same report style.')
+    : cm
     ? T('ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه إزاي اتحسب.',
         'One file at a time (xlsx / xls / csv). It analyses shortages and surpluses, pricing, budget and data errors, and shows how every finding was calculated.')
     : (fm
@@ -3435,13 +3602,17 @@ function setModeCopy(){
           'One file at a time. It tells you what the file is, what it has, what is missing and why.')
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
-  if (dt) dt.textContent = cm ? T('اسحب ملف الشركة هنا', 'Drop the company file here')
+  if (dt) dt.textContent = bm ? T('اسحب ملف المصنع هنا', 'Drop the factory file here')
+    : cm ? T('اسحب ملف الشركة هنا', 'Drop the company file here')
     : (fm ? T('اسحب الملف هنا', 'Drop the file here') : T('اسحب ملفات الفواتير هنا', 'Drop your invoices here'));
   if (ds) ds.textContent = cm ? T('Excel أو CSV — xlsx / xls / csv · ملف واحد', 'Excel or CSV — xlsx / xls / csv · one file')
     : (fm ? T('Excel أو CSV — xlsx / xls / csv', 'Excel or CSV — xlsx / xls / csv')
       : T('Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة', 'Excel or CSV — xlsx / xls / csv · several files at once'));
   const mn = $('modeNote');
-  if (mn) mn.textContent = cm
+  if (mn) mn.textContent = bm
+    ? T('الوضع الرابع: التكلفة ودراسة الجدوى — من ملف مصنع أو من أرقامك، وتقرير واحد بنفس الشكل.',
+        'Fourth mode: cost and feasibility — from a factory file or from your own numbers, one report in the same style.')
+    : cm
     ? T('الوضع التالت: تحليل ملف شركة — جرد وتسعير وموازنة وأخطاء بيانات، وخطط مكتوبة لكل مشكلة.',
         'Third mode: company file analysis — stock counts, pricing, budget and data errors, with a written plan for each problem.')
     : (fm
@@ -3452,7 +3623,7 @@ function setModeCopy(){
 }
 
 function setMode(m){
-  S.mode = (m === 'file' || m === 'co') ? m : 'invoice';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud') ? m : 'invoice';
   setModeCopy();
   setSteps();
   go('upload');
@@ -3632,6 +3803,9 @@ function renderCoMap(){
     ? T('استخدمت تعيين الأعمدة اللي حفظته قبل كده لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
     : T('خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.', 'I guessed the mapping from the headers. Check every field and correct it if it is wrong.');
 
+  const be = $('budFileExtra'); if (be) be.classList.toggle('hidden', S.mode !== 'bud');
+  if (S.mode === 'bud' && typeof budLoadFileExtras === 'function') budLoadFileExtras();
+  const br = $('btnCoRun'); if (br) br.textContent = S.mode === 'bud' ? T('احسب التكلفة', 'Work out the cost') : T('حلّل الملف', 'Analyse the file');
   const grid = $('coMapGrid');
   grid.innerHTML = CO_ROLES.map(r => {
     const cur = co.map[r.k];
@@ -3658,6 +3832,18 @@ function coCheckMap(){
   const m = co.map || {};
   const has = k => m[k] !== '' && m[k] != null;
   const notes = [];
+  if (S.mode === 'bud'){
+    if (!has('price')) notes.push(T('حدد عمود سعر البيع — من غيره مفيش ربح للوحدة.', 'Pick the selling price column — without it there is no profit per unit.'));
+    if (!has('cost')) notes.push(T('حدد عمود تكلفة الوحدة — من غيره مفيش تكلفة تتحسب.', 'Pick the unit cost column — without it there is no cost to work out.'));
+    if (!has('rec') && !has('cnt')) notes.push(T('حدد عمود الكمية — من غيره مفيش حجم يتحسب عليه.', 'Pick the quantity column — without it there is no volume to work on.'));
+    const errB = $('coMapErr');
+    errB.textContent = notes.join(' ');
+    const okB = has('price') && has('cost') && (has('rec') || has('cnt'));
+    errB.style.color = okB ? 'var(--ink2)' : 'var(--amber)';
+    $('btnCoRun').disabled = !okB;
+    $('btnCoRun').style.opacity = okB ? 1 : .55;
+    return;
+  }
   if (!has('name') && !has('code')) notes.push(T('حدد عمود اسم الصنف أو كوده — من غيرهم مفيش تحليل أصناف.', 'Pick the item name or code column — without one there is no item analysis.'));
   if (!has('rec') || !has('cnt')) notes.push(T('محتاج الكمية المسجلة والمعدودة عشان العجز والزيادة. من غيرهم هيفحص التسعير والموازنة بس.', 'Recorded and counted quantities are needed for shortages. Without them only pricing and budget are checked.'));
   if (!has('cost') && !has('price')) notes.push(T('مفيش تكلفة ولا سعر — العجز هيتحسب بالوحدات بس من غير فلوس.', 'No cost and no price — the shortage will be counted in units only, without money.'));
@@ -4056,6 +4242,7 @@ function coFindings(R){
 function coRun(){
   const co = S.co;
   if (!co) return;
+  if (S.mode === 'bud'){ budFromFile(); return; }
   const sh = co.sheets[co.idx];
   const R = coAnalyze();
   R.findings = coFindings(R);
@@ -4464,6 +4651,598 @@ function buildCoSample(){
   const wb = coSampleBook();
   const out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
   saveBlob(new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'sample-company.xlsx');
+}
+
+/* ============================================================
+   وضع «من غير ملف» — موازنة مشروع من أرقام قليلة
+   المحرك كله دوال نقية: بتاخد الأرقام وبترجّع نتائج، والعرض في مكان تاني.
+   ============================================================ */
+
+const BUD_ONE = [
+  {k:'cars',      ar:'سيارات / مركبات',        en:'Vehicles',            hint:''},
+  {k:'machines',  ar:'ماكينات ومعدات',         en:'Machines and equipment', hint:''},
+  {k:'fitout',    ar:'تجهيز المكان',           en:'Place fit-out',       hint:''},
+  {k:'deposit',   ar:'تأمين إيجار / دفعة مقدمة', en:'Rent deposit / advance', hint:''},
+  {k:'licences',  ar:'تراخيص ورسوم بدء',       en:'Licences and setup fees', hint:''},
+  {k:'stock',     ar:'مخزون أول',              en:'Opening stock',       hint:''},
+  {k:'oneOther',  ar:'مصاريف بدء تانية',       en:'Other setup costs',   hint:''}
+];
+const BUD_MON = [
+  {k:'rent',      ar:'إيجار',                  en:'Rent'},
+  {k:'salaries',  ar:'مرتبات',                 en:'Salaries'},
+  {k:'fuel',      ar:'وقود',                   en:'Fuel'},
+  {k:'maint',     ar:'صيانة',                  en:'Maintenance'},
+  {k:'insurance', ar:'تأمين',                  en:'Insurance'},
+  {k:'licmon',    ar:'رسوم وتراخيص شهرية',      en:'Monthly fees and licences'},
+  {k:'utils',     ar:'كهربا ومياه',            en:'Utilities'},
+  {k:'marketing', ar:'تسويق',                  en:'Marketing'},
+  {k:'monOther',  ar:'مصاريف شهرية تانية',     en:'Other monthly costs'}
+];
+
+function budNum(v){
+  if (v === '' || v == null) return null;
+  const n = Number(String(v).replace(/[^\d.\-]/g, ''));
+  return isFinite(n) ? n : null;
+}
+function budSum(list, obj){
+  let s = 0, any = false;
+  list.forEach(f => { const v = budNum(obj && obj[f.k]); if (v != null){ s += v; any = true; } });
+  return any ? s : 0;
+}
+function budFilled(list, obj){
+  return list.filter(f => budNum(obj && obj[f.k]) != null);
+}
+function budDef(inp){
+  const d = {
+    name:'', place:'', unit:'', price:'', vc:'', units:'', days:'',
+    cash:'', goal:'', months:6, sp:10, sr:10, sv:20,
+    one:{}, mon:{}
+  };
+  return Object.assign(d, inp || {});
+}
+
+/* الحساب الأساسي */
+function budCalc(inp){
+  const s = budDef(inp);
+  const oneOff = budSum(BUD_ONE, s.one);
+  const monthly = budSum(BUD_MON, s.mon);
+  const price = budNum(s.price), vc = budNum(s.vc), units = budNum(s.units), days = budNum(s.days);
+  const R = {s, oneOff, monthly, skipped:[], ok:false};
+
+  const oneKnown = budFilled(BUD_ONE, s.one).length;
+  const monKnown = budFilled(BUD_MON, s.mon).length;
+  R.oneKnown = oneKnown; R.monKnown = monKnown;
+
+  /* اللي ما ينفعش يتحسب بيتقال وليه */
+  if (days != null && (days < 1 || days > 31)){
+    R.skipped.push(T('أيام الشغل في الشهر {d} مش رقم شهر ({d} خارج 1–31)، فاتجاهلت.', 'Working days a month is {d}, outside 1–31, so it was ignored.', {d: days}));
+  }
+  const daysOk = (days != null && days >= 1 && days <= 31) ? days : null;
+  const unitsM = (units != null && daysOk != null) ? units * daysOk : null;
+  const contrib = (price != null && vc != null) ? price - vc : null;
+  const revM = (price != null && unitsM != null) ? price * unitsM : null;
+  const varM = (vc != null && unitsM != null) ? vc * unitsM : null;
+  const costM = (varM != null) ? varM + monthly : null;
+  const profitM = (revM != null && costM != null) ? revM - costM : null;
+  const capital = oneOff;
+
+  R.unitsM = unitsM; R.contrib = contrib; R.revM = revM; R.varM = varM; R.costM = costM; R.profitM = profitM;
+  R.capital = capital; R.price = price; R.vc = vc; R.units = units; R.days = daysOk;
+  R.profitY = profitM != null ? profitM * 12 : null;
+
+  if (profitM != null) R.ok = true;
+
+  /* التعادل */
+  if (contrib != null && contrib > 0 && monthly > 0 && unitsM != null){
+    R.beU = monthly / contrib;
+    R.beDays = daysOk ? R.beU / daysOk : null;
+    R.beShare = unitsM > 0 ? R.beU / unitsM : null;
+    R.beRev = R.beU * price;
+  } else if (contrib != null && contrib <= 0){
+    R.beWhy = T('مفيش تعادل: سعر البيع مش أعلى من التكلفة المتغيرة للوحدة، فكل وحدة بتبيعها بتزوّد الخسارة.', 'No break-even: the price is not above the variable cost per unit, so every unit sold adds to the loss.');
+  } else if (monthly === 0){
+    R.beWhy = T('مفيش تكاليف شهرية مُدخلة، فالتعادل مش محسوب.', 'No monthly costs entered, so break-even is not computed.');
+  }
+
+  /* الكاش والاسترداد */
+  const cash = budNum(s.cash);
+  R.cash = cash;
+  R.months = (budNum(s.months) != null && budNum(s.months) > 0) ? budNum(s.months) : 6;
+  R.runway = (cash != null && profitM != null && profitM < 0 && (cash - capital) > 0) ? (cash - capital) / (-profitM) : null;
+  R.payback = (profitM != null && profitM > 0 && capital > 0) ? capital / profitM : null;
+  R.cashAfterStart = (cash != null) ? cash - capital : null;
+
+  /* 12 شهر كاش داخل وخارج (بافتراض ثبات الأرقام) */
+  if (profitM != null && cash != null){
+    const rows = [];
+    let c = cash - capital;
+    for (let m = 1; m <= 12; m++){
+      c += profitM;
+      rows.push({m, in: revM || 0, out: costM || 0, net: profitM, end: c});
+    }
+    R.months12 = rows;
+  }
+
+  /* فين الفلوس بتروح */
+  const buckets = [];
+  BUD_MON.forEach(f => { const v = budNum(s.mon[f.k]); if (v) buckets.push({ar: f.ar, en: f.en, v, part: null}); });
+  if (varM) buckets.push({ar:'تكلفة متغيرة (مواد/تشغيل لكل وحدة)', en:'Variable cost per unit', v: varM, part: null});
+  const total = buckets.reduce((a, b) => a + b.v, 0);
+  if (total > 0) buckets.forEach(b => { b.part = b.v / total; });
+  buckets.sort((a, b) => b.v - a.v);
+  R.buckets = buckets;
+  R.bucketTotal = total;
+
+  /* الهدف السنوي والعمل من الآخر */
+  const goal = budNum(s.goal);
+  R.goal = goal;
+  if (goal != null && profitM != null){
+    const Tm = goal / 12;
+    R.goalM = Tm;
+    R.goalMet = profitM >= Tm;
+    R.goalSurplus = R.goalMet ? (profitM - Tm) * 12 : null;
+    R.paths = [];
+    if (!R.goalMet){
+      if (unitsM && unitsM > 0){
+        const ps = vc + (Tm + monthly) / unitsM;
+        R.paths.push({k:'price', rel: ps / price - 1,
+          ar:'السعر المطلوب لكل وحدة = التكلفة المتغيرة + (الهدف الشهري + التكاليف الشهرية) ÷ الوحدات الشهرية',
+          en:'Required price per unit = variable cost + (monthly target + monthly costs) ÷ monthly units',
+          line: T('ترفع السعر لـ {p} بدل {q}، أي {d}.', 'Raise the price to {p} instead of {q}, a change of {d}.', {p: money(ps), q: money(price), d: budPct(ps / price - 1)})});
+      }
+      if (contrib != null && contrib > 0 && unitsM){
+        const us = (Tm + monthly) / contrib;
+        R.paths.push({k:'vol', rel: us / unitsM - 1,
+          ar:'الوحدات الشهرية المطلوبة = (الهدف الشهري + التكاليف الشهرية) ÷ هامش الوحدة',
+          en:'Required monthly units = (monthly target + monthly costs) ÷ contribution per unit',
+          line: T('تبيع {u} وحدة شهرياً بدل {v}، أي {d}.', 'Sell {u} units a month instead of {v}, a change of {d}.', {u: budInt(us), v: budInt(unitsM), d: budPct(us / unitsM - 1)})});
+      } else if (contrib != null && contrib <= 0){
+        R.volNote = T('مسار الحجم مش ممكن: هامش الوحدة صفر أو سالب.', 'The volume path is not possible: contribution per unit is zero or negative.');
+      }
+      if (costM){
+        const gap = Tm - profitM;
+        R.paths.push({k:'cost', rel: -gap / costM,
+          ar:'الخفض الشهري المطلوب = الهدف الشهري − الربح الشهري الحالي',
+          en:'Required monthly cut = monthly target − current monthly profit',
+          line: T('تخفض التكاليف {g} شهرياً، أي {d} من تكاليفك الشهرية.', 'Cut costs by {g} a month, which is {d} of your monthly costs.', {g: money(gap), d: budShare(gap / costM)})});
+      }
+      if (R.paths.length) R.paths.sort((a, b) => Math.abs(a.rel) - Math.abs(b.rel));
+    }
+  }
+
+  /* الحساسية */
+  const sp = budNum(s.sp), sr = budNum(s.sr), sv = budNum(s.sv);
+  const spOk = (sp != null && sp > 0 && sp <= 100) ? sp : null;
+  const srOk = (sr != null && sr > 0 && sr <= 100) ? sr : null;
+  const svOk = (sv != null && sv > 0 && sv <= 100) ? sv : null;
+  if (sp != null && spOk == null) R.skipped.push(T('نسبة هبوط السعر {v}% خارج 1–100، فاتجاهلت.', 'The price-drop percentage {v}% is outside 1–100, so it was ignored.', {v: sp}));
+  if (sr != null && srOk == null) R.skipped.push(T('نسبة ارتفاع المواد {v}% خارج 1–100، فاتجاهلت.', 'The materials-rise percentage {v}% is outside 1–100, so it was ignored.', {v: sr}));
+  if (sv != null && svOk == null) R.skipped.push(T('نسبة هبوط الحجم {v}% خارج 1–100، فاتجاهلت.', 'The volume-drop percentage {v}% is outside 1–100, so it was ignored.', {v: sv}));
+  if (profitM != null && price != null && vc != null && unitsM != null){
+    const pr = (p, u) => u * (p - vc) - monthly;
+    const rows = [{k:'base', ar:'الأرقام زي ما هي', en:'As entered', m: profitM}];
+    if (spOk != null) rows.push({k:'sp', ar:'السعر −' + spOk + '%', en:'Price −' + spOk + '%', m: pr(price * (1 - spOk / 100), unitsM)});
+    if (srOk != null) rows.push({k:'sr', ar:'المواد +' + srOk + '%', en:'Materials +' + srOk + '%', m: pr(price, unitsM) - (budNum(s.vc) != null ? 0 : 0) - (unitsM * (vc * srOk / 100))});
+    if (svOk != null) rows.push({k:'sv', ar:'الحجم −' + svOk + '%', en:'Volume −' + svOk + '%', m: pr(price, unitsM * (1 - svOk / 100))});
+    if (spOk != null && srOk != null && svOk != null) rows.push({k:'all', ar:'التلاتة مع بعض', en:'All three together', m: pr(price * (1 - spOk / 100), unitsM * (1 - svOk / 100)) - unitsM * (vc * srOk / 100)});
+    rows.forEach(r => { r.diff = r.m - profitM; r.part = profitM !== 0 ? r.diff / Math.abs(profitM) : null; r.neg = r.m < 0; });
+    R.sens = rows;
+  }
+
+  /* ما يجب أن يتحقق */
+  const must = [];
+  if (R.beU != null && unitsM){
+    must.push(R.fromFile
+      ? T('تبيع على الأقل {u} وحدة شهرياً، أي {p} من الحجم اللي في الملف.', 'Sell at least {u} units a month, which is {p} of the volume in the file.', {u: budInt(R.beU), p: budShare(R.beShare)})
+      : T('تبيع على الأقل {u} وحدة شهرياً ({d} يومياً)، أي {p} من طاقتك المُدخلة.', 'Sell at least {u} units a month ({d} a day), which is {p} of the volume you entered.', {u: budInt(R.beU), d: budInt(R.beDays), p: budShare(R.beShare)}));
+  }
+  if (R.beRev != null) must.push(T('يغطي الإيراد الشهري {r} على الأقل.', 'Monthly revenue covers at least {r}.', {r: money(R.beRev)}));
+  if (R.cashAfterStart != null){
+    must.push(R.cashAfterStart >= 0
+      ? T('الكاش بعد التأسيس يبقى موجب ({c}).', 'Cash after setup stays positive ({c}).', {c: money(R.cashAfterStart)})
+      : T('الكاش المُدخل مايغطيش تكاليف التأسيس: الناقص {c}.', 'The cash entered does not cover setup costs: {c} short.', {c: money(-R.cashAfterStart)}));
+  }
+  if (R.runway != null) must.push(T('مع الخسارة الحالية، الكاش المتبقي بعد التأسيس يكفي {m} شهر قبل ما يخلص.', 'At the current loss, the cash left after setup lasts {m} months before it runs out.', {m: budInt(R.runway)}));
+  if (cash != null && R.cashAfterStart != null && R.cashAfterStart <= 0 && profitM != null) must.push(T('الكاش المُدخل مايغطيش التأسيس، فالخسارة الشهرية بتتضاف على ناقص من أول شهر.', 'The cash entered does not cover setup, so the monthly loss is added to a shortfall from month one.'));
+  if (R.payback != null) must.push(T('رأس المال يرجع في {m} شهر لو الأرقام فضلت زي ما هي.', 'The capital comes back in {m} months if the numbers stay as they are.', {m: budInt(R.payback)}));
+  if (profitM != null) must.push(T('كل اللي بتنتجه/بتقدمه بيتباع: ده افتراض الأداة مش معلومة.', 'Everything you produce or deliver sells: this is the tool assumption, not a fact.'));
+  R.must = must;
+
+  /* اللي ناقص للحكم */
+  R.missing = [];
+  if (price == null) R.missing.push(T('سعر البيع للوحدة', 'the selling price per unit'));
+  if (vc == null) R.missing.push(T('التكلفة المتغيرة للوحدة (مواد أو تشغيل لكل وحدة)', 'the variable cost per unit'));
+  if (units == null) R.missing.push(T('عدد الوحدات أو الخدمات في اليوم', 'units or services per day'));
+  if (daysOk == null) R.missing.push(T('أيام الشغل في الشهر (1–31)', 'working days a month (1–31)'));
+  if (monthly === 0) R.missing.push(T('التكاليف الشهرية', 'the monthly costs'));
+
+  /* الحكم */
+  if (profitM == null){
+    R.verdict = T('مش كفاية أرقام للحكم لسه. الناقص: {l}.', 'Not enough numbers to judge yet. Missing: {l}.', {l: R.missing.join(T('، ', ', '))});
+  } else if (profitM != null){
+    const worst = (R.sens || []).filter(r => r.k !== 'base').sort((a, b) => a.m - b.m)[0];
+    if (profitM > 0){
+      R.verdict = T('تنفع بالأرقام دي: بتكسب {m} شهرياً ({y} في السنة).', 'It works at these numbers: it makes {m} a month ({y} a year).', {m: money(profitM), y: money(profitM * 12)});
+      if (worst && worst.m < 0) R.breaks = T('أضعف نقطة: {n} — عندها تتحول لخسارة {l} شهرياً.', 'Weakest point: {n} turns it into a loss of {l} a month.', {n: worst.ar && isEN() ? worst.en : worst.ar, l: money(-worst.m)});
+      else if (worst) R.breaks = T('أضعف نقطة: {n} — الربح ينزل لـ {l} شهرياً.', 'Weakest point: {n} brings the profit down to {l} a month.', {n: isEN() ? worst.en : worst.ar, l: money(worst.m)});
+    } else if (profitM === 0){
+      R.verdict = T('بالأرقام دي هي بالظبط على التعادل: لا ربح ولا خسارة.', 'At these numbers it sits exactly at break-even: no profit, no loss.');
+    } else {
+      R.verdict = T('مش نافعة بالأرقام دي: بتخسر {m} شهرياً ({y} في السنة).', 'It does not work at these numbers: it loses {m} a month ({y} a year).', {m: money(-profitM), y: money(-profitM * 12)});
+      const best = (R.paths || [])[0];
+      if (best) R.fix = T('أقرب مخرج: {l}', 'Nearest way out: {l}', {l: best.line});
+      else if (R.beWhy) R.fix = R.beWhy;
+    }
+  }
+  R.assumptions = [
+    T('12 شهر في السنة بالعدد نفسه من أيام العمل.', '12 months a year with the same working days.'),
+    T('التكاليف الشهرية ثابتة ومابتتغيرش مع الحجم.', 'Monthly costs stay the same and do not change with volume.'),
+    T('الأرقام قبل الضرايب والفوائد والتمويل.', 'Figures are before taxes, interest and financing.'),
+    T('مفيش مواسم: الشغل ثابت طول السنة.', 'No seasonality: work is flat all year.'),
+    T('مفيش سعر سوق مُضمَّن: كل رقم هنا من إدخالك أو مُعلَّم إنه تقدير.', 'No market prices are included: every number here is yours or marked as an estimate.')
+  ];
+  return R;
+}
+
+function budPct(x){ if (x == null || !isFinite(x)) return '—'; return (x >= 0 ? '+' : '−') + Math.abs(Math.round(x * 1000) / 10) + '%'; }
+function budShare(x){ if (x == null || !isFinite(x)) return '—'; return (Math.round(x * 1000) / 10) + '%'; }
+function budInt(x){ if (x == null || !isFinite(x)) return '—'; return new Intl.NumberFormat('en-US', {maximumFractionDigits: 0}).format(Math.round(x)); }
+
+/* ============================================================
+   «من غير ملف» — الشاشة والتقرير
+   ============================================================ */
+const BUD_KEY = 'invoiceCheck.bud.v1';
+
+function budLoad(){
+  try { const j = JSON.parse(localStorage.getItem(BUD_KEY) || 'null'); if (j && typeof j === 'object') return j; } catch(e){}
+  return {name:'', place:'', unit:'', price:'', vc:'', units:'', days:'', cash:'', goal:'', months:6, sp:10, sr:10, sv:20, one:{}, mon:{}};
+}
+function budSave(){ try { localStorage.setItem(BUD_KEY, JSON.stringify(S.bud)); } catch(e){} }
+
+function budField(o){
+  const v = o.val == null ? '' : String(o.val);
+  return '<div class="mapf' + (o.wide ? ' wide' : '') + '"><label for="' + o.id + '">' + esc(o.label) + '</label>'
+    + '<input id="' + o.id + '" data-bud="' + o.key + '"' + (o.sub ? ' data-sub="' + o.sub + '"' : '')
+    + ' type="' + (o.text ? 'text' : 'number') + '"' + (o.text ? '' : ' inputmode="decimal" step="any" min="0"')
+    + ' value="' + esc(v) + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>'
+    + (o.hint ? '<div class="hint">' + esc(o.hint) + '</div>' : '') + '</div>';
+}
+
+function renderBudForm(){
+  if (!S.bud) S.bud = budLoad();
+  const b = S.bud;
+  const base = [
+    {id:'b_name', key:'name', text:true, wide:true, label:T('اسم المشروع', 'Project name'), val:b.name, ph:T('مثال: مغسلة عربيات', 'e.g. car wash')},
+    {id:'b_place', key:'place', text:true, wide:true, label:T('المكان', 'Place'), val:b.place, ph:T('المدينة أو الحي', 'City or area')},
+    {id:'b_unit', key:'unit', text:true, label:T('الوحدة اللي بتبيعها', 'What you sell (unit)'), val:b.unit, ph:T('غسلة، قطعة، ساعة', 'wash, piece, hour')},
+    {id:'b_price', key:'price', label:T('سعر الوحدة', 'Price per unit'), val:b.price},
+    {id:'b_vc', key:'vc', label:T('تكلفة الوحدة المتغيرة', 'Variable cost per unit'), val:b.vc, hint:T('المواد أو المستهلكات لكل وحدة، من غير الإيجار والمرتبات.', 'Materials or consumables per unit, excluding rent and salaries.')},
+    {id:'b_units', key:'units', label:T('كم وحدة في اليوم', 'Units per day'), val:b.units},
+    {id:'b_days', key:'days', label:T('أيام الشغل في الشهر', 'Working days a month'), val:b.days, hint:T('من 1 لـ 31.', '1 to 31.')}
+  ];
+  let html = '<div class="budgrid">' + base.map(budField).join('') + '</div>';
+
+  html += '<h3 class="pt">' + esc(T('تكاليف التأسيس — بتدفعها مرة واحدة', 'Setup costs — paid once')) + '</h3>'
+    + '<div class="budgrid">' + BUD_ONE.map(f => budField({id:'o_' + f.k, key:f.k, sub:'one', label:isEN() ? f.en : f.ar, val:(b.one || {})[f.k]})).join('') + '</div>'
+    + '<div class="budtot" id="budOneTot"></div>';
+
+  html += '<h3 class="pt">' + esc(T('التكاليف الشهرية — بتدفعها كل شهر', 'Monthly costs — paid every month')) + '</h3>'
+    + '<div class="budgrid">' + BUD_MON.map(f => budField({id:'m_' + f.k, key:f.k, sub:'mon', label:isEN() ? f.en : f.ar, val:(b.mon || {})[f.k]})).join('') + '</div>'
+    + '<div class="budtot" id="budMonTot"></div>';
+
+  html += '<h3 class="pt">' + esc(T('الكاش والهدف (اختياري)', 'Cash and target (optional)')) + '</h3>'
+    + '<div class="budgrid">'
+    + budField({id:'b_cash', key:'cash', label:T('الكاش اللي معاك', 'Cash you have'), val:b.cash})
+    + budField({id:'b_goal', key:'goal', label:T('ربح سنوي مستهدف', 'Annual profit target'), val:b.goal})
+    + budField({id:'b_months', key:'months', label:T('كاش احتياطي يكفي كام شهر', 'Cash buffer, how many months'), val:b.months, hint:T('هدفك أنت، مش معيار.', 'Your own target, not a benchmark.')})
+    + budField({id:'b_sp', key:'sp', label:T('حساسية: هبوط السعر %', 'Sensitivity: price drop %'), val:b.sp})
+    + budField({id:'b_sr', key:'sr', label:T('حساسية: ارتفاع التكلفة %', 'Sensitivity: cost rise %'), val:b.sr})
+    + budField({id:'b_sv', key:'sv', label:T('حساسية: هبوط الحجم %', 'Sensitivity: volume drop %'), val:b.sv})
+    + '</div>';
+
+  html += '<div class="note" style="margin-top:14px"><div>ℹ</div><div>'
+    + esc(T('كل خانة اختيارية. الأداة بتحسب اللي تقدر عليه، واللي مش قادرة تحسبه بتقولك ناقص إيه بدل ما تخمّن. الأرقام دي بتتحفظ في المتصفح بتاعك بس.',
+           'Every field is optional. The tool computes what it can and tells you what is missing instead of guessing. These numbers are saved in your browser only.'))
+    + '</div></div>';
+
+  $('budForm').innerHTML = html;
+  const upd = () => {
+    S.bud = budRead();
+    const t1 = $('budOneTot'), t2 = $('budMonTot');
+    if (t1) t1.innerHTML = '<b>' + esc(T('إجمالي التأسيس', 'Setup total')) + '</b> <span class="num">' + money(budSum(BUD_ONE, S.bud.one)) + '</span>';
+    if (t2) t2.innerHTML = '<b>' + esc(T('إجمالي الشهري', 'Monthly total')) + '</b> <span class="num">' + money(budSum(BUD_MON, S.bud.mon)) + '</span>';
+  };
+  $$('#budForm [data-bud]').forEach(el => {
+    el.oninput = () => {
+      const k = el.dataset.bud, sub = el.dataset.sub;
+      if (sub){ S.bud[sub] = S.bud[sub] || {}; S.bud[sub][k] = el.value; }
+      else S.bud[k] = el.value;
+      budSave(); upd();
+    };
+  });
+  upd();
+}
+
+function budRead(){
+  const b = S.bud || {};
+  return {
+    name:b.name || '', place:b.place || '', unit:b.unit || '',
+    price:b.price, vc:b.vc, units:b.units, days:b.days,
+    cash:b.cash, goal:b.goal, months:b.months, sp:b.sp, sr:b.sr, sv:b.sv,
+    one:Object.assign({}, b.one || {}), mon:Object.assign({}, b.mon || {})
+  };
+}
+
+/* ---------- رسوم بيانية بـ SVG ---------- */
+function budCut(s, n){ s = String(s == null ? '' : s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function budBars(items, opt){
+  const w = 320, rowh = 30, barH = 12;
+  const h = items.length * rowh + 4;
+  const max = Math.max.apply(null, items.map(i => Math.abs(i.v))) || 1;
+  return '<svg class="budchart" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img">'
+    + items.map((it, i) => {
+        const y = i * rowh + 2;
+        const bw = Math.max(3, Math.round((Math.abs(it.v) / max) * (w - 8)));
+        const x = w - 4 - bw;
+        const col = it.neg ? 'var(--red)' : (it.col || 'var(--brand)');
+        return '<text x="' + (w / 2) + '" y="' + (y + 10) + '" font-size="10.5" text-anchor="middle" fill="#3C3C43">'
+            + esc(budCut(it.n + ' · ' + it.t, 34)) + '</text>'
+          + '<rect x="' + x + '" y="' + (y + 14) + '" width="' + bw + '" height="' + barH + '" rx="4" fill="' + col + '" opacity=".85"></rect>';
+      }).join('') + '</svg>';
+}
+function budLine(rows){
+  const w = 340, h = 120, padL = 6, padB = 18;
+  const vals = rows.map(r => r.end);
+  const max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+  const span = (max - min) || 1;
+  const x = i => padL + i * ((w - padL * 2) / Math.max(1, rows.length - 1));
+  const y = v => 8 + (h - padB - 8) * (1 - (v - min) / span);
+  const pts = rows.map((r, i) => x(i).toFixed(1) + ',' + y(r.end).toFixed(1)).join(' ');
+  const zeroY = (min <= 0 && max >= 0) ? y(0) : null;
+  return '<svg class="budchart" viewBox="0 0 ' + w + ' ' + h + '" width="100%" height="' + h + '" role="img">'
+    + (zeroY != null ? '<line x1="' + padL + '" y1="' + zeroY.toFixed(1) + '" x2="' + (w - padL) + '" y2="' + zeroY.toFixed(1) + '" stroke="#C7C7CC" stroke-dasharray="3 3"></line>' : '')
+    + '<polyline points="' + pts + '" fill="none" stroke="' + (vals[vals.length - 1] < 0 ? 'var(--red)' : 'var(--brand)') + '" stroke-width="2.4"></polyline>'
+    + rows.map((r, i) => '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.end).toFixed(1) + '" r="2.6" fill="' + (r.end < 0 ? 'var(--red)' : 'var(--brand)') + '"></circle>').join('')
+    + '<text x="' + (padL + 8) + '" y="' + (h - 4) + '" font-size="9.5" text-anchor="middle" fill="#8E8E93">' + esc(T('شهر 1', 'M1')) + '</text>'
+    + '<text x="' + (w - padL - 8) + '" y="' + (h - 4) + '" font-size="9.5" text-anchor="middle" fill="#8E8E93">' + esc(T('شهر 12', 'M12')) + '</text>'
+    + '</svg>';
+}
+
+/* ---------- التقرير ---------- */
+function budRun(){
+  S.budFileRows = null;
+  S.bud = budRead();
+  budSave();
+  S.budRes = budCalc(S.bud);
+  renderBudRep();
+  go('budrep');
+}
+
+function renderBudRep(){
+  const R = S.budRes || budCalc(S.bud || budLoad());
+  const b = R.s;
+  const name = (b.name || '').trim() || T('مشروع من غير اسم', 'Unnamed project');
+  const dp = 2;
+
+  const tile = (k, v, cls) => '<div class="co-stat ' + (cls || '') + '"><div class="k">' + esc(k) + '</div><div class="v num">' + esc(v) + '</div></div>';
+  const tiles = '<div class="co-stats">'
+    + tile(T('الربح الشهري', 'Monthly profit'), R.profitM == null ? '—' : money(R.profitM, dp), R.profitM == null ? '' : (R.profitM < 0 ? 'red' : 'green'))
+    + tile(T('الربح السنوي', 'Annual profit'), R.profitY == null ? '—' : money(R.profitY, dp), R.profitY == null ? '' : (R.profitY < 0 ? 'red' : 'green'))
+    + tile(T('وحدات التعادل شهرياً', 'Break-even units a month'), R.beU == null ? '—' : budInt(R.beU))
+    + tile(T('تكاليف التأسيس', 'Setup costs'), money(R.oneOff, dp))
+    + tile(T('التكاليف الشهرية', 'Monthly costs'), money(R.monthly, dp))
+    + '</div>';
+
+  const verdict = '<div class="budverdict ' + (R.profitM == null ? '' : (R.profitM > 0 ? 'ok' : 'bad')) + '">'
+    + '<div class="vt">' + esc(R.verdict || '') + '</div>'
+    + (R.breaks ? '<div class="vs">' + esc(R.breaks) + '</div>' : '')
+    + (R.fix ? '<div class="vs">' + esc(R.fix) + '</div>' : '')
+    + '</div>';
+
+  const charts = [];
+  if (R.beU != null && R.unitsM){
+    charts.push('<div class="budchartbox"><h4>' + esc(T('التعادل مقابل طاقتك', 'Break-even against your volume')) + '</h4>'
+      + budBars([
+          {n:T('طاقتك المُدخلة', 'Volume entered'), t:budInt(R.unitsM), v:R.unitsM},
+          {n:T('اللي لازم تبيعه', 'Needed to break even'), t:budInt(R.beU), v:R.beU, col:'var(--amber)'}
+        ], {labelW:120})
+      + '<div class="bsum">' + esc(T('لازم تبيع {p} من طاقتك عشان تغطي التكاليف.', 'You need to sell {p} of your volume to cover costs.', {p: budShare(R.beShare)})) + '</div></div>');
+  }
+  if (R.months12){
+    charts.push('<div class="budchartbox"><h4>' + esc(T('الكاش على 12 شهر', 'Cash over 12 months')) + '</h4>'
+      + budLine(R.months12)
+      + '<div class="bsum">' + esc(T('الكاش في آخر السنة {a}، والفرق عن البداية {d}.', 'Cash at the end of the year {a}, a change of {d} from the start.', {a: money(R.months12[11].end), d: money(R.months12[11].end - (R.cashAfterStart == null ? 0 : R.cashAfterStart))})) + '</div></div>');
+  }
+  if (R.buckets && R.buckets.length){
+    charts.push('<div class="budchartbox"><h4>' + esc(T('فين الفلوس بتروح كل شهر', 'Where the money goes each month')) + '</h4>'
+      + budBars(R.buckets.slice(0, 6).map(x => ({n:isEN() ? x.en : x.ar, t:budShare(x.part), v:x.v})), {labelW:110})
+      + '<div class="bsum">' + esc(T('أكبر بند {n} ({p})، وإجمالي اللي بيتصرف شهرياً {t}.', 'The biggest line is {n} ({p}), and the total spent a month is {t}.', {n: isEN() ? R.buckets[0].en : R.buckets[0].ar, p: budShare(R.buckets[0].part), t: money(R.bucketTotal)})) + '</div></div>');
+  }
+
+  const tbl = (rows, head) => '<div class="table-wrap"><table class="mini"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i ? ' class="num"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></div>';
+
+  let fileSec = '';
+  if (S.budFileRows && S.budFileRows.length){
+    const rows = S.budFileRows;
+    const body = rows.map(r => [r.label, budInt(r.qty), r.price == null ? '—' : money(r.price, dp), r.cost == null ? '—' : money(r.cost, dp),
+      (r.price == null || r.cost == null || !r.price) ? '—' : Math.round((r.price - r.cost) / r.price * 1000) / 10 + '%']);
+    fileSec = '<h3 class="pt">' + esc(T('المنتجات في الملف', 'The products in the file')) + '</h3>'
+      + tbl(body, [T('الصنف', 'Item'), T('الكمية', 'Quantity'), T('سعر الوحدة', 'Unit price'), T('تكلفة الوحدة', 'Unit cost'), T('الهامش', 'Margin')])
+      + '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أرقام التقرير فوق متوسط مرجح على كل المنتجات اللي في الملف، مش منتج واحد.', 'The report figures above are a weighted average across every product in the file, not one product.')) + '</div>';
+  }
+
+
+  const oneRows = BUD_ONE.filter(f => budNum((b.one || {})[f.k]) != null).map(f => [isEN() ? f.en : f.ar, money(budNum(b.one[f.k]), dp)]);
+  const monRows = BUD_MON.filter(f => budNum((b.mon || {})[f.k]) != null).map(f => [isEN() ? f.en : f.ar, money(budNum(b.mon[f.k]), dp)]);
+
+  const parts = [];
+  parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
+    + '<div class="cosub">' + esc([b.place, R.fromFile ? T('من ملف: ' + R.fromFile, 'From the file: ' + R.fromFile) : T('من غير ملف — أرقامك اللي كتبتها', 'No file: the numbers you entered')].filter(Boolean).join(' · ')) + '</div></div>');
+  parts.push(verdict);
+  if (fileSec) parts.push(fileSec);
+  parts.push(tiles);
+  parts.push('<h3 class="pt">' + esc(T('نظرة سريعة', 'At a glance')) + '</h3>');
+  parts.push('<div class="budcharts">' + charts.join('') + '</div>');
+
+  parts.push('<h3 class="pt">' + esc(T('التعادل', 'Break-even')) + '</h3>');
+  const beRows = [];
+  if (R.contrib != null) beRows.push([T('هامش الوحدة (السعر − المتغيرة)', 'Contribution per unit (price − variable)'), money(R.contrib, dp)]);
+  if (R.beU != null) beRows.push([T('وحدات التعادل شهرياً', 'Break-even units a month'), budInt(R.beU)]);
+  if (R.beDays != null && !R.fromFile) beRows.push([T('وحدات التعادل يومياً', 'Break-even units a day'), budInt(R.beDays)]);
+  if (R.beShare != null) beRows.push([T('نسبة من طاقتك', 'Share of your volume'), budShare(R.beShare)]);
+  if (R.beRev != null) beRows.push([T('إيراد التعادل شهرياً', 'Break-even revenue a month'), money(R.beRev, dp)]);
+  if (R.payback != null) beRows.push([T('استرداد رأس المال (شهور)', 'Capital payback (months)'), budInt(R.payback)]);
+  if (R.runway != null) beRows.push([T('الكاش يكفي (شهور)', 'Cash lasts (months)'), budInt(R.runway)]);
+  if (R.cashAfterStart != null) beRows.push([T('الكاش بعد التأسيس', 'Cash after setup'), money(R.cashAfterStart, dp)]);
+  if (beRows.length) parts.push(tbl(beRows, [T('البند', 'Item'), T('الرقم', 'Figure')]));
+  if (R.beWhy) parts.push('<div class="note"><div>ℹ</div><div>' + esc(R.beWhy) + '</div></div>');
+
+  if (R.goal != null){
+    parts.push('<h3 class="pt">' + esc(T('الهدف السنوي', 'The annual target')) + '</h3>');
+    if (R.goalMet){
+      parts.push('<div class="cosum">' + esc(T('هدفك {g} في السنة يتحقق بالأرقام دي، وفوقه {s}.', 'Your target of {g} a year is met at these numbers, with {s} to spare.', {g: money(R.goal), s: money(R.goalSurplus)})) + '</div>');
+    } else if (R.paths && R.paths.length){
+      parts.push('<div class="cosum">' + esc(T('الهدف {g} في السنة مش بيتحقق بالأرقام دي. الطرق اللي توصله، مرتبة باللي تغييره أقل:', 'The target of {g} a year is not met at these numbers. Ways to reach it, ordered by the smallest change:', {g: money(R.goal)})) + '</div>');
+      parts.push('<ol class="budpaths">' + R.paths.map(p => '<li><div>' + esc(p.line) + '</div><div class="pf">' + esc(T('المعادلة: ', 'Formula: ')) + esc(isEN() ? p.en : p.ar) + '</div></li>').join('') + '</ol>');
+      parts.push('<div class="muted" style="font-size:12px">' + esc(T('الترتيب حسابي، مش معناه إن التغيير سهل في السوق.', 'The order is arithmetic; it does not mean the change is easy in the market.')) + '</div>');
+    }
+    if (R.volNote) parts.push('<div class="note"><div>ℹ</div><div>' + esc(R.volNote) + '</div></div>');
+  }
+
+  if (R.sens){
+    parts.push('<h3 class="pt">' + esc(T('لو الأرقام اتغيرت', 'If the numbers change')) + '</h3>');
+    parts.push(tbl(R.sens.map(r => [isEN() ? r.en : r.ar, money(r.m, dp), r.diff == null ? '—' : (r.diff >= 0 ? '+' : '−') + money(Math.abs(r.diff), dp)]),
+      [T('الحالة', 'Case'), T('الربح الشهري', 'Monthly profit'), T('الفرق', 'Difference')]));
+  }
+
+  if (R.must && R.must.length){
+    parts.push('<h3 class="pt">' + esc(T('اللي لازم يتحقق', 'What must be true')) + '</h3>');
+    parts.push('<ul class="budmust">' + R.must.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>');
+  }
+
+  if (oneRows.length || monRows.length){
+    parts.push('<h3 class="pt">' + esc(T('الموازنة كاملة', 'The full budget')) + '</h3>');
+    if (oneRows.length){
+      parts.push('<h4 class="bsub">' + esc(T('مرة واحدة', 'Paid once')) + '</h4>');
+      parts.push(tbl(oneRows.concat([[T('الإجمالي', 'Total'), money(R.oneOff, dp)]]), [T('البند', 'Item'), T('المبلغ', 'Amount')]));
+    }
+    if (monRows.length){
+      parts.push('<h4 class="bsub">' + esc(T('كل شهر', 'Every month')) + '</h4>');
+      parts.push(tbl(monRows.concat([[T('الإجمالي', 'Total'), money(R.monthly, dp)]]), [T('البند', 'Item'), T('المبلغ', 'Amount')]));
+    }
+  }
+
+  // ---------- the market: fixed question list, no market data included ----------
+  var MQ = [
+    [T('كم وحدة بيشتريها عملاؤك المحتملون فعلاً كل شهر بسعرك؟', 'How many units do your likely customers actually buy each month at your price?'),
+     T('إن كل اللي بتعمله بيتباع', 'That everything you make sells')],
+    [T('بكم بيبيع غيرك حاجة زيها لنفس نوع العميل؟', 'What do others charge for something similar to the same kind of customer?'),
+     T('السعر اللي إنت حاططه', 'The price you entered')],
+    [T('هل العميل بيقبل أقل سعر؟ وأعلى سعر؟ وإيه اللي يخليه يرفض؟', 'Will the customer accept your lowest price? Your highest? What would make them refuse?'),
+     T('السعر وسعر التعادل', 'The price and the break-even price')],
+    [T('هل سعر الخام أو المورد بيتغير خلال السنة، وممكن تثبته؟', 'Does the raw material price change during the year, and can you fix it?'),
+     T('التكلفة المتغيرة للوحدة', 'Variable cost per unit')],
+    [T('إيه تكاليف النقل والتخزين والتوزيع اللي لسه ما دخلتهاش؟', 'What transport, storage and distribution costs have you not entered yet?'),
+     T('التكلفة المتغيرة', 'Variable cost')],
+    [T('العميل بيدفع كاش ولا بأجل؟ وبيتأخر قد إيه؟', 'Do customers pay at once or later, and how late do payments run?'),
+     T('الكاش اللي في إيدك', 'The cash you have')],
+    [T('كام شهر ممكن يعدي من غير بيع من أول ما تصرف؟', 'How many months can pass with no sales after you spend?'),
+     T('الكاش على 12 شهر', 'Cash over 12 months')],
+    [T('فيه مواسم بيقف فيها البيع أو الشغل؟', 'Are there seasons when selling or work stops?'),
+     T('أيام الشغل والحجم الشهري', 'Working days and monthly volume')],
+    [T('إيه التراخيص والموافقات والرسوم المطلوبة قبل ما تبدأ؟', 'What licences, approvals and fees are needed before you start?'),
+     T('التكاليف اللي بتتدفع مرة واحدة', 'The costs paid once')]
+  ];
+  parts.push('<h3 class="pt">' + esc(T('السوق', 'The market')) + '</h3>');
+  parts.push('<div class="note"><div>ℹ</div><div><b>' + esc(T('بيانات السوق غير مضمّنة في هذه الدراسة.', 'Market data is not included in this study.')) + '</b> ' + esc(T('مافيش أرقام طلب ولا أسعار منافسين ولا معدلات نمو.', 'No demand figures, competitor prices or growth rates.')) + '</div></div>');
+  parts.push('<div class="muted" style="font-size:12.5px;margin:10px 0 6px">' + esc(T('اسأل عن الحاجات دي بنفسك. كل سؤال مربوط بافتراض في الأرقام اللي فوق:', 'Find these out yourself. Each question is tied to an assumption in the numbers above:')) + '</div>');
+  parts.push(tbl(MQ.map(q => [q[0], q[1]]), [T('سؤال تسأله', 'Question to find out'), T('الافتراض اللي بيختبره', 'The assumption it tests')]));
+
+  if (R.missing && R.missing.length){
+    parts.push('<h3 class="pt">' + esc(T('ناقص عشان الحكم يبقى أدق', 'Missing, for a sharper verdict')) + '</h3>');
+    parts.push('<div class="note"><div>ℹ</div><div>' + esc(R.missing.join(T('، ', ', '))) + '</div></div>');
+  }
+  if (R.skipped && R.skipped.length){
+    parts.push('<h3 class="pt">' + esc(T('حاجات اتجاهلت', 'Things ignored')) + '</h3>');
+    parts.push('<ul class="budmust">' + R.skipped.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>');
+  }
+
+  parts.push('<h3 class="pt">' + esc(T('الافتراضات', 'Assumptions')) + '</h3>');
+  parts.push('<ul class="budmust">' + R.assumptions.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>');
+
+  parts.push('<div class="pfoot"><div>' + esc(T('كل رقم في التقرير ده من إدخالك، أو محسوب من إدخالك بمعادلة مكتوبة جنبه. الأداة مابتدورش على أسعار السوق ومابتخترعش أرقام: لو عايز سعر حقيقي، بنجيبه من السوق وبنكتب إنه بحث مش إدخال منك.', 'Every figure here is yours or computed from yours with its formula written beside it. The tool does not look up market prices and does not invent numbers: if you want a real price, we research it and label it as researched, not as yours.')) + '</div></div>');
+
+  $('budPaper').innerHTML = parts.join('');
+}
+
+
+/* ============================================================
+   «من ملف مصنع» — التكلفة والربح من ملف الإنتاج
+   بتحوّل سطور الملف لأرقام، وبعدها نفس محرك الموازنة بيحسب التقرير.
+   ============================================================ */
+function budFromFile(){
+  const co = S.co;
+  if (!co) return;
+  const sh = co.sheets[co.idx];
+  const rows = coRows();
+  const list = [];
+  rows.forEach(r => {
+    const qty = (r.rec != null && r.rec > 0) ? r.rec : ((r.cnt != null && r.cnt > 0) ? r.cnt : null);
+    if (qty == null) return;
+    if (r.price == null && r.cost == null) return;
+    list.push({label: r.label, qty: qty, price: r.price, cost: r.cost});
+  });
+  if (!list.length){
+    $('coMapErr').textContent = T('مفيش سطر فيه كمية وسعر أو تكلفة. راجع تعيين الأعمدة.', 'No row has a quantity with a price or a cost. Check the column mapping.');
+    return;
+  }
+  const num = id => { const el = $(id); const v = el ? budNum(el.value) : null; return v; };
+  const totQty = list.reduce((a, r) => a + r.qty, 0);
+  let rev = null, varC = null;
+  list.forEach(r => { if (r.price != null){ rev = (rev || 0) + r.qty * r.price; } if (r.cost != null){ varC = (varC || 0) + r.qty * r.cost; } });
+  const avgPrice = (rev != null && totQty > 0) ? rev / totQty : null;
+  const avgCost = (varC != null && totQty > 0) ? varC / totQty : null;
+
+  const inp = {
+    name: co.name, place: '', unit: T('وحدة', 'unit'),
+    price: avgPrice == null ? '' : String(avgPrice),
+    vc: avgCost == null ? '' : String(avgCost),
+    units: String(totQty), days: '1',
+    cash: num('bf_cash') == null ? '' : String(num('bf_cash')),
+    goal: num('bf_goal') == null ? '' : String(num('bf_goal')),
+    months: (S.bud && S.bud.months) || 6,
+    sp: (S.bud && S.bud.sp) || 10, sr: (S.bud && S.bud.sr) || 10, sv: (S.bud && S.bud.sv) || 20,
+    one: {}, mon: {}
+  };
+  const fx = num('bf_fixed'); if (fx != null) inp.mon.monOther = String(fx);
+  const on = num('bf_one'); if (on != null) inp.one.oneOther = String(on);
+
+  S.budFileRows = list;
+  S.budRes = budCalc(inp);
+  S.budRes.fromFile = co.name + ' — ' + sh.name;
+  budSaveFileExtras(inp);
+  renderBudRep();
+  go('budrep');
+}
+
+/* الحاجات اللي بتتكتب جنب الملف بتتحفظ لوحدها عشان متتكتبش كل مرة */
+function budSaveFileExtras(inp){
+  try {
+    const o = JSON.parse(localStorage.getItem('invoiceCheck.budfile.v1') || '{}') || {};
+    if (inp.mon && inp.mon.monOther != null) o.fixed = inp.mon.monOther;
+    if (inp.one && inp.one.oneOther != null) o.one = inp.one.oneOther;
+    if (inp.cash !== '') o.cash = inp.cash;
+    if (inp.goal !== '') o.goal = inp.goal;
+    localStorage.setItem('invoiceCheck.budfile.v1', JSON.stringify(o));
+  } catch(e){}
+}
+function budLoadFileExtras(){
+  let o = {};
+  try { o = JSON.parse(localStorage.getItem('invoiceCheck.budfile.v1') || '{}') || {}; } catch(e){}
+  const put = (id, v) => { const el = $(id); if (el && v != null && el.value === '') el.value = v; };
+  put('bf_fixed', o.fixed); put('bf_one', o.one); put('bf_cash', o.cash); put('bf_goal', o.goal);
 }
 
 </script>
