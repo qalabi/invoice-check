@@ -3,19 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="brand/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="brand/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-icon.png">
-<link rel="preload" href="brand/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="brand/fonts/plex-ar-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="brand/fonts/plex-lat-400.woff2" as="font" type="font/woff2" crossorigin>
 <title>مدقّق — فحص الملفات قبل الإرسال</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 <meta name="description" content="مدقّق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
 <style>
-/* IBM Plex Sans Arabic (SIL OFL), self-hosted subsets */
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:500;font-display:swap;src:url(brand/fonts/plex-ar-500.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
@@ -25,15 +17,16 @@
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(brand/fonts/plex-ar-700.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(brand/fonts/plex-lat-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Plex Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:101%;ascent-override:107.4%;descent-override:41.1%;line-gap-override:0%}
+
 :root{
-  --ink:#12141a; --ink2:#4d525c; --ink3:#868c96; --line:#e3e3de; --sep:#d3d3cd;
-  --bg:#f6f6f3; --card:#fff;
-  --brand:#2C3A58; --brand2:#243048; --brand-soft:#eef0f5;
+  --ink:#000; --ink2:#6C6C70; --ink3:#8E8E93; --line:#E5E5EA; --sep:#D1D1D6;
+  --bg:#F2F2F7; --card:#fff;
+  --brand:#007AFF; --brand2:#0062CC; --brand-soft:#EAF3FF;
   --red:#D70015; --red-bg:#FFEBE9; --amber:#B25000; --amber-bg:#FFF3E5;
-  --green:#248A3D; --green-bg:#E7F8EC; --blue:#2C3A58;
+  --green:#248A3D; --green-bg:#E7F8EC; --blue:#007AFF;
   --track:#EFEFF0;
   --radius:12px;
-  --sf:"IBM Plex Sans Arabic","Plex Fallback","Segoe UI",Tahoma,system-ui,sans-serif;
+  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","SF Arabic","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -51,7 +44,6 @@ a{color:var(--blue)}
 .navrow{display:flex;align-items:center;gap:10px;min-height:44px}
 .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
 .logo{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 30px}
-.logo img{width:20px;height:20px;display:block}
 .bname{font-weight:600;font-size:16px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bsub{font-size:12px;color:var(--ink2)}
 .ltitle{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.6px;margin:6px 0 2px}
@@ -78,7 +70,7 @@ h2.sec{font-size:17px;margin:0 0 2px;font-weight:600;letter-spacing:-.2px}
 .chip.ok{background:var(--green-bg);color:var(--green)}
 .chip.bad{background:var(--red-bg);color:var(--red)}
 .chip.warn{background:var(--amber-bg);color:var(--amber)}
-.chip.info{background:var(--brand-soft);color:#2C3A58}
+.chip.info{background:var(--brand-soft);color:#0A5FD0}
 .btn{border:0;background:#E9E9EB;color:var(--brand);padding:10px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:opacity .12s ease,background .12s ease}
 .btn:hover{background:#DEDEE1}
@@ -162,7 +154,7 @@ tbody tr{scroll-margin-top:20px}
 .issue .body{flex:1;min-width:0}
 .issue .act{flex:0 0 auto;align-self:center}
 .issue .t{font-weight:600;font-size:15px;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.issue .t .ln{font-size:12px;color:var(--ink2);font-weight:500;background:#f6f6f3;padding:2px 8px;border-radius:6px}
+.issue .t .ln{font-size:12px;color:var(--ink2);font-weight:500;background:#F2F2F7;padding:2px 8px;border-radius:6px}
 .issue .why{font-size:13.5px;color:#3C3C43;margin-bottom:7px}
 .issue .fix{font-size:13px;color:var(--green);background:var(--green-bg);border-radius:8px;padding:6px 10px;display:inline-block}
 .issue .fix b{font-weight:600}
@@ -258,7 +250,7 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
 
 /* ---------- upload screen ---------- */
 .drop{border:1.5px dashed #C7C7CC;border-radius:14px;background:#FBFBFD;padding:28px 18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;outline:none}
-.drop:hover,.drop.over{border-color:var(--brand);background:#f7f8fa}
+.drop:hover,.drop.over{border-color:var(--brand);background:#F5F9FF}
 .drop .ic{width:52px;height:52px;border-radius:14px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 12px;font-weight:500}
 .drop h3{margin:0 0 4px;font-size:17px;font-weight:600}
 .drop p{margin:0;color:var(--ink2);font-size:13px}
@@ -272,20 +264,20 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
 /* ---------- file info strip ---------- */
 .fileinfo{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:.5px solid var(--line)}
 .fileinfo .fname{font-weight:600;font-size:15px;word-break:break-word}
-.tag{font-size:11.5px;background:#f6f6f3;color:var(--ink2);padding:3px 8px;border-radius:6px;font-weight:600}
+.tag{font-size:11.5px;background:#F2F2F7;color:var(--ink2);padding:3px 8px;border-radius:6px;font-weight:600}
 
 /* ---------- mapping ---------- */
 .mapgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;padding:16px}
 .hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;padding:16px}
 .mapf label{display:block;font-size:12px;color:var(--ink2);margin-bottom:4px;font-weight:500}
 .mapf.req label::after{content:" *";color:var(--red)}
-.mapf select,.mapf input{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:0;border-radius:10px;background:#f6f6f3;color:var(--ink);appearance:none;-webkit-appearance:none}
+.mapf select,.mapf input{width:100%;font:inherit;font-size:15px;padding:9px 10px;border:0;border-radius:10px;background:#F2F2F7;color:var(--ink);appearance:none;-webkit-appearance:none}
 .mapf select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238E8E93' stroke-width='1.6' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:left 10px center;padding-left:28px}
 .mapf select:focus,.mapf input:focus{outline:none;box-shadow:0 0 0 3px rgba(0,122,255,.18);background-color:#fff}
 .mapf select.ok{background-color:#F0F8FF}
 .mapf .hint{font-size:11.5px;color:var(--ink2);margin-top:3px}
 .mapf .hint.bad{color:var(--red)}
-.badge-src{font-size:10.5px;color:#2C3A58;background:var(--brand-soft);padding:1px 6px;border-radius:5px;margin-right:4px;font-weight:600}
+.badge-src{font-size:10.5px;color:#0A5FD0;background:var(--brand-soft);padding:1px 6px;border-radius:5px;margin-right:4px;font-weight:600}
 .subsec{padding:14px 16px 0}
 .subsec h2.sec{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mapfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;border-top:.5px solid var(--line);background:#FBFBFD;border-radius:0 0 var(--radius) var(--radius)}
@@ -347,6 +339,11 @@ tr.pulse td{animation:pulse 1.1s ease-out 1}
   .review-wrap{overflow:visible}
   .paper .table-wrap{display:none}
   #budPaper .table-wrap{display:block}
+  #anyPaper .table-wrap{display:block;overflow-x:auto;max-width:100%}
+  #anyPaper{overflow-x:hidden}
+  #anyPaper table.mini{width:100%;min-width:0}
+  #anyPaper table.mini{font-size:11.5px}
+  #anyPaper table.mini th,#anyPaper table.mini td{padding:6px 7px}
   #budPaper table.mini{font-size:11.5px}
   #budPaper table.mini th,#budPaper table.mini td{padding:6px 7px}
   .paper .cards{display:block}
@@ -410,13 +407,13 @@ td.num,th.num{display:table-cell}
 .pbox .skipped ul{margin:4px 0 0;padding-inline-start:18px}
 .pbox .skipped li{margin:2px 0}
 .paper .profbox{margin-top:14px;padding:10px 12px;background:#F7F7FA;border-radius:8px;font-size:11.5px;page-break-inside:avoid;break-inside:avoid}
-.pf{font-style:normal;font-size:10.5px;background:#eef0f5;color:#2C3A58;padding:1px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
+.pf{font-style:normal;font-size:10.5px;background:#EAF3FF;color:#0A5FD0;padding:1px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
 .pmodal{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:60;display:flex;align-items:flex-end;justify-content:center}
 .psheet{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 18px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
 .psheet .grab{width:36px;height:5px;border-radius:3px;background:#C7C7CC;margin:0 auto 10px}
 .psheet .phead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .psheet .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin-top:12px}
-.psheet .pgrid .mapf select,.psheet .pgrid .mapf input{background:#f6f6f3}
+.psheet .pgrid .mapf select,.psheet .pgrid .mapf input{background:#F2F2F7}
 body.noscroll{overflow:hidden}
 @media (min-width:761px){ .pmodal{align-items:center;padding:24px} .psheet{border-radius:16px} }
 @media (max-width:760px){ .psheet .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))} .psegbtn{min-width:0;font-size:12px} .pstrip{padding:10px 14px} }
@@ -428,11 +425,11 @@ body.noscroll{overflow:hidden}
 .srow{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14.5px}
 .srow .muted{font-size:12px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.colchip{background:#f6f6f3;border-radius:7px;padding:3px 8px;font-size:12px;color:#3C3C43}
+.colchip{background:#F2F2F7;border-radius:7px;padding:3px 8px;font-size:12px;color:#3C3C43}
 .colchip i{font-style:normal;color:var(--amber);font-size:11px}
 .issue.okcard{border-color:#bfe0dc;background:#f7fcfb}
 .issue.okcard .ico{background:var(--green-bg);color:var(--green)}
-#reqBox{width:100%;min-height:118px;font:inherit;font-size:14px;line-height:1.8;padding:12px;border:0;border-radius:10px;background:#f6f6f3;resize:vertical;color:var(--ink)}
+#reqBox{width:100%;min-height:118px;font:inherit;font-size:14px;line-height:1.8;padding:12px;border:0;border-radius:10px;background:#F2F2F7;resize:vertical;color:var(--ink)}
 #reqBox:focus{outline:none;box-shadow:0 0 0 3px rgba(0,122,255,.18);background:#fff}
 #modeSeg .psegbtn{min-width:110px}
 @media (max-width:760px){ #modeSeg .psegbtn{min-width:0;font-size:12px} }
@@ -492,7 +489,7 @@ body.noscroll{overflow:hidden}
 
 /* ---------- مفتاح اللغة والاتجاه ---------- */
 .navright{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
-.langsw{display:flex;gap:3px;background:#f6f6f3;border-radius:9px;padding:3px}
+.langsw{display:flex;gap:3px;background:#F2F2F7;border-radius:9px;padding:3px}
 .lbtn{border:0;background:transparent;font:inherit;font-size:12px;line-height:1;padding:5px 9px;border-radius:7px;color:var(--ink2);cursor:pointer}
 .lbtn.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.10);font-weight:600}
 html[dir="ltr"] .mapf select{background-position:right 10px center;padding-left:10px;padding-right:28px}
@@ -551,6 +548,273 @@ html[dir="ltr"] .coproblem{text-align:left}
 #budPaper .co-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){ #budPaper .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
+/* ============================================================
+   الطلة — طبقة بصرية فوق كل حاجة (لون، حدود، مسافات، خطوط)
+   مابتلمسش أي منطق ومابتغيّرش أي ID أو كلاس.
+   ============================================================ */
+:root{
+  --ink:#0F1620; --ink2:#5C6675; --ink3:#8A929E;
+  --line:#E7E1D7; --sep:#DCD4C7;
+  --bg:#F7F4EF; --card:#FFFFFF;
+  --brand:#A8763C; --brand2:#8C5E2B; --brand-soft:#F7EEDF;
+  --red:#A62A22; --red-bg:#FBEDEA;
+  --amber:#8A5A00; --amber-bg:#FBF2E1;
+  --green:#1E6B4F; --green-bg:#EAF5EF;
+  --blue:#2B5F8A;
+  --track:#F0EBE2;
+  --radius:16px;
+  --sf:"IBM Plex Sans Arabic","SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --shadow:0 1px 2px rgba(15,22,32,.05), 0 18px 40px -32px rgba(15,22,32,.45);
+  --hair:1px solid var(--line);
+}
+html[dir="ltr"]{--sf:"IBM Plex Sans","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+
+body{background:var(--bg);color:var(--ink);
+  background-image:radial-gradient(1200px 380px at 50% -140px, #FFFDF8 0%, rgba(255,253,248,0) 70%)}
+.app{max-width:1100px;padding:0 20px 44px}
+
+/* ---------- الهيدر: شريط غامق، عنوان كبير، خط نحاسي رفيع ---------- */
+.topbar{
+  margin:0 -20px 22px; padding:16px 20px 20px;
+  background:linear-gradient(180deg,#141D29 0%,#0F1620 100%);
+  color:#fff; border-radius:0 0 26px 26px;
+  box-shadow:0 24px 48px -34px rgba(15,22,32,.7);
+  position:relative; overflow:hidden;
+}
+.topbar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,rgba(168,118,60,0) 0%,#A8763C 22%,#C79A5C 50%,#A8763C 78%,rgba(168,118,60,0) 100%)}
+.navrow{min-height:40px}
+.logo{width:34px;height:34px;flex:0 0 34px;border-radius:10px;
+  background:linear-gradient(155deg,#D9AE72 0%,#A8763C 55%,#8C5E2B 100%);
+  color:#12181F;font-weight:700;font-size:17px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 16px -8px rgba(0,0,0,.6)}
+.bname{color:#fff;font-weight:600;letter-spacing:.1px;font-size:15.5px}
+.ltitle{font-size:38px;line-height:1.12;letter-spacing:-1px;font-weight:700;margin:14px 0 6px;color:#fff}
+.lsub{font-size:14.5px;line-height:1.75;color:#C3C8D1;max-width:60ch;margin-bottom:16px}
+.topbar .btn.link{color:#D5D9E0;font-weight:500}
+.topbar .btn.link:hover{color:#fff}
+.langsw{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px}
+.lbtn{color:#C3C8D1;border-radius:999px;font-size:12px;font-weight:600;padding:5px 11px}
+.lbtn.on{background:#fff;color:#0F1620;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.topbar .steps{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:12px;padding:3px}
+.topbar .step{color:#AEB6C1;font-weight:500}
+.topbar .step.active{background:#fff;color:#0F1620;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.topbar .step.done{color:#E8EBEF}
+.topbar .step.locked{opacity:.35}
+.topbar .env{color:#9AA3AE;border-color:rgba(255,255,255,.14);background:transparent}
+
+/* ---------- الكروت ---------- */
+.card{background:var(--card);border:var(--hair);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card.sheet{border-radius:var(--radius)}
+h2.sec,.cardtitle{font-size:17px;font-weight:700;letter-spacing:-.2px;color:var(--ink)}
+h2.sec{margin:0 0 2px}
+.subsec h2.sec{font-size:15px}
+.muted{color:var(--ink2)}
+
+/* ---------- شريط الأوضاع ---------- */
+.pseg{background:var(--track);border-radius:12px;padding:4px;gap:4px;border:1px solid #E9E3D8}
+.psegbtn{color:#4B5462;font-weight:600;font-size:13px;border-radius:9px;padding:8px 12px}
+.psegbtn.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,22,32,.10),0 1px 0 rgba(15,22,32,.04);font-weight:700}
+.psegbtn:hover{color:var(--ink)}
+
+/* ---------- الأزرار ---------- */
+.btn{border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;
+  box-shadow:0 1px 1px rgba(15,22,32,.04);transition:background .16s ease,border-color .16s ease,color .16s ease,transform .06s ease}
+.btn:hover{border-color:var(--sep);background:#FCFAF6}
+.btn:active{transform:translateY(.5px)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 10px 24px -16px rgba(15,22,32,.9)}
+.btn.primary:hover{background:#1B2634;border-color:#1B2634}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink2);box-shadow:none}
+.btn.ghost:hover{background:#F3EFE8;color:var(--ink)}
+.btn.link{background:transparent;border:0;box-shadow:none;color:var(--blue)}
+.btn.sm{font-size:12.5px}
+
+/* ---------- الشرائح ---------- */
+.chip{border-radius:999px;font-weight:600;font-size:11.5px;letter-spacing:.2px;
+  background:#F3EFE8;color:#4B5462;border:1px solid #EAE4D9}
+.chip.info{background:var(--brand-soft);color:#7A5323;border-color:#EDDFC8}
+.chip.bad{background:var(--red-bg);color:var(--red);border-color:#F2D9D4}
+.chip.warn{background:var(--amber-bg);color:var(--amber);border-color:#F0E1C6}
+.chip.ok{background:var(--green-bg);color:var(--green);border-color:#D5E9DE}
+
+/* ---------- المدخلات ---------- */
+input[type="text"],input[type="number"],select,textarea{
+  border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);
+  padding:10px 12px;font-size:14px;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#C6A578;box-shadow:0 0 0 3px rgba(168,118,60,.16)}
+.mapf label,label{color:var(--ink2);font-weight:600;font-size:12px;letter-spacing:.1px}
+.mapf .hint,.hint{color:var(--ink3)}
+
+/* ---------- الجداول: صفوف بخطوط أفقية بس ---------- */
+.table-wrap{border:var(--hair);border-radius:14px;overflow:hidden;background:#fff}
+table.mini{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+table.mini th{background:#F8F4EC;color:#6A5340;font-size:11px;font-weight:700;letter-spacing:.6px;
+  text-transform:none;padding:11px 12px;border:0;border-bottom:1px solid var(--line);text-align:start}
+table.mini td{padding:11px 12px;border:0;border-bottom:1px solid #F1ECE3;color:#232B36;vertical-align:middle}
+table.mini tr:last-child td{border-bottom:0}
+table.mini tbody tr:hover td{background:#FCFAF6}
+table.mini td.num,table.mini th:not(:first-child){font-variant-numeric:tabular-nums}
+table.mini td:first-child{font-weight:600;color:var(--ink)}
+table.mini.issues{border-radius:0}
+table.mini.issues th,table.mini.issues td{border-bottom:1px solid #F1ECE3}
+html[dir="ltr"] table.mini th{text-align:left}
+
+/* ---------- بطاقات الأرقام ---------- */
+.co-stats{gap:12px}
+.co-stat{background:linear-gradient(180deg,#FDFBF7 0%,#F7F2EA 100%);border:var(--hair);border-radius:14px;padding:14px 16px}
+.co-stat .k{font-size:11px;letter-spacing:.5px;color:#7A6551;font-weight:700;text-transform:none}
+.co-stat .v{font-size:22px;font-weight:700;letter-spacing:-.4px;margin-top:4px;font-variant-numeric:tabular-nums}
+.co-stat .v.red{color:var(--red)}
+.co-stat .v.green{color:var(--green)}
+
+/* ---------- ورقة التقرير ---------- */
+.paper{background:#fff;border:var(--hair);border-radius:18px;box-shadow:var(--shadow);padding:30px 32px}
+.paper h3.pt,.paper h2.pt{font-size:15px;font-weight:700;letter-spacing:.1px;color:var(--ink);
+  margin:26px 0 10px;padding-inline-start:12px;position:relative}
+.paper h3.pt::before{content:"";position:absolute;inset-inline-start:0;top:.32em;bottom:.32em;width:3px;border-radius:2px;
+  background:linear-gradient(180deg,#C79A5C,#8C5E2B)}
+.paper .bsub{font-size:12.5px;letter-spacing:.4px;color:#7A6551;font-weight:700;margin:18px 0 8px}
+.cohead{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.cohead .cot{font-size:25px;font-weight:700;letter-spacing:-.6px;color:var(--ink)}
+.cohead .cosub{color:var(--ink2);font-size:13px}
+.cosum{font-size:14px;line-height:1.85;color:#2B3440}
+
+/* ---------- الحكم والملاحظات ---------- */
+.budverdict{border-radius:14px;background:#F8F4EC;border:1px solid var(--line);border-inline-start:4px solid var(--sep);padding:16px 18px}
+.budverdict.ok{background:var(--green-bg);border-color:#D8EADF;border-inline-start-color:var(--green)}
+.budverdict.bad{background:var(--red-bg);border-color:#F0D8D3;border-inline-start-color:var(--red)}
+.budverdict .vt{font-size:17px;font-weight:700;line-height:1.55;letter-spacing:-.2px}
+.budverdict .vs{color:#3B4653;font-size:13.5px}
+.cofind{background:#fff;border:var(--hair);border-radius:14px;padding:14px 16px;margin:10px 0}
+.cofind .h{font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cofind .b{color:#2B3440;font-size:13.5px;line-height:1.8;margin-top:6px}
+.cofind .m{color:var(--ink3);font-size:11.5px;margin-top:6px}
+.note{background:#FBF7F0;border:1px solid #EFE6D7;border-radius:12px;color:#5A4A38}
+
+/* ---------- الرسوم والموازنة ---------- */
+.budchartbox{background:#FDFBF7;border:var(--hair);border-radius:14px;padding:14px 16px}
+.budchartbox h4{font-size:13px;font-weight:700;color:#3B4653;letter-spacing:.1px}
+.bsum{color:var(--ink2);font-size:12.5px;line-height:1.7}
+.budpaths li{font-size:13.5px}
+.budpaths .pf{background:var(--brand-soft);color:#7A5323;border-radius:6px}
+.budmust li{font-size:13.5px;color:#2B3440}
+.pfoot{border-top:1px solid var(--line);margin-top:26px;padding-top:14px;color:var(--ink3);font-size:12px;line-height:1.8}
+
+/* ---------- أسفل الصفحة ---------- */
+footer{color:var(--ink3);font-size:12px;border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+
+/* ---------- الطباعة: أسود على أبيض، من غير شريط غامق ---------- */
+@media print{
+  body{background:#fff}
+  .topbar{background:#fff!important;color:#000!important;box-shadow:none;margin:0;padding:0 0 10px;border-radius:0}
+  .topbar::after{display:none}
+  .ltitle{color:#000;font-size:26px;margin:0}
+  .lsub{color:#333;margin-bottom:8px}
+  .steps,.env,.langsw,.brand{display:none!important}
+  .card,.paper,.table-wrap,.cofind,.budverdict,.budchartbox{box-shadow:none!important;border:1px solid #DDD!important;border-radius:8px}
+  table.mini th{background:#F2F2F2!important;color:#000!important}
+  .paper h3.pt::before{background:#999}
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width:560px){
+  .app{padding:0 14px 34px}
+  .topbar{margin:0 -14px 18px;padding:14px 14px 16px;border-radius:0 0 20px 20px}
+  .ltitle{font-size:30px}
+  .lsub{font-size:13px;margin-bottom:12px}
+  .paper{padding:20px 16px;border-radius:16px}
+  .cohead .cot{font-size:21px}
+  table.mini{font-size:12.5px}
+  table.mini th,table.mini td{padding:9px 9px}
+  .co-stat{padding:12px 13px}
+  .co-stat .v{font-size:19px}
+}
+
+/* ============================================================
+   الخط: IBM Plex Sans Arabic مُستضاف معانا (brand/fonts)
+   أوزان 400/500/600/700 وأحجام وتباعد أسطر حقيقية.
+   ============================================================ */
+:root{--sf:"IBM Plex Sans Arabic","Plex Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+html[dir="ltr"]{--sf:"IBM Plex Sans Arabic","Plex Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sf);font-size:15px;line-height:1.75;letter-spacing:0;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+b,strong{font-weight:600}
+.ltitle{font-size:40px;line-height:1.2;font-weight:700;letter-spacing:0}
+.lsub{font-size:15px;line-height:1.85;font-weight:400}
+.bname{font-size:16px;font-weight:600}
+.logo{font-weight:700;font-size:17px}
+h2.sec,.cardtitle{font-size:18px;font-weight:600;line-height:1.55;letter-spacing:0}
+.subsec h2.sec{font-size:15.5px}
+.btn{font-size:13.5px;font-weight:600;line-height:1.45}
+.btn.sm{font-size:12.5px}
+.chip{font-size:11.5px;font-weight:500;line-height:1.6}
+input[type="text"],input[type="number"],select,textarea{font-size:14.5px;line-height:1.6;font-weight:400}
+.mapf label,label{font-size:12.5px;font-weight:500}
+table.mini{font-size:13.5px;line-height:1.65}
+table.mini th{font-size:11.5px;font-weight:600;letter-spacing:.35px}
+table.mini td{font-weight:400}
+table.mini td:first-child{font-weight:500}
+.cohead .cot{font-size:26px;font-weight:700;line-height:1.4;letter-spacing:0}
+.cohead .cosub{font-size:13.5px;font-weight:400}
+.cosum{font-size:14.5px;line-height:1.95;font-weight:400}
+.paper h3.pt,.paper h2.pt{font-size:16px;font-weight:600;line-height:1.6}
+.paper .bsub{font-size:12.5px;font-weight:600;letter-spacing:.3px}
+.co-stat .k{font-size:11.5px;font-weight:500;letter-spacing:.2px;line-height:1.5}
+.co-stat .v{font-size:23px;font-weight:600;letter-spacing:0}
+.budverdict .vt{font-size:17.5px;font-weight:600;line-height:1.7}
+.budverdict .vs,.cofind .b,.budpaths li,.budmust li{font-weight:400;line-height:1.85}
+.cofind .h{font-weight:600;line-height:1.6}
+.pfoot,footer{font-weight:400}
+.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+html[dir="rtl"] .ltitle,html[dir="rtl"] .cohead .cot,html[dir="rtl"] h2.sec,
+html[dir="rtl"] .cardtitle,html[dir="rtl"] .budverdict .vt,html[dir="rtl"] .co-stat .v{letter-spacing:0}
+@media (max-width:560px){
+  .ltitle{font-size:31px;line-height:1.25}
+  table.mini{font-size:13px}
+  .cohead .cot{font-size:22px}
+}
+
+/* ---------- تشطيب: شريط الأوضاع، التواريخ، الكروت ---------- */
+.topbar .steps{flex:0 1 auto;max-width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}
+.topbar .step{flex:0 0 auto;min-width:96px;padding:8px 18px;font-size:13px;font-weight:500;letter-spacing:0}
+.topbar .step.active{font-weight:600}
+.topbar .step.locked{opacity:.45}
+.segrow{gap:12px}
+/* التواريخ والأرقام في الجداول: من غير كسر */
+table.mini td.num,table.mini th.num{white-space:nowrap}
+.cosub .dtr{display:inline-block;white-space:nowrap;unicode-bidi:isolate;margin-inline-start:.25em}
+/* كروت الأرقام: أوضح وأقصر */
+.co-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.co-stat{padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-height:0}
+.co-stat .v{margin-top:0}
+/* الحكم: الشريط على جهة البداية */
+.budverdict{border-inline-end:0}
+@media (max-width:900px){ .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:901px){
+  .ltitle{font-size:46px}
+  .lsub{max-width:52ch;font-size:15.5px}
+  .topbar{padding:18px 26px 22px}
+  .topbar{margin:0 -26px 26px}
+}
+@media (max-width:560px){
+  .topbar .step{min-width:0;padding:7px 11px;font-size:12px}
+  .co-stat{padding:11px 12px}
+  .paper{padding:22px 18px}
+}
+
+/* الجداول في ورقة «أي ملف» على الموبايل: عرض طبيعي وتمرير جوهري */
+@media (max-width:560px){
+  #anyPaper .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #anyPaper .table-wrap table.mini{width:max-content;min-width:100%}
+  table.mini td:first-child{min-width:104px}
+  table.mini th,table.mini td{padding:10px 11px}
+}
+/* قيم كروت الأرقام تحت عناوينها على نفس الجهة */
+html[dir="rtl"] .co-stat .v{text-align:right}
+html[dir="ltr"] .co-stat .v{text-align:left}
+table.mini th{white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -558,7 +822,7 @@ html[dir="ltr"] .coproblem{text-align:left}
   <header class="topbar">
     <div class="navrow">
       <div class="brand">
-        <div class="logo"><img src="brand/mark-white.svg" alt="" width="20" height="20"></div>
+        <div class="logo">ف</div>
         <div class="bname">مدقّق</div>
       </div>
       <div class="navright">
@@ -588,6 +852,8 @@ html[dir="ltr"] .coproblem{text-align:left}
         <div class="step hidden" data-go="co-map" data-mode="bud">الأعمدة</div>
         <div class="step hidden" data-go="bud" data-mode="bud">الأرقام</div>
         <div class="step hidden" data-go="budrep" data-mode="bud">التقرير</div>
+        <div class="step hidden" data-go="upload" data-mode="any">الملف</div>
+        <div class="step hidden" data-go="any" data-mode="any">التحليل</div>
       </nav>
       <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
@@ -607,12 +873,14 @@ html[dir="ltr"] .coproblem{text-align:left}
         <div class="what"><b>تحليل مصنع</b><span>ترفع ملف الإنتاج وتعرف تكلفة الوحدة وربحها ونقطة التعادل لكل منتج.</span></div>
         <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
         <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
+        <div class="what"><b>أي ملف</b><span>ترفع أي جدول باي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.</span></div>
       </div>
       <div class="pseg" id="modeSeg">
         <button type="button" class="psegbtn on" data-m="invoice">فحص فواتير</button>
         <button type="button" class="psegbtn" data-m="file">متطلباتك</button>
         <button type="button" class="psegbtn" data-m="co">تحليل شركة</button>
         <button type="button" class="psegbtn" data-m="bud">التكلفة ودراسة الجدوى</button>
+        <button type="button" class="psegbtn" data-m="any">أي ملف</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
     </div>
@@ -1026,6 +1294,19 @@ html[dir="ltr"] .coproblem{text-align:left}
     <div class="paper" id="budPaper"></div>
   </section>
 
+  <section id="s-any" class="screen">
+    <div class="toolbar noprint" style="flex-wrap:wrap">
+      <button class="btn" id="btnAnyPrint" type="button">طباعة / PDF</button>
+      <button class="btn ghost" id="btnAnyOther" type="button">ملف تاني</button>
+      <div style="flex:1"></div>
+      <div class="mapf" style="min-width:180px;margin:0">
+        <label for="anySheetSel">الشيت</label>
+        <select id="anySheetSel"></select>
+      </div>
+    </div>
+    <div class="paper" id="anyPaper"></div>
+  </section>
+
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقّق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
   </footer>
@@ -1408,6 +1689,13 @@ const EN = {
   'دراسة جدوى': 'Feasibility study',
   'تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.': 'Enter the project numbers and see whether it works and what breaks it.',
   'التكلفة ودراسة الجدوى': 'Cost and feasibility',
+  'أي ملف': 'Any file',
+  'ترفع أي جدول باي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.': 'Upload any table with whatever columns, and the tool tells you what is in it and gives you a plan from its numbers.',
+  'تحليل أي ملف': 'Any file analysis',
+  'ارفع أي ملف جدول': 'Upload any table file',
+  'اسحب أي ملف هنا': 'Drop any file here',
+  'الشيت': 'Sheet',
+  'ملف تاني': 'Another file',
   'تغيير الدولة أو المعايير': 'Change country or parameters',
   'من ملف مصنع': 'From a factory file',
   'التكاليف اللي مش في الملف': 'Costs that are not in the file',
@@ -1619,6 +1907,7 @@ function refreshLang(){
       if (S.co.res) renderCo(); else renderCoMap();
     }
     if (S.mode === 'bud' && S.co && S.lastView === 'co-map') renderCoMap();
+    if (S.mode === 'any' && S.any && S.lastView === 'any') renderAny();
     if (S.mode === 'file' && S.file) renderFileScreen();
     if (S.mode === 'invoice' && S.invoices.length){
       if (S.lastView === 'batch') renderBatch();
@@ -1732,6 +2021,7 @@ async function loadFiles(fileList){
   const files = Array.prototype.slice.call(fileList || []);
   if (!files.length) return;
   if (S.mode === 'file') return loadFileForReqs(files);
+  if (S.mode === 'any') return loadAnyFile(files);
   if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
@@ -1911,7 +2201,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -1946,7 +2236,8 @@ function setSteps(){
     'co-map': !!S.co,
     co: !!(S.co && S.co.res),
     bud: true,
-    budrep: !!S.budRes
+    budrep: !!S.budRes,
+    any: !!(S.any && S.any.sheets && S.any.sheets.length)
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -3151,6 +3442,8 @@ function init(){
       go(btn.dataset.cot === 'manual' ? 'bud' : 'upload');
     };
   });
+  if ($('btnAnyPrint')) $('btnAnyPrint').onclick = () => window.print();
+  if ($('btnAnyOther')) $('btnAnyOther').onclick = () => { go('upload'); file.click(); };
   if ($('dlCoSample')) $('dlCoSample').onclick = buildCoSample;
   setMode('invoice');
   $('btnProfEdit').onclick = openProf;
@@ -3573,7 +3866,7 @@ async function loadFileForReqs(fileList){
 
 /* ---------- تبديل الوضع ---------- */
 function setModeCopy(){
-  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any';
   const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
   show('profCard', im); show('checksCard', im); show('samplesRow', im);
   show('budTabCard', bm);
@@ -3582,16 +3875,21 @@ function setModeCopy(){
   $$('#modeSeg .psegbtn').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   const mc = $('modeChip');
   if (mc){
-    mc.textContent = bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
+    mc.textContent = am ? T('تحليل أي ملف', 'Any file analysis')
+      : bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
       : (cm ? T('تحليل ملف شركة', 'Company file analysis')
       : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
   }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
-  if (ut) ut.textContent = bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
+  if (ut) ut.textContent = am ? T('ارفع أي ملف جدول', 'Upload any table file')
+    : bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
     : cm ? T('ارفع ملف الشركة', 'Upload the company file')
     : (fm ? T('ارفع الملف اللي عايز تفحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
-  if (us) us.textContent = bm
+  if (us) us.textContent = am
+    ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا اللي فيه، تقولك فيه إيه، وتطلعلك خطة عمل من أرقامه.',
+        'Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.')
+    : bm
     ? T('ملف واحد (xlsx / xls / csv) فيه أصناف وكميات وأسعار وتكلفة الوحدة. الأداة تحسب تكلفة الوحدة وربحها ونقطة التعادل لكل منتج، وبنفس شكل التقرير.',
         'One file (xlsx / xls / csv) with items, quantities, prices and unit cost. It works out unit cost, contribution and break-even per product, in the same report style.')
     : cm
@@ -3602,14 +3900,18 @@ function setModeCopy(){
           'One file at a time. It tells you what the file is, what it has, what is missing and why.')
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
-  if (dt) dt.textContent = bm ? T('اسحب ملف المصنع هنا', 'Drop the factory file here')
+  if (dt) dt.textContent = am ? T('اسحب أي ملف هنا', 'Drop any file here')
+    : bm ? T('اسحب ملف المصنع هنا', 'Drop the factory file here')
     : cm ? T('اسحب ملف الشركة هنا', 'Drop the company file here')
     : (fm ? T('اسحب الملف هنا', 'Drop the file here') : T('اسحب ملفات الفواتير هنا', 'Drop your invoices here'));
   if (ds) ds.textContent = cm ? T('Excel أو CSV — xlsx / xls / csv · ملف واحد', 'Excel or CSV — xlsx / xls / csv · one file')
     : (fm ? T('Excel أو CSV — xlsx / xls / csv', 'Excel or CSV — xlsx / xls / csv')
       : T('Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة', 'Excel or CSV — xlsx / xls / csv · several files at once'));
   const mn = $('modeNote');
-  if (mn) mn.textContent = bm
+  if (mn) mn.textContent = am
+    ? T('الوضع الخامس: أي ملف — تحليل لأي جدول وخطة عمل من أرقامه، من غير تعيين أعمدة.',
+        'Fifth mode: any file — an analysis of any table and a plan built from its numbers, with no column mapping.')
+    : bm
     ? T('الوضع الرابع: التكلفة ودراسة الجدوى — من ملف مصنع أو من أرقامك، وتقرير واحد بنفس الشكل.',
         'Fourth mode: cost and feasibility — from a factory file or from your own numbers, one report in the same style.')
     : cm
@@ -3623,7 +3925,7 @@ function setModeCopy(){
 }
 
 function setMode(m){
-  S.mode = (m === 'file' || m === 'co' || m === 'bud') ? m : 'invoice';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any') ? m : 'invoice';
   setModeCopy();
   setSteps();
   go('upload');
@@ -5243,6 +5545,612 @@ function budLoadFileExtras(){
   try { o = JSON.parse(localStorage.getItem('invoiceCheck.budfile.v1') || '{}') || {}; } catch(e){}
   const put = (id, v) => { const el = $(id); if (el && v != null && el.value === '') el.value = v; };
   put('bf_fixed', o.fixed); put('bf_one', o.one); put('bf_cash', o.cash); put('bf_goal', o.goal);
+}
+
+/* ============================================================
+   الوضع الخامس: «أي ملف» — تحليل عام لأي جدول، وخطة عمل من أرقامه
+   مفيش تعيين أعمدة ومفيش افتراضات: بنقرا اللي في الملف زي ما هو.
+   كل رقم في التقرير محسوب من خلايا الملف، ومكتوب جنبه إزاي اتحسب.
+   ============================================================ */
+
+const AN_ID_KW    = ['كود','رمز','باركود','رقم الفاتورة','رقم الطلب','id','code','sku','barcode','reference','ref'];
+const AN_NAME_KW  = ['اسم','صنف','منتج','بند','بيان','وصف','عميل','مورد','item','name','product','description','customer','vendor','supplier','account'];
+const AN_MONEY_KW = ['سعر','تكلفة','مبلغ','قيمة','إجمالي','صافي','ربح','مصروف','مدفوع','مدين','دائن','price','cost','amount','value','total','net','profit','expense','paid','revenue','sales','debit','credit','balance'];
+const AN_QTY_KW   = ['كمية','عدد','وحدات','qty','quantity','units','count','pcs'];
+const AN_DATE_KW  = ['تاريخ','يوم','شهر','سنة','فترة','date','day','month','year','period'];
+
+function anNum(v){
+  if (v == null) return null;
+  return numStrict(v);
+}
+
+function anColProfile(sh, i){
+  const rows = sh.data;
+  const vals = rows.map(d => {
+    const c = (d.cells || [])[i];
+    return c == null ? '' : String(c).trim();
+  });
+  const filled = vals.filter(v => v !== '');
+  const nums = [], dates = [];
+  const freq = {};
+  filled.forEach(v => {
+    freq[v] = (freq[v] || 0) + 1;
+    const n = anNum(v);
+    if (n != null) nums.push(n);
+    const dt = coDate(v);
+    if (dt) dates.push(dt.t);
+  });
+  const distinct = Object.keys(freq).length;
+  let type = 'empty';
+  if (filled.length){
+    if (nums.length >= filled.length * 0.8) type = 'num';
+    else if (dates.length >= filled.length * 0.8) type = 'date';
+    else type = 'text';
+  }
+  const name = (sh.headers[i] || '').trim() || ('#' + (i + 1));
+  const norm = normTxt(name);
+  const has = list => list.some(k => norm.indexOf(normTxt(k)) >= 0);
+  let role = '';
+  if (type === 'date' || has(AN_DATE_KW)) role = 'date';
+  else if (has(AN_MONEY_KW)) role = 'money';
+  else if (has(AN_QTY_KW)) role = 'qty';
+  else if (has(AN_ID_KW)) role = 'id';
+  else if (has(AN_NAME_KW)) role = 'name';
+  if (!role && type === 'num') role = 'num';
+  if (!role) role = type === 'text' ? 'text' : '';
+
+  const o = {i: i, name: name, norm: norm, role: role, type: type, filled: filled.length, total: rows.length,
+    distinct: distinct, nums: nums, dates: dates, freq: freq, blanks: rows.length - filled.length};
+
+  if (type === 'num' && nums.length){
+    const s = nums.slice().sort((a, b) => a - b);
+    const sum = s.reduce((a, b) => a + b, 0);
+    o.sum = sum; o.mean = sum / s.length; o.min = s[0]; o.max = s[s.length - 1];
+    o.median = s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+    o.zeros = s.filter(x => x === 0).length;
+    o.negs = s.filter(x => x < 0).length;
+    if (s.length >= 8){
+      const q = p => { const k = (s.length - 1) * p; const f = Math.floor(k), c = Math.ceil(k); return f === c ? s[f] : s[f] + (s[c] - s[f]) * (k - f); };
+      o.q1 = q(0.25); o.q3 = q(0.75); o.iqr = o.q3 - o.q1;
+    }
+  }
+  if (type === 'date' && dates.length){
+    const s = dates.slice().sort((a, b) => a - b);
+    o.dMin = s[0]; o.dMax = s[s.length - 1];
+  }
+  if (type === 'text'){
+    o.top = Object.keys(freq).sort((a, b) => freq[b] - freq[a]).slice(0, 5).map(v => ({v: v, n: freq[v]}));
+    o.numericShare = filled.length ? nums.length / filled.length : 0;
+  }
+  return o;
+}
+
+function anProfile(sh){
+  const cols = sh.headers.map((h, i) => anColProfile(sh, i));
+  const P = {sh: sh, cols: cols, rows: sh.rows, width: sh.headers.length};
+  P.cells = P.rows * P.width;
+  P.blanks = cols.reduce((a, c) => a + c.blanks, 0);
+  P.blankPct = P.cells ? P.blanks / P.cells : 0;
+  P.empty = cols.filter(c => c.type === 'empty');
+  P.nums = cols.filter(c => c.type === 'num');
+  P.money = cols.filter(c => c.role === 'money' && c.type === 'num');
+  P.qty = cols.filter(c => c.role === 'qty' && c.type === 'num');
+  P.dates = cols.filter(c => c.type === 'date');
+  P.texts = cols.filter(c => c.type === 'text');
+  P.idCol = cols.filter(c => c.role === 'id')[0] || null;
+  P.nameCol = cols.filter(c => c.role === 'name' && c.type === 'text')[0]
+    || cols.filter(c => c.type === 'text' && c.distinct >= Math.min(5, P.rows))[0] || null;
+
+  /* سطور مكررة */
+  const seen = {}, dupRows = [];
+  sh.data.forEach((d, k) => {
+    const key = (d.cells || []).map(c => String(c == null ? '' : c).trim()).join('\u0001');
+    if (key.replace(/\u0001/g, '') === '') return;
+    if (seen[key] != null) dupRows.push(d.rowNo); else seen[key] = d.rowNo;
+  });
+  P.dupRows = dupRows;
+
+  /* سطر إجمالي جوّه البيانات (بيتحسب مرتين) */
+  P.totalRows = [];
+  P.nums.forEach(c => {
+    if (c.filled < 4) return;
+    const colVals = sh.data.map(d => anNum((d.cells || [])[c.i]));
+    const sumAll = colVals.reduce((a, v) => a + (v == null ? 0 : v), 0);
+    sh.data.forEach((d, k) => {
+      const v = colVals[k];
+      if (v == null) return;
+      const others = sumAll - v;
+      if (Math.abs(v - others) <= Math.max(0.01, Math.abs(others) * 0.005) && Math.abs(v) > 0)
+        if (P.totalRows.indexOf(d.rowNo) < 0) P.totalRows.push(d.rowNo);
+    });
+  });
+
+  /* قيم شاذة */
+  P.outliers = [];
+  P.nums.forEach(c => {
+    if (!c.iqr || c.iqr <= 0) return;
+    const hi = c.q3 + 3 * c.iqr, lo = c.q1 - 3 * c.iqr;
+    const hits = [];
+    sh.data.forEach(d => {
+      const v = anNum((d.cells || [])[c.i]);
+      if (v == null) return;
+      if (v > hi || v < lo) hits.push({rowNo: d.rowNo, v: v});
+    });
+    if (hits.length) P.outliers.push({col: c, hits: hits});
+  });
+  return P;
+}
+
+function anDateLabel(t){
+  if (t == null) return '—';
+  const d = new Date(t);
+  const y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1).padStart(2, '0'), dd = String(d.getUTCDate()).padStart(2, '0');
+  return '\u200E' + y + '-' + m + '-' + dd + '\u200E';
+}
+
+/* ---------- ملاحظات على البيانات ---------- */
+function anFindings(P){
+  const F = [];
+  const add = (sev, title, body, rule) => F.push({sev: sev, title: title, body: body, rule: rule});
+
+  if (P.totalRows.length){
+    add('high', T('فيه سطر إجمالي جوه البيانات', 'There is a totals row inside the data'),
+      T('السطر {r} قيمته بتساوي مجموع باقي السطور، فلو حسبت المجموع كله هيتحسب مرتين. امسحه قبل أي حساب.', 'Row {r} equals the sum of every other row, so a total over the whole column counts it twice. Remove it before any calculation.', {r: P.totalRows.slice(0, 3).map(n => '#' + n).join(', ')}),
+      T('القاعدة: قيمة السطر = مجموع باقي السطور ±0.5%.', 'Rule: the row equals the sum of the other rows ±0.5%.'));
+  }
+  if (P.dupRows.length){
+    add(P.dupRows.length > P.rows * 0.05 ? 'high' : 'med', T('سطور مكررة', 'Duplicate rows'),
+      T('{n} سطر متكرر بنفس القيم بالظبط (أولهم سطر {r}). أي مجموع فيه بيتضاعف بالتكرار ده.', '{n} rows repeat the same values exactly (first at row {r}). Any total that includes them is doubled.', {n: P.dupRows.length, r: '#' + P.dupRows[0]}),
+      T('القاعدة: كل خانات السطر متطابقة.', 'Rule: every cell in the row matches.'));
+  }
+  if (P.idCol){
+    const freq = P.idCol.freq;
+    const dups = Object.keys(freq).filter(k => freq[k] > 1 && k !== '');
+    if (dups.length){
+      add('med', T('كود أو رقم متكرر', 'A repeated code or number'),
+        T('عمود «{c}» فيه {n} قيمة متكررة، أكترها «{v}» اتكررت {k} مرة. ده يا إما تكرار في التسجيل يا إما أكتر من سطر لنفس الحاجة.', 'Column "{c}" has {n} repeated values; the most repeated is "{v}" ({k} times). Either the same record is entered twice or one item spans several rows.', {c: P.idCol.name, n: dups.length, v: dups[0], k: freq[dups[0]]}),
+        T('القاعدة: تكرار القيمة في عمود الكود.', 'Rule: the same value in the code column.'));
+    }
+  }
+  if (P.blanks && P.blankPct > 0.02){
+    const worst = P.cols.filter(c => c.blanks > 0).sort((a, b) => b.blanks - a.blanks).slice(0, 3)
+      .map(c => '«' + c.name + '» (' + c.blanks + ')').join('، ');
+    add(P.blankPct > 0.2 ? 'high' : 'med', T('خانات فاضية', 'Empty cells'),
+      T('{n} خانة فاضية من {t} ({p}). أكترها: {w}. الخانة الفاضية مش صفر، ولو حسبت متوسط عليها النتيجة بتتغير.', '{n} empty cells out of {t} ({p}). Worst: {w}. An empty cell is not a zero, and it changes any average you take.', {n: P.blanks, t: P.cells, p: anPct(P.blankPct), w: worst}),
+      T('القاعدة: عدد الخانات الفاضية ÷ كل الخانات.', 'Rule: empty cells ÷ all cells.'));
+  }
+  P.outliers.slice(0, 3).forEach(o => {
+    const top = o.hits.slice().sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0];
+    add('med', T('قيم بعيدة عن باقي العمود', 'Values far from the rest of the column'),
+      T('عمود «{c}» فيه {n} قيمة بعيدة (أكبرها {v} في سطر {r}). الوسيط {m}، فالقيمة دي مش من نفس النوع.', 'Column "{c}" has {n} far-off values (the largest is {v} at row {r}). The median is {m}, so it does not look like the same kind of entry.', {c: o.col.name, n: o.hits.length, v: money(top.v), r: '#' + top.rowNo, m: money(o.col.median)}),
+      T('القاعدة: قيمة أكبر من الربع التالت + 3× المدى الربيعى، أو أصغر من الأول − 3× المدى.', 'Rule: above the third quartile + 3× IQR, or below the first − 3× IQR.'));
+  });
+  P.nums.forEach(c => {
+    if (c.filled >= 8 && c.negs > 0 && c.negs <= c.filled * 0.1)
+      add('low', T('قيم سالبة في عمود موجب', 'Negative values in a positive column'),
+        T('عمود «{c}» فيه {n} قيمة سالبة من {t}. لو دي مرتجعات أو خصومات، لازم تتحسب لوحدها عشان المجموع يبقى مفهوم.', 'Column "{c}" has {n} negative values out of {t}. If those are returns or discounts, count them separately so the total reads correctly.', {c: c.name, n: c.negs, t: c.filled}),
+        T('القاعدة: عدد القيم السالبة ÷ القيم المليانة.', 'Rule: negative values ÷ filled values.'));
+  });
+  P.cols.forEach(c => {
+    if (c.type !== 'empty' && c.distinct === 1 && P.rows > 3)
+      add('low', T('عمود بقيمة واحدة', 'A column with one value'),
+        T('عمود «{c}» فيه قيمة واحدة في كل السطور («{v}»). غالباً مش مفيد في التحليل، أو النوع ده كله واحد.', 'Column "{c}" holds one value on every row ("{v}"). It adds nothing to the analysis, or the whole set is the same type.', {c: c.name, v: c.top && c.top.length ? c.top[0].v : ''}),
+        T('القاعدة: عدد القيم المختلفة = 1.', 'Rule: distinct values = 1.'));
+  });
+  P.cols.forEach(c => {
+    if (P.rows >= 10 && c.type !== 'empty' && c.filled < P.rows * 0.2)
+      add('low', T('عمود شبه فاضي', 'A mostly empty column'),
+        T('عمود «{c}» مليان في {n} سطر بس من {t}.', 'Column "{c}" is filled on only {n} of {t} rows.', {c: c.name, n: c.filled, t: P.rows}),
+        T('القاعدة: أقل من 20% من السطور.', 'Rule: under 20% of the rows.'));
+  });
+  P.cols.forEach(c => {
+    if (c.type === 'text' && c.numericShare >= 0.3 && c.numericShare < 0.8)
+      add('low', T('عمود مخلوط أرقام ونص', 'A column mixing numbers and text'),
+        T('عمود «{c}»: {p} من القيم أرقام والباقي نص. أي حساب عليه هيتخطى النص من غير ما يقول.', 'Column "{c}": {p} of the values are numbers and the rest are text. Any calculation on it silently drops the text.', {c: c.name, p: anPct(c.numericShare)}),
+        T('القاعدة: نسبة القيم الرقمية بين 30% و80%.', 'Rule: the share of numeric values is between 30% and 80%.'));
+  });
+  const today = Date.now();
+  P.dates.forEach(c => {
+    if (c.dMax && c.dMax > today + 86400000 * 400)
+      add('low', T('تواريخ في المستقبل البعيد', 'Dates far in the future'),
+        T('عمود «{c}» فيه تاريخ {d}. راجع التاريخ ده، غالباً غلطة كتابة.', 'Column "{c}" has a date of {d}. Check it; it is usually a typo.', {c: c.name, d: anDateLabel(c.dMax)}),
+        T('القاعدة: تاريخ بعد النهارده بأكتر من سنة.', 'Rule: a date more than a year from today.'));
+  });
+  return F;
+}
+
+function anPct(x){ return (Math.round(x * 1000) / 10) + '%'; }
+
+/* ---------- الخطة ---------- */
+function anPlan(P, F){
+  const A = [];
+  const push = (t) => A.push(t);
+  if (P.totalRows.length)
+    push(T('امسح سطر الإجمالي ({r}) من البيانات، وخلي المجاميع تتحسب من الأداة. من غير كده كل مجموع في التقرير ده بيتحسب مرتين.', 'Delete the totals row ({r}) from the data and let the tool add things up. Otherwise every total here counts it twice.', {r: P.totalRows.map(n => '#' + n).join(', ')}));
+  if (P.dupRows.length)
+    push(T('اشيل {n} سطر مكرر قبل أي رفع أو تسليم، وراجع السطور اللي حواليهم.', 'Remove the {n} duplicate rows before you send or submit the file, and check the rows around them.', {n: P.dupRows.length}));
+  if (P.idCol && P.idCol.distinct < P.rows * 0.9)
+    push(T('راجع عمود «{c}»: فيه {n} قيمة مختلفة بس لـ {r} سطر. لو المفروض كل سطر رقمه مختلف، فيه تكرار.', 'Check column "{c}": {n} distinct values for {r} rows. If every row should have its own number, something repeats.', {c: P.idCol.name, n: P.idCol.distinct, r: P.rows}));
+  if (P.blanks && P.blankPct > 0.02)
+    push(T('املا الخانات الفاضية ({n}) أو سيبها فاضية بقرار: أي متوسط في التقرير ده اتحسب على المليان بس.', 'Fill the {n} empty cells or leave them out on purpose: every average here is over the filled cells only.', {n: P.blanks}));
+  P.money.slice(0, 2).forEach(c => {
+    if (!P.nameCol) return;
+    const rows = P.sh.data.map(d => ({label: String(((d.cells || [])[P.nameCol.i]) || '').trim() || ('#' + d.rowNo), v: anNum((d.cells || [])[c.i])}))
+      .filter(r => r.v != null).sort((a, b) => b.v - a.v);
+    if (!rows.length) return;
+    const tot = rows.reduce((a, r) => a + r.v, 0);
+    const share = tot ? rows[0].v / tot : 0;
+    push(T('«{n}» لوحده {p} من «{c}» ({v} من {t}). ده البند اللي يستاهل مراجعة الأول: راجع سعره أو تكلفته قبل أي حاجة تانية.', '"{n}" alone is {p} of "{c}" ({v} of {t}). That is the line to review first: check its price or cost before anything else.', {n: rows[0].label, p: anPct(share), c: c.name, v: money(rows[0].v), t: money(tot)}));
+  });
+  if (P.dates.length && P.money.length){
+    const dcol = P.dates[0], mcol = P.money[0];
+    const byMonth = {};
+    P.sh.data.forEach(d => {
+      const dt = coDate((d.cells || [])[dcol.i]);
+      const v = anNum((d.cells || [])[mcol.i]);
+      if (!dt || v == null) return;
+      const k = String(dt.y) + '-' + String(dt.mo).padStart(2, '0');
+      byMonth[k] = (byMonth[k] || 0) + v;
+    });
+    const keys = Object.keys(byMonth).sort();
+    if (keys.length >= 2){
+      const a = byMonth[keys[0]], b = byMonth[keys[keys.length - 1]];
+      const diff = b - a;
+      push(T('«{c}» {dir} من {v1} في {m1} لـ {v2} في {m2} ({d}). راجع الشهرين دول الأول.', '"{c}" went {dir} from {v1} in {m1} to {v2} in {m2} ({d}). Start with those two months.', {c: mcol.name, dir: diff >= 0 ? T('زاد', 'up') : T('قل', 'down'), v1: money(a), v2: money(b), m1: keys[0], m2: keys[keys.length - 1], d: (diff >= 0 ? '+' : '−') + money(Math.abs(diff))}));
+    }
+  }
+  if (!A.length)
+    push(T('الملف نضيف من ناحية التكرار والخانات الفاضية. الخطوة اللي بعده: حدد إنت عايز تعرف إيه منه (أكبر بند، الاتجاه الشهري، أو مقارنة بمتطلبات)، وأنا أحسبه من نفس الأرقام.', 'The file is clean of duplicates and empty cells. Next step: say what you want from it (biggest line, monthly trend, or a check against your requirements) and I work it out from the same numbers.'));
+  return A;
+}
+
+/* ---------- التقرير ---------- */
+function anTable(rows, head){
+  return '<div class="table-wrap"><table class="mini"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i ? ' class="num"' : '') + '>' + esc(c) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></div>';
+}
+
+function anTypeLabel(c){
+  if (c.type === 'num') return c.role === 'money' ? T('أرقام (فلوس)', 'Numbers (money)') : (c.role === 'qty' ? T('أرقام (كمية)', 'Numbers (quantity)') : T('أرقام', 'Numbers'));
+  if (c.type === 'date') return T('تواريخ', 'Dates');
+  if (c.type === 'text') return T('نص', 'Text');
+  return T('فاضي', 'Empty');
+}
+
+function anStatLine(c){
+  if (c.type === 'num' && c.filled){
+    return T('المجموع {s} · المتوسط {m} · من {a} لـ {b}', 'Total {s} · Average {m} · {a} to {b}', {s: money(c.sum), m: money(c.mean), a: money(c.min), b: money(c.max)});
+  }
+  if (c.type === 'date' && c.dMin != null){
+    return T('من {a} لـ {b}', '{a} to {b}', {a: anDateLabel(c.dMin), b: anDateLabel(c.dMax)});
+  }
+  if (c.type === 'text' && c.top && c.top.length){
+    return T('أكترها تكراراً: {v} ({n})', 'Most common: {v} ({n})', {v: c.top[0].v, n: c.top[0].n});
+  }
+  return '—';
+}
+
+function anTopTable(P){
+  if (!P.nameCol) return '';
+  const mcol = P.money[0] || P.qty[0];
+  if (!mcol) return '';
+  const rows = P.sh.data.map(d => ({
+    label: String(((d.cells || [])[P.nameCol.i]) || '').trim() || ('#' + d.rowNo),
+    v: anNum((d.cells || [])[mcol.i])
+  })).filter(r => r.v != null).sort((a, b) => b.v - a.v);
+  if (!rows.length) return '';
+  const tot = rows.reduce((a, r) => a + r.v, 0);
+  const top = rows.slice(0, 5);
+  const body = top.map(r => [r.label, money(r.v), tot ? anPct(r.v / tot) : '—']);
+  return '<h3 class="pt">' + esc(T('أكبر 5 بنود في «{c}»', 'The top 5 lines in "{c}"', {c: mcol.name})) + '</h3>'
+    + anTable(body, [P.nameCol.name, mcol.name, T('من الإجمالي', 'Of the total')])
+    + '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('المجموع {t} على {n} سطر. النسبة = قيمة البند ÷ المجموع.', 'Total {t} across {n} rows. Share = the line ÷ the total.', {t: money(tot), n: rows.length})) + '</div>';
+}
+
+function renderAny(){
+  const A = S.any;
+  if (!A || !A.sheets || !A.sheets.length) return;
+  const sh = A.sheets[A.idx || 0];
+  const P = anProfile(sh);
+  A.P = P;
+  let F = anFindings(P);
+  let plan = anPlan(P, F);
+  const I = anPlanInfo(P, sh);
+  if (I.isPlan){
+    F = anPlanFindings(I).concat(F);
+    plan = anPlanActions(I).concat(plan);
+  }
+  A.F = F;
+
+  const name = A.name || T('ملف', 'File');
+  const purpose = I.isPlan
+    ? T('خطة عمل: مهام، مسؤولين، تواريخ وتكاليف. التقييم تحت مبني على الخلايا دي نفسها.',
+        'An action plan: tasks, owners, dates and costs. The assessment below is built from those cells.')
+    : ((typeof guessPurpose === 'function') ? guessPurpose(sh) : '');
+  const dr = P.dates.length ? T(' · من {a} إلى {b}', ' · {a} to {b}', {a: anDateLabel(P.dates[0].dMin), b: anDateLabel(P.dates[0].dMax)}) : '';
+
+  const tiles = '<div class="co-stats">'
+    + '<div class="co-stat"><div class="k">' + esc(T('سطور', 'Rows')) + '</div><div class="v num">' + esc(budInt(P.rows)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('أعمدة', 'Columns')) + '</div><div class="v num">' + esc(budInt(P.width)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('خانات مليانة', 'Cells filled')) + '</div><div class="v num">' + esc(anPct(1 - P.blankPct)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('ملاحظات', 'Findings')) + '</div><div class="v num">' + esc(budInt(F.length)) + '</div></div>'
+    + '<div class="co-stat"><div class="k">' + esc(T('خطوات الخطة', 'Plan steps')) + '</div><div class="v num">' + esc(budInt(plan.length)) + '</div></div>'
+    + '</div>';
+
+  const sevLabel = s => s === 'high' ? T('خطورة عالية', 'High') : (s === 'med' ? T('متوسط', 'Medium') : T('بسيط', 'Low'));
+  const findHtml = F.length
+    ? F.map(f => '<div class="cofind"><div class="h"><span class="chip ' + (f.sev === 'high' ? 'bad' : (f.sev === 'med' ? 'warn' : 'info')) + '">' + esc(sevLabel(f.sev)) + '</span> ' + esc(f.title) + '</div>'
+        + '<div class="b">' + esc(f.body) + '</div><div class="m">' + esc(f.rule) + '</div></div>').join('')
+    : '<div class="note"><div>ℹ</div><div>' + esc(T('مفيش حاجة غلط في البيانات نفسها: مفيش تكرار، مفيش سطر إجمالي جوّه البيانات، ومفيش قيم شاذة واضحة.', 'Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.')) + '</div></div>';
+
+  const parts = [];
+  parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
+    + '<div class="cosub">' + esc(T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: P.rows, c: P.width})) + (dr ? '<span class="dtr">' + esc(dr) + '</span>' : '') + '</div></div>');
+  if (purpose) parts.push('<div class="cosum">' + esc(purpose) + '</div>');
+  parts.push(tiles);
+  parts.push('<h3 class="pt">' + esc(T('الخلاصة', 'The short version')) + '</h3>');
+  parts.push('<div class="budverdict ' + (F.some(f => f.sev === 'high') ? 'bad' : (F.length ? '' : 'ok')) + '">'
+    + '<div class="vt">' + esc(F.some(f => f.sev === 'high')
+      ? T('الملف فيه {n} حاجة لازم تتصلح قبل ما تعتمد عليه.', 'The file has {n} things to fix before you rely on it.', {n: F.filter(f => f.sev === 'high').length})
+      : (F.length ? T('الملف مقروء، وفيه {n} حاجة تتحسن.', 'The file reads fine, with {n} things worth improving.', {n: F.length}) : T('الملف نضيف من ناحية البيانات.', 'The data itself is clean.'))) + '</div>'
+    + '<div class="vs">' + esc(T('الأرقام كلها من الملف. مفيش أي رقم سوق أو متوسط قطاعي أو تخمين.', 'Every figure comes from the file. No market figure, sector average or guess.')) + '</div></div>');
+
+  const planSec = anPlanSection(P, I);
+  if (planSec) parts.push(planSec);
+
+  parts.push('<h3 class="pt">' + esc(T('اللي في الملف', 'What the file holds')) + '</h3>');
+  parts.push(anTable(P.cols.map(c => [c.name, anTypeLabel(c), c.filled + '/' + c.total, budInt(c.distinct), anStatLine(c)]),
+    [T('العمود', 'Column'), T('النوع', 'Type'), T('مليان', 'Filled'), T('قيم مختلفة', 'Distinct'), T('الأرقام', 'Figures')]));
+
+  const topT = anTopTable(P);
+  if (topT) parts.push(topT);
+
+  const numRows = P.nums.filter(c => c.filled).slice(0, 8).map(c => [c.name, money(c.sum), money(c.mean), money(c.min), money(c.max)]);
+  if (numRows.length){
+    parts.push('<h3 class="pt">' + esc(T('أرقام الأعمدة الرقمية', 'Figures for the numeric columns')) + '</h3>');
+    parts.push(anTable(numRows, [T('العمود', 'Column'), T('المجموع', 'Total'), T('المتوسط', 'Average'), T('الأصغر', 'Smallest'), T('الأكبر', 'Largest')]));
+  }
+
+  parts.push('<h3 class="pt">' + esc(T('ملاحظات على البيانات', 'Notes on the data')) + '</h3>');
+  parts.push(findHtml);
+
+  parts.push('<h3 class="pt">' + esc(T('الخطة', 'The plan')) + '</h3>');
+  parts.push('<ol class="budpaths">' + plan.map(p => '<li><div>' + esc(p) + '</div></li>').join('') + '</ol>');
+
+  parts.push('<h3 class="pt">' + esc(T('الطريقة', 'How this was worked out')) + '</h3>');
+  parts.push('<ul class="budmust">'
+    + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت ده، ومفيش رقم من بره الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
+    + '<li>' + esc(T('الخانة الفاضية بتتحسب فاضية مش صفر، والمتوسطات على المليان بس.', 'An empty cell counts as empty, not zero, and averages are over filled cells only.')) + '</li>'
+    + '<li>' + esc(T('التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف اللي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.', 'Dates are read day/month/year; dates written with month names are left out rather than guessed.')) + '</li>'
+    + '<li>' + esc(T('مفيش بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل ده.', 'There is no market data, competitor pricing or sector average in this analysis.')) + '</li>'
+    + '</ul>');
+
+  parts.push('<div class="pfoot"><div>' + esc(T('الأداة بتقرا الملف في المتصفح بس، ومش بترفع حاجة لأي سيرفر. لو عايز تحليل أعمق لعمود معيّن أو مقارنة بمتطلباتك، قول وأنا أحسبها من نفس الأرقام.', 'The file is read in the browser only and nothing is uploaded. If you want a deeper look at one column or a check against your requirements, say so and I work it out from the same numbers.')) + '</div></div>');
+
+  $('anyPaper').innerHTML = parts.join('');
+  const sel = $('anySheetSel');
+  if (sel){
+    sel.innerHTML = A.sheets.map((s, i) => '<option value="' + i + '"' + (i === (A.idx || 0) ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ')</option>').join('');
+    sel.onchange = () => { A.idx = Number(sel.value); renderAny(); };
+  }
+  const meta = $('anyMeta');
+  if (meta) meta.textContent = A.name + ' — ' + sh.name;
+}
+
+async function loadAnyFile(files){
+  $('loadErr').textContent = '';
+  const f = files[0];
+  if (!f) return;
+  if (files.length > 1) $('loadErr').textContent = T('الوضع ده بيحلل ملف واحد. هحلل أول ملف ({n}).', 'This mode analyses one file. Analysing the first one ({n}).', {n: f.name});
+  const wb = await readWorkbook(f);
+  if (!wb || wb.error){ $('loadErr').textContent = (wb && wb.error) || T('مش قادر أقرا الملف.', 'I cannot read this file.'); return; }
+  const sheets = [];
+  wb.sheets.forEach(sh => { const a = analyzeSheet(sh.name, sh.rows); if (a && a.data.length) sheets.push(a); });
+  if (!sheets.length){
+    $('loadErr').textContent = T('مفيش جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.', 'No readable table in this file. It needs a header row with data under it.');
+    return;
+  }
+  S.any = {name: wb.name || f.name, sheets: sheets, idx: 0};
+  renderAny();
+  go('any');
+}
+
+/* ============================================================
+   الاتجاه التاني: خطة مرفوعة — تقييم ونتائج
+   لو الملف شكله خطة عمل، بنقيّمها: مين مسؤول، إمتى، بكام،
+   وفين بتتكسر، وإيه اللي يتغير. مفيش معايير من بره الملف.
+   ============================================================ */
+
+const AN_TASK_KW   = ['مهمة','مهام','خطوة','خطوات','نشاط','إجراء','مرحلة','بند العمل','task','step','activity','action','milestone','deliverable','work item'];
+const AN_OWNER_KW  = ['مسؤول','مالك','منفذ','الجهة','owner','assignee','responsible','lead','who'];
+const AN_STATUS_KW = ['حالة','الحالة','الوضع','نسبة الإنجاز','status','state','progress'];
+const AN_START_KW  = ['بداية','بدء','يبدأ','start','begin','from'];
+const AN_END_KW    = ['نهاية','انتهاء','تسليم','استحقاق','deadline','due','end','finish','target date'];
+const AN_REV_KW    = ['إيراد','ايراد','مبيعات','دخل','عائد','revenue','income','sales','return'];
+
+function anPlanInfo(P, sh){
+  const byKw = (list, cols) => cols.filter(c => list.some(k => c.norm.indexOf(normTxt(k)) >= 0))[0] || null;
+  const sheetName = normTxt(sh.name || '');
+  const nameHit = /خطة|خطه|plan|roadmap|برنامج/.test(sheetName);
+
+  const taskCol = byKw(AN_TASK_KW, P.texts) || (nameHit ? P.nameCol : null);
+  const ownerCol = byKw(AN_OWNER_KW, P.texts);
+  const statusCol = byKw(AN_STATUS_KW, P.texts);
+  const startCol = byKw(AN_START_KW, P.dates);
+  const endCol = byKw(AN_END_KW, P.dates) || (P.dates.length && !startCol ? P.dates[0] : (P.dates.length > 1 ? P.dates[1] : null));
+  const costCol = byKw(['ميزانية','موازنة','تكلفة','budget','cost','amount','spend'], P.nums) || P.money[0] || null;
+  const revCol = byKw(AN_REV_KW, P.nums);
+
+  const isPlan = !!(nameHit || taskCol) && (!!ownerCol || !!endCol || !!statusCol || !!costCol || P.texts.length > 0);
+  const I = {isPlan: isPlan, taskCol: taskCol, ownerCol: ownerCol, statusCol: statusCol,
+    startCol: startCol, endCol: endCol, costCol: costCol, revCol: revCol, sh: sh};
+
+  if (!isPlan) return I;
+
+  const cell = (d, c) => c ? String(((d.cells || [])[c.i]) == null ? '' : (d.cells || [])[c.i]).trim() : '';
+  const rows = sh.data.filter(d => {
+    if (P.totalRows.indexOf(d.rowNo) >= 0) return false;
+    return cell(d, taskCol) !== '';
+  });
+  I.rows = rows;
+  I.tasks = rows.length;
+  I.dated = rows.filter(d => { const c = endCol || startCol; return c && coDate(cell(d, c)); });
+  I.owned = rows.filter(d => cell(d, ownerCol) !== '');
+  I.costed = rows.filter(d => costCol && anNum(cell(d, costCol)) != null);
+  I.totalCost = I.costed.reduce((a, d) => a + anNum(cell(d, costCol)), 0);
+
+  const doneWords = ['تم','خلص','مكتمل','منتهي','منجز','done','complete','completed','closed','finished'];
+  I.overdue = I.dated.filter(d => {
+    const c = endCol || startCol;
+    const dt = coDate(cell(d, c));
+    const st = normTxt(cell(d, statusCol));
+    const isDone = doneWords.some(w => st.indexOf(normTxt(w)) >= 0);
+    return dt && dt.t < Date.now() - 86400000 && !isDone;
+  });
+  I.badOrder = (startCol && endCol) ? rows.filter(d => {
+    const a = coDate(cell(d, startCol)), b = coDate(cell(d, endCol));
+    return a && b && b.t < a.t;
+  }) : [];
+  I.lastDate = I.dated.length ? Math.max.apply(null, I.dated.map(d => { const c = endCol || startCol; return coDate(cell(d, c)).t; })) : null;
+  I.statuses = {};
+  rows.forEach(d => { const s = cell(d, statusCol); if (s) I.statuses[s] = (I.statuses[s] || 0) + 1; });
+  I.revTotal = revCol ? rows.reduce((a, d) => a + (anNum(cell(d, revCol)) || 0), 0) : null;
+
+  I.byMonth = {};
+  if (costCol && I.dated.length){
+    rows.forEach(d => {
+      const c = endCol || startCol;
+      const dt = coDate(cell(d, c));
+      const v = anNum(cell(d, costCol));
+      if (!dt || v == null) return;
+      const k = dt.y + '-' + String(dt.mo).padStart(2, '0');
+      const o = I.byMonth[k] || (I.byMonth[k] = {v: 0, n: 0});
+      o.v += v; o.n++;
+    });
+  }
+  return I;
+}
+
+function anPlanFindings(I){
+  const F = [];
+  if (!I.isPlan) return F;
+  const add = (sev, title, body, rule) => F.push({sev: sev, title: title, body: body, rule: rule});
+  const cell = (d, c) => c ? String(((d.cells || [])[c.i]) == null ? '' : (d.cells || [])[c.i]).trim() : '';
+
+  if (I.overdue.length)
+    add('high', T('مهام فات تاريخها', 'Tasks past their date'),
+      T('{n} مهمة من {t} تاريخها عدّى ومكتوب إنها لسه مش خلصت، أولها «{x}». الخطة اللي فيها مهام فايتة بقت قائمة متأخرات.', '{n} of {t} tasks are past their date and not marked done; the first is "{x}". A plan with overdue tasks has become a backlog.', {n: I.overdue.length, t: I.tasks, x: cell(I.overdue[0], I.taskCol) || '#' + I.overdue[0].rowNo}),
+      T('القاعدة: تاريخ النهاية قبل النهارده والحالة مش «تم».', 'Rule: the end date is before today and the status is not done.'));
+
+  if (I.badOrder.length)
+    add('high', T('مهام بتنتهي قبل ما تبدأ', 'Tasks that end before they start'),
+      T('{n} مهمة تاريخ نهايتها قبل بدايتها، فأي ترتيب زمني مبني عليها غلط.', '{n} tasks end before they start, so any timeline built on them is wrong.', {n: I.badOrder.length}),
+      T('القاعدة: تاريخ النهاية < تاريخ البداية.', 'Rule: end date < start date.'));
+
+  const noOwner = I.tasks - I.owned.length;
+  if (I.ownerCol && noOwner > 0)
+    add(noOwner > I.tasks * 0.3 ? 'med' : 'low', T('مهام من غير مسؤول', 'Tasks with no owner'),
+      T('{n} مهمة من {t} مفيش جنبها اسم حد. المهمة اللي ملهاش مسؤول مش بتتنفذ.', '{n} of {t} tasks have no name against them. A task with no owner does not get done.', {n: noOwner, t: I.tasks}),
+      T('القاعدة: خانة المسؤول فاضية.', 'Rule: the owner cell is empty.'));
+  else if (!I.ownerCol)
+    add('med', T('مفيش عمود مسؤول', 'No owner column'),
+      T('الخطة مفيهاش عمود يقول مين المسؤول عن كل مهمة، فمفيش طريقة تعرف مين متأخر.', 'The plan has no column saying who owns each task, so there is no way to tell who is behind.', {}),
+      T('القاعدة: مفيش عمود عناوينه فيها «مسؤول / مالك / owner».', 'Rule: no column headed owner, assignee or responsible.'));
+
+  const noDate = I.tasks - I.dated.length;
+  if (noDate > 0)
+    add(noDate > I.tasks * 0.3 ? 'med' : 'low', T('مهام من غير تاريخ', 'Tasks with no date'),
+      T('{n} مهمة من {t} مفيش ليها تاريخ. اللي ملهوش تاريخ مينفعش يتحسب في أي جدول زمني، ومش هيظهر إنه اتأخر.', '{n} of {t} tasks have no date. Anything without a date cannot sit on a timeline and will never show up as late.', {n: noDate, t: I.tasks}),
+      T('القاعدة: خانة التاريخ فاضية.', 'Rule: the date cell is empty.'));
+
+  if (I.costCol && I.costed.length < I.tasks)
+    add('low', T('مهام من غير تكلفة', 'Tasks with no cost'),
+      T('{n} مهمة من {t} مفيش ليها تكلفة، فالإجمالي {c} أقل من الحقيقة.', '{n} of {t} tasks have no cost, so the total of {c} is below the real one.', {n: I.tasks - I.costed.length, t: I.tasks, c: money(I.totalCost)}),
+      T('القاعدة: خانة التكلفة فاضية.', 'Rule: the cost cell is empty.'));
+
+  if (I.revTotal != null && I.costed.length && I.revTotal < I.totalCost)
+    add('high', T('الإيراد في الخطة أقل من التكلفة', 'The plan earns less than it costs'),
+      T('الإيراد اللي في الخطة {r} والتكلفة {c}، فالفرق {d}. الخطة كده بتخسر بأرقامها هي، قبل أي ظرف خارجي.', 'The plan shows {r} of revenue against {c} of cost, a gap of {d}. On its own numbers it loses money before anything external goes wrong.', {r: money(I.revTotal), c: money(I.totalCost), d: money(I.revTotal - I.totalCost)}),
+      T('القاعدة: مجموع الإيراد − مجموع التكلفة.', 'Rule: total revenue − total cost.'));
+  return F;
+}
+
+function anPlanActions(I){
+  const A = [];
+  if (!I.isPlan) return A;
+  if (I.overdue.length) A.push(T('اقفل أو أعد جدولة {n} مهمة فات تاريخها قبل أي حاجة تانية، واكتب لكل واحدة تاريخ جديد.', 'Close or reschedule the {n} overdue tasks first, and give each one a new date.', {n: I.overdue.length}));
+  if (I.badOrder.length) A.push(T('صحّح {n} مهمة نهايتها قبل بدايتها، وإلا الترتيب كله غلط.', 'Fix the {n} tasks that end before they start, or the whole order is wrong.', {n: I.badOrder.length}));
+  const noOwner = I.tasks - I.owned.length;
+  if (I.ownerCol && noOwner) A.push(T('اكتب اسم مسؤول لكل مهمة ({n} مهمة ناقصة).', 'Put a name against every task ({n} are missing one).', {n: noOwner}));
+  const noDate = I.tasks - I.dated.length;
+  if (noDate) A.push(T('حدد تاريخ لكل مهمة ({n} مهمة من غير تاريخ).', 'Give every task a date ({n} have none).', {n: noDate}));
+  if (I.costCol && I.costed.length < I.tasks) A.push(T('كمّل تكلفة المهام الناقصة ({n})، لأن الإجمالي الحالي {c} أقل من الحقيقة.', 'Fill in the missing task costs ({n}); the current total of {c} is below the real one.', {n: I.tasks - I.costed.length, c: money(I.totalCost)}));
+  if (I.revTotal != null && I.costed.length && I.revTotal < I.totalCost) A.push(T('الخطة بأرقامها دي بتخسر {d}. قبل التنفيذ: قلل التكلفة، أو ارفع الإيراد، أو قسّمها مراحل تبدأ بالجزء اللي بيغطي نفسه.', 'On these numbers the plan loses {d}. Before starting: cut the cost, raise the revenue, or phase it so the first stage pays for itself.', {d: money(I.totalCost - I.revTotal)}));
+  if (I.byMonth && Object.keys(I.byMonth).length >= 2){
+    const keys = Object.keys(I.byMonth).sort();
+    const top = keys.slice().sort((a, b) => I.byMonth[b].v - I.byMonth[a].v)[0];
+    A.push(T('أكبر شهر في الصرف {m} ({v}). راجعه: لو المبلغ ده مش متاح في وقته، الخطة بتتوقف عنده.', 'The heaviest spending month is {m} ({v}). Check it: if that money is not available then, the plan stops there.', {m: top, v: money(I.byMonth[top].v)}));
+  }
+  return A;
+}
+
+function anPlanSection(P, I){
+  if (!I.isPlan) return '';
+  const cell = (d, c) => c ? String(((d.cells || [])[c.i]) == null ? '' : (d.cells || [])[c.i]).trim() : '';
+  const dateFmt = v => { const dt = coDate(v); return dt ? anDateLabel(dt.t) : (v || '—'); };
+  const head = [T('المهمة', 'Task')];
+  if (I.ownerCol) head.push(T('المسؤول', 'Owner'));
+  if (I.startCol) head.push(T('البداية', 'Start'));
+  if (I.endCol) head.push(T('النهاية', 'End'));
+  if (I.statusCol) head.push(T('الحالة', 'Status'));
+  if (I.costCol) head.push(T('التكلفة', 'Cost'));
+
+  const rows = I.rows.slice(0, 15).map(d => {
+    const r = [cell(d, I.taskCol) || ('#' + d.rowNo)];
+    if (I.ownerCol) r.push(cell(d, I.ownerCol) || '—');
+    if (I.startCol) r.push(dateFmt(cell(d, I.startCol)));
+    if (I.endCol) r.push(dateFmt(cell(d, I.endCol)));
+    if (I.statusCol) r.push(cell(d, I.statusCol) || '—');
+    if (I.costCol){ const v = anNum(cell(d, I.costCol)); r.push(v == null ? '—' : money(v)); }
+    return r;
+  });
+
+  const out = [];
+  out.push('<h3 class="pt">' + esc(T('الخطة اللي رفعتها', 'The plan you uploaded')) + '</h3>');
+  out.push('<div class="cosum">' + esc(T('{n} مهمة. منها {d} بتاريخ، و{o} بمسؤول، و{c} بتكلفة. إجمالي التكلفة {t}{last}.',
+    '{n} tasks: {d} with a date, {o} with an owner, {c} with a cost. Total cost {t}{last}.',
+    {n: I.tasks, d: I.dated.length, o: I.owned.length, c: I.costed.length, t: money(I.totalCost),
+     last: I.lastDate ? T('، وآخر تاريخ فيها ' + anDateLabel(I.lastDate), ', the last date being ' + anDateLabel(I.lastDate)) : ''})) + '</div>');
+  out.push(anTable(rows, head));
+  if (I.rows.length > 15) out.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أول 15 مهمة من {n}.', 'The first 15 of {n} tasks.', {n: I.rows.length})) + '</div>');
+
+  if (I.byMonth && Object.keys(I.byMonth).length){
+    const keys = Object.keys(I.byMonth).sort();
+    out.push('<h4 class="bsub">' + esc(T('الصرف على شهور الخطة', 'Spend across the plan months')) + '</h4>');
+    out.push(anTable(keys.map(k => ['\u200E' + k + '\u200E', budInt(I.byMonth[k].n), money(I.byMonth[k].v)]),
+      [T('الشهر', 'Month'), T('مهام', 'Tasks'), T('التكلفة', 'Cost')]));
+  }
+
+  if (I.statuses && Object.keys(I.statuses).length){
+    const st = Object.keys(I.statuses).sort((a, b) => I.statuses[b] - I.statuses[a]).slice(0, 6);
+    out.push('<h4 class="bsub">' + esc(T('الحالة زي ما هي مكتوبة', 'Status as written')) + '</h4>');
+    out.push(anTable(st.map(s => [s, budInt(I.statuses[s])]), [T('الحالة', 'Status'), T('مهام', 'Tasks')]));
+  }
+
+  const bad = I.overdue.length || I.badOrder.length || (I.revTotal != null && I.costed.length && I.revTotal < I.totalCost);
+  const v1 = bad
+    ? T('الخطة دي مش جاهزة للتنفيذ بأرقامها: {r}.', 'This plan is not ready to run on its own numbers: {r}.', {r: [
+        I.overdue.length ? (I.overdue.length === 1 ? T('مهمة واحدة فايتة', '1 overdue task') : T('{n} مهام فايتة', '{n} overdue tasks', {n: I.overdue.length})) : '',
+        I.badOrder.length ? (I.badOrder.length === 1 ? T('مهمة واحدة بترتيب مقلوب', '1 task in reversed order') : T('{n} مهام بترتيب مقلوب', '{n} tasks in reversed order', {n: I.badOrder.length})) : '',
+        (I.revTotal != null && I.costed.length && I.revTotal < I.totalCost) ? T('إيراد أقل من التكلفة', 'revenue below cost') : ''
+      ].filter(Boolean).join('، ')})
+    : T('الخطة متسقة داخلياً: كل مهمة ليها تاريخ ومسؤول، ومفيش ترتيب مقلوب، والإيراد مش أقل من التكلفة.', 'The plan is internally consistent: every task has a date and an owner, no reversed order, and revenue is not below cost.');
+  const v2 = I.costCol
+    ? T('اللي بتطلعه بأرقامها: {t} تكلفة على {n} مهمة{rev}.', 'What it produces on its numbers: {t} of cost across {n} tasks{rev}.', {t: money(I.totalCost), n: I.tasks, rev: I.revTotal != null ? T('، مقابل إيراد {r}، أي فرق {d}', ', against {r} of revenue, a difference of {d}', {r: money(I.revTotal), d: money(I.revTotal - I.totalCost)}) : ''})
+    : '';
+  out.push('<div class="budverdict ' + (bad ? 'bad' : 'ok') + '"><div class="vt">' + esc(v1) + '</div>' + (v2 ? '<div class="vs">' + esc(v2) + '</div>' : '') + '</div>');
+  return out.join('');
 }
 
 </script>
