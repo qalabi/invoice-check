@@ -1001,6 +1001,9 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <button class="btn sm" id="dlTpl" type="button">قالب فاضي (Excel)</button>
         <button class="btn sm" id="dlXlsx" type="button">نموذج فيه أخطاء</button>
         <button class="btn sm" id="dlCsv" type="button">نموذج CSV</button>
+        <button class="btn sm" data-role="acc" type="button">قالب محاسب</button>
+        <button class="btn sm" data-role="imp" type="button">قالب مستورد</button>
+        <button class="btn sm" data-role="fac" type="button">قالب مصنع</button>
       </div>
       <div class="samples hidden" id="coSampleRow">
         <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
@@ -1209,6 +1212,19 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
     <div class="note" style="margin-top:12px">
       <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
       <div>كل شيت فيه جدول سطور بيتعامل كفاتورة لوحده. لو ملف فيه شيت لكل فاتورة، ارفعه مرة واحدة وهتلاقي كل الفواتير هنا.</div>
+    </div>
+  
+    <div class="card" id="cmpCard" style="margin-top:14px">
+      <div class="toolbar"><h2 class="sec" id="cmpTitle">قارن بين فاتورتين</h2><div class="grow"></div></div>
+      <div style="padding:12px 16px">
+        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت مفيش مشكلة.</div>
+        <div class="toolbar" style="flex-wrap:wrap;gap:8px">
+          <select id="cmpA"></select><select id="cmpB"></select>
+          <button class="btn primary" id="cmpGo" type="button">قارن</button>
+        </div>
+        <div id="cmpDup" style="margin-bottom:12px"></div>
+        <div id="cmpOut" style="margin-top:12px"></div>
+      </div>
     </div>
   </section>
 
@@ -1915,6 +1931,9 @@ const EN = {
   'قالب فاضي (Excel)': 'Empty template (Excel)',
   'نموذج فيه أخطاء': 'Sample with errors',
   'نموذج CSV': 'CSV sample',
+  'قالب محاسب': 'Accountant template',
+  'قالب مستورد': 'Importer template',
+  'قالب مصنع': 'Factory template',
   'جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:': 'Try a sample — fictional data for a made-up company, not a real one:',
   'نموذج شركة (Excel)': 'Company sample (Excel)',
   'إيه اللي بيتفحص': 'What gets checked',
@@ -2877,8 +2896,83 @@ function renderBatch(){
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الدفعة', 'Batch status')) + '</div><div class="v">'
     + (checked === 0 ? T('لسه ما اتفحصتش', 'Not checked yet') : (withIssues ? '<span style="color:var(--red)">' + T('{n} فاتورة فيها ملاحظات', '{n} invoices with notes', {n: withIssues}) + '</span>' : '<span style="color:var(--green)">' + T('كله سليم', 'All clean') + '</span>'))
     + '</div></div>';
+  cmpFill();
   $('btnCheckAll').textContent = checked ? T('افحص الكل تاني', 'Check all again') : T('افحص الكل ({n})', 'Check all ({n})', {n: n});
 }
+
+
+/* ---------- مقارنة فاتورتين ---------- */
+
+function dupSig(inv){
+  const ls = inv.lines.map(l => cmpKey(l) + '|' + (Number(l.qty) || 0) + '|' + (Number(l.price) || 0)).sort().join(';');
+  return ls ? String(inv.hdr.customer || '').trim().toLowerCase() + '#' + ls : '';
+}
+function renderDup(){
+  const box = $('cmpDup'); if (!box) return;
+  const groups = new Map();
+  S.invoices.forEach((inv, i) => { if (inv.needsMap) return; const sg = dupSig(inv); if (!sg) return; if (!groups.has(sg)) groups.set(sg, []); groups.get(sg).push(i); });
+  const dups = [...groups.values()].filter(g => g.length > 1);
+  if (!dups.length){ box.innerHTML = ''; return; }
+  box.innerHTML = dups.map(g => '<div class="issue warn"><div class="ico">!</div><div class="body"><div class="t">' + esc(T('نفس المحتوى في أكتر من ملف', 'Same content in more than one file')) + '<span class="chip warn">' + g.length + '</span></div>'
+    + '<div class="why">' + esc(T('الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف: ', 'These invoices have the same customer and the same rows by code, quantity and price, even if the file name or invoice number differs: ')) + g.map(i => esc((S.invoices[i].hdr.invoiceNo || '—') + ' (' + S.invoices[i].fileName + ')')).join(' · ') + '</div>'
+    + '<div class="fix"><b>' + esc(T('الإجراء:', 'Action:')) + '</b> ' + esc(T('اتأكد إنها مش نفس الفاتورة اتبعتت مرتين. ده اشتباه مش خطأ مؤكد.', 'Make sure it is not the same invoice sent twice. This is a suspicion, not a confirmed error.')) + '</div></div></div>').join('');
+}
+function cmpFill(){
+  const opts = S.invoices.map((inv, i) => '<option value="' + i + '">' + esc((inv.hdr.invoiceNo || T('من غير رقم', 'no number')) + ' · ' + inv.fileName) + '</option>').join('');
+  const a = $('cmpA'), b = $('cmpB'); if (!a || !b) return;
+  const ca = a.value, cb = b.value;
+  a.innerHTML = opts; b.innerHTML = opts;
+  a.value = ca !== '' && ca in S.invoices ? ca : '0';
+  b.value = cb !== '' && cb in S.invoices ? cb : String(Math.min(1, S.invoices.length - 1));
+  $('cmpTitle').textContent = T('قارن بين فاتورتين', 'Compare two invoices');
+  $('cmpHint').textContent = T('اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت مفيش مشكلة.', 'Pick two versions of the same invoice. Rows are matched by item code, not by order, so reordered rows are fine.');
+  $('cmpGo').textContent = T('قارن', 'Compare');
+  renderDup();
+  $('cmpCard').style.display = S.invoices.length > 1 ? '' : 'none';
+}
+function cmpKey(l){ return String(l.code == null || l.code === '' ? l.desc : l.code).trim().toLowerCase(); }
+function cmpGroup(inv){
+  const m = new Map();
+  inv.lines.forEach(l => { const k = cmpKey(l); if (!m.has(k)) m.set(k, []); m.get(k).push(l); });
+  return m;
+}
+function cmpSum(arr, f){ return round2(arr.reduce((a, l) => a + (Number(l[f]) || 0), 0)); }
+function runCompare(){
+  const a = S.invoices[+$('cmpA').value], b = S.invoices[+$('cmpB').value], out = $('cmpOut');
+  if (!a || !b || a === b){ out.innerHTML = '<div class="note"><div>ℹ</div><div>' + esc(T('اختار فاتورتين مختلفتين.', 'Pick two different invoices.')) + '</div></div>'; return; }
+  const ga = cmpGroup(a), gb = cmpGroup(b), rows = [];
+  const num = v => money(v);
+  ga.forEach((la, k) => {
+    const lb = gb.get(k), d = la[0].desc || k;
+    if (!lb){ rows.push({t:'rem', d, k, note: T('موجود في الأولى بس', 'Only in the first')}); return; }
+    const ch = [];
+    [['qty', T('الكمية', 'Quantity')], ['price', T('السعر', 'Price')], ['lt', T('إجمالي السطر', 'Line total')], ['lv', T('ضريبة السطر', 'Line VAT')]].forEach(([f, lab]) => {
+      const x = f === 'qty' || f === 'lt' || f === 'lv' ? cmpSum(la, f) : (Number(la[0][f]) || 0), y = f === 'qty' || f === 'lt' || f === 'lv' ? cmpSum(lb, f) : (Number(lb[0][f]) || 0);
+      if (Math.abs(x - y) > 0.005) ch.push(lab + ': ' + num(x) + ' ← ' + num(y));
+    });
+    if (la.length !== lb.length) ch.push(T('عدد مرات ظهور الكود: ', 'Times the code appears: ') + la.length + ' ← ' + lb.length);
+    if (ch.length) rows.push({t:'chg', d, k, note: ch.join(' | ')});
+  });
+  gb.forEach((lb, k) => { if (!ga.has(k)) rows.push({t:'add', d: lb[0].desc || k, k, note: T('موجود في الثانية بس', 'Only in the second')}); });
+  const hd = [];
+  [['invoiceNo', T('رقم الفاتورة', 'Invoice no.')], ['date', T('التاريخ', 'Date')], ['customer', T('العميل', 'Customer')], ['taxNo', T('الرقم الضريبي', 'Tax no.')]].forEach(([f, lab]) => {
+    const x = String(a.hdr[f] == null ? '' : a.hdr[f]).trim(), y = String(b.hdr[f] == null ? '' : b.hdr[f]).trim();
+    if (x !== y) hd.push(lab + ': ' + (x || '—') + ' ← ' + (y || '—'));
+  });
+  const tag = {chg: T('اتغيّر', 'Changed'), add: T('اتضاف', 'Added'), rem: T('اتشال', 'Removed')};
+  const cls = {chg: 'warn', add: 'info', rem: 'bad'};
+  const head = '<div class="stats"><div class="stat amber"><div class="k">' + esc(T('سطور اتغيّرت', 'Changed rows')) + '</div><div class="v num">' + rows.filter(r => r.t === 'chg').length + '</div></div>'
+    + '<div class="stat"><div class="k">' + esc(T('اتضافت', 'Added')) + '</div><div class="v num">' + rows.filter(r => r.t === 'add').length + '</div></div>'
+    + '<div class="stat red"><div class="k">' + esc(T('اتشالت', 'Removed')) + '</div><div class="v num">' + rows.filter(r => r.t === 'rem').length + '</div></div>'
+    + '<div class="stat"><div class="k">' + esc(T('فروق في بيانات الفاتورة', 'Invoice detail differences')) + '</div><div class="v num">' + hd.length + '</div></div></div>';
+  if (!rows.length && !hd.length){ out.innerHTML = head + '<div class="note"><div>✓</div><div>' + esc(T('النسختين متطابقتين في السطور وبيانات الفاتورة.', 'The two versions match in rows and invoice details.')) + '</div></div>'; return; }
+  out.innerHTML = head
+    + (hd.length ? '<div class="issue warn"><div class="ico">!</div><div class="body"><div class="t">' + esc(T('بيانات الفاتورة', 'Invoice details')) + '</div><div class="why">' + hd.map(esc).join('<br>') + '</div></div></div>' : '')
+    + '<div class="table-scroll"><table class="grid"><thead><tr><th>' + esc(T('الكود', 'Code')) + '</th><th>' + esc(T('الصنف', 'Item')) + '</th><th>' + esc(T('الحالة', 'Status')) + '</th><th>' + esc(T('التفاصيل (الأولى ← الثانية)', 'Details (first ← second)')) + '</th></tr></thead><tbody>'
+    + rows.map(r => '<tr><td class="num">' + esc(r.k) + '</td><td>' + esc(r.d) + '</td><td><span class="chip ' + cls[r.t] + '">' + tag[r.t] + '</span></td><td class="num">' + esc(r.note) + '</td></tr>').join('')
+    + '</tbody></table></div><div class="muted" style="margin-top:8px;font-size:12px">' + esc(T('الأرقام الظاهرة من ملفك كما هي. الفرق لا يعني خطأ بالضرورة، راجعه مع صاحب الفاتورة.', 'Figures are shown as in your file. A difference is not necessarily an error; check it with the invoice owner.')) + '</div>';
+}
+document.addEventListener('click', e => { if (e.target && e.target.id === 'cmpGo') runCompare(); });
 
 function openInv(i, mapping){
   S.cur = i;
@@ -2970,10 +3064,36 @@ function renderSheet(){
 /* ============================================================
    النتائج
    ============================================================ */
+function findingsHTML(findings, idx){
+  const bad = findings.filter(f => f.sev === 'bad'), sus = findings.filter(f => f.sev !== 'bad');
+  const sec = (cls, title, sub, arr) => arr.length
+    ? '<div class="fsplit ' + cls + '"><div class="fsplit-h"><b>' + esc(title) + '</b> <span class="chip ' + (cls === 'conf' ? 'bad' : 'warn') + '">' + arr.length + '</span><div class="fsplit-s">' + esc(sub) + '</div></div>' + arr.map(f => issueCard(f, idx)).join('') + '</div>'
+    : '';
+  return sec('conf', T('أخطاء مؤكدة', 'Confirmed errors'), T('الفحص أثبتها من الأرقام أو القواعد في ملفك. لازم تتصلح قبل الإرسال.', 'The check proved these from the numbers or rules in your file. Fix them before sending.'), bad)
+       + sec('sus', T('اشتباه للمراجعة', 'Suspected, please review'), T('ممكن تكون سليمة. راجعها بنفسك قبل ما تقرر.', 'They may be fine. Review them yourself before deciding.'), sus);
+}
 function issueCard(f, invIndex){
   const isH = f.scope === 'header';
   const title = isH ? esc(T('بيانات الفاتورة', 'Invoice details')) : (esc(T('السطر ', 'Row ')) + f.row + (f.desc ? ' — ' + esc(f.desc) : ''));
-  const ln = isH ? esc(T('على مستوى الفاتورة', 'invoice level')) : esc(T('صف {r} في ملفك', 'row {r} in your file', {r: f.row}));
+  let colTxt = '';
+  if (!isH){
+    const inv0 = S.invoices[invIndex], ty = String(f.type || '');
+    const fld = /الإجمالي المستحق|إجمالي الفاتورة|ضريبة الفاتورة|gross|invoice total|invoice VAT/i.test(ty) ? '' :
+      /إجمالي السطر|line total/i.test(ty) ? 'lineTotal' :
+      /ضريبة السطر|الضريبة مش|line VAT|VAT is not|VAT isn/i.test(ty) ? 'lineVat' :
+      /كمية|quantity/i.test(ty) ? 'qty' :
+      /سعر|price/i.test(ty) ? 'price' :
+      /كود|code/i.test(ty) ? 'code' :
+      /وصف|description/i.test(ty) ? 'desc' :
+      /الوحدة|unit/i.test(ty) ? 'unit' : '';
+    const ci = inv0 && fld ? inv0.mapping[fld] : null;
+    if (ci !== null && ci !== '' && ci != null){
+      let n = Number(ci) + 1, L = '';
+      while (n > 0){ const r = (n - 1) % 26; L = String.fromCharCode(65 + r) + L; n = Math.floor((n - 1) / 26); }
+      colTxt = ' · ' + T('عمود {c}', 'column {c}', {c: L}) + (inv0.headers[ci] ? ' (' + inv0.headers[ci] + ')' : '');
+    }
+  }
+  const ln = isH ? esc(T('على مستوى الفاتورة', 'invoice level')) : esc(T('صف {r} في ملفك', 'row {r} in your file', {r: f.row}) + colTxt);
   return '<div class="issue ' + (f.sev === 'bad' ? 'bad' : 'warn') + '">'
     + '<div class="ico">' + (f.sev === 'bad' ? '×' : '!') + '</div>'
     + '<div class="body"><div class="t">' + title + ' <span class="ln">' + ln + '</span>'
@@ -3025,7 +3145,7 @@ function renderIssues(){
       + '<div class="stat amber"><div class="k">' + esc(T('ملاحظات على بيانات الفاتورة', 'Notes on the invoice details')) + '</div><div class="v num">' + headerFindingsOf(inv).length + '</div></div>';
     $('issueCount').textContent = noteCount(inv.findings.length);
     $('checkedAt').textContent = T('اتفحصت في {t}', 'Checked at {t}', {t: inv.checkedAt});
-    const items = inv.findings.map(f => issueCard(f, S.cur));
+    const items = inv.findings.length ? [findingsHTML(inv.findings, S.cur)] : [];
     if (!items.length){
       items.push('<div class="issue" style="border-color:#bfe0dc;background:#f7fcfb"><div class="ico" style="background:var(--green-bg);color:var(--green)">✓</div>'
         + '<div class="body"><div class="t">' + esc(T('مفيش ملاحظات', 'No notes')) + '</div><div class="why">' + esc(T('كل السطور عدّت الفحص: الأكواد سليمة، الحسابات مطابقة، وبيانات الفاتورة مظبوطة.', 'Every row passed: codes are clean, the arithmetic matches, and the invoice details are in order.')) + '</div></div></div>');
@@ -3050,7 +3170,7 @@ function renderIssues(){
   const groups = list.map(inv => {
     const idx = S.invoices.indexOf(inv);
     const cards = inv.findings.length
-      ? inv.findings.map(f => issueCard(f, idx)).join('')
+      ? findingsHTML(inv.findings, idx)
       : '<div class="issue" style="border-color:#bfe0dc;background:#f7fcfb"><div class="ico" style="background:var(--green-bg);color:var(--green)">✓</div>'
         + '<div class="body"><div class="t">' + esc(T('مفيش ملاحظات', 'No notes')) + '</div><div class="why">' + esc(T('كل السطور عدّت الفحص.', 'Every row passed.')) + '</div></div></div>';
     return '<div class="card" style="margin-bottom:14px">'
@@ -3379,6 +3499,26 @@ function downloadTemplate(){
   const out = XLSX.write(wb, {type:'array', bookType:'xlsx'});
   saveBlob(new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'invoice-template.xlsx');
 }
+
+function downloadRoleTemplate(role){
+  const R = {
+    acc: {name: 'accountant', note: 'خدمات ومصروفات شهرية لعميل واحد', items: [['خدمة مسك دفاتر — شهر', 'شهر', 1, 2500], ['إعداد إقرار ضريبي', 'إقرار', 1, 1800], ['استشارة محاسبية', 'ساعة', 4, 600]]},
+    imp: {name: 'importer', note: 'بضاعة مستوردة بالكرتونة والطبلية', items: [['بضاعة مستوردة — كرتونة 24 قطعة', 'كرتونة', 120, 310], ['طبلية تغليف', 'طبلية', 8, 450], ['خدمة تخليص ونقل', 'شحنة', 1, 3200]]},
+    fac: {name: 'factory', note: 'خامات ومنتجات تامة بالوزن والعدد', items: [['خامة بلاستيك حبيبات', 'كيلو', 2500, 42], ['علبة تعبئة 500 مل', 'ألف علبة', 12, 1900], ['صنف تام الصنع — دفعة', 'دفعة', 3, 6400]]}
+  }[role];
+  const table = ['#', 'كود الصنف', 'وصف الصنف', 'الوحدة', 'الكمية', 'سعر الوحدة', 'الخصم', 'إجمالي السطر', 'ضريبة السطر'];
+  let sum = 0;
+  const rows = R.items.map((it, i) => { const net = round2(it[2] * it[3]); sum = round2(sum + net); return [i + 1, mkCode(20 + i + (role === 'imp' ? 10 : role === 'fac' ? 20 : 0)), it[0], it[1], it[2], it[3], '', net, round2(net * demoRate() / 100)]; });
+  const vat = round2(sum * demoRate() / 100);
+  const head = [['قالب ' + (role === 'acc' ? 'محاسب' : role === 'imp' ? 'مستورد' : 'مصنع') + ' — ' + R.note + ' (بيانات وهمية، بدّلها ببياناتك)'], ['رقم الفاتورة', 'INV-2026-0001'], ['تاريخ الفاتورة', '2026-12-04'], ['اسم العميل', 'اكتب اسم العميل'], ['الرقم الضريبي للعميل', ''], ['الإجمالي قبل الضريبة', sum], ['ضريبة القيمة المضافة', vat], ['الإجمالي المستحق', round2(sum + vat)], []];
+  const ws = XLSX.utils.aoa_to_sheet(head.concat([table], rows));
+  ws['!cols'] = [{wch:6},{wch:18},{wch:34},{wch:12},{wch:9},{wch:12},{wch:9},{wch:14},{wch:12}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'الفاتورة');
+  const out = XLSX.write(wb, {type:'array', bookType:'xlsx'});
+  saveBlob(new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'invoice-template-' + R.name + '.xlsx');
+}
+document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-role]'); if (b) downloadRoleTemplate(b.dataset.role); });
 function downloadSample(kind){
   const ws = XLSX.utils.aoa_to_sheet(buildSample());
   ws['!cols'] = [{wch:6},{wch:18},{wch:34},{wch:12},{wch:9},{wch:12},{wch:9},{wch:14},{wch:12}];
