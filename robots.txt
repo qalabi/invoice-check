@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alam-alden.github.io/invoice-check/sitemap.xml
+Sitemap: https://qalabi.github.io/invoice-check/sitemap.xml
