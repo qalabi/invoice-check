@@ -1693,7 +1693,8 @@ const HKEYS = [
   ['statedGross', ['اجمالي مستحق','الاجمالي المستحق','اجمالي الفاتورة','الاجمالي الكلي','grand total','total due','total']],
   ['statedSales', ['اجمالي المبيعات','إجمالي المبيعات','المبيعات','total sales','sales total']],
   ['statedDiscount', ['اجمالي الخصم','إجمالي الخصم','خصم الفاتورة','total discount','discount total']],
-  ['statedItemsDiscount', ['خصم الاصناف','خصم الأصناف','خصم البنود','items discount','total items discount']]
+  ['statedItemsDiscount', ['خصم الاصناف','خصم الأصناف','خصم البنود','items discount','total items discount']],
+  ['currency', ['العملة','عملة الفاتورة','عملة التعامل','currency','invoice currency']]
 ];
 
 /* ---------- state ---------- */
@@ -2229,7 +2230,7 @@ function makeInvoice(fileName, sheetName, t){
   }
   const hv = findHeaderValues(t.rowsAll, t.headerRow);
   const prof = (saved && saved.profile) ? profMerge(saved.profile) : profClone(S.profile);
-  const hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:(Number(prof.vatRate) > 0 ? prof.vatRate : ''), statedNet:'', statedVat:'', statedGross:'', statedSales:'', statedDiscount:'', statedItemsDiscount:''}, hv.out);
+  const hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:(Number(prof.vatRate) > 0 ? prof.vatRate : ''), statedNet:'', statedVat:'', statedGross:'', statedSales:'', statedDiscount:'', statedItemsDiscount:'', currency:''}, hv.out);
   const inv = {
     id: fileName + '::' + sheetName,
     fileName, sheetName,
@@ -7884,7 +7885,13 @@ loadAnyFile = async function(){
         itemCode: l.code == null ? '' : String(l.code),
         unitType: (inv.mapping && inv.mapping.unit != null && inv.mapping.unit !== '') ? String(l.unit == null ? '' : l.unit) : null,
         quantity: qty,
-        unitValue: {currencySold: (prof.currency || 'EGP'), amountEGP: price},
+        unitValue: {currencySold: (function(){
+          var hdrCur = String((inv.hdr || {}).currency || '').trim().toUpperCase();
+          var colCur = false;
+          (inv.hdrAuto || []).forEach(function(x){ if (x && x.k === 'currency') colCur = true; });
+          if (hdrCur && !colCur) return hdrCur;
+          return String(prof.currency || 'EGP').toUpperCase();
+        })(), amountEGP: price},
         salesTotal: sales,
         discount: disc ? {rate:null, amount:disc} : null,
         netTotal: sales == null ? null : Math.round((sales-disc)*1e5)/1e5,
@@ -7914,7 +7921,33 @@ loadAnyFile = async function(){
   }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   var LBL = { error: 'خطأ في البيانات', review: 'محتاج مراجعة' };
+  function docCurrency(inv){
+    var prof = inv.profile || {};
+    var declared = String((inv.hdr || {}).currency || '').trim().toUpperCase();
+    if (declared) return declared;
+    var first = '';
+    (inv.lines || []).forEach(function(l){ if (!first) { var u = l.unitValue || {}; first = String(u.currencySold || '').toUpperCase(); } });
+    return first || String(prof.currency || '').toUpperCase();
+  }
+  function renderOtherRulebook(inv, prof, cur){
+    var name = prof.name || prof.nameEn || '';
+    var box = document.createElement('div');
+    box.className = 'vcard warn';
+    box.style.marginTop = '14px';
+    box.innerHTML = '<div class="vk">قواعد مصلحة الضرائب المصرية</div>' +
+      '<div class="vh">مش مطبقة على الملف ده</div>' +
+      '<div style="margin-top:8px;font-size:14px">الملف ده مش إرسال مصري' +
+        (name ? ': ملف البلد «' + esc(name) + '»' : '') + (cur ? ' وعملته ' + esc(cur) : '') +
+        '. قواعد مصلحة الضرائب المصرية مش بتنطبق عليه، فمبنحسبهاش ومبنطلعش نتيجة منها.</div>' +
+      '<div style="margin-top:8px;font-size:14px">اللي بيتحقق منه في فاتورة مش مصرية مختلف: رمز QR اللي بتطلبه الهيئة الضريبية هناك، والرقم الضريبي المحلي، وقواعد الفاتورة الإلكترونية عندهم. الحاجات دي لسه مش مبنية عندنا، ومش بنقول إننا فحصناها. اللي شغال هنا هو فحص الملف اللي فوق، مش قواعد مصر.</div>' +
+      '<div style="margin-top:10px;font-size:12.5px;opacity:.75">قواعد مصر المنشورة: <a href="' + SRC + '" target="_blank" rel="noopener">قواعد التحقق</a> و<a href="' + DOCSRC + '" target="_blank" rel="noopener">بنية الفاتورة 1.0</a> · مقروءة في ' + RULE_DATE + '.</div>';
+    return box;
+  }
   function render(inv){
+    var prof0 = inv.profile || {};
+    var cur0 = docCurrency(inv);
+    var egyptRules = (String(prof0.key || '') === 'eg') || (cur0 === 'EGP');
+    if (!egyptRules) return renderOtherRulebook(inv, prof0, cur0);
     var doc = etaFromInvoice(inv);
     var r = window.etaValidate(doc);
     var nErr = r.findings.filter(function(f){ return f.level === 'error'; }).length;
