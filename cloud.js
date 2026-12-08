@@ -9,6 +9,17 @@
   var LS = 'invoiceCheck.archive.v1';
 
   var s = readSession(), busy = false, lastPush = null, lastErr = '', pending = [];
+  var dead = false;
+  /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
+     فلازم نسأل السيرفر نفسه قبل ما نكتب «متزامن». */
+  function verifySession() {
+    if (!s) { dead = false; return Promise.resolve(); }
+    if (s.exp && s.exp * 1000 < Date.now() + 60000) { dead = true; return Promise.resolve(); }
+    return fetch(SB + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + s.at } })
+      .then(function (r) { dead = (r.status === 401 || r.status === 403 || r.status === 400); })
+      .catch(function () { dead = true; });
+  }
+
 
   function readSession() { try { return JSON.parse(localStorage.getItem(SS) || 'null'); } catch (e) { return null; } }
   function writeSession(v) { try { if (v) localStorage.setItem(SS, JSON.stringify(v)); else localStorage.removeItem(SS); } catch (e) {} }
@@ -77,7 +88,7 @@
 
   function pushRecords(recs) {
     if (recs && recs.length) recs = recs.filter(hasFig);
-    if (!s || !recs || !recs.length) return Promise.resolve();
+    if (!s || dead || !recs || !recs.length) return Promise.resolve();
     pending = pending.concat(recs);
     if (busy) return Promise.resolve();
     busy = true;
@@ -102,7 +113,7 @@
   }
 
   function pull() {
-    if (!s) return Promise.resolve(0);
+    if (!s || dead) return Promise.resolve(0);
     return api('madq_audits?select=rec_key,record&order=created_at.desc&limit=800').then(function (rows) {
       if (!rows || !rows.length) return 0;
       var local = loadArchive(), seen = {}, out = [], i;
@@ -138,11 +149,11 @@
   function host() { return document.getElementById('s-archive'); }
 
   function paint(state) {
-    try { document.documentElement.classList.toggle('madq-cloud-in', !!s); } catch (e) {}
+    try { document.documentElement.classList.toggle('madq-cloud-in', !!s && !dead); } catch (e) {}
     var h = host();
     if (!h) return;
     var note = h.querySelector('.note');
-    if (note) note.style.display = s ? 'none' : '';
+    if (note) note.style.display = (s && !dead) ? 'none' : '';
     var box = document.getElementById('madqCloud');
     if (!box) {
       if (!document.getElementById('madqCloudStyle')) {
@@ -156,8 +167,8 @@
       else h.insertBefore(box, h.children[1] || null);
     }
     var head, body, foot;
-    if (!s) {
-      head = t('احفظ الأرشيف على حسابك', 'Keep the archive on your account');
+    if (!s || dead) {
+      head = dead ? t('سجّل دخولك تاني', 'Sign in again') : t('احفظ الأرشيف على حسابك', 'Keep the archive on your account');
       body = '<p>' + t('سجّل دخولك بالبريد وكلمة السر، وكل فحص بيتحفظ في حسابك ويلاقيك على أي جهاز. من غير حساب، الأرشيف فضل في المتصفح ده بس.',
         'Sign in with an email and password and every check is saved to your account and follows you to any device. Without an account the archive stays in this browser only.') + '</p>';
       foot = '<div class="f"><input id="mq-email" type="email" dir="ltr" placeholder="' + t('البريد', 'Email') + '">'
@@ -252,7 +263,11 @@
       };
     }
     paint();
-    if (s) pull().then(function () { paint('ok'); }).catch(function (e) { lastErr = e.message; paint('err'); });
+    if (s) verifySession().then(function () {
+      paint();
+      if (dead) return;
+      pull().then(function () { paint('ok'); }).catch(function (e) { lastErr = e.message; paint('err'); });
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
