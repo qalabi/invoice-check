@@ -7511,9 +7511,9 @@ function renderVerdictInv(){
     kind = 'bad';
     if (D.badRows){
       head = D.invs > 1
-        ? T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل ما تتبعت، في ' + VW.invs(D.invs) + '.',
+        ? T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل الإرسال، في ' + VW.invs(D.invs) + '.',
             VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send them, across ' + VW.invsEn(D.invs) + '.')
-        : T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل ما تتبعت.',
+        : T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل الإرسال.',
             VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send it.');
     } else {
       head = T(VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
@@ -7992,7 +7992,10 @@ loadAnyFile = async function(){
   }
   window.etaFromInvoice = etaFromInvoice;
   function attach(){
-    var inv = (window.S && window.S.invoices && window.S.invoices[window.S.cur]) || null;
+    var STATE = null;
+    try { if (typeof S !== 'undefined' && S) STATE = S; } catch(e){}
+    if (!STATE && typeof window !== 'undefined' && window.S) STATE = window.S;
+    var inv = (STATE && STATE.invoices && STATE.invoices[STATE.cur]) || null;
     if (!inv || !inv.lines || !inv.lines.length) return;
     var host = document.querySelector('.vcard');
     if (!host || document.getElementById('eta-panel')) return;
