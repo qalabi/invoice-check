@@ -73,7 +73,10 @@
     try { localStorage.setItem(LS, JSON.stringify(a.slice(-800))); } catch (e) {}
   }
 
+  function hasFig(r) { return r && typeof r.findings === 'number' && typeof r.lines === 'number'; }
+
   function pushRecords(recs) {
+    if (recs && recs.length) recs = recs.filter(hasFig);
     if (!s || !recs || !recs.length) return Promise.resolve();
     pending = pending.concat(recs);
     if (busy) return Promise.resolve();
@@ -129,11 +132,13 @@
     + '#madqCloud button.ghost{background:#fff;color:#1d2b36;border-color:#cfd8e0}'
     + '#madqCloud .m{margin-top:8px;font-size:12.5px;min-height:16px}'
     + '#madqCloud .m.bad{color:#c0392b}#madqCloud .m.ok{color:#1d6b4f}'
-    + '#madqCloud .who{direction:ltr;text-align:start;font-weight:600}';
+    + '#madqCloud .who{direction:ltr;text-align:start;font-weight:600}'
+    + 'html.madq-cloud-in [data-cloud-hide]{display:none!important}';
 
   function host() { return document.getElementById('s-archive'); }
 
   function paint(state) {
+    try { document.documentElement.classList.toggle('madq-cloud-in', !!s); } catch (e) {}
     var h = host();
     if (!h) return;
     var note = h.querySelector('.note');

@@ -979,7 +979,7 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <div class="step hidden" data-go="upload" data-mode="parts">الملف</div>
         <div class="step hidden" data-go="parts" data-mode="parts">التحليل</div>
       </nav>
-      <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
+      <div class="env" data-cloud-hide="1"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
   </header>
 
@@ -1134,7 +1134,7 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
         <div>الأداة <b>مش</b> بتتأكد إن الكود بتاع الصنف الصح. ده محتاج دليل الأصناف الرسمي للجهة اللي بتتعامل معاها، ولسه معندناش.</div>
       </div>
-      <div class="note" style="margin-top:8px">
+      <div class="note" data-cloud-hide="1" style="margin-top:8px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></div>
         <div>الملفات بتتقرا جوه المتصفح بس. مفيش حاجة بتترفع على أي سيرفر، والبيانات مش بتسيب جهازك.</div>
       </div>
@@ -3369,7 +3369,9 @@ function renderPaper(){
    الأرشيف
    ============================================================ */
 function renderArchive(){
-  const a = loadArchive();
+  const all = loadArchive();
+  const hasFig = r => r && typeof r.findings === 'number' && typeof r.lines === 'number';
+  const a = all.filter(hasFig);
   const total = a.length;
   const withIssues = a.filter(r => r.findings > 0).length;
   const totalFindings = a.reduce((x, r) => x + r.findings, 0);
@@ -3385,15 +3387,15 @@ function renderArchive(){
     + '<td class="c num">' + months[m].bad + '</td><td class="c num">' + months[m].f + '</td></tr>').join('')
     || '<tr><td colspan="4" style="text-align:center;padding:12px">' + esc(T('مفيش فحوصات لسه.', 'No checks yet.')) + '</td></tr>';
 
-  const recs = a.slice().reverse().slice(0, 100);
+  const recs = all.slice().reverse().slice(0, 100);
   const recRows = recs.map(r => '<tr>'
-    + '<td class="c num" style="white-space:nowrap">' + esc(r.ts) + '</td>'
-    + '<td>' + esc(r.fileName) + (r.sheetName ? ' <span class="muted">/ ' + esc(r.sheetName) + '</span>' : '')
+    + '<td class="c num" style="white-space:nowrap">' + esc(r.ts || '—') + '</td>'
+    + '<td>' + esc(r.fileName || '—') + (r.sheetName ? ' <span class="muted">/ ' + esc(r.sheetName) + '</span>' : '')
     + (r.profile ? '<div class="muted" style="font-size:11px">' + esc(T('ملف ', 'profile ')) + esc(r.profile) + '</div>' : '') + '</td>'
     + '<td class="num">' + esc(r.invoiceNo || '—') + '</td>'
-    + '<td class="c num">' + r.lines + '</td>'
-    + '<td class="c num">' + r.findings + '</td>'
-    + '<td class="c"><span class="chip ' + (r.findings ? (r.bad ? 'bad' : 'warn') : 'ok') + '">' + (r.findings ? noteCount(r.findings) : esc(T('سليمة', 'Clean'))) + '</span></td></tr>').join('')
+    + '<td class="c num">' + (hasFig(r) ? r.lines : '—') + '</td>'
+    + '<td class="c num">' + (hasFig(r) ? r.findings : '—') + '</td>'
+    + '<td class="c">' + (hasFig(r) ? '<span class="chip ' + (r.findings ? (r.bad ? 'bad' : 'warn') : 'ok') + '">' + (r.findings ? noteCount(r.findings) : esc(T('سليمة', 'Clean'))) + '</span>' : '—') + '</td></tr>').join('')
     || '<tr><td colspan="6" style="text-align:center;padding:12px">' + esc(T('مفيش فحوصات في الأرشيف لسه. افحص فاتورة وهتلاقيها هنا.', 'Nothing in the archive yet. Check an invoice and it will appear here.')) + '</td></tr>';
 
   $('archivePaper').innerHTML = `
@@ -3402,7 +3404,7 @@ function renderArchive(){
        <h1>${esc(T('أرشيف فحص الفواتير', 'Invoice check archive'))}</h1>
        <div class="ref">${esc(T('ملخص الفحص المحفوظ على الجهاز ده', 'Check summary saved on this device'))} · ${esc(T('اتطبع في ', 'printed at '))}${esc(nowStr())}</div>
      </div>
-     <div class="stamp" style="border-color:var(--brand);color:var(--brand)">${esc(T('أرشيف محلي', 'Local archive'))}<small>${esc(T('في المتصفح بس', 'browser only'))}</small></div>
+     <div class="stamp" data-cloud-hide="1" style="border-color:var(--brand);color:var(--brand)">${esc(T('أرشيف محلي', 'Local archive'))}<small>${esc(T('في المتصفح بس', 'browser only'))}</small></div>
    </div>
    <h3 class="pt">${esc(T('الإجمالي', 'Totals'))}</h3>
    <div class="sumrow">
@@ -3426,7 +3428,7 @@ function renderArchive(){
    </table>
    </div>
    <div class="pfoot">
-     <div>${esc(T('الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني مش هيوريك الفحوصات دي.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
+     <div data-cloud-hide="1">${esc(T('الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني مش هيوريك الفحوصات دي.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
      <div>${esc(T('الأرقام دي سجل فحص، مش إقرار ضريبي.', 'These figures are a check log, not a tax filing.'))}</div>
    </div>`;
 }
