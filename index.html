@@ -1719,6 +1719,7 @@ function guessField(head){
   const h = normTxt(head);
   if (!h) return null;
   const has = (...ws) => ws.some(w => h.includes(normTxt(w)));
+  if (has('رمز qr','رمز الاستجابة','qr','كيو ار')) return 'qr';
   if (has('باركود','بار كود','barcode','gtin','ean','كود الصنف','كود صنف','كود المنتج','item code','item no','sku','upc')) return 'code';
   if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return 'taxNo';
   if (has('ضريبة السطر','ضريبه السطر','vat','tax','ضريبة','ضريبه')) return 'lineVat';
@@ -2313,7 +2314,7 @@ function buildLines(inv){
     const lv = toNum(val(d.cells, 'lineVat'));
     if (!code && !desc && qty == null && price == null && lt == null) return;
     lines.push({rowNo: d.rowNo, code, desc, unit, qty, price, disc: disc == null ? 0 : disc,
-                lt, lv, taxNo: val(d.cells, 'taxNo')});
+                lt, lv, qr: val(d.cells, 'qr'), taxNo: val(d.cells, 'taxNo')});
   });
   inv.lines = lines;
   if (!inv.hdr.taxNo){
@@ -7865,6 +7866,7 @@ loadAnyFile = async function(){
 
 <!-- eta-eta-block: ETA arithmetic rules (rules engine in eta-engine.js) -->
 <script src="eta-engine.js"></script>
+<script src="sa-qr.js"></script>
 <script>
 (function(){
   var RULE_DATE = '2026-12-08';
@@ -7929,6 +7931,47 @@ loadAnyFile = async function(){
     (inv.lines || []).forEach(function(l){ if (!first) { var u = l.unitValue || {}; first = String(u.currencySold || '').toUpperCase(); } });
     return first || String(prof.currency || '').toUpperCase();
   }
+  function saPanel(inv){
+    var lines = inv.lines || [];
+    var total = 0, vat = 0, anyVat = false, qr = '';
+    lines.forEach(function(l){
+      if (l.lt != null && isFinite(Number(l.lt))) total += Number(l.lt);
+      if (l.lv != null && isFinite(Number(l.lv))) { vat += Number(l.lv); anyVat = true; }
+      if (!qr && l.qr) qr = String(l.qr).trim();
+    });
+    var r = window.saValidate({ qr: qr, total: total, vat: anyVat ? vat : null });
+    var box = document.createElement('div');
+    box.className = 'vcard warn';
+    box.style.marginTop = '14px';
+    var nErr = r.findings.filter(function(f){ return f.level === 'error'; }).length;
+    var nRev = r.findings.length - nErr;
+    var head;
+    if (!r.ran) head = 'مفيش رمز QR في الملف';
+    else if (!r.findings.length) head = 'الرمز مطابق لأرقام الفاتورة';
+    else head = (nErr ? nErr + ' خطأ في البيانات' : '') + (nErr && nRev ? ' و' : '') + (nRev ? nRev + ' محتاج مراجعة' : '');
+    var t = r.qr && r.qr.tags ? r.qr.tags : {};
+    var reads = [];
+    if (t[1]) reads.push('البائع: ' + t[1]);
+    if (t[2]) reads.push('الرقم الضريبي: ' + t[2]);
+    if (t[3]) reads.push('الوقت: ' + t[3]);
+    var rows = r.findings.map(function(f){
+      var badge = '<span style="display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;' +
+        (f.level === 'error' ? 'background:#fdecec;color:#a11b1b' : 'background:#fdf3e7;color:#8a5a17') + '">' + LBL[f.level] + '</span>';
+      return '<li style="margin:0 0 12px">' + badge + ' <b>' + esc(f.field) + '</b>' +
+        '<br>المتوقع: ' + esc(f.expected) + ' · الملف فيه: ' + esc(f.actual) +
+        '<br><span style="font-size:12.5px;opacity:.75">' + esc(f.ruleAr) + '</span>' +
+        '<br><span style="font-size:11.5px;opacity:.5">' + esc(f.source) + ' · ' + esc(f.readOn) + '</span></li>';
+    }).join('');
+    var sk = r.skipped.map(function(x){ return '<li style="margin:0 0 7px">' + esc(x.rule) + ': ' + esc(x.what) + '</li>'; }).join('');
+    box.innerHTML = '<div class="vk">رمز QR — هيئة الزكاة والضريبة والجمارك</div>' +
+      '<div class="vh">' + esc(head) + '</div>' +
+      (reads.length ? '<div style="margin-top:6px;font-size:13px;opacity:.8">' + esc(reads.join(' · ')) + '</div>' : '') +
+      (r.ran ? '<div style="margin-top:6px;font-size:13px;opacity:.85">بنقارن أرقام الرمز بأرقام الملف، وبنشوف الوسوم المطلوبة موجودة. وجود التوقيع أو الهاش مش معناه إننا تحققنا منهم.</div>' : '<div style="margin-top:6px;font-size:13.5px">الملف مفيهوش رمز نقراه، فمقدرناش نقارنه بأرقام الفاتورة.</div>') +
+      (rows ? '<ol style="margin:8px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '') +
+      '<div style="margin-top:12px"><div style="font-size:13.5px;font-weight:700;margin-bottom:4px">قواعد مش مطبقة، وليه</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' +
+      '<div style="margin-top:10px;font-size:12.5px;opacity:.75">المصدر: <a href="https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Documents/QRCodeCreation.pdf" target="_blank" rel="noopener">دليل رمز QR المنشور</a> · مقروء في ' + RULE_DATE + '.</div>';
+    return box;
+  }
   function renderOtherRulebook(inv, prof, cur){
     var name = prof.name || prof.nameEn || '';
     var box = document.createElement('div');
@@ -7939,7 +7982,7 @@ loadAnyFile = async function(){
       '<div style="margin-top:8px;font-size:14px">الملف ده مش إرسال مصري' +
         (name ? ': ملف البلد «' + esc(name) + '»' : '') + (cur ? ' وعملته ' + esc(cur) : '') +
         '. قواعد مصلحة الضرائب المصرية مش بتنطبق عليه، فمبنحسبهاش ومبنطلعش نتيجة منها.</div>' +
-      '<div style="margin-top:8px;font-size:14px">اللي بيتحقق منه في فاتورة مش مصرية مختلف: رمز QR اللي بتطلبه الهيئة الضريبية هناك، والرقم الضريبي المحلي، وقواعد الفاتورة الإلكترونية عندهم. الحاجات دي لسه مش مبنية عندنا، ومش بنقول إننا فحصناها. اللي شغال هنا هو فحص الملف اللي فوق، مش قواعد مصر.</div>' +
+      '<div style="margin-top:8px;font-size:14px">اللي بيتحقق منه في فاتورة مش مصرية مختلف. رمز QR بتاع الهيئة بنفحصه تحت بقواعدهم المنشورة. الرقم الضريبي المحلي وقواعد الفاتورة الإلكترونية السعودية لسه مش مبنية عندنا، ومش بنقول إننا فحصناها. اللي شغال فوق هو فحص الملف، مش قواعد مصر.</div>' +
       '<div style="margin-top:10px;font-size:12.5px;opacity:.75">قواعد مصر المنشورة: <a href="' + SRC + '" target="_blank" rel="noopener">قواعد التحقق</a> و<a href="' + DOCSRC + '" target="_blank" rel="noopener">بنية الفاتورة 1.0</a> · مقروءة في ' + RULE_DATE + '.</div>';
     return box;
   }
@@ -7947,7 +7990,14 @@ loadAnyFile = async function(){
     var prof0 = inv.profile || {};
     var cur0 = docCurrency(inv);
     var egyptRules = (String(prof0.key || '') === 'eg') || (cur0 === 'EGP');
-    if (!egyptRules) return renderOtherRulebook(inv, prof0, cur0);
+    if (!egyptRules) {
+      var qbox = saPanel(inv);
+      var box0 = renderOtherRulebook(inv, prof0, cur0);
+      var wrap = document.createElement('div');
+      wrap.appendChild(box0);
+      wrap.appendChild(qbox);
+      return wrap;
+    }
     var doc = etaFromInvoice(inv);
     var r = window.etaValidate(doc);
     var nErr = r.findings.filter(function(f){ return f.level === 'error'; }).length;
