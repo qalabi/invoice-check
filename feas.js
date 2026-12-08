@@ -337,7 +337,6 @@
     main.appendChild(sec);
 
     $('feasCalc').addEventListener('click', render);
-    $('feasCalc2').addEventListener('click', render);
     $('feasSave').addEventListener('click', save);
     $('feasNew').addEventListener('click', function () {
       ['fName', 'fDesc', 'fCur', 'fUnit', 'fPrice', 'fVar', 'fVol', 'fStartup', 'fFixed', 'fCapital', 'fTarget', 'fTargetMonth'].forEach(function (id) { $(id).value = ''; });
