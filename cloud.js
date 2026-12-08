@@ -221,6 +221,16 @@
     if (outB) outB.addEventListener('click', function () { s = null; writeSession(null); paint(); });
   }
 
+  /* ---------- واجهة صغيرة لباقي الوحدات ----------
+     بتخلي شاشة الفواتير تستخدم نفس الجلسة ونفس الطلبات المصدّقة،
+     من غير ما تفتح جلسة تانية وتلخبط التجديد. */
+  window.madqCloud = {
+    hasSession: function () { return !!s; },
+    email: function () { return s ? s.email : ''; },
+    uid: function () { return s ? s.uid : ''; },
+    api: function (path, opt) { return api(path, opt); }
+  };
+
   /* ---------- التشغيل ---------- */
   function boot() {
     var origAdd = window.addArchive, origSave = window.saveArchive;

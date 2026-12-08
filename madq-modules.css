@@ -1,0 +1,115 @@
+/* ==========================================================================
+   مدق — تنسيق شاشتي التحليل والفواتير
+   نفس لغة التصميم الموجودة: نفس الأخضر، نفس الحدود، نفس الخط.
+   ========================================================================== */
+
+/* ---------- التحليل ---------- */
+#s-insights .sheet, #s-invoices .sheet { padding: 22px 20px 18px; }
+.mi-head, .mv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.mi-title, .mv-title { font-size: 19px; font-weight: 700; margin: 0 0 3px; color: var(--ink); }
+.mi-sub, .mv-sub { font-size: 13px; color: var(--ink2); max-width: 62ch; line-height: 1.6; }
+.mi-src { font-size: 12px; color: var(--ink2); background: var(--brand-soft); border-radius: 9px; padding: 7px 11px; margin: 6px 0 14px; }
+
+.mi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.mi-kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+.mi-kpi .k { font-size: 11.5px; color: var(--ink2); margin-bottom: 2px; }
+.mi-kpi .v { font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.4px; color: var(--ink); }
+.mi-kpi .s { font-size: 11px; color: var(--ink2); margin-top: 3px; }
+
+.mi-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 14px; }
+.mi-h { font-size: 14px; font-weight: 700; color: var(--ink); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.mi-hs { font-size: 11.5px; font-weight: 500; color: var(--ink2); }
+
+.mi-cols { display: flex; align-items: flex-end; gap: 6px; height: 176px; padding: 0 2px; }
+.mi-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.mi-stack { width: 100%; max-width: 54px; height: 120px; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; }
+.mi-seg { width: 100%; border-radius: 3px 3px 0 0; min-height: 2px; }
+.mi-seg.bad { background: var(--red, #c0392b); }
+.mi-seg.warn { background: var(--amber, #d68910); }
+.mi-zero { width: 100%; height: 3px; background: var(--line); border-radius: 2px; }
+.mi-cnum { font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+.mi-cx { font-size: 10.5px; color: var(--ink2); }
+.mi-cy { font-size: 10px; color: var(--ink2); opacity: .8; }
+.mi-legend { font-size: 11.5px; color: var(--ink2); margin-top: 8px; display: flex; align-items: center; gap: 6px; }
+.mi-legend .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-inline-start: 8px; }
+.mi-legend .sw.bad { background: var(--red, #c0392b); }
+.mi-legend .sw.warn { background: var(--amber, #d68910); }
+
+.mi-row { display: grid; grid-template-columns: minmax(120px, 1.5fr) minmax(90px, 3fr) 46px; align-items: center; gap: 8px; margin-bottom: 7px; }
+.mi-lbl { font-size: 12px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mi-lbl .mi-sub { display: block; font-size: 10.5px; color: var(--ink2); font-weight: 400; }
+.mi-track { background: #eef1f4; border-radius: 6px; height: 14px; overflow: hidden; }
+.mi-bar { height: 100%; background: var(--brand); border-radius: 6px; }
+.mi-bar.bad { background: var(--red, #c0392b); }
+.mi-bar.warn { background: var(--amber, #d68910); }
+.mi-val { font-size: 12px; font-weight: 600; text-align: end; }
+
+.mi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mi-cap { font-size: 11px; color: var(--ink2); margin-top: 8px; line-height: 1.6; }
+.mi-none { font-size: 12.5px; color: var(--ink2); background: #f7f8fa; border-radius: 9px; padding: 10px 12px; }
+.mi-table { margin-top: 8px; }
+.mi-table th { font-size: 11px; color: var(--ink2); font-weight: 600; }
+.mi-empty, .mv-empty { text-align: center; padding: 26px 14px; border: 1px dashed var(--line); border-radius: 12px; }
+.mi-empty .t, .mv-empty .t { font-size: 15px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+.mi-empty .x, .mv-empty .x { font-size: 12.5px; color: var(--ink2); max-width: 52ch; margin: 0 auto 12px; line-height: 1.7; }
+.mi-note { background: #fdf6e8; border: 1px solid #f0e0bf; border-radius: 10px; padding: 9px 12px; font-size: 12px; color: #7a5b12; margin-bottom: 12px; line-height: 1.7; }
+.mi-foot, .mv-foot { font-size: 11.5px; color: var(--ink2); margin-top: 12px; line-height: 1.7; }
+
+/* ---------- الفواتير ---------- */
+.mv-note { font-size: 12px; color: var(--ink2); background: #f7f8fa; border-radius: 9px; padding: 8px 11px; margin-bottom: 12px; line-height: 1.7; }
+.mv-flash { font-size: 12.5px; color: var(--brand); background: var(--brand-soft); border-radius: 9px; padding: 8px 11px; margin-bottom: 12px; }
+.mv-card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; margin-bottom: 14px; }
+
+.mv-remind { border-color: #f0d9b5; background: #fffdf8; }
+.mv-remind.ok { border-color: var(--line); background: #fff; }
+.mv-rh { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mv-hs { font-size: 11.5px; font-weight: 500; color: var(--ink2); }
+.mv-rx { font-size: 12px; color: var(--ink2); margin: 3px 0 10px; }
+.mv-rrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 9px 0; border-top: 1px solid var(--line); }
+.mv-rno { font-size: 13px; font-weight: 600; }
+.mv-rsub { font-size: 12px; color: var(--ink2); margin-top: 2px; }
+.mv-rd { font-size: 11.5px; color: #8a5a17; margin-top: 3px; }
+.mv-racts { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.mv-chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.mv-c-draft { background: #eef1f4; color: #4a5560; }
+.mv-c-sent { background: #e8f0fb; color: #1f4e8c; }
+.mv-c-soon { background: #fdf3e7; color: #8a5a17; }
+.mv-c-late { background: #fdecec; color: #a11b1b; }
+.mv-c-paid { background: var(--brand-soft); color: var(--brand); }
+
+.mv-table { margin: 0; min-width: 900px; }
+.mv-table td, .mv-table th { vertical-align: middle; }
+.mv-table th:last-child, .mv-table td:last-child { min-width: 268px; }
+.mv-acts { display: flex; gap: 5px; flex-wrap: nowrap; }
+.mv-acts .btn.sm, .mv-racts .btn.sm { padding: 4px 8px; font-size: 11.5px; }
+.mv-cur { font-size: 10.5px; color: var(--ink2); }
+a.btn.sm { text-decoration: none; display: inline-block; }
+
+.mv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.mv-f { display: flex; flex-direction: column; gap: 4px; }
+.mv-f span { font-size: 11.5px; color: var(--ink2); }
+.mv-f input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 13px; background: #fff; color: var(--ink); }
+.mv-f input:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+.mv-hint { font-size: 11px; color: var(--ink2); margin-top: 8px; }
+
+.mv-lines { margin: 0; }
+.mv-lines th { font-size: 11px; color: var(--ink2); font-weight: 600; }
+.mv-lines td { padding: 3px 4px; }
+.mv-lines input { width: 100%; min-width: 62px; padding: 6px 7px; border: 1px solid var(--line); border-radius: 7px; font: inherit; font-size: 12.5px; background: #fff; }
+.mv-lines td:nth-child(2) input { min-width: 110px; }
+.mv-lines td:nth-child(3) input { min-width: 170px; }
+.mv-x { border: 1px solid var(--line); background: #fff; border-radius: 7px; width: 26px; height: 26px; line-height: 1; font-size: 15px; color: var(--ink2); cursor: pointer; }
+.mv-addline { margin-top: 8px; }
+.mv-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.mv-s .k { font-size: 11.5px; color: var(--ink2); }
+.mv-s .v { font-size: 19px; font-weight: 600; }
+.mv-actsbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mv-err { font-size: 12.5px; color: var(--red, #c0392b); }
+
+@media (max-width: 760px) {
+  .mi-two { grid-template-columns: 1fr; }
+  .mi-cols { height: 140px; }
+  .mi-stack { height: 84px; }
+  .mv-acts .btn.sm { padding: 5px 7px; }
+}

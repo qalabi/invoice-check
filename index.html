@@ -942,6 +942,7 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
 <style>
 html.madq-cloud-in [data-cloud-hide]{display:none!important}
 </style>
+<link rel="stylesheet" href="madq-modules.css">
 </head>
 <body>
 <div class="app">
@@ -952,6 +953,8 @@ html.madq-cloud-in [data-cloud-hide]{display:none!important}
         <div class="bname">مدق</div>
       </div>
       <div class="navright">
+        <button class="btn link" id="btnInsights" type="button">التحليل</button>
+        <button class="btn link" id="btnInvoices" type="button">الفواتير</button>
         <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
         <div class="langsw" id="langSw" role="group" aria-label="Language">
           <button type="button" class="lbtn on" data-l="ar">ع</button>
@@ -1427,6 +1430,16 @@ html.madq-cloud-in [data-cloud-hide]{display:none!important}
     <div class="review-wrap"><div class="paper" id="archivePaper"></div></div>
   </section>
 
+  <!-- ================= التحليل ================= -->
+  <section id="s-insights" class="screen" data-dyn>
+    <div class="card sheet"><div id="miBody"></div></div>
+  </section>
+
+  <!-- ================= الفواتير ================= -->
+  <section id="s-invoices" class="screen" data-dyn>
+    <div class="card sheet"><div id="mvBody"></div></div>
+  </section>
+
   
   <!-- ================= من غير ملف ================= -->
   <section id="s-bud" class="screen">
@@ -1853,6 +1866,7 @@ const EN = {
   'المراجعة': 'Review',
   'المتطلبات': 'Requirements',
   'التحليل': 'Analysis',
+  'الفواتير': 'Invoices',
   'البيانات في المتصفح بس': 'Stays in your browser',
   'وضع الفحص': 'Check mode',
   'تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.': 'Check your invoices before you send them, analyse a company or factory file, and run a cost and feasibility study — all from your numbers.',
@@ -2109,6 +2123,8 @@ function refreshLang(){
       if (S.lastView === 'review') renderPaper();
     }
     if (S.lastView === 'archive') renderArchive();
+    if (S.lastView === 'insights' && window.madqModules && window.madqModules.insights) window.madqModules.insights();
+    if (S.lastView === 'invoices' && window.madqModules && window.madqModules.invoices) window.madqModules.invoices();
     if (S.lastView === 'bud') renderBudForm();
     if (S.lastView === 'budrep') renderBudRep();
     if (typeof profSyncUI === 'function') profSyncUI(true);
@@ -2439,7 +2455,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', parts:'s-parts'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', parts:'s-parts', insights:'s-insights', invoices:'s-invoices'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -2454,6 +2470,8 @@ function go(name){
   if (name === 'issues') renderIssues();
   if (name === 'review') renderPaper();
   if (name === 'archive') renderArchive();
+  if (name === 'insights' && window.madqModules && window.madqModules.insights) window.madqModules.insights();
+  if (name === 'invoices' && window.madqModules && window.madqModules.invoices) window.madqModules.invoices();
   if (name === 'file') renderFileScreen();
   if (name === 'co-map') renderCoMap();
   if (name === 'co') renderCo();
@@ -2880,7 +2898,10 @@ function addArchive(invs){
       profile: (inv.profile && inv.profile.name) || '',
       lines: inv.lines.length, findings: inv.findings.length,
       bad: inv.findings.filter(f => f.sev === 'bad').length,
-      warn: inv.findings.filter(f => f.sev === 'warn').length
+      warn: inv.findings.filter(f => f.sev === 'warn').length,
+      /* أنواع الملاحظات زي ما ظهرت وقت الفحص — عشان التحليل يقدر يجمعها.
+         حقل زيادة على السجل القديم، والسجلات القديمة بتفضل زي ما هي. */
+      types: inv.findings.slice(0, 200).map(f => (f.sev === 'bad' ? 'b|' : 'w|') + String(f.type || '').trim()).filter(x => x.length > 2)
     };
     const last = a[a.length - 1];
     if (last && last.ts === rec.ts && last.fileName === rec.fileName && last.sheetName === rec.sheetName
@@ -7872,6 +7893,8 @@ loadAnyFile = async function(){
 <!-- eta-eta-block: ETA arithmetic rules (rules engine in eta-engine.js) -->
 <script src="eta-engine.js"></script>
 <script src="sa-qr.js"></script>
+<script src="madq-insights.js"></script>
+<script src="madq-invoices.js"></script>
 <script>
 (function(){
   var RULE_DATE = '2026-12-08';
