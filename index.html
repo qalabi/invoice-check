@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مدقّق — فحص الملفات قبل الإرسال</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
-<meta name="description" content="مدقّق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
+<title>مدق — فحص الملفات قبل الإرسال</title>
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<meta name="description" content="مدق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
 <style>
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+25CC}
 @font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -936,14 +938,14 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
 .acclink:hover{opacity:1;color:var(--ink)}
 </style>
 <link rel="stylesheet" href="restyle.css">
-<link rel="canonical" href="https://qalabi.github.io/invoice-check/"><meta property="og:title" content="مدقّق — فحص الملفات قبل الإرسال"><meta property="og:description" content="مدقّق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح."><meta property="og:url" content="https://qalabi.github.io/invoice-check/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"></head>
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/"><meta property="og:title" content="مدق — فحص الملفات قبل الإرسال"><meta property="og:description" content="مدق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح."><meta property="og:url" content="https://qalabi.github.io/invoice-check/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدق"></head>
 <body>
 <div class="app">
   <header class="topbar">
     <div class="navrow">
       <div class="brand">
-        <div class="logo">ف</div>
-        <div class="bname">مدقّق</div>
+        <img class="logoimg" src="brand/mark-96.png" alt="" width="34" height="34">
+        <div class="bname">مدق</div>
       </div>
       <div class="navright">
         <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
@@ -1476,7 +1478,7 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
   </section>
 
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
-    <div>مدقّق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
+    <div>مدق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <a class="acclink" href="accounts/">شجرة الحسابات</a>
     <a class="acclink" href="certificate/">حاسبة عائد الشهادات</a>
   </footer>
@@ -1688,7 +1690,10 @@ const HKEYS = [
   ['customer',    ['اسم العميل','العميل','customer','client']],
   ['statedNet',   ['اجمالي قبل الضريبة','الاجمالي قبل الضريبة','صافي الفاتورة','subtotal','net total','total before tax']],
   ['statedVat',   ['ضريبة القيمة المضافة','قيمة الضريبة','مبلغ الضريبة','vat total','vat amount','total vat']],
-  ['statedGross', ['اجمالي مستحق','الاجمالي المستحق','اجمالي الفاتورة','الاجمالي الكلي','grand total','total due','total']]
+  ['statedGross', ['اجمالي مستحق','الاجمالي المستحق','اجمالي الفاتورة','الاجمالي الكلي','grand total','total due','total']],
+  ['statedSales', ['اجمالي المبيعات','إجمالي المبيعات','المبيعات','total sales','sales total']],
+  ['statedDiscount', ['اجمالي الخصم','إجمالي الخصم','خصم الفاتورة','total discount','discount total']],
+  ['statedItemsDiscount', ['خصم الاصناف','خصم الأصناف','خصم البنود','items discount','total items discount']]
 ];
 
 /* ---------- state ---------- */
@@ -1832,7 +1837,7 @@ const EN = {
   'تعديل الأرقام': 'Edit the numbers',
   'عندي ملف بدل الأرقام': 'I have a file instead',
   'طباعة / PDF': 'Print / PDF',
-  'مدقّق': 'Mudaqqiq',
+  'مدق': 'Madq',
   'الأرشيف': 'Archive',
   'افحص فواتيرك الإلكترونية قبل رفعها على البوابة.': 'Check your files before you submit them.',
   'الملف': 'File',
@@ -2017,7 +2022,7 @@ const EN = {
   'امسح الأرشيف': 'Clear archive',
   'ارجع للفواتير': 'Back to invoices',
   'الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، مش هتلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
-  'مدقّق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Mudaqqiq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
+  'مدق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Madq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
   'للتواصل:': 'Contact:',
   'معايير ملف البلد': 'Country profile parameters',
   'تم': 'Done',
@@ -2043,7 +2048,7 @@ function applyStaticLang(){
   const en = isEN();
   document.documentElement.lang = en ? 'en' : 'ar';
   document.documentElement.dir = en ? 'ltr' : 'rtl';
-  document.title = en ? 'Mudaqqiq — check your files before you submit' : 'مدقّق — فحص الملفات قبل الإرسال';
+  document.title = en ? 'Madq — check your files before you submit' : 'مدق — فحص الملفات قبل الإرسال';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   let n;
   while ((n = walker.nextNode())){
@@ -2224,7 +2229,7 @@ function makeInvoice(fileName, sheetName, t){
   }
   const hv = findHeaderValues(t.rowsAll, t.headerRow);
   const prof = (saved && saved.profile) ? profMerge(saved.profile) : profClone(S.profile);
-  const hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:(Number(prof.vatRate) > 0 ? prof.vatRate : ''), statedNet:'', statedVat:'', statedGross:''}, hv.out);
+  const hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:(Number(prof.vatRate) > 0 ? prof.vatRate : ''), statedNet:'', statedVat:'', statedGross:'', statedSales:'', statedDiscount:'', statedItemsDiscount:''}, hv.out);
   const inv = {
     id: fileName + '::' + sheetName,
     fileName, sheetName,
@@ -2572,7 +2577,7 @@ function codeFinding(l, prof){
   const a = analyzeCode(l.code, p);
   const from = p.name || '';
   if (a.empty) return {sev:'bad', type: T('كود ناقص', 'Missing item code'),
-    why: T('خانة كود الصنف فاضية. الفاتورة بترجع لو سطر من غير كود صنف.', 'The item code cell is empty. The invoice is rejected for a line without an item code.'),
+    why: T('خانة كود الصنف فاضية. كل سطر لازم يكون عليه كود صنف قبل الإرسال.', 'The item code cell is empty. Every line needs an item code before the file is sent.'),
     fix: T('اكتب كود الصنف من دليل أصناف الشركة.', 'Write the item code from the company item list.')};
 
   if (p.codeNumeric && a.letters){
@@ -7856,5 +7861,150 @@ loadAnyFile = async function(){
 };
 
 </script>
+
+<!-- eta-eta-block: ETA arithmetic rules (rules engine in eta-engine.js) -->
+<script src="eta-engine.js"></script>
+<script>
+(function(){
+  var RULE_DATE = '2026-12-08';
+  var SRC = 'https://sdk.invoicing.eta.gov.eg/document-validation-rules/';
+  var DOCSRC = 'https://sdk.invoicing.eta.gov.eg/documents/invoice-v1-0/';
+  function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/,/g,'')); return isFinite(n) ? n : null; }
+  function etaFromInvoice(inv){
+    var prof = inv.profile || {};
+    var rate = num(prof.vatRate);
+    var lines = (inv.lines || []).map(function(l){
+      var qty = num(l.qty), price = num(l.price), lt = num(l.lt);
+      var disc = num(l.disc) || 0;
+      var sales = lt == null ? (qty != null && price != null ? qty*price : null) : lt;
+      var items = (l.taxableItems && l.taxableItems.length) ? l.taxableItems : [];
+      if (!items.length && rate != null && rate > 0 && sales != null) items.push({taxType:'T1', rate:rate, amount: Math.round((sales-disc)*rate)/100});
+      return {
+        itemType: null,
+        itemCode: l.code == null ? '' : String(l.code),
+        unitType: (inv.mapping && inv.mapping.unit != null && inv.mapping.unit !== '') ? String(l.unit == null ? '' : l.unit) : null,
+        quantity: qty,
+        unitValue: {currencySold: (prof.currency || 'EGP'), amountEGP: price},
+        salesTotal: sales,
+        discount: disc ? {rate:null, amount:disc} : null,
+        netTotal: sales == null ? null : Math.round((sales-disc)*1e5)/1e5,
+        itemsDiscount: 0,
+        valueDifference: 0,
+        totalTaxableFees: 0,
+        taxableItems: items,
+        total: sales == null ? null : Math.round((sales-disc+(items[0]?items[0].amount:0))*1e5)/1e5
+      };
+    });
+    var sum = function(f){ return Math.round(lines.reduce(function(a,l){ var v=f(l); return a + (v==null?0:v); },0)*1e5)/1e5; };
+    var hdr = inv.hdr || {};
+    var colFilled = {};
+    (inv.hdrAuto || []).forEach(function(x){ if (x && x.k) colFilled[x.k] = 1; });
+    var decl = function(k){ return colFilled[k] ? null : num(hdr[k]); };
+    var dNet = decl('statedNet'), dGross = decl('statedGross'), dVat = decl('statedVat');
+    var dSales = decl('statedSales'), dDisc = decl('statedDiscount'), dItemsDisc = decl('statedItemsDiscount');
+    var onlyT1 = lines.every(function(l){ return (l.taxableItems || []).every(function(it){ return String(it.taxType || '').toUpperCase() === 'T1'; }); });
+    var doc = { lines: lines };
+    if (dNet != null) doc.netAmount = dNet;
+    if (dGross != null) doc.totalAmount = dGross;
+    if (dSales != null) doc.totalSalesAmount = dSales;
+    if (dDisc != null) doc.totalDiscountAmount = dDisc;
+    if (dItemsDisc != null) doc.totalItemsDiscountAmount = dItemsDisc;
+    if (dVat != null && onlyT1) doc.taxTotals = [{ taxType: 'T1', amount: dVat }];
+    return doc;
+  }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  var LBL = { error: 'خطأ في البيانات', review: 'محتاج مراجعة' };
+  function render(inv){
+    var doc = etaFromInvoice(inv);
+    var r = window.etaValidate(doc);
+    var nErr = r.findings.filter(function(f){ return f.level === 'error'; }).length;
+    var nRev = r.findings.length - nErr;
+    var box = document.createElement('div');
+    box.className = 'vcard warn';
+    box.style.marginTop = '14px';
+    var linesAffected = {}, docLevel = 0;
+    r.findings.forEach(function(f){ var m = /invoiceLines\[(\d+)\]/.exec(f.field); if (m) linesAffected[m[1]] = 1; else docLevel++; });
+    var nLines = Object.keys(linesAffected).length;
+    function arCount(n, one, two, few, many){ return n === 1 ? one : (n === 2 ? two : (n <= 10 ? n + ' ' + few : n + ' ' + many)); }
+    var head;
+    if (!r.findings.length) head = 'الحساب مطابق للقواعد المنشورة في ' + arCount(r.checkedLines, 'سطر واحد', 'سطرين', 'سطور', 'سطر');
+    else if (docLevel) head = r.findings.length === 1 ? 'ملاحظة واحدة محتاجة تصحيح قبل الإرسال' : r.findings.length + ' ملاحظات محتاجة تصحيح قبل الإرسال';
+    else if (nLines === 1) head = 'سطر واحد محتاج تصحيح قبل الإرسال';
+    else if (nLines === 2) head = 'سطرين محتاجين تصحيح قبل الإرسال';
+    else if (nLines <= 10) head = nLines + ' سطور محتاجة تصحيح قبل الإرسال';
+    else head = nLines + ' سطر محتاج تصحيح قبل الإرسال';
+    var breakdown = r.findings.length
+      ? '<div style="margin-top:4px;font-size:13.5px">خطأ في البيانات: ' + nErr + ' · محتاج مراجعة: ' + nRev + '</div>'
+      : '';
+    var AR = [
+      [/salesTotal/, 'إجمالي السطر'],
+      [/discount\.amount/, 'قيمة الخصم'],
+      [/discount\.rate/, 'نسبة الخصم'],
+      [/netTotal/, 'صافي السطر'],
+      [/totalTaxableFees/, 'رسوم السطر'],
+      [/\(T2\)/, 'ضريبة T2'],
+      [/\(T4\)/, 'ضريبة T4'],
+      [/totalSalesAmount/, 'إجمالي المبيعات'],
+      [/totalDiscountAmount/, 'إجمالي الخصم'],
+      [/netAmount/, 'الصافي قبل الضريبة'],
+      [/totalItemsDiscountAmount/, 'خصم الأصناف'],
+      [/taxTotals/, 'إجمالي الضريبة'],
+      [/totalAmount/, 'إجمالي الفاتورة'],
+      [/itemType/, 'نوع الصنف'],
+      [/itemCode/, 'كود الصنف'],
+      [/unitType/, 'كود الوحدة'],
+      [/quantity/, 'الكمية'],
+      [/currencyExchangeRate/, 'سعر الصرف'],
+      [/amountSold/, 'المبلغ بالعملة'],
+      [/currencySold/, 'عملة البيع'],
+      [/taxableItems\[\]\.taxType|taxType/, 'نوع الضريبة'],
+      [/\.rate/, 'نسبة الضريبة']
+    ];
+    function arLabel(field){
+      for (var i = 0; i < AR.length; i++) if (AR[i][0].test(field)) return AR[i][1];
+      return '';
+    }
+    function lineOf(field){
+      var m = /invoiceLines\[(\d+)\]/.exec(field);
+      return m ? ('السطر ' + (parseInt(m[1], 10) + 1) + ' · ') : '';
+    }
+    var rows = r.findings.map(function(f){
+      var badge = '<span style="display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;' +
+        (f.level === 'error' ? 'background:#fdecec;color:#a11b1b' : 'background:#fdf3e7;color:#8a5a17') + '">' + LBL[f.level] + '</span>';
+      var nm = arLabel(f.field);
+      var expTxt = f.expectedAr != null ? f.expectedAr : f.expected;
+      var actTxt = f.actualAr != null ? f.actualAr : f.actual;
+      return '<li style="margin:0 0 12px">' + badge + ' <b>' + esc(lineOf(f.field) + (nm || f.field)) + '</b>' +
+        ' <span style="font-size:12px;opacity:.55;direction:ltr;display:inline-block">' + esc(f.field) + '</span>' +
+        '<br>المتوقع: ' + esc(expTxt) + ' · الملف فيه: ' + esc(actTxt) +
+        '<br><span style="font-size:12.5px;opacity:.75">' + esc(f.ruleAr || f.rule) + '</span>' +
+        '<br><span style="font-size:11.5px;opacity:.5">' + esc(f.source) + ' · ' + RULE_DATE + ' · ' + esc(f.rule) + '</span></li>';
+    }).join('');
+    var sk = r.skipped.map(function(x){ return '<li style="margin:0 0 7px">' + esc(x.rule) + ': ' + esc(x.what) + '</li>'; }).join('');
+    box.innerHTML = '<div class="vk">قواعد الحساب المنشورة — مصلحة الضرائب المصرية</div>' +
+      '<div class="vh">' + esc(head) + '</div>' + breakdown +
+      (r.findings.length ? '<div style="margin:8px 0 10px;font-size:13px;opacity:.85">خطأ في البيانات: الأرقام نفسها مش متطابقة مع القاعدة. محتاج مراجعة: خانة ناقصة أو شكلها مش مطابق للقاعدة، ومحتاجة تبص عليها بنفسك.</div>' : '') +
+      (r.findings.length ? '<ol style="margin:8px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '') +
+      '<div style="margin-top:12px;font-size:13px;opacity:.85">النتائج: ' + r.findings.length + ' · قواعد مش مطبقة: ' + r.skipped.length + '</div>' +
+      '<div style="margin-top:12px"><div style="font-size:13.5px;font-weight:700;margin-bottom:4px">قواعد مش مطبقة، وليه</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' +
+      '<div style="margin-top:10px;font-size:12.5px;opacity:.75">المصدر: <a href="' + SRC + '" target="_blank" rel="noopener">قواعد التحقق المنشورة</a> و<a href="' + DOCSRC + '" target="_blank" rel="noopener">بنية الفاتورة 1.0</a> · القواعد مقروءة في ' + RULE_DATE + ' · ده فحص حسابي وخانات مقابل القواعد المنشورة، مش توقع لقرار المصلحة.</div>';
+    return box;
+  }
+  window.etaFromInvoice = etaFromInvoice;
+  function attach(){
+    var inv = (window.S && window.S.invoices && window.S.invoices[window.S.cur]) || null;
+    if (!inv || !inv.lines || !inv.lines.length) return;
+    var host = document.querySelector('.vcard');
+    if (!host || document.getElementById('eta-panel')) return;
+    var box = render(inv);
+    box.id = 'eta-panel';
+    host.parentNode.insertBefore(box, host.nextSibling);
+  }
+  var mo = new MutationObserver(function(){ try { attach(); } catch(e){} });
+  mo.observe(document.body, {childList:true, subtree:true});
+  setTimeout(function(){ try { attach(); } catch(e){} }, 1500);
+})();
+</script>
+
 </body>
 </html>

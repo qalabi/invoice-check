@@ -3,3 +3,5 @@
    so the pre-redesign layout is back, with the current colours kept. */
 :root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--ink3:#5b6470;--line:#dde2e8;--sep:#dde2e8;--brand:#0b6b4d;--brand2:#0b6b4d;--brand-soft:#e7f3ee;--blue:#0b6b4d;--green:#0b6b4d}
 [hidden]{display:none!important}
+/* product mark in the header */
+.logoimg{width:34px;height:34px;flex:0 0 34px;display:block;border-radius:10px}
