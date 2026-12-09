@@ -335,6 +335,7 @@ const EN = {
   'طباعة / PDF': 'Print / PDF',
   'مدقق': 'Madq',
   'الأرشيف': 'Archive',
+  'الفواتير': 'Invoices',
   'افحص فواتيرك الإلكترونية قبل رفعها على البوابة.': 'Check your files before you submit them.',
   'الملف': 'File',
   'الأعمدة': 'Columns',
