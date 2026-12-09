@@ -817,26 +817,6 @@ html[dir="rtl"] .co-stat .v{text-align:right}
 html[dir="ltr"] .co-stat .v{text-align:left}
 table.mini th{white-space:nowrap}
 
-/* ---------- قطع الغيار ---------- */
-.ptmin{display:flex;flex-direction:column;gap:10px;margin:12px 0 6px}
-.ptminrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ptminrow label{margin:0;white-space:nowrap}
-.ptminrow input{width:110px;text-align:center}
-.ptsearch input{width:100%;font-size:15px;padding:12px 14px;border-radius:12px}
-.ptres .table-wrap{margin-top:8px}
-.ptlist{margin:8px 0 0;padding-inline-start:18px;color:#23403A}
-.ptlist li{margin:6px 0;line-height:1.9;font-size:13.5px}
-.ptlink{white-space:nowrap;padding:6px 11px;font-size:12px;border-radius:8px;text-decoration:none}
-.ptlink:hover{background:var(--brand-soft);border-color:#E3CFAE;color:var(--brand2)}
-
-/* قطع الغيار على الموبايل: الجداول تظهر وتتمرر جوهري */
-@media (max-width:560px){
-  #partsPaper{overflow-x:hidden}
-  #partsPaper .table-wrap{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
-  #partsPaper table.mini{width:max-content;min-width:100%;font-size:12.5px}
-  #partsPaper table.mini th,#partsPaper table.mini td{padding:9px 9px}
-}
-
 /* ---------- اللاندينج: دروب زون واحد والباقي مطوي ---------- */
 .topbar .ltitle{display:none}
 .topbar .lsub{margin:10px 0 14px;font-size:15px;max-width:64ch;color:#DDE2E9}
@@ -979,8 +959,6 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <div class="step hidden" data-go="budrep" data-mode="bud">التقرير</div>
         <div class="step hidden" data-go="upload" data-mode="any">الملف</div>
         <div class="step hidden" data-go="any" data-mode="any">التحليل</div>
-        <div class="step hidden" data-go="upload" data-mode="parts">الملف</div>
-        <div class="step hidden" data-go="parts" data-mode="parts">التحليل</div>
       </nav>
       <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
     </div>
@@ -1031,7 +1009,6 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <button type="button" class="psegbtn" data-m="co">تحليل شركة</button>
         <button type="button" class="psegbtn" data-m="bud">التكلفة ودراسة الجدوى</button>
         <button type="button" class="psegbtn" data-m="any">أي ملف</button>
-        <button type="button" class="psegbtn" data-m="parts">قطع الغيار</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
     </div>
@@ -1051,7 +1028,6 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
         <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
         <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
         <div class="what"><b>أي ملف</b><span>ترفع أي جدول باي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.</span></div>
-        <div class="what"><b>قطع الغيار</b><span>ترفع ملف المخزون وتشوف الناقص واللي تحت الحد، وقائمة طلب، وبحث عن أي صنف، وأعلى قيمة عندك.</span></div>
       </div>
     </div>
 
@@ -1478,19 +1454,6 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
     <div class="paper" id="anyPaper"></div>
   </section>
 
-  <section id="s-parts" class="screen">
-    <div class="toolbar noprint" style="flex-wrap:wrap">
-      <button class="btn" id="btnPartsPrint" type="button">طباعة / PDF</button>
-      <button class="btn ghost" id="btnPartsOther" type="button">ملف تاني</button>
-      <div style="flex:1"></div>
-      <div class="mapf" style="min-width:180px;margin:0">
-        <label for="partsSheetSel">الشيت</label>
-        <select id="partsSheetSel"></select>
-      </div>
-    </div>
-    <div class="paper" id="partsPaper"></div>
-  </section>
-
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <a class="acclink" href="certificate/">حاسبة عائد الشهادات</a>
@@ -1904,8 +1867,6 @@ const EN = {
   'هدف الربح السنوي': 'Annual profit target',
   'عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.': 'Have a production or cost file? Upload it and the tool works from it. No file? Enter the numbers you know and the report comes out the same.',
   'فحص فواتير': 'Invoice check',
-  'قطع الغيار': 'Spare parts',
-  'قطع الغيار — مخزون': 'Spare parts — stock',
   'فحص ملف مقابل متطلباتك': 'File vs your requirements',
   'تحليل ملف شركة': 'Company file analysis',
   'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.': 'The original mode: check one invoice or a batch, with the country profile and the review sheet.',
@@ -2109,7 +2070,6 @@ function refreshLang(){
     }
     if (S.mode === 'bud' && S.co && S.lastView === 'co-map') renderCoMap();
     if (S.mode === 'any' && S.any && S.lastView === 'any') renderAny();
-    if (S.mode === 'parts' && S.parts && S.lastView === 'parts') renderParts();
     if (S.mode === 'file' && S.file) renderFileScreen();
     if (S.mode === 'invoice' && S.invoices.length){
       if (S.lastView === 'batch') renderBatch();
@@ -2271,7 +2231,6 @@ async function loadFiles(fileList){
   if (S.mode === 'auto') return autoLoad(files);
   if (S.mode === 'file') return loadFileForReqs(files);
   if (S.mode === 'any') return loadAnyFile(files);
-  if (S.mode === 'parts') return loadPartsFile(files);
   if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
@@ -2451,7 +2410,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', parts:'s-parts', insights:'s-insights', invoices:'s-invoices'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -2490,7 +2449,6 @@ function setSteps(){
     bud: true,
     budrep: !!S.budRes,
     any: !!(S.any && S.any.sheets && S.any.sheets.length),
-    parts: !!(S.parts && S.parts.sheets && S.parts.sheets.length)
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -4245,7 +4203,7 @@ async function loadFileForReqs(fileList){
 /* ---------- تبديل الوضع ---------- */
 function setModeCopy(){
   const au = S.mode === 'auto';
-  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any', pm = S.mode === 'parts';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any';
   document.body.classList.toggle('autoMode', au);
   if (au) showAutoNotice(null);
   const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
@@ -4257,7 +4215,6 @@ function setModeCopy(){
   const mc = $('modeChip');
   if (mc){
     mc.textContent = au ? T('تلقائي', 'Automatic')
-      : pm ? T('قطع الغيار', 'Spare parts')
       : am ? T('تحليل أي ملف', 'Any file analysis')
       : bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
       : (cm ? T('تحليل ملف شركة', 'Company file analysis')
@@ -4266,7 +4223,6 @@ function setModeCopy(){
   }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
   if (ut) ut.textContent = au ? T('ارفع الملف', 'Upload the file')
-    : pm ? T('ارفع ملف المخزون', 'Upload your stock file')
     : am ? T('ارفع أي ملف جدول', 'Upload any table file')
     : bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
     : cm ? T('ارفع ملف الشركة', 'Upload the company file')
@@ -4274,9 +4230,6 @@ function setModeCopy(){
   if (us) us.textContent = au
     ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.',
         'Any Excel or CSV file — the tool works out what it is and gives you the result straight away.')
-    : pm
-    ? T('ملف واحد (xlsx / xls / csv) فيه اسم الصنف أو الكود، والكمية، والسعر. الأداة تصنّف الأصناف وتقولك الناقص واللي تحت الحد، وتطلعلك قائمة طلب ولينك بحث لكل صنف.',
-        'One file (xlsx / xls / csv) with the item name or code, the quantity and the price. It sorts the items, tells you what is out or below the limit, and gives you an order list with a search link for each item.')
     : am
     ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا اللي فيه، تقولك فيه إيه، وتطلعلك خطة عمل من أرقامه.',
         'Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.')
@@ -4292,7 +4245,6 @@ function setModeCopy(){
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
   if (dt) dt.textContent = au ? T('اسحب الملف هنا', 'Drop the file here')
-    : pm ? T('اسحب ملف المخزون هنا', 'Drop your stock file here')
     : am ? T('اسحب أي ملف هنا', 'Drop any file here')
     : bm ? T('اسحب ملف المصنع هنا', 'Drop the factory file here')
     : cm ? T('اسحب ملف الشركة هنا', 'Drop the company file here')
@@ -4304,9 +4256,6 @@ function setModeCopy(){
   if (mn) mn.textContent = au
     ? T('الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي تحت لو عايز تتحكم إنت.',
         'Automatic: upload and the tool picks. Pick manually below if you want control.')
-    : pm
-    ? T('الوضع السادس: قطع الغيار — ملف مخزون يدخل، تصنيف وأصناف ناقصة وقائمة طلب وبحث. مفيش أسعار من النت: لينك بحث بتفتحه إنت.',
-        'Sixth mode: spare parts — a stock file in, a sort, the items that are out or short, an order list and a search. No prices from the internet: a search link you open yourself.')
     : am
     ? T('الوضع الخامس: أي ملف — تحليل لأي جدول وخطة عمل من أرقامه، من غير تعيين أعمدة.',
         'Fifth mode: any file — an analysis of any table and a plan built from its numbers, with no column mapping.')
@@ -4325,7 +4274,7 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'parts' || m === 'auto' || m === 'invoice') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice') ? m : 'auto';
   setModeCopy();
   setSteps();
   go('upload');
@@ -6560,378 +6509,10 @@ function anPlanSection(P, I){
   return out.join('');
 }
 
-/* ============================================================
-   الوضع السادس: «قطع الغيار» — ملف مخزون يدخل، تصنيف وأصناف ناقصة
-   وقائمة طلب وبحث وأكثر حركة. كل رقم من خلايا الملف نفسه،
-   ومفيش سعر ولا توافر من النت: الأداة بتجهّز لينك بحث بتفتحه إنت.
-   ============================================================ */
-
-const PT_KW = {
-  name:  ['اسم الصنف','اسم القطعة','اسم','صنف','قطعة','وصف','بيان','منتج','item name','item','part name','part','description','product','name'],
-  code:  ['كود الصنف','كود القطعة','رقم القطعة','باركود','كود','رمز','part number','part no','partno','oem','sku','code','barcode','ref'],
-  qty:   ['الكمية المتاحة','الرصيد','رصيد','المخزون','كمية','متاح','موجود','عدد','on hand','available','stock','quantity','qty','balance','units'],
-  min:   ['الحد الأدنى','حد أدنى','الحد الادنى','حد الطلب','نقطة الطلب','الحد المطلوب','المطلوب','reorder point','reorder','minimum','min level','min','required'],
-  price: ['سعر الوحدة','سعر الشراء','سعر البيع','سعر','تكلفة','قيمة','unit price','price','cost','value','rate'],
-  sold:  ['الكمية المباعة','مبيعات','مباع','مبيع','صادر','منصرف','مستهلك','sold qty','sold','sales','issued','consumed'],
-  cat:   ['تصنيف','فئة','نوع','مجموعة','عائلة','category','type','group','family','class']
-};
-
-function ptPick(sh, kws, want, used){
-  for (let i = 0; i < kws.length; i++){
-    const k = normTxt(kws[i]);
-    for (let j = 0; j < sh.cols.length; j++){
-      const c = sh.cols[j];
-      if (used[c.i] || c.norm.indexOf(k) < 0) continue;
-      if (want === 'num' && !(c.filled && c.numeric >= c.filled * 0.6)) continue;
-      if (want === 'text' && c.filled && c.numeric > c.filled * 0.5) continue;
-      used[c.i] = true;
-      return c;
-    }
-  }
-  return null;
-}
-
-function ptCell(d, c){ return c ? String((d.cells || [])[c.i] == null ? '' : (d.cells || [])[c.i]).trim() : ''; }
-function ptNum(d, c){ if (!c) return null; const v = numOf(ptCell(d, c)); return v == null ? null : v; }
-
-function ptBuild(sh, optMin){
-  const used = {}, cols = {};
-  cols.name = ptPick(sh, PT_KW.name, 'text', used);
-  cols.code = ptPick(sh, PT_KW.code, null, used);
-  cols.qty  = ptPick(sh, PT_KW.qty, 'num', used);
-  cols.min  = ptPick(sh, PT_KW.min, 'num', used);
-  cols.price = ptPick(sh, PT_KW.price, 'num', used);
-  cols.sold = ptPick(sh, PT_KW.sold, 'num', used);
-  cols.cat  = ptPick(sh, PT_KW.cat, 'text', used);
-
-  if (!cols.qty){
-    return {sh: sh, cols: cols, error: 'noqty'};
-  }
-  if (!cols.name && !cols.code){
-    return {sh: sh, cols: cols, error: 'noname'};
-  }
-
-  const items = [];
-  sh.data.forEach(d => {
-    const nm = ptCell(d, cols.name) || ptCell(d, cols.code);
-    const code = ptCell(d, cols.code);
-    const qtyRaw = ptNum(d, cols.qty);
-    const qty = qtyRaw == null ? null : qtyRaw;
-    const minFromFile = ptNum(d, cols.min);
-    const min = minFromFile != null ? minFromFile : (optMin == null ? null : optMin);
-    const price = ptNum(d, cols.price);
-    const sold = ptNum(d, cols.sold);
-    const q0 = qty == null ? 0 : qty;
-    let status = 'ok';
-    if (qty == null || qty <= 0) status = 'out';
-    else if (min != null && qty < min) status = 'low';
-    const gap = (min != null && status !== 'ok') ? Math.max(0, min - q0) : null;
-    items.push({
-      rowNo: d.rowNo, name: nm || ('#' + d.rowNo), code: code, cat: ptCell(d, cols.cat),
-      qty: qty, min: min, minFromFile: minFromFile != null, price: price, sold: sold,
-      status: status, gap: gap,
-      value: price == null ? null : q0 * price,
-      orderValue: (gap != null && price != null) ? gap * price : null
-    });
-  });
-
-  const out = items.filter(i => i.status === 'out');
-  const low = items.filter(i => i.status === 'low');
-  const ok  = items.filter(i => i.status === 'ok');
-  const stockValue = items.reduce((a, i) => a + (i.value == null ? 0 : i.value), 0);
-  const priced = items.filter(i => i.price != null).length;
-  const orderValue = items.reduce((a, i) => a + (i.orderValue == null ? 0 : i.orderValue), 0);
-  const cats = {};
-  items.forEach(i => { const k = i.cat || ''; if (!k) return; cats[k] = cats[k] || {n: 0, out: 0, v: 0}; cats[k].n++; if (i.status !== 'ok') cats[k].out++; cats[k].v += (i.value == null ? 0 : i.value); });
-
-  return {sh: sh, cols: cols, items: items, out: out, low: low, ok: ok,
-    stockValue: stockValue, priced: priced, orderValue: orderValue, cats: cats,
-    hasMinCol: !!cols.min, hasSold: !!cols.sold, optMin: optMin};
-}
-
-function ptBuildAll(sheets, optMin){
-  const M = {items: [], out: [], low: [], ok: [], stockValue: 0, priced: 0, orderValue: 0,
-    cats: {}, hasMinCol: false, hasSold: false, perFile: {}, cols: null, sh: sheets[0], files: [], errors: []};
-  sheets.forEach(sh => {
-    const B = ptBuild(sh, optMin);
-    const f = sh.file || sh.name;
-    if (B.error){ M.errors.push({file: f, error: B.error}); return; }
-    if (!M.cols) M.cols = B.cols;
-    M.hasMinCol = M.hasMinCol || B.hasMinCol;
-    M.hasSold = M.hasSold || B.hasSold;
-    M.files.push(f);
-    M.perFile[f] = M.perFile[f] || {file: f, items: 0, out: 0, low: 0, value: 0};
-    B.items.forEach(it => {
-      it.file = f;
-      M.items.push(it);
-      M.perFile[f].items++;
-      if (it.status === 'out') M.perFile[f].out++;
-      if (it.status === 'low') M.perFile[f].low++;
-      M.perFile[f].value += (it.value == null ? 0 : it.value);
-    });
-    M.out = M.out.concat(B.out);
-    M.low = M.low.concat(B.low);
-    M.ok = M.ok.concat(B.ok);
-    M.stockValue += B.stockValue;
-    M.priced += B.priced;
-    M.orderValue += B.orderValue;
-    Object.keys(B.cats).forEach(k => {
-      M.cats[k] = M.cats[k] || {n: 0, out: 0, v: 0};
-      M.cats[k].n += B.cats[k].n; M.cats[k].out += B.cats[k].out; M.cats[k].v += B.cats[k].v;
-    });
-  });
-  if (!M.items.length && M.errors.length) return {error: M.errors[0].error, errors: M.errors, sh: sheets[0]};
-  return M;
-}
-
-function ptStatusChip(s){
-  if (s === 'out') return '<span class="chip bad">' + esc(T('ناقص', 'Out')) + '</span>';
-  if (s === 'low') return '<span class="chip warn">' + esc(T('أقل من الحد', 'Below the limit')) + '</span>';
-  return '<span class="chip ok">' + esc(T('متاح', 'In stock')) + '</span>';
-}
-
-function ptSearchUrl(it){
-  const q = [it.name, it.code].filter(Boolean).join(' ').trim();
-  if (!q) return '';
-  return 'https://www.google.com/search?tbm=shop&q=' + encodeURIComponent(q);
-}
-function ptLinkCell(it){
-  const u = ptSearchUrl(it);
-  if (!u) return '—';
-  return '<a class="btn sm ptlink" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(T('ابحث عن سعر', 'Check price')) + '</a>';
-}
-
-function ptTable(rows, head){
-  return '<div class="table-wrap"><table class="mini"><thead><tr>' + head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>'
-    + rows.map(r => '<tr>' + r.map((c, i) => '<td' + (i ? ' class="num"' : '') + '>' + (c && c.h != null ? c.h : esc(c)) + '</td>').join('') + '</tr>').join('')
-    + '</tbody></table></div>';
-}
-
-function ptItemCount(n){ return T(plCount(n, 'صنف واحد', 'صنفين', 'أصناف', 'صنف'), pl(n, 'one item', 'items')); }
-
-/* ---------- التقرير ---------- */
-/* عدّ الأصناف بالعربي */
-function ptN(n){
-  if (n === 1) return T('صنف واحد', '1 item');
-  if (n === 2) return T('صنفين', '2 items');
-  if (n >= 3 && n <= 10) return T(n + ' أصناف', n + ' items');
-  return T(n + ' صنف', n + ' items');
-}
-function ptAdj(n, one, two, few, many){
-  if (n === 1) return one;
-  if (n === 2) return two;
-  if (n >= 3 && n <= 10) return few;
-  return many;
-}
-
-function renderParts(){
-  const A = S.parts;
-  if (!A || !A.sheets || !A.sheets.length) return;
-  const multi = !!A.multi && A.sheets.length > 1;
-  const sh = A.sheets[A.idx || 0];
-  const B = multi ? ptBuildAll(A.sheets, A.min == null ? null : A.min) : ptBuild(sh, A.min == null ? null : A.min);
-  const el = $('partsPaper');
-  if (!el) return;
-
-  if (B.error){
-    const heads = sh.headers.filter(h => String(h || '').trim()).map(h => '«' + h + '»').slice(0, 8).join('، ');
-    el.innerHTML = '<div class="cohead"><div class="cot">' + esc(A.name) + '</div>'
-      + '<div class="cosub">' + esc(T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: sh.rows, c: sh.width})) + '</div></div>'
-      + '<div class="budverdict bad"><div class="vt">' + esc(B.error === 'noqty'
-        ? T('مفيش عمود كمية في الملف ده', 'This file has no quantity column')
-        : T('مفيش عمود اسم صنف ولا كود', 'This file has no item name or code column')) + '</div>'
-      + '<div class="vs">' + esc(B.error === 'noqty'
-        ? T('وضع قطع الغيار محتاج عمود فيه الكمية أو الرصيد لكل صنف. الأعمدة اللي لقيتها: {h}. غيّر اسم العمود أو رتّب الملف وأعد الرفع.', 'Spare parts needs a column with the quantity or balance for each item. Columns I found: {h}. Rename the column or fix the file and upload again.', {h: heads || '—'})
-        : T('محتاج عمود فيه اسم الصنف أو الكود عشان أقدر أسمّي الأصناف. الأعمدة اللي لقيتها: {h}.', 'I need a column with the item name or code so I can name the items. Columns I found: {h}.', {h: heads || '—'})) + '</div></div>';
-    bindPartsScreen();
-    return;
-  }
-
-  const parts = [];
-  parts.push('<div class="cohead"><div class="cot">' + esc(A.name) + '</div>'
-    + '<div class="cosub">' + esc(multi
-      ? T('{f} ملف · {s} شيت · {r} صنف', '{f} files · {s} sheets · {r} items', {f: B.files ? B.files.length : A.sheets.length, s: A.sheets.length, r: B.items.length})
-      : T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: sh.rows, c: sh.width})) + '</div></div>');
-  const oN = B.out.length, lN = B.low.length;
-  const arOut = ptN(oN) + ' ' + ptAdj(oN, 'رصيده صفر أو فاضي', 'رصيدهم صفر أو فاضي', 'رصيدها صفر أو فاضي', 'رصيده صفر أو فاضي');
-  const arLow = ptN(lN) + ' تحت الحد';
-  const enOut = (oN === 1 ? '1 item has' : oN + ' items have') + ' a zero or blank balance';
-  const verdict = B.out.length
-    ? T(arOut + ' — دول أول حاجة تتعامل معاها.' + (lN ? ' وجنبهم ' + arLow + '.' : ''),
-        enOut + ' — deal with those first.' + (lN ? ' Next to them, ' + lN + ' sit below the limit.' : ''))
-    : B.low.length
-    ? T('مفيش صنف ناقص. ' + arLow + ' اللي بتقارن بيه.', 'Nothing is out. ' + lN + ' sit below the limit in use.')
-    : (B.hasMinCol
-      ? T('كل الأصناف عندها رصيد فوق الحد اللي في الملف. الخطوة اللي بعده: راجع الحركة والتصنيف تحت.', 'Every item sits above the limit in the file. Next: look at movement and categories below.')
-      : T('كل الأصناف عندها رصيد أكبر من صفر. الملف مافيهوش عمود حد أدنى، فمفيش مقارنة بالحد — لو عندك حد لكل صنف اكتبه تحت.', 'Every item has a balance above zero. The file has no minimum column, so nothing is compared against a limit — if you have one, type it below.'));
-  parts.push('<div class="cosum">' + esc(verdict) + '</div>');
-
-  /* كروت الأرقام */
-  parts.push('<div class="co-stats">'
-    + '<div class="co-stat"><div class="k">' + esc(T('أصناف في الملف', 'Items in the file')) + '</div><div class="v num">' + esc(budInt(B.items.length)) + '</div></div>'
-    + '<div class="co-stat"><div class="k">' + esc(T('ناقص', 'Out')) + '</div><div class="v num red">' + esc(budInt(B.out.length)) + '</div></div>'
-    + '<div class="co-stat"><div class="k">' + esc(T('أقل من الحد', 'Below the limit')) + '</div><div class="v num">' + esc(budInt(B.low.length)) + '</div></div>'
-    + '<div class="co-stat"><div class="k">' + esc(T('قيمة المخزون', 'Stock value')) + '</div><div class="v num">' + esc(money(B.stockValue)) + '</div></div>'
-    + '<div class="co-stat"><div class="k">' + esc(T('من غير سعر', 'No price')) + '</div><div class="v num">' + esc(budInt(B.items.length - B.priced)) + '</div></div>'
-    + '</div>');
-  parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('قيمة المخزون = كمية كل صنف × السعر اللي في ملفك. الأصناف اللي مالهاش سعر في الملف مابتتحسبش في القيمة.', 'Stock value = each item\'s quantity × the price in your file. Items with no price in the file are not counted in the value.')) + '</div>');
-
-  if (multi){
-    const pf = Object.keys(B.perFile).map(k => B.perFile[k]);
-    parts.push('<h3 class="pt">' + esc(T('الملفات اللي جوه الملف', 'The files inside')) + '</h3>');
-    parts.push(ptTable(pf.map(f => [f.file, budInt(f.items), budInt(f.out), budInt(f.low), money(f.value)]),
-      [T('الملف', 'File'), T('أصناف', 'Items'), T('ناقص', 'Out'), T('أقل من الحد', 'Below'), T('قيمته', 'Value')]));
-    if (B.errors && B.errors.length){
-      parts.push('<div class="note" style="margin-top:10px"><div>ℹ</div><div>' + esc(T('ملفات اتخطت لإن مفيش فيها عمود كمية أو اسم صنف: {l}', 'Files skipped because they have no quantity or item column: {l}', {l: B.errors.map(e => e.file).join(' · ')})) + '</div></div>');
-    }
-  }
-
-  /* الحد الأدنى */
-  if (!B.hasMinCol){
-    parts.push('<div class="note noprint ptmin"><div>' + esc(T('الملف مافيهوش عمود حد أدنى، فالأداة مابتقولكش لوحدها إيه اللي أقل من اللازم — بتقولك الناقص بس. لو عندك حد لكل صنف اكتبه هنا والأداة تقارن بيه.', 'The file has no minimum column, so on its own it can only tell you what is out, not what is below the level you want. If you have a minimum per item, type it here and it compares against it.')) + '</div>'
-      + '<div class="ptminrow"><label for="ptMin">' + esc(T('الحد الأدنى لكل صنف', 'Minimum per item')) + '</label>'
-      + '<input type="number" id="ptMin" min="0" step="1" value="' + esc(A.min == null ? '' : A.min) + '" placeholder="' + esc(T('مثال: 5', 'e.g. 5')) + '">'
-      + '<button class="btn sm" id="ptMinGo" type="button">' + esc(T('طبّق', 'Apply')) + '</button>'
-      + '<span class="hint">' + esc(T('الرقم ده بتاعك إنت، مش من الملف.', 'This number is yours, not from the file.')) + '</span></div></div>');
-  } else {
-    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('الحد الأدنى اللي بتقارن بيه جاي من عمود «{c}» في ملفك.', 'The minimum I compare against comes from your file\'s "{c}" column.', {c: B.cols.min.name})) + '</div>');
-  }
-
-  /* اللي محتاج طلب */
-  parts.push('<h3 class="pt">' + esc(T('اللي محتاج طلب', 'What needs ordering')) + '</h3>');
-  const short = B.out.concat(B.low).sort((a, b) => (a.status === b.status ? ((b.orderValue || 0) - (a.orderValue || 0)) : (a.status === 'out' ? -1 : 1)));
-  if (!short.length){
-    parts.push('<div class="note"><div>✓</div><div>' + esc(B.hasMinCol
-      ? T('مفيش صنف ناقص ولا صنف تحت الحد الأدنى اللي في الملف.', 'Nothing is out and nothing sits below the minimum in the file.')
-      : T('مفيش صنف ناقص في الملف (كل الأصناف فيها رصيد أكبر من صفر). مفيش عمود حد أدنى، فمفيش مقارنة بالحد.', 'Nothing is out — every item has a balance above zero. There is no minimum column, so there is nothing to compare against a limit.')) + '</div></div>');
-  } else {
-    const head = [T('الصنف', 'Item'), T('سعره في السوق', 'Market price'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('الحد', 'Limit'), T('الناقص', 'Short by'), T('قيمته بسعر الملف', 'Value at your price')];
-    const rows = short.slice(0, 20).map(i => {
-      const base = [i.name, {h: ptLinkCell(i)}, i.code || '—',
-        i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty), i.min == null ? '—' : budInt(i.min),
-        i.gap == null ? '—' : budInt(i.gap), i.orderValue == null ? '—' : money(i.orderValue)];
-      return multi ? base.concat([i.file || '—']) : base;
-    });
-    parts.push(ptTable(rows, multi ? head.concat([T('الملف', 'File')]) : head));
-    if (short.length > 20) parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أول 20 صنف من {n}.', 'The first 20 of {n}.', {n: short.length})) + '</div>');
-    parts.push('<div class="note" style="margin-top:10px"><div>ⓘ</div><div>' + esc(T('الصفحة مابتجيبش أسعار ولا توافر من النت. عمود «قيمته بسعر الملف» محسوب من سعر ملفك، ولينك «ابحث عن سعر» بيفتحلك بحث Google Shopping بالاسم والكود عشان تشوف السعر والتوافر بنفسك.', 'This page does not fetch prices or availability from the internet. "Value at your price" is computed from your file\'s price, and "Check price" opens a Google Shopping search on the name and code so you can look up price and availability yourself.')) + '</div></div>');
-  }
-
-  /* الأكثر حركة */
-  parts.push('<h3 class="pt">' + esc(T('الأكثر حركة', 'What moves most')) + '</h3>');
-  if (B.hasSold){
-    const top = B.items.filter(i => i.sold != null).sort((a, b) => b.sold - a.sold).slice(0, 8);
-    if (top.length){
-      parts.push(ptTable(top.map(i => [i.name, {h: ptStatusChip(i.status)}, i.code || '—', budInt(i.sold), i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty)]),
-        [T('الصنف', 'Item'), T('الحالة', 'Status'), T('الكود', 'Code'), T('المباع', 'Sold'), T('المتاح', 'On hand')]));
-      parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('الترتيب بعمود «{c}» من ملفك — ده اللي الملف بيقوله عن الحركة، مش حساب مني.', 'Ranked by your file\'s "{c}" column — that is what the file says about movement, not something I worked out.', {c: B.cols.sold.name})) + '</div>');
-    } else {
-      parts.push('<div class="note"><div>ℹ</div><div>' + esc(T('عمود «{c}» موجود بس فاضي في كل السطور.', 'The "{c}" column is there but empty on every row.', {c: B.cols.sold.name})) + '</div></div>');
-    }
-  } else {
-    const top = B.items.filter(i => i.value != null).sort((a, b) => b.value - a.value).slice(0, 8);
-    parts.push('<div class="note"><div>ℹ</div><div>' + esc(T('ملفك مافيهوش عمود مبيعات، فالأداة مش هتقولك الأكثر بيعاً — ده محتاج أرقام بيع. اللي أقدر أقوله من ملفك: أعلى قيمة مخزون عندك.', 'Your file has no sales column, so I will not call anything a best seller — that needs sales figures. What I can say from your file is where your stock value sits.')) + '</div></div>');
-    if (top.length){
-      parts.push(ptTable(top.map(i => [i.name, i.code || '—', budInt(i.qty == null ? 0 : i.qty), i.price == null ? '—' : money(i.price), {h: '<b>' + esc(money(i.value)) + '</b>'}]),
-        [T('الصنف', 'Item'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('السعر', 'Price'), T('قيمته', 'Value')]));
-      parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('القيمة = الكمية × السعر، من خلايا ملفك.', 'Value = quantity × price, from your file\'s cells.')) + '</div>');
-    }
-  }
-
-  /* بحث */
-  parts.push('<h3 class="pt">' + esc(T('ابحث عن صنف', 'Search for an item')) + '</h3>');
-  parts.push('<div class="noprint ptsearch"><input type="text" id="ptSearch" autocomplete="off" placeholder="' + esc(T('اكتب اسم الصنف أو الكود', 'Type an item name or code')) + '"><div class="ptres" id="ptRes"></div></div>');
-
-  /* التصنيف */
-  if (Object.keys(B.cats).length){
-    const keys = Object.keys(B.cats).sort((a, b) => B.cats[b].v - B.cats[a].v).slice(0, 10);
-    parts.push('<h4 class="bsub">' + esc(T('التصنيف', 'By category')) + '</h4>');
-    parts.push(ptTable(keys.map(k => [k, budInt(B.cats[k].n), budInt(B.cats[k].out), money(B.cats[k].v)]),
-      [T('التصنيف', 'Category'), T('أصناف', 'Items'), T('ناقص أو تحت الحد', 'Out or below'), T('قيمته', 'Value')]));
-    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('من عمود «{c}» في ملفك.', 'From your file\'s "{c}" column.', {c: B.cols.cat.name})) + '</div>');
-  }
-
-  /* الطريقة */
-  parts.push('<h3 class="pt">' + esc(T('الطريقة', 'How this was worked out')) + '</h3>');
-  const how = [];
-  how.push(T('الكمية من عمود «{c}»، والسعر من «{p}»، والاسم من «{n}».', 'Quantity from "{c}", price from "{p}", name from "{n}".', {c: B.cols.qty.name, p: B.cols.price ? B.cols.price.name : '—', n: (B.cols.name || B.cols.code).name}));
-  how.push(T('الخانة الفاضية مش صفر: الصنف اللي كميته فاضية بيتحسب «ناقص» ومكتوب جنبه فاضي، مش صفر.', 'An empty cell is not zero: an item with a blank quantity counts as out and is shown as blank, not zero.'));
-  how.push(B.hasMinCol
-    ? T('«أقل من الحد» = الكمية أقل من عمود «{c}» في نفس السطر. الناقص = الحد − الكمية.', '"Below the limit" = the quantity is under the "{c}" value on the same row. Short by = limit − quantity.', {c: B.cols.min.name})
-    : T('مفيش عمود حد أدنى في الملف، فمفيش حكم بالحد. لو كتبت رقم في «الحد الأدنى لكل صنف» الأداة بتقارن بيه وبتقولك إنه رقمك إنت.', 'There is no minimum column, so nothing is judged against a limit. If you type a number under "Minimum per item", it compares against that and says the number is yours.'));
-  how.push(T('مفيش سعر ولا توافر بيتمنوا من النت: الأداة مابتعملش أي طلب ولا بتجيب سعر. لينك البحث بيفتح Google Shopping في تاب جديد وإنت اللي بتشوف.', 'No price or availability is fetched from the internet: the tool makes no request and gets no price. The search link opens Google Shopping in a new tab and you look at it yourself.'));
-  parts.push('<ul class="ptlist">' + how.map(h => '<li>' + esc(h) + '</li>').join('') + '</ul>');
-
-  parts.push('<div class="pfoot"><div>' + esc(T('الملف بيتقرا في المتصفح بس ومش بيترفع لأي سيرفر، والأرقام كلها من خلاياه. لو عندك ملف مبيعات جنبه، ارفعه وأنا أرتّب الأكثر بيعاً منه.', 'The file is read in the browser only and is never uploaded, and every figure comes from its cells. If you have a sales file alongside it, upload it and I will rank best sellers from that.')) + '</div></div>');
-
-  el.innerHTML = parts.join('');
-  const sel = $('partsSheetSel');
-  if (sel && multi){ sel.innerHTML = ''; if (sel.closest('.mapf')) sel.closest('.mapf').classList.add('hidden'); }
-  else if (sel){
-    sel.innerHTML = A.sheets.map((s, i) => '<option value="' + i + '"' + (i === (A.idx || 0) ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ')</option>').join('');
-    sel.onchange = () => { A.idx = Number(sel.value); renderParts(); };
-  }
-  bindPartsScreen();
-  ptSearchRender();
-}
 
 /* ---------- البحث ---------- */
-function ptSearchRender(){
-  const box = $('ptRes');
-  const A = S.parts;
-  if (!box || !A || !A.sheets) return;
-  const multi = !!A.multi && A.sheets.length > 1;
-  const sh = A.sheets[A.idx || 0];
-  const B = multi ? ptBuildAll(A.sheets, A.min == null ? null : A.min) : ptBuild(sh, A.min == null ? null : A.min);
-  if (B.error) return;
-  const inp = $('ptSearch');
-  const q = normTxt((inp && inp.value) || '');
-  if (!q){ box.innerHTML = '<div class="hint" style="margin-top:8px">' + esc(T('اكتب حرفين على الأقل. البحث في الملف اللي رفعته بس.', 'Type at least two letters. The search only covers the file you uploaded.')) + '</div>'; return; }
-  if (q.length < 2){ box.innerHTML = ''; return; }
-  const hits = B.items.filter(i => normTxt(i.name).indexOf(q) >= 0 || normTxt(i.code).indexOf(q) >= 0);
-  if (!hits.length){
-    box.innerHTML = '<div class="note" style="margin-top:10px"><div>✕</div><div>' + esc(T('مفيش صنف بالاسم أو الكود ده في ملفك.', 'Nothing in your file matches that name or code.')) + '</div></div>';
-    return;
-  }
-  const rows = hits.slice(0, 6).map(i => {
-    const base = [i.name, {h: ptStatusChip(i.status)}, {h: ptLinkCell(i)}, i.code || '—',
-      i.qty == null ? esc(T('فاضي', 'blank')) : budInt(i.qty), i.min == null ? '—' : budInt(i.min), i.price == null ? '—' : money(i.price)];
-    return multi ? base.concat([i.file || '—']) : base;
-  });
-  box.innerHTML = '<div class="muted" style="font-size:12px;margin:10px 0 6px">' + esc(T('موجود في ملفك: {n}.', 'In your file: {n}.', {n: ptItemCount(hits.length)})) + '</div>'
-    + ptTable(rows, [T('الصنف', 'Item'), T('الحالة', 'Status'), T('سعره في السوق', 'Market price'), T('الكود', 'Code'), T('المتاح', 'On hand'), T('الحد', 'Limit'), T('السعر', 'Price')].concat(multi ? [T('الملف', 'File')] : []));
-}
-
-function bindPartsScreen(){
-  const inp = $('ptSearch');
-  if (inp){ inp.oninput = ptSearchRender; inp.onkeydown = e => { if (e.key === 'Enter') ptSearchRender(); }; }
-  const go2 = $('ptMinGo');
-  if (go2) go2.onclick = () => {
-    const v = $('ptMin').value.trim();
-    const n = v === '' ? null : numOf(v);
-    S.parts.min = (n == null || n < 0) ? null : n;
-    renderParts();
-  };
-}
 
 /* ---------- الرفع ---------- */
-async function loadPartsFile(files){
-  $('loadErr').textContent = '';
-  const f = files[0];
-  if (!f) return;
-  if (files.length > 1) $('loadErr').textContent = T('الوضع ده بيقرا ملف واحد. هقرا أول ملف ({n}).', 'This mode reads one file. Reading the first one ({n}).', {n: f.name});
-  const wb = await readWorkbook(f);
-  if (!wb || wb.error){ $('loadErr').textContent = (wb && wb.error) || T('مش قادر أقرا الملف.', 'I cannot read this file.'); return; }
-  const sheets = [];
-  wb.sheets.forEach(sh => { const a = analyzeSheet(sh.name, sh.rows); if (a && a.data.length) sheets.push(a); });
-  if (!sheets.length){
-    $('loadErr').textContent = T('مفيش جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.', 'No readable table in this file. It needs a header row with data under it.');
-    return;
-  }
-  S.parts = {name: wb.name || f.name, sheets: sheets, idx: 0, min: null};
-  renderParts();
-  go('parts');
-}
 
 /* ============================================================
    الوضع التلقائي: الملف يدخل، والأداة تعرف نوعه لوحدها وتشغّل
@@ -6974,12 +6555,6 @@ function autoPickMode(wb, fname){
     if (hasCode && hasQty && hasMoney) inv += 1;
     if (inv && !(hasQty && hasMoney)) inv = 0;
 
-    let prt = 0;
-    if (autoHas(hs, AUTO_STOCK_W)) prt += 4;
-    if (autoHas(hs, AUTO_MIN_W)) prt += 2;
-    if (hasQty) prt += 2;
-    if (hasCode) prt += 1;
-    if (hasDate && hasCust) prt -= 3;
 
     let co = 0;
     if (autoHas(hs, AUTO_CO_W)) co += 4;
@@ -6989,7 +6564,6 @@ function autoPickMode(wb, fname){
 
     take('invoice', inv, T('الملف فيه فواتير', 'the file holds invoices'));
     take('co', co, T('الملف فيه جرد وعجز وموازنة', 'the file holds a stock count and a budget'));
-    take('parts', prt, T('الملف فيه مخزون وأصناف', 'the file holds stock and items'));
   });
 
   if (best.score < 4) return {mode: 'any', score: best.score, why: T('جدول بيانات عام', 'a general data table')};
@@ -6998,7 +6572,6 @@ function autoPickMode(wb, fname){
 
 function autoLabel(m){
   if (m === 'invoice') return T('فحص فواتير', 'Invoice check');
-  if (m === 'parts') return T('قطع الغيار', 'Spare parts');
   if (m === 'co') return T('تحليل شركة', 'Company analysis');
   if (m === 'bud') return T('التكلفة ودراسة الجدوى', 'Cost and feasibility');
   if (m === 'file') return T('متطلباتك', 'Your requirements');
@@ -7030,10 +6603,9 @@ function openModePanel(){
 }
 
 async function autoRun(pick, files){
-  S.mode = (pick.mode === 'invoice' || pick.mode === 'parts' || pick.mode === 'co' || pick.mode === 'any') ? pick.mode : 'any';
+  S.mode = (pick.mode === 'invoice' || pick.mode === 'co' || pick.mode === 'any') ? pick.mode : 'any';
   try { setModeCopy(); setSteps(); } catch (e) {}
   showAutoNotice(pick);
-  if (S.mode === 'parts') return loadPartsFile(files);
   if (S.mode === 'co') return loadCoFile(files);
   if (S.mode === 'any') return loadAnyFile(files);
   await loadFiles(files);
@@ -7161,10 +6733,9 @@ async function autoLoadMulti(files){
     else if (!pick.score && p.mode === 'any') pick = p;
   });
   S.autoPick = pick;
-  S.mode = (pick.mode === 'invoice' || pick.mode === 'parts') ? pick.mode : 'any';
+  S.mode = pick.mode === 'invoice' ? 'invoice' : 'any';
   try { setModeCopy(); setSteps(); } catch (e) {}
   showAutoNotice(pick);
-  if (S.mode === 'parts') return loadPartsMulti(files);
   if (S.mode === 'invoice'){
     await loadFiles(files);
     if (S.invoices && S.invoices.length) return;
@@ -7219,27 +6790,6 @@ async function loadAnyMulti(files){
   S.any = {name: S.archiveName || wbs[0].name, sheets: sheets, idx: 0, perFile: perFile, skipped: S.archiveSkipped || []};
   renderAny();
   go('any');
-}
-
-/* ---------- قطع الغيار: دمج كل الملفات ---------- */
-async function loadPartsMulti(files){
-  const sheets = [];
-  for (let i = 0; i < files.length; i++){
-    const wb = await readWorkbook(files[i]);
-    if (!wb || wb.error) continue;
-    (wb.sheets || []).forEach(sh => {
-      const a = analyzeSheet(sh.name, sh.rows);
-      if (a && a.data.length){ a.file = wb.name || files[i].name; sheets.push(a); }
-    });
-  }
-  if (!sheets.length){
-    $('loadErr').textContent = T('مفيش جدول مخزون مفهوم في الملفات دي.', 'No readable stock table in these files.');
-    return;
-  }
-  S.parts = {name: S.archiveName || sheets[0].file, sheets: sheets, idx: 0, min: null, multi: true,
-    skipped: S.archiveSkipped || []};
-  renderParts();
-  go('parts');
 }
 
 /* ---------- نقطة الدخول ---------- */
