@@ -1192,6 +1192,7 @@ html.madq-cloud-in [data-cloud-hide]{display:none!important}
 
   <!-- ================= 3. الدفعة ================= -->
   <section id="s-batch" class="screen">
+    <div id="batchDup"></div>
     <div class="stats" data-dyn id="batchStats"></div>
     <div class="card">
       <div class="toolbar">
@@ -1239,6 +1240,7 @@ html.madq-cloud-in [data-cloud-hide]{display:none!important}
 
   <!-- ================= 4. الفاتورة ================= -->
   <section id="s-sheet" class="screen">
+    <div id="archDupNote"></div>
     <div class="note hidden" id="rememberNote" style="margin:0 0 12px">
       <div class="ni ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8 7.2-8"/></svg></div>
       <div>استخدمت تعيين الأعمدة اللي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، دوس «تعديل الأعمدة».</div>
@@ -1295,6 +1297,7 @@ html.madq-cloud-in [data-cloud-hide]{display:none!important}
 
   <!-- ================= 5. النتائج ================= -->
   <section id="s-issues" class="screen">
+    <div id="archDupIssues"></div>
     <div id="verdict"></div>
     <div class="stats" id="stats"></div>
 
@@ -2165,12 +2168,30 @@ function loadMapping(sig){
 }
 
 /* ---------- reading files ---------- */
+/* بصمة الملف: بنحسبها من بايتات الملف نفسه عشان نعرف لو نفس الملف
+   اترفع قبل كده، حتى لو الاسم اتغير. SHA-256 لو المتصفح سامح، وإلا بصمة بديلة. */
+async function fileMeta(buf){
+  const bytes = (buf && buf.byteLength) ? buf.byteLength : 0;
+  try {
+    if (window.crypto && crypto.subtle && crypto.subtle.digest){
+      const d = await crypto.subtle.digest('SHA-256', buf);
+      const u = new Uint8Array(d); let h = '';
+      for (let i = 0; i < u.length; i++) h += ('0' + u[i].toString(16)).slice(-2);
+      return {hash: 'sha256:' + h, bytes: bytes};
+    }
+  } catch (e) {}
+  const u = new Uint8Array(buf); let a = 5381, b = 52711;
+  for (let i = 0; i < u.length; i++){ a = ((a * 33) ^ u[i]) >>> 0; b = ((b * 31) + u[i]) >>> 0; }
+  return {hash: 'h:' + a.toString(16) + b.toString(16) + ':' + bytes, bytes: bytes};
+}
+
 async function readWorkbook(file){
   const name = file.name || T('ملف', 'file');
   const ext = (name.split('.').pop() || '').toLowerCase();
   if (['xlsx','xls','csv'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv', 'The file must be xlsx, xls or csv'), sheets:[]};
   try {
     const buf = await file.arrayBuffer();
+    const meta = await fileMeta(buf);
     let wb;
     if (ext === 'csv'){
       let txt = new TextDecoder('utf-8').decode(buf);
@@ -2185,7 +2206,7 @@ async function readWorkbook(file){
       const rows = XLSX.utils.sheet_to_json(ws, {header:1, raw:false, defval:'', blankrows:true});
       return {name:n, rows, offset: rng.s.r};
     }).filter(s => s.rows.some(r => (r || []).some(c => String(c == null ? '' : c).trim() !== '')));
-    return {name, sheets};
+    return {name, sheets, hash: meta.hash, bytes: meta.bytes};
   } catch (e){
     return {name, error:T('مش قادر أقرا الملف', 'I cannot read this file'), sheets:[]};
   }
@@ -2233,7 +2254,7 @@ function hdrFromColumns(inv){
 }
 
 /* ---------- invoice objects ---------- */
-function makeInvoice(fileName, sheetName, t){
+function makeInvoice(fileName, sheetName, t, meta){
   const sig = signature(t.headers);
   const saved = loadMapping(sig);
   const auto = {};
@@ -2259,6 +2280,7 @@ function makeInvoice(fileName, sheetName, t){
     remembered: !!saved,
     needsMap: (mapping.code === '' || mapping.code == null),
     lines: [], findings: [], notes: [], sums: {},
+    fileHash: (meta && meta.hash) || '', fileBytes: (meta && meta.bytes) || 0,
     checked: false, checkedAt: ''
   };
   try { hdrFromColumns(inv); } catch(e){}
@@ -2287,7 +2309,7 @@ async function loadFiles(fileList){
       const t = detectTable(sh.rows, sh.offset);
       if (!t || !t.data.length) return;
       t.rowsAll = sh.rows;
-      const inv = makeInvoice(wb.name, sh.name, t);
+      const inv = makeInvoice(wb.name, sh.name, t, wb);
       if (!inv.needsMap && inv.lines.length === 0){ errors.push(wb.name + ' / ' + sh.name + ': ' + T('الجدول فاضي — املا سطور الأصناف الأول', 'the table is empty — fill the item rows first')); return; }
       invs.push(inv);
       found++;
@@ -2300,6 +2322,7 @@ async function loadFiles(fileList){
   }
   S.invoices = invs;
   S.cur = 0;
+  S.invoices.forEach(inv => { try { inv.archDup = archiveDupes(inv); } catch (e) { inv.archDup = null; } });
   if (errors.length) $('loadErr').textContent = T('اتخطى: ', 'Skipped: ') + errors.join(' · ');
   const firstNeeds = S.invoices.findIndex(i => i.needsMap);
   if (S.invoices.length === 1 && firstNeeds < 0){
@@ -2896,6 +2919,7 @@ function addArchive(invs){
       ts, fileName: inv.fileName, sheetName: inv.sheetName,
       invoiceNo: String(inv.hdr.invoiceNo || '').trim(), customer: String(inv.hdr.customer || '').trim(),
       profile: (inv.profile && inv.profile.name) || '',
+      total: invoiceTotal(inv), hash: inv.fileHash || '', bytes: inv.fileBytes || 0,
       lines: inv.lines.length, findings: inv.findings.length,
       bad: inv.findings.filter(f => f.sev === 'bad').length,
       warn: inv.findings.filter(f => f.sev === 'warn').length,
@@ -2912,10 +2936,101 @@ function addArchive(invs){
 }
 
 /* ============================================================
+   التكرار في الأرشيف: الفاتورة دي اتفحصت قبل كده؟
+   بيقارن رقم الفاتورة، والإجمالي، وبصمة الملف (وبالنسبة للسجلات
+   القديمة اللي ملهاش بصمة: اسم الملف وحجمه وعدد سطوره).
+   بيقرا من نفس الأرشيف اللي شاشة الأرشيف بتقرا منه: المتصفح
+   + اللي اتزامن من الحساب.
+   ============================================================ */
+function archNormNo(v){
+  return String(v == null ? '' : v).trim().toLowerCase()
+    .replace(/[\s\u200e\u200f\u061c]/g, '').replace(/^0+(?=\d)/, '');
+}
+function invoiceTotal(inv){
+  if (!inv) return null;
+  const dp = dpOf(inv), sm = inv.sums || {};
+  let g = (sm.statedGross != null && isFinite(Number(sm.statedGross))) ? Number(sm.statedGross) : null;
+  if (g == null){ const h = toNum(inv.hdr && inv.hdr.statedGross); if (h != null) g = h; }
+  if (g != null && isFinite(g) && Math.abs(g) > 0) return roundN(g, dp);
+  let net = (sm.net != null && isFinite(Number(sm.net))) ? Number(sm.net) : null;
+  if (net == null){
+    net = 0;
+    (inv.lines || []).forEach(l => { const v = lineNet(l); if (v != null && isFinite(v)) net += v; });
+    net = roundN(net, dp);
+  }
+  const vat = (sm.vat != null && isFinite(Number(sm.vat))) ? Number(sm.vat)
+    : ((sm.expVat != null && isFinite(Number(sm.expVat))) ? Number(sm.expVat) : 0);
+  const t = roundN(net + vat, dp);
+  return Math.abs(t) > 0 ? t : null;
+}
+function archiveDupes(inv){
+  if (!inv) return null;
+  const recs = loadArchive().filter(r => r && typeof r.findings === 'number');
+  if (!recs.length) return null;
+  const no = archNormNo(inv.hdr && inv.hdr.invoiceNo);
+  const total = invoiceTotal(inv);
+  const hash = inv.fileHash || '';
+  const size = (inv.fileBytes ? Number(inv.fileBytes) : null);
+  const linesN = (inv.lines || []).length;
+  const hits = [];
+  recs.forEach(r => {
+    const why = [];
+    if (hash && r.hash && r.hash === hash) why.push('file');
+    else if (!hash && !r.hash && r.fileName && inv.fileName && String(r.fileName) === String(inv.fileName)
+             && (size == null || r.bytes == null || Number(r.bytes) === size)
+             && Number(r.lines) === linesN) why.push('file');
+    const rn = archNormNo(r.invoiceNo);
+    if (no && rn && rn === no) why.push('no');
+    const rt = (r.total == null) ? null : Number(r.total);
+    if (total != null && rt != null && isFinite(rt) && Math.abs(rt - total) < 0.005) why.push('total');
+    if (why.length) hits.push({rec: r, why: why, strong: why.indexOf('file') >= 0 || why.indexOf('no') >= 0});
+  });
+  if (!hits.length) return null;
+  hits.sort((a, b) => (b.strong - a.strong) || String(b.rec.ts || '').localeCompare(String(a.rec.ts || '')));
+  return {hits: hits, strong: hits.filter(h => h.strong).length, weak: hits.filter(h => !h.strong).length};
+}
+function archWhyText(why){
+  const parts = [];
+  if (why.indexOf('file') >= 0) parts.push(T('نفس الملف', 'the same file'));
+  if (why.indexOf('no') >= 0) parts.push(T('نفس رقم الفاتورة', 'the same invoice number'));
+  if (why.indexOf('total') >= 0) parts.push(T('نفس الإجمالي', 'the same total'));
+  return parts.join(T(' و', ' and '));
+}
+function archResultText(r){
+  const n = Number(r.findings) || 0;
+  if (!n) return T('سليمة، مفيش ملاحظات', 'clean, no notes');
+  const bad = Number(r.bad) || 0;
+  return noteCount(n) + (bad ? T('، منها {b} خطأ', ', {b} of them errors', {b: bad}) : '');
+}
+function archDupHTML(inv){
+  const d = inv && inv.archDup;
+  if (!d || !d.hits.length) return '';
+  const top = d.hits[0], r = top.rec, strong = !!top.strong;
+  const title = strong
+    ? T('الفاتورة دي اتفحصت قبل كده', 'This invoice was checked before')
+    : T('فيه فحص قديم بنفس الإجمالي — اشتباه مش تأكيد', 'An earlier check has the same total — a suspicion, not a confirmation');
+  const total = invoiceTotal(inv);
+  let facts = T('اتفحصت في {t}', 'checked on {t}', {t: r.ts || '—'})
+    + ' · ' + T('الملف: {f}', 'file: {f}', {f: (r.fileName || '—') + (r.sheetName ? ' / ' + r.sheetName : '')})
+    + ' · ' + T('رقم الفاتورة: {n}', 'invoice no.: {n}', {n: r.invoiceNo || '—'})
+    + ' · ' + T('النتيجة وقتها: {v}', 'result then: {v}', {v: archResultText(r)})
+    + (total != null ? ' · ' + T('إجمالي الفاتورة دي: {v}', 'this invoice total: {v}', {v: moneyC(inv, total)}) : '')
+    + (d.hits.length > 1 ? ' · ' + T('وفي {k} فحص قديم تاني مطابق', 'and {k} other matching earlier checks', {k: d.hits.length - 1}) : '');
+  return '<div class="issue warn" style="margin:0 0 12px"><div class="ico">!</div><div class="body">'
+    + '<div class="t">' + esc(title) + '<span class="chip warn">' + d.hits.length + '</span></div>'
+    + '<div class="why">' + esc(T('المطابقة على: ', 'matched on: ') + archWhyText(top.why) + ' — ' + facts) + '</div>'
+    + '<div class="fix"><b>' + esc(T('الإجراء:', 'Action:')) + '</b> ' + esc(T('اتأكد إنها مش نفس الفاتورة اتبعتت مرتين. الأرشيف بيسجل الفحص، ومش بيمنعك تفحص تاني.', 'Make sure it is not the same invoice sent twice. The archive records the check; it does not stop you checking again.')) + '</div>'
+    + '</div></div>';
+}
+
+
+/* ============================================================
    الدفعة
    ============================================================ */
 function renderBatch(){
   const n = S.invoices.length;
+  const dupBatch = $('batchDup');
+  if (dupBatch) dupBatch.innerHTML = S.invoices.map(inv => archDupHTML(inv)).join('');
   const checked = S.invoices.filter(i => i.checked).length;
   const withIssues = S.invoices.filter(i => i.checked && i.findings.length).length;
   const totalFindings = S.invoices.reduce((a, i) => a + (i.checked ? i.findings.length : 0), 0);
@@ -3061,6 +3176,8 @@ function openInv(i, mapping){
 function renderSheet(){
   const inv = CUR();
   if (!inv) return;
+  const dupSheet = $('archDupNote');
+  if (dupSheet) dupSheet.innerHTML = archDupHTML(inv);
   const hasVat = inv.mapping.lineVat !== '' && inv.mapping.lineVat != null;
   $('lineCount').textContent = rowCount(inv.lines.length);
   $('sheetSub').textContent = T('من ملف: {f} — شيت: {s}', 'From file: {f} — sheet: {s}', {f: inv.fileName, s: inv.sheetName});
@@ -3206,10 +3323,13 @@ function renderIssues(){
   const list = multi ? S.invoices.filter(i => i.checked) : [CUR()].filter(Boolean);
   const totalFindings = list.reduce((a, i) => a + i.findings.length, 0);
   const withIssues = list.filter(i => i.findings.length).length;
+  const dupHost = $('archDupIssues');
+  if (dupHost) dupHost.innerHTML = '';
 
   if (!multi){
     const inv = list[0];
     if (!inv) return;
+    if (dupHost) dupHost.innerHTML = archDupHTML(inv);
     const lineBad = badRowsOf(inv), lineWarn = warnOnlyRowsOf(inv);
     $('stats').innerHTML =
         '<div class="stat"><div class="k">' + esc(T('إجمالي السطور', 'Total rows')) + '</div><div class="v num">' + inv.lines.length + '</div></div>'
@@ -3256,7 +3376,7 @@ function renderIssues(){
       + '<div class="grow"></div>'
       + '<button class="btn sm" onclick="openInv(' + idx + ')" type="button">' + esc(T('افتح الفاتورة', 'Open the invoice')) + '</button>'
       + '<button class="btn sm" onclick="openReview(' + idx + ')" type="button">' + esc(T('ورقة المراجعة', 'Review sheet')) + '</button>'
-      + '</div><div style="padding:12px 16px 2px">' + cards + '</div></div>';
+      + '</div><div style="padding:12px 16px 2px">' + archDupHTML(inv) + cards + '</div></div>';
   }).join('');
   $('issues').innerHTML = groups;
   $('issuesProf').innerHTML = profReportBlock(list);
@@ -3747,6 +3867,7 @@ function markChecked(){
   const inv = CUR();
   const ts = nowStr();
   runChecks(inv);
+  inv.archDup = archiveDupes(inv);
   inv.checked = true;
   inv.checkedAt = ts;
   S.checkedAt = ts;
@@ -3771,7 +3892,7 @@ function checkAll(){
   const ready = S.invoices.filter(i => !i.needsMap);
   if (!ready.length) return;
   const ts = nowStr();
-  ready.forEach(inv => { runChecks(inv); inv.checked = true; inv.checkedAt = ts; });
+  ready.forEach(inv => { runChecks(inv); inv.archDup = archiveDupes(inv); inv.checked = true; inv.checkedAt = ts; });
   S.checkedAt = ts;
   addArchive(ready);
   const skipped = S.invoices.length - ready.length;
