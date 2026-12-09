@@ -1,7 +1,7 @@
 /* ==========================================================================
-   مدق — إنشاء الفواتير ومتابعتها والتذكير بها
+   مدقق — إنشاء الفواتير ومتابعتها والتذكير بها
    الفاتورة بتتحفظ في المتصفح، ولو فيه حساب متزامن، بتتحفظ كمان في جدول
-   madq_invoices على Supabase. مدق مش بيبعت بريد ومش بيحصّل فلوس:
+   madq_invoices على Supabase. مدقق مش بيبعت بريد ومش بيحصّل فلوس:
    بيعمل الفاتورة، وبيتابع حالتها، وبيجهّز التذكير، والإرسال من بريدك إنت.
    ========================================================================== */
 (function () {
@@ -234,7 +234,7 @@
     }).join('');
     return '<div class="mv-card mv-remind"><div class="mv-rh">' + esc(T('محتاج تذكير', 'Needs a reminder'))
       + '<span class="mv-hs">' + esc(T(arCount(due.length, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'), due.length + (due.length === 1 ? ' invoice' : ' invoices'))) + '</span></div>'
-      + '<div class="mv-rx">' + esc(T('مدق جهّز الرسالة، وإنت اللي بتبعتها من بريدك.', 'Madq prepares the message; you send it from your mail.')) + '</div>'
+      + '<div class="mv-rx">' + esc(T('مدقق جهّز الرسالة، وإنت اللي بتبعتها من بريدك.', 'Madq prepares the message; you send it from your mail.')) + '</div>'
       + rows + '</div>';
   }
 
@@ -254,7 +254,7 @@
         'Build an invoice, download it as a file, check it with the tool, and track it until it is paid.')) + '</div>'
       + '</div><button class="btn primary" type="button" data-act="new">' + esc(T('فاتورة جديدة', 'New invoice')) + '</button></div>';
 
-    var note = '<div class="mv-note">' + esc(T('مدق بيعمل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو مش بيبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل مش موجود هنا.',
+    var note = '<div class="mv-note">' + esc(T('مدقق بيعمل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو مش بيبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل مش موجود هنا.',
       'Madq builds the invoice, tracks its state and prepares the reminder. It does not send mail or collect money: you send from your own mail, and collection is not part of this.')) + '</div>';
 
     if (flash) note += '<div class="mv-flash">' + esc(flash) + '</div>';
@@ -295,7 +295,7 @@
   }
 
   function moneyNote() {
-    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود مش موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدق مش بيلمس فلوس.',
+    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود مش موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدقق مش بيلمس فلوس.',
       'Online payment, collection and pay-by-code are not here: each needs a payment provider and a licence. Madq does not touch money.')) + '</div>';
   }
 

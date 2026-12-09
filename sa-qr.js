@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ZATCA QR check — مدق
+   ZATCA QR check — مدقق
    Everything below is traced to the published guide:
    https://zatca.gov.sa/en/E-Invoicing/SystemsDevelopers/Documents/QRCodeCreation.pdf
    ("Guide to Developed FATOORA Compliant QR Code", Nov 18th 2021)

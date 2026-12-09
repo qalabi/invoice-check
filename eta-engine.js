@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ETA arithmetic rule engine — مدق
+   ETA arithmetic rule engine — مدقق
    Every rule below is traced to a published line of
    https://sdk.invoicing.eta.gov.eg/document-validation-rules/  (Simple field
    Validator: equations on the invoice line and on the invoice) and to the
