@@ -911,7 +911,7 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
 .proof-i{background:#fff;border:1px solid var(--line,#e3e8ee);border-radius:12px;padding:10px 8px;text-align:center}
 .proof-i b{display:block;font-size:18px;line-height:1.25}
 .proof-i span{display:block;font-size:11.5px;line-height:1.35;color:var(--muted,#5b6470)}
-.t-en{display:none}
-html[lang="en"] .t-ar{display:none}
-html[lang="en"] .t-en{display:block}
+.proof-i span.t-en{display:none}
+html[lang="en"] .proof-i span.t-ar{display:none}
+html[lang="en"] .proof-i span.t-en{display:block}
 @media(max-width:640px){.proof{grid-template-columns:repeat(2,1fr)}}
