@@ -1,0 +1,247 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرشيف الفحص | مدقّق</title>
+<meta name="description" content="أرشيف فحص الفواتير في مدقّق: كل فحص سجلته الأداة، الأحدث الأول، مع عدد الملاحظات وحالة كل فحص.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+:root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--line:#dde2e8;--brand:#0b6b4d;--brand-soft:#e7f3ee;--red:#b3261e;--amber:#8a5a00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.app{max-width:860px;margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.bname{font-weight:600;font-size:18px}
+.tools{display:flex;align-items:center;gap:8px}
+.langsw{display:flex;border:1px solid var(--line);background:#fff;border-radius:999px;overflow:hidden}
+.langsw button{font-family:inherit;font-size:13px;font-weight:600;color:var(--ink2);background:#fff;border:0;padding:5px 11px;cursor:pointer}
+.langsw button.on{background:var(--brand);color:#fff}
+.back{color:var(--ink2);font-size:14px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.back:hover{color:var(--ink)}
+h1{font-size:clamp(1.3rem,4.5vw,1.6rem);line-height:1.4;margin:22px 0 6px}
+h2{font-size:1.05rem;margin:24px 0 8px}
+.lead{color:var(--ink2);margin:0 0 14px}
+.src{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 14px;font-size:.88rem;color:var(--ink2);margin:0 0 16px}
+.src b{color:var(--ink)}
+.src.bad{border-color:#e8c9c6;background:#fdf3f2;color:#7a2320}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat span{display:block;font-size:.8rem;color:var(--ink2)}
+.stat b{font-size:1.15rem;color:var(--ink)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+td.wrap{white-space:normal}
+th{background:var(--card);font-weight:600;font-size:.84rem;color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:600}
+.chip.ok{background:var(--brand-soft);color:var(--brand)}
+.chip.warn{background:#fdf1dc;color:var(--amber)}
+.chip.bad{background:#fdeceb;color:var(--red)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:26px 18px;text-align:center;color:var(--ink2)}
+.empty h3{margin:0 0 6px;color:var(--ink);font-size:1rem}
+.empty p{margin:0 auto 14px;max-width:44ch;font-size:.9rem}
+.empty a{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;border-radius:10px;padding:10px 18px}
+.note{color:var(--ink2);font-size:.85rem;margin:14px 0 0}
+footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink2)}
+footer a{color:var(--ink2)}
+[hidden]{display:none!important}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../"><div class="logo">ف</div><div class="bname">مدقّق</div></a>
+    <div class="tools">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-l="ar" id="lAr">ع</button><button type="button" data-l="en" id="lEn">EN</button>
+      </div>
+      <a class="back" href="../" id="backL">← رجوع لمدقّق</a>
+    </div>
+  </header>
+  <main>
+    <h1 id="h1">أرشيف الفحص</h1>
+    <p class="lead" id="lead">كل فحص سجّلته الأداة، الأحدث الأول.</p>
+    <div class="src" id="src"></div>
+    <div class="stats" id="stats" hidden></div>
+    <div class="table-wrap" id="tableWrap" hidden>
+      <table>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <h3 id="emptyH"></h3>
+      <p id="emptyP"></p>
+      <a href="../" id="emptyA"></a>
+    </div>
+    <p class="note" id="note"></p>
+  </main>
+  <footer id="foot"></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var LS_ARCHIVE='invoiceCheck.archive.v1';
+var LS_SESSION='madq.cloud.session';
+var LS_LANG='mudaqqiq.lang';
+var SB='https://looepytttvyowhtenmnp.supabase.co';
+var KEY='sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+var LANG='ar';
+try{ if(localStorage.getItem(LS_LANG)==='en') LANG='en'; }catch(e){}
+function T(ar,en){ return LANG==='en' ? en : ar; }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]}); }
+
+/* نفس مفتاح السجل اللي الأداة بتستخدمه، عشان الدمج ما يكررش الفحص */
+function recKey(r){
+  var str=[r.ts||'',r.fileName||'',r.sheetName||'',r.invoiceNo||'',r.findings||0,r.customer||''].join('|');
+  var h=5381,i;
+  for(i=0;i<str.length;i++) h=((h*33)^str.charCodeAt(i))>>>0;
+  return 'r'+h.toString(36)+'_'+String(r.ts||'').replace(/[^0-9]/g,'');
+}
+
+function loadLocal(){
+  try{ var a=JSON.parse(localStorage.getItem(LS_ARCHIVE)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+}
+function session(){
+  try{ var s=JSON.parse(localStorage.getItem(LS_SESSION)||'null'); return (s&&s.at)?s:null; }catch(e){ return null; }
+}
+function authHeaders(at){ return {'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+at}; }
+
+function refresh(s){
+  return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{
+    method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},
+    body:JSON.stringify({refresh_token:s.rt})
+  }).then(function(r){ return r.json().then(function(j){
+    if(!r.ok||!j.access_token) throw new Error(j.error_description||j.msg||('HTTP '+r.status));
+    var n={at:j.access_token,rt:j.refresh_token||s.rt,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:s.uid||'',email:s.email||''};
+    try{ localStorage.setItem(LS_SESSION,JSON.stringify(n)); }catch(e){}
+    return n;
+  });});
+}
+
+function pullCloud(s){
+  var ready = (s.exp && s.exp - Math.floor(Date.now()/1000) > 90) ? Promise.resolve(s) : refresh(s);
+  return ready.then(function(n){
+    return fetch(SB+'/rest/v1/madq_audits?select=rec_key,record&order=created_at.desc&limit=800',{headers:authHeaders(n.at)})
+      .then(function(r){
+        if(r.status===401||r.status===403) throw new Error(T('الجلسة انتهت','session expired'));
+        if(!r.ok) throw new Error('HTTP '+r.status);
+        return r.json();
+      })
+      .then(function(rows){ return {email:n.email||'',rows:Array.isArray(rows)?rows:[]}; });
+  });
+}
+
+var state={rows:[],source:'local',email:'',err:''};
+
+function paint(){
+  document.documentElement.lang = LANG==='en'?'en':'ar';
+  document.documentElement.dir = LANG==='en'?'ltr':'rtl';
+  $('lAr').classList.toggle('on',LANG!=='en'); $('lEn').classList.toggle('on',LANG==='en');
+  $('h1').textContent=T('أرشيف الفحص','Check archive');
+  $('lead').textContent=T('كل فحص سجّلته الأداة، الأحدث الأول.','Every check the tool recorded, newest first.');
+  $('backL').textContent=T('← رجوع لمدقّق','← Back to Mudaqqiq');
+  $('emptyA').textContent=T('افتح مدقّق وافحص فاتورة','Open Mudaqqiq and check an invoice');
+  $('emptyH').textContent=T('مفيش فحوصات في الأرشيف لسه','Nothing in the archive yet');
+  $('emptyP').textContent=T('أول ما تفحص فاتورة أو ملف في مدقّق، الفحص بيتسجل هنا وبتشوفه في الصفحة دي.','As soon as you check an invoice or a file in Mudaqqiq, the check is recorded and shows up on this page.');
+
+  var s=$('src');
+  if(state.source==='cloud'){
+    s.className='src';
+    s.innerHTML=T('<b>أرشيف حسابك</b> ('+esc(state.email)+') مع أرشيف المتصفح ده، مدموجين ومن غير تكرار.',
+                  '<b>Your account archive</b> ('+esc(state.email)+') together with this browser\'s archive, merged without duplicates.');
+  }else if(state.err){
+    s.className='src bad';
+    s.innerHTML=T('مقدرناش نجيب أرشيف حسابك دلوقتي ('+esc(state.err)+'). اللي تحت من أرشيف المتصفح ده بس، وممكن يكون ناقص فحوصات محفوظة على حسابك.',
+                  'We could not load your account archive right now ('+esc(state.err)+'). Everything below is from this browser only, and may be missing checks saved to your account.');
+  }else{
+    s.className='src';
+    s.innerHTML=T('الصفحة دي بتقرا أرشيف المتصفح ده. سجّل دخولك في مدقّق وهتشوف أرشيف حسابك كمان على أي جهاز.',
+                  'This page reads this browser\'s archive. Sign in on Mudaqqiq to see your account archive on any device too.');
+  }
+
+  var a=state.rows;
+  if(!a.length){
+    $('stats').hidden=true; $('tableWrap').hidden=true; $('empty').hidden=false;
+    $('note').textContent='';
+    return;
+  }
+  $('empty').hidden=true; $('stats').hidden=false; $('tableWrap').hidden=false;
+
+  var withNotes=0,totalNotes=0;
+  a.forEach(function(r){ if(Number(r.findings)>0)withNotes++; totalNotes+=Number(r.findings)||0; });
+  var last=a[0]&&a[0].ts?a[0].ts:'—';
+  $('stats').innerHTML =
+      '<div class="stat"><span>'+T('فحوصات مسجّلة','Checks recorded')+'</span><b>'+a.length+'</b></div>'
+    + '<div class="stat"><span>'+T('فيها ملاحظات','With notes')+'</span><b>'+withNotes+'</b></div>'
+    + '<div class="stat"><span>'+T('إجمالي الملاحظات','Total notes')+'</span><b>'+totalNotes+'</b></div>'
+    + '<div class="stat"><span>'+T('آخر فحص','Last check')+'</span><b style="font-size:.95rem">'+esc(last)+'</b></div>';
+
+  $('thead').innerHTML='<th>'+T('التاريخ','Date')+'</th><th>'+T('الملف / الشيت','File / sheet')+'</th>'
+    + '<th>'+T('رقم الفاتورة','Invoice no.')+'</th><th>'+T('السطور','Rows')+'</th>'
+    + '<th>'+T('ملاحظات','Notes')+'</th><th>'+T('الحالة','Status')+'</th>';
+
+  $('tbody').innerHTML=a.map(function(r){
+    var f=Number(r.findings)||0, bad=Number(r.bad)||0;
+    var chip=f?(bad?'<span class="chip bad">'+esc(f)+'</span>':'<span class="chip warn">'+esc(f)+'</span>'):'<span class="chip ok">'+T('سليمة','Clean')+'</span>';
+    var name=esc(r.fileName||'—')+(r.sheetName?' <span style="color:var(--ink2)">/ '+esc(r.sheetName)+'</span>':'')
+      +(r.profile?'<div style="color:var(--ink2);font-size:.78rem">'+T('ملف ','profile ')+esc(r.profile)+'</div>':'');
+    return '<tr><td>'+esc(r.ts||'—')+'</td><td class="wrap">'+name+'</td>'
+      + '<td>'+esc(r.invoiceNo||'—')+'</td><td>'+(Number(r.lines)||0)+'</td><td>'+f+'</td><td>'+chip+'</td></tr>';
+  }).join('');
+
+  $('note').textContent=T('الفحص بيتسجل بالتاريخ والملف وعدد الملاحظات، من غير نصوص الفواتير نفسها.',
+                          'A check is recorded with its date, file name and note count. The invoice text itself is not stored here.');
+  $('foot').innerHTML=T('الأرشيف محفوظ في المتصفح ده، وبيتزامن مع حسابك لو سجلت دخول في مدقّق. الأرقام دي سجل فحص، مش إقرار ضريبي. · <a href="../">مدقّق</a>',
+                        'The archive is saved in this browser, and syncs to your account when you sign in on Mudaqqiq. These figures are a check log, not a tax filing. · <a href="../">Mudaqqiq</a>');
+}
+
+function boot(){
+  var local=loadLocal(), s=session();
+  var byKey={}, order=[];
+  local.forEach(function(r){ var k=recKey(r); if(!byKey[k]){byKey[k]=1;order.push(r);} });
+  state.rows=order.slice().sort(function(x,y){ return String(y.ts||'').localeCompare(String(x.ts||'')); });
+  paint();
+  if(!s) return;
+  pullCloud(s).then(function(res){
+    var added=0;
+    res.rows.forEach(function(row){
+      var rec=row&&row.record; if(!rec) return;
+      var k=recKey(rec); if(byKey[k]) return;
+      byKey[k]=1; state.rows.push(rec); added++;
+    });
+    if(added) state.rows.sort(function(x,y){ return String(y.ts||'').localeCompare(String(x.ts||'')); });
+    state.source='cloud'; state.email=res.email;
+    paint();
+  }).catch(function(e){
+    state.err=(e&&e.message)?e.message:T('خطأ','error');
+    paint();
+  });
+}
+
+document.querySelectorAll('.langsw button').forEach(function(b){
+  b.addEventListener('click',function(){
+    LANG=b.getAttribute('data-l')==='en'?'en':'ar';
+    try{ localStorage.setItem(LS_LANG,LANG); }catch(e){}
+    paint();
+  });
+});
+boot();
+})();
+</script>
+</body>
+</html>
