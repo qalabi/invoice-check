@@ -197,7 +197,9 @@ function paint(){
 
   $('tbody').innerHTML=a.map(function(r){
     var f=Number(r.findings)||0, bad=Number(r.bad)||0;
-    var chip=f?(bad?'<span class="chip bad">'+esc(f)+'</span>':'<span class="chip warn">'+esc(f)+'</span>'):'<span class="chip ok">'+T('سليمة','Clean')+'</span>';
+    var chip = f
+      ? (bad ? '<span class="chip bad">'+T('تحتاج تصحيح','Needs fixing')+'</span>' : '<span class="chip warn">'+T('ملاحظات بس','Notes only')+'</span>')
+      : '<span class="chip ok">'+T('سليمة','Clean')+'</span>';
     var name=esc(r.fileName||'—')+(r.sheetName?' <span style="color:var(--ink2)">/ '+esc(r.sheetName)+'</span>':'')
       +(r.profile?'<div style="color:var(--ink2);font-size:.78rem">'+T('ملف ','profile ')+esc(r.profile)+'</div>':'');
     return '<tr><td>'+esc(r.ts||'—')+'</td><td class="wrap">'+name+'</td>'
