@@ -24,7 +24,7 @@
   function cur() {
     var inv = (window.S && S.invoices && S.invoices[S.cur]) || null;
     var curCode = (inv && inv.hdr && (inv.hdr.currency || inv.hdr.cur)) || '';
-    return curCode || 'EGP';
+    return curCode || '';
   }
   function ruleTail(id, lang) {
     var r = A.ruleInfo(id, lang);
@@ -84,7 +84,7 @@
     dups.forEach(function (f) { f.scope = 'header'; f.why = String(f.why) + ruleTail(f.rule, lang); });
 
     var vendors = db.vendors || {};
-    var vf = A.checkVendor(inv, vendors, T, c, (inv.profile && inv.profile.code) || 'EG');
+    var vf = A.checkVendor(inv, vendors, T, c, '');
     vf.forEach(function (f) { f.scope = 'header'; f.why = String(f.why) + ruleTail(f.rule, lang); });
 
     var added = dups.concat(vf);

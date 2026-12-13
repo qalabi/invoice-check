@@ -103,21 +103,6 @@ const PROFILES = [
    src:'',
    note:'مفيش قواعد محفوظة للملف ده. اكتب نسبة الضريبة وطول الرقم الضريبي وطول كود الصنف بنفسك. أي فحص بيعتمد على خانة فاضية بيتخطى، والأداة بتقولك إنه اتخطى.',
    noteEn:'No saved rules for this profile. Enter the VAT rate, the tax number length and the item code length yourself. Any check that depends on an empty field is skipped, and the tool tells you it was skipped.'},
-  {key:'eg', name:'مصر', nameEn:'Egypt', currency:'EGP', decimals:2, vatRate:14, taxNoLen:9, taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:13, codeNumeric:true, checkScheme:'gs1',
-   src:'القيم دي هي اللي الأداة كانت شغالة بيها من الأول (فاتورة ETA الإلكترونية). راجعها مع محاسبك قبل الاعتماد عليها.',
-   note:'القيم دي هي اللي الأداة كانت شغالة بيها من الأول (فاتورة ETA الإلكترونية). راجعها مع محاسبك قبل الاعتماد عليها، وأي خانة تقدر تغيّرها.',
-   srcEn:'These are the values the tool has used from the start (ETA e-invoice). Review them with your accountant before relying on them.',
-   noteEn:'These are the values the tool has used from the start (ETA e-invoice). Review them with your accountant before relying on them, and you can change any field.'},
-  {key:'sa', name:'السعودية', nameEn:'Saudi Arabia', currency:'SAR', decimals:2, vatRate:15, taxNoLen:15, taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'الضريبة 15% والرقم الضريبي 15 رقم — المصدر: zatca.gov.sa (دليل تعديل النسبة القياسية إلى 15%).',
-   note:'الضريبة 15% والرقم الضريبي 15 رقم (هيئة الزكاة والضريبة والجمارك). مفيش عندنا قاعدة موثقة لطول أكواد الأصناف ولا لرقم تحقق، فالفحوص دي بتتخطى لحد ما تكتبها بنفسك.',
-   srcEn:'VAT 15% and a 15-digit tax number — source: zatca.gov.sa (guide to amending the standard rate to 15%).',
-   noteEn:'VAT 15% and a 15-digit tax number (Zakat, Tax and Customs Authority). We have no documented rule for item code length or a check digit, so those checks are skipped until you enter them yourself.'},
-  {key:'ae', name:'الإمارات', nameEn:'UAE', currency:'AED', decimals:2, vatRate:5, taxNoLen:15, taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'الضريبة 5% والرقم الضريبي (TRN) 15 رقم — المصدر: tax.gov.ae / uaelegislation.gov.ae (المرسوم بقانون اتحادي رقم 8 لسنة 2017، مادة 3).',
-   note:'الضريبة 5% والرقم الضريبي (TRN) 15 رقم (الهيئة الاتحادية للضرائب). مفيش عندنا قاعدة موثقة لطول أكواد الأصناف ولا لرقم تحقق، فالفحوص دي بتتخطى لحد ما تكتبها بنفسك.',
-   srcEn:'VAT 5% and a 15-digit tax number (TRN) — source: tax.gov.ae / uaelegislation.gov.ae (Federal Decree-Law No. 8 of 2017, Article 3).',
-   noteEn:'VAT 5% and a 15-digit tax number (TRN) (Federal Tax Authority). We have no documented rule for item code length or a check digit, so those checks are skipped until you enter them yourself.'}
 ];
 function profClone(p){ return JSON.parse(JSON.stringify(p)); }
 function profMerge(p){
@@ -2099,8 +2084,8 @@ const PROF_FIELDS = [
 
 function profSyncUI(rebuild){
   const p = S.profile;
-  const seg = PROFILES.map(x => '<button type="button" class="psegbtn' + (x.key === p.key ? ' on' : '') + '" data-p="' + x.key + '">' + esc(profName(x)) + '</button>').join('');
-  ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) el.innerHTML = seg; });
+  const seg = PROFILES.length > 1 ? PROFILES.map(x => '<button type="button" class="psegbtn' + (x.key === p.key ? ' on' : '') + '" data-p="' + x.key + '">' + esc(profName(x)) + '</button>').join('') : '';
+  ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) { el.innerHTML = seg; const wr = el.closest('.subsec') || el.parentNode; if (!seg && wr) wr.style.display = 'none'; } });
   ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) el.querySelectorAll('.psegbtn').forEach(btn => { btn.onclick = () => pickProfile(btn.dataset.p); }); });
   const chip = $('profChip');
   if (chip){ chip.textContent = profLabel(p) + (profBlank(p) ? T(' · فاضي', ' · empty') : ''); chip.className = 'chip ' + (profBlank(p) ? 'warn' : 'info'); }

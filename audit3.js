@@ -278,14 +278,16 @@
     }
 
     if (tax) {
-      var rule = TAX_RULES[country] || null;
-      if (rule) {
-        if (tax.length !== rule.len || !new RegExp(rule.re).test(tax)) {
-          out.push({ family: 'V', rule: 'V3', sev: 'bad', amount: amountOf(inv), currency: cur,
-            type: T('الرقم الضريبي مش مطابق لصيغة البلد', 'The tax number does not match the country format'),
-            why: T('صيغة {c}: {d}، والرقم اللي في الفاتورة {t} ({n} رقم).', 'The {c} format is {d}, the invoice has {t} ({n} digits).', { c: rule.name, d: rule.desc, t: tax, n: tax.length }),
-            fix: T('اطلب الرقم الضريبي من المورّد واكتبه زي ما هو في شهادة التسجيل.', 'Ask the vendor for the tax number and copy it from their registration certificate.') });
-        }
+      var pr = inv.profile || {};
+      var wantLen = Number(pr.taxNoLen) || 0;
+      var digitsOnly = pr.taxNoShape === 'digits';
+      var badShape = (wantLen && tax.length !== wantLen) || (digitsOnly && !/^\d+$/.test(tax));
+      if (badShape) {
+        out.push({ family: 'V', rule: 'V3', sev: 'bad', amount: amountOf(inv), currency: cur,
+          type: T('الرقم الضريبي مش مطابق للمعيار اللي حددته', 'The tax number does not match the standard you set'),
+          why: T('المعيار عندك: {d}، والرقم اللي في الفاتورة {t} ({n} خانة).', 'Your standard: {d}. The invoice has {t} ({n} characters).',
+                 { d: (wantLen ? wantLen + T(' خانة', ' characters') : '') + (wantLen && digitsOnly ? ' · ' : '') + (digitsOnly ? T('أرقام بس', 'digits only') : ''), t: tax, n: tax.length }),
+          fix: T('اطلب الرقم الضريبي من المورّد واكتبه زي ما هو في شهادة التسجيل، أو عدّل المعيار من إعدادات الفحص.', 'Ask the vendor for the tax number and copy it from their registration certificate, or change the standard in the check settings.') });
       }
       if (rec && rec.name && vName && similar(rec.name, vName) < 0.8) {
         out.push({ family: 'V', rule: 'V4', sev: 'bad', amount: amountOf(inv), currency: cur,
@@ -305,13 +307,6 @@
     return out;
   }
 
-  var TAX_RULES = {
-    EG: { len: 9, re: '^[0-9]{9}$', name: 'مصر', desc: '٩ أرقام' },
-    SA: { len: 15, re: '^3[0-9]{14}$', name: 'السعودية', desc: '١٥ رقمًا يبدأ بـ3' },
-    AE: { len: 15, re: '^1[0-9]{14}$', name: 'الإمارات', desc: '١٥ رقمًا يبدأ بـ1' },
-    GB: { len: 9, re: '^[0-9]{9}$', name: 'بريطانيا', desc: '٩ أرقام' }
-  };
-
   /* ---------------- الواجهة ---------------- */
   function ruleInfo(id, lang) {
     var r = RULES[id]; if (!r) return { date: '', text: '', src: '' };
@@ -323,6 +318,6 @@
     ibanMod97: ibanMod97, ibanClean: ibanClean,
     checkArithmetic: checkArithmetic, checkDuplicates: checkDuplicates, checkVendor: checkVendor,
     lineFingerprint: lineFingerprint, amountOf: amountOf, vendorOf: vendorOf, invNo: invNo,
-    RULES: RULES, ruleInfo: ruleInfo, TAX_RULES: TAX_RULES
+    RULES: RULES, ruleInfo: ruleInfo
   };
 })(typeof window !== 'undefined' ? window : globalThis);
