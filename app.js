@@ -63,7 +63,7 @@ function luhnDigit(prefix){
   return null;
 }
 
-/* ---------- code analysis (بيتبع ملف البلد) ---------- */
+/* ---------- code analysis (بيتبع معايير الفحص) ---------- */
 function analyzeCode(raw, prof){
   const p = prof || {};
   const orig = String(raw == null ? '' : raw).trim();
@@ -134,7 +134,7 @@ function profShort(p){
 }
 function profStrip(inv){
   const p = (inv && inv.profile) || PROFILES[0];
-  return '<span class="chip info">' + esc(T('ملف البلد: ', 'Country profile: ')) + esc(profLabel(p)) + '</span>'
+  return '<span class="chip info">' + esc(T('معايير الفحص: ', 'Check settings: ')) + esc(profLabel(p)) + '</span>'
     + '<span class="muted" style="font-size:12.5px">' + esc(profShort(p)) + '</span>'
     + '<div style="flex:1"></div>'
     + '<button class="btn ghost sm" onclick="openProf()" type="button">' + esc(T('تعديل المعايير', 'Edit parameters')) + '</button>';
@@ -182,7 +182,7 @@ const S = {
   file: null,                       // الملف في وضع المتطلبات
   reqs: [],                         // المتطلبات اللي اتقرت
   fileReport: [],                   // نتيجة تقييم المتطلبات
-  profile: profClone(PROFILES[0]),  // ملف البلد الشغال
+  profile: profClone(PROFILES[0]),  // معايير الفحص الشغال
   invoices: [],   // فواتير الدفعة
   cur: 0,         // الفاتورة المفتوحة
   filter: 'all',
@@ -373,7 +373,7 @@ const EN = {
   'فحص فواتير': 'Invoice check',
   'فحص ملف مقابل متطلباتك': 'File vs your requirements',
   'تحليل ملف شركة': 'Company file analysis',
-  'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.': 'The original mode: check one invoice or a batch, with the country profile and the review sheet.',
+  'الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.': 'The original mode: check one invoice or a batch, with the country profile and the review sheet.',
   'متطلباتك': 'Your requirements',
   'سطر لكل حاجة': 'One per line',
   'افحص المتطلبات': 'Check requirements',
@@ -406,7 +406,7 @@ const EN = {
   'أخطاء البيانات': 'Data errors',
   '— تكرار، خانات فاضية، كميات سالبة، تواريخ مش مفهومة، وكود بأكتر من اسم.': '— duplicates, blank cells, negative quantities, unreadable dates, and a code with more than one name.',
   'كل حكم مكتوب جنبه الحساب اللي اتاخد منه والسطور اللي وراه. مفيش متوسط صناعة ولا مقارنة بشركات تانية، واللي الملف مافيهوش بياناته بيتكتب إنه مش متحسب. الملف بتاعك هو مصدر كل رقم في التقرير.': 'Every finding shows the calculation behind it and the rows it came from. No industry average, no comparison with other companies, and anything the file has no data for is listed as not computed. Your file is the only source of every number in this report.',
-  'ملف البلد': 'Country profile',
+  'معايير الفحص': 'Check settings',
   'تعديل المعايير': 'Edit parameters',
   'ارفع ملفات الفواتير': 'Upload your invoices',
   'ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.': 'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.',
@@ -428,10 +428,10 @@ const EN = {
   'كود مكرر': 'Duplicate code',
   '— نفس الكود في أكتر من سطر في نفس الفاتورة.': '— the same code on more than one line in the same invoice.',
   'طول الكود': 'Code length',
-  '— مش مطابق لطول كود الصنف في ملف البلد.': '— does not match the code length in the country profile.',
+  '— مش مطابق لطول كود الصنف في معايير الفحص.': '— does not match the code length in the country profile.',
   'حسب الملف': 'per profile',
   'رقم التحقق': 'Check digit',
-  '— آخر خانة مش مطابقة لحساب رقم التحقق في ملف البلد (GS1 أو Luhn).': '— the last digit does not match the check-digit scheme in the country profile (GS1 or Luhn).',
+  '— آخر خانة مش مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn).': '— the last digit does not match the check-digit scheme in the country profile (GS1 or Luhn).',
   'حروف أو رموز في الكود': 'Letters or symbols in the code',
   '— حرف O بدل صفر، مسافة، شرطة.': '— a letter O instead of zero, a space, a dash.',
   'بيانات السطر': 'Line data',
@@ -439,9 +439,9 @@ const EN = {
   'إجمالي السطر': 'Line total',
   '— مش مطابق للكمية × السعر − الخصم.': '— does not equal quantity × price − discount.',
   'الضريبة على السطر': 'Line tax',
-  '— مش نسبة الضريبة في ملف البلد.': '— does not match the tax rate in the country profile.',
+  '— مش نسبة الضريبة في معايير الفحص.': '— does not match the tax rate in the country profile.',
   'بيانات الفاتورة': 'Invoice data',
-  '— رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب ملف البلد).': '— invoice number, date (and its format), customer name, and tax number (length and shape per the country profile).',
+  '— رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب معايير الفحص).': '— invoice number, date (and its format), customer name, and tax number (length and shape per the country profile).',
   'إجماليات الفاتورة': 'Invoice totals',
   '— مش مطابقة لمجموع السطور.': '— do not match the sum of the lines.',
   'حروف ومسافات غير طبيعية': 'Odd characters and spaces',
@@ -478,7 +478,7 @@ const EN = {
   'افحص الفاتورة': 'Check invoice',
   'اسحب الجدول لليسار تشوف باقي الأعمدة.': 'Scroll the table to see the remaining columns.',
   'الفحص بيدور على 11 حاجة:': 'The check looks for 11 things:',
-  'كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب ملف البلد)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.': 'missing code, duplicate code, code length and check digit (per the country profile), letters or symbols in the code, line data, line total, line tax, invoice data and date format, invoice totals, and odd characters and spaces.',
+  'كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.': 'missing code, duplicate code, code length and check digit (per the country profile), letters or symbols in the code, line data, line total, line tax, invoice data and date format, invoice totals, and odd characters and spaces.',
   'أرقام السطور دي هي أرقام الصفوف في ملفك بالظبط، عشان تلاقيها بسرعة في Excel.': 'These line numbers are the exact row numbers in your file, so you can find them quickly in Excel.',
   'الملاحظات بالتفصيل': 'The findings in detail',
   'الأداة بتفحص': 'The tool checks',
@@ -504,7 +504,7 @@ const EN = {
   'الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، مش هتلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
   'مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Madq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
   'للتواصل:': 'Contact:',
-  'معايير ملف البلد': 'Country profile parameters',
+  'معايير معايير الفحص': 'Check settings parameters',
   'تم': 'Done',
   'تمام': 'OK',
   'رجّع قيم البلد': 'Reset to profile values'
@@ -803,7 +803,7 @@ function buildLines(inv){
   return lines.length;
 }
 
-/* نسبة الضريبة: اللي في الفاتورة الأول، وبعدها ملف البلد. لو الاتنين فاضيين → null (الفحص بيتخطى) */
+/* نسبة الضريبة: اللي في الفاتورة الأول، وبعدها معايير الفحص. لو الاتنين فاضيين → null (الفحص بيتخطى) */
 function vatRateOf(inv){
   if (!inv) return null;
   const h = toNum(inv.hdr && inv.hdr.vatRate);
@@ -1106,10 +1106,10 @@ function runChecks(inv){
   const tol = Math.max(0.02, 2 * Math.pow(10, -dp));
 
   /* ---------- اللي بيتخطى ---------- */
-  if (!hasRate) skipped.push(T('نسبة الضريبة مش متحددة في ملف البلد، ففحوص الضريبة (على السطر وعلى إجمالي الفاتورة) اتخطت.', 'The VAT rate is not set in the country profile, so the VAT checks (on the line and on the invoice total) were skipped.'));
-  if (!Number(prof.codeLen)) skipped.push(T('طول كود الصنف مش متحدد في ملف البلد، ففحص طول الكود اتخطى.', 'The item code length is not set in the country profile, so the code length check was skipped.'));
-  if (!prof.checkScheme || prof.checkScheme === 'none') skipped.push(T('رقم التحقق (Check digit) مش متحدد في ملف البلد، ففحص رقم التحقق اتخطى.', 'The check digit scheme is not set in the country profile, so the check digit check was skipped.'));
-  if (!Number(prof.taxNoLen)) skipped.push(T('طول الرقم الضريبي مش متحدد في ملف البلد، ففحص طول الرقم الضريبي اتخطى.', 'The tax number length is not set in the country profile, so the tax number length check was skipped.'));
+  if (!hasRate) skipped.push(T('نسبة الضريبة مش متحددة في معايير الفحص، ففحوص الضريبة (على السطر وعلى إجمالي الفاتورة) اتخطت.', 'The VAT rate is not set in the country profile, so the VAT checks (on the line and on the invoice total) were skipped.'));
+  if (!Number(prof.codeLen)) skipped.push(T('طول كود الصنف مش متحدد في معايير الفحص، ففحص طول الكود اتخطى.', 'The item code length is not set in the country profile, so the code length check was skipped.'));
+  if (!prof.checkScheme || prof.checkScheme === 'none') skipped.push(T('رقم التحقق (Check digit) مش متحدد في معايير الفحص، ففحص رقم التحقق اتخطى.', 'The check digit scheme is not set in the country profile, so the check digit check was skipped.'));
+  if (!Number(prof.taxNoLen)) skipped.push(T('طول الرقم الضريبي مش متحدد في معايير الفحص، ففحص طول الرقم الضريبي اتخطى.', 'The tax number length is not set in the country profile, so the tax number length check was skipped.'));
 
   /* ---------- بيانات الفاتورة ---------- */
   if (!String(inv.hdr.invoiceNo || '').trim()){
@@ -1162,13 +1162,13 @@ function runChecks(inv){
     }
     if (prof.taxNoPrefix && taxDigits && !taxDigits.startsWith(String(prof.taxNoPrefix))){
       findings.push({scope:'header', sev:'warn', type: T('الرقم الضريبي مش زي المتوقع', 'Tax number is not as expected'), from:prof.name,
-        why: T('الرقم مش بيبدأ بـ {v}، وده الشكل اللي كتبته في ملف البلد.', 'The number does not start with {v}, which is the shape you set in the country profile.', {v: prof.taxNoPrefix}),
-        fix: T('راجع الرقم، أو عدّل الشكل في ملف البلد لو مش صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
+        why: T('الرقم مش بيبدأ بـ {v}، وده الشكل اللي كتبته في معايير الفحص.', 'The number does not start with {v}, which is the shape you set in the country profile.', {v: prof.taxNoPrefix}),
+        fix: T('راجع الرقم، أو عدّل الشكل في معايير الفحص لو مش صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
     }
     if (prof.taxNoSuffix && taxDigits && !taxDigits.endsWith(String(prof.taxNoSuffix))){
       findings.push({scope:'header', sev:'warn', type: T('الرقم الضريبي مش زي المتوقع', 'Tax number is not as expected'), from:prof.name,
-        why: T('الرقم مش بينتهي بـ {v}، وده الشكل اللي كتبته في ملف البلد.', 'The number does not end with {v}, which is the shape you set in the country profile.', {v: prof.taxNoSuffix}),
-        fix: T('راجع الرقم، أو عدّل الشكل في ملف البلد لو مش صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
+        why: T('الرقم مش بينتهي بـ {v}، وده الشكل اللي كتبته في معايير الفحص.', 'The number does not end with {v}, which is the shape you set in the country profile.', {v: prof.taxNoSuffix}),
+        fix: T('راجع الرقم، أو عدّل الشكل في معايير الفحص لو مش صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
     }
   }
 
@@ -1272,7 +1272,7 @@ function runChecks(inv){
         if (Math.abs(l.lv - exp) > tol){
           findings.push(Object.assign({}, base, {sev:'bad', type: T('الضريبة مش {p}%', 'VAT is not {p}%', {p: rateN}), from:prof.name,
             why: T('الضريبة المسجلة {a}، و{b} حسب نسبة ملف «{p}».', 'Recorded VAT {a}, and {b} at the rate in the "{p}" profile.', {a: money(l.lv, dp), b: L(rateN + '% ' + T('من', 'of') + ' ' + money(baseAmt, dp) + ' = ' + money(exp, dp)), p: prof.name}),
-            fix: T('خلي الضريبة {v}، أو عدّل النسبة في ملف البلد لو مش صح.', 'Set VAT to {v}, or change the rate in the country profile if it is wrong.', {v: money(exp, dp)})}));
+            fix: T('خلي الضريبة {v}، أو عدّل النسبة في معايير الفحص لو مش صح.', 'Set VAT to {v}, or change the rate in the country profile if it is wrong.', {v: money(exp, dp)})}));
         }
       }
     }
@@ -1584,7 +1584,7 @@ function renderSheet(){
   const badRows = inv.checked ? inv.lines.filter(l => findingsForRow(inv, l.rowNo).length).length : 0;
   $('totals').innerHTML =
       '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + money(sumNet, dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
-    + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة مش محددة في ملف البلد', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
+    + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة مش محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
     + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}) + '</span>' : '<span style="color:var(--green)">' + T('مفيش مشاكل', 'No problems') + '</span>') : T('لسه ما اتفحصتش', 'Not checked yet'))
@@ -1650,8 +1650,8 @@ function profReportBlock(list){
       '<div class="pbox"><div class="prow"><span class="chip info">' + esc(T('اتفحص بملف: ', 'Checked with profile: ')) + esc(g.lab) + '</span>'
     + '<span class="muted" style="font-size:12.5px">' + esc(profShort(g.p)) + '</span></div>'
     + (g.skipped.length
-        ? '<div class="skipped"><b>' + esc(T('فحوص اتخطت عشان ملف البلد:', 'Checks skipped because of the country profile:')) + '</b><ul>' + g.skipped.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>'
-        : '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('كل الفحوص اشتغلت — ملف البلد فيه كل القيم اللي محتاجاها.', 'All checks ran — the country profile has every value they need.')) + '</div>')
+        ? '<div class="skipped"><b>' + esc(T('فحوص اتخطت عشان معايير الفحص:', 'Checks skipped because of the country profile:')) + '</b><ul>' + g.skipped.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>'
+        : '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('كل الفحوص اشتغلت — معايير الفحص فيه كل القيم اللي محتاجاها.', 'All checks ran — the country profile has every value they need.')) + '</div>')
     + (profNote(g.p) ? '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(profNote(g.p)) + '</div>' : '')
     + (profSrc(g.p) ? '<div class="muted" style="font-size:11.5px;margin-top:3px">' + esc(profSrc(g.p)) + '</div>' : '')
     + '</div>').join('');
@@ -1797,7 +1797,7 @@ function renderPaper(){
      <div><div class="k">${esc(T('الرقم الضريبي للعميل', 'Customer tax number'))}</div><div class="v num">${esc(inv.hdr.taxNo || '—')}</div></div>
      <div><div class="k">${esc(T('نوع المستند', 'Document type'))}</div><div class="v">${esc(T('فاتورة إلكترونية — شركات', 'E-invoice (business)'))}</div></div>
      <div><div class="k">${esc(T('الإجمالي قبل الضريبة (من السطور)', 'Subtotal (from the lines)'))}</div><div class="v num">${money(inv.sums.net)}</div></div>
-     <div><div class="k">${esc(T('ملف البلد', 'Country profile'))}</div><div class="v">${esc(profLabel(inv.profile))}</div></div>
+     <div><div class="k">${esc(T('معايير الفحص', 'Check settings'))}</div><div class="v">${esc(profLabel(inv.profile))}</div></div>
      <div><div class="k">${(rateNow != null && rateNow > 0) ? esc(T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateNow})) : esc(T('الضريبة — النسبة مش محددة', 'VAT: the rate is not set'))}</div><div class="v num">${money(inv.sums.expVat != null ? inv.sums.expVat : inv.sums.vat, dpOf(inv))}</div></div>
      <div><div class="k">${esc(T('الإجمالي المستحق', 'Amount due'))}</div><div class="v num">${money(roundN(inv.sums.net + (inv.sums.expVat != null ? inv.sums.expVat : inv.sums.vat), dpOf(inv)), dpOf(inv))}${curOf(inv) ? ' ' + esc(curOf(inv)) : ''}</div></div>
    </div>
@@ -1830,7 +1830,7 @@ function renderPaper(){
      ${cardClean}
    </div>
    <div class="profbox">
-     <b>${esc(T('ملف البلد:', 'Country profile:'))}</b> ${esc(profLabel(inv.profile))} — ${esc(profShort(inv.profile))}
+     <b>${esc(T('معايير الفحص:', 'Check settings:'))}</b> ${esc(profLabel(inv.profile))} — ${esc(profShort(inv.profile))}
      ${(inv.skipped && inv.skipped.length) ? '<div style="margin-top:4px"><b>' + esc(T('فحوص اتخطت:', 'Checks skipped:')) + '</b> ' + inv.skipped.map(s => esc(s)).join(' ') + '</div>' : ''}
      ${profSrc(inv.profile) ? '<div style="margin-top:4px;font-size:10.5px">' + esc(profSrc(inv.profile)) + '</div>' : ''}
    </div>
@@ -1840,7 +1840,7 @@ function renderPaper(){
      <div class="s"><div class="line"></div><div class="k">${esc(T('تاريخ المراجعة', 'Review date'))}</div></div>
    </div>
    <div class="pfoot">
-     <div>${esc(T('الفحص بيغطي شكل البيانات والحسابات: كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب ملف البلد)، حروف أو رموز غريبة، بيانات السطر، الرقم الضريبي، إجمالي السطر، ضريبة السطر، وإجماليات الفاتورة.', 'The check covers the shape of the data and the arithmetic: missing code, duplicate code, code length and check digit (per the country profile), unusual characters or symbols, line data, the tax number, the line total, the line VAT, and the invoice totals.'))}</div>
+     <div>${esc(T('الفحص بيغطي شكل البيانات والحسابات: كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز غريبة، بيانات السطر، الرقم الضريبي، إجمالي السطر، ضريبة السطر، وإجماليات الفاتورة.', 'The check covers the shape of the data and the arithmetic: missing code, duplicate code, code length and check digit (per the country profile), unusual characters or symbols, line data, the tax number, the line total, the line VAT, and the invoice totals.'))}</div>
      <div>${esc(T('الأداة مش بتتأكد إن الكود بتاع الصنف الصح — ده محتاج دليل الأصناف الرسمي للجهة اللي بتتعامل معاها. رفع الفاتورة على البوابة مسؤولية المحاسب.', 'The tool does not verify that a code belongs to the right item. That needs the official item list of the entity you deal with. Uploading the invoice to the portal is the accountant responsibility.'))}</div>
    </div>`;
 }
@@ -2006,8 +2006,8 @@ async function downloadTemplate(){
   XLSX.utils.book_append_sheet(wb, ws, 'الفاتورة');
   const tips = [
     ['إزاي تستخدم القالب'],
-    ['1) املا بيانات الفاتورة فوق: رقم الفاتورة، التاريخ، اسم العميل، الرقم الضريبي للعميل (طوله حسب ملف البلد).'],
-    ['2) كل صنف في سطر: كود الصنف (طوله ورقم التحقق حسب ملف البلد)، وصف، الوحدة، الكمية، سعر الوحدة، والخصم لو فيه.'],
+    ['1) املا بيانات الفاتورة فوق: رقم الفاتورة، التاريخ، اسم العميل، الرقم الضريبي للعميل (طوله حسب معايير الفحص).'],
+    ['2) كل صنف في سطر: كود الصنف (طوله ورقم التحقق حسب معايير الفحص)، وصف، الوحدة، الكمية، سعر الوحدة، والخصم لو فيه.'],
     ['3) خانات «إجمالي السطر» و«ضريبة السطر» فيها معادلات — متكتبش فيها، بتتحسب لوحدها.'],
     ['4) إجماليات الفاتورة فوق (قبل الضريبة / الضريبة / المستحق) سيبها فاضية لو مش عايز تحسبها؛ الأداة بتحسبها من السطور.'],
     ['5) متضيفش صفوف فوق صف العناوين، ومتدمجش خلايا، ومتغيرش أسماء الأعمدة.'],
@@ -2016,7 +2016,7 @@ async function downloadTemplate(){
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tips), 'تعليمات');
   const p = S.profile;
   const profRows = [
-    ['ملف البلد اللي القالب اتعمل بيه'],
+    ['معايير الفحص اللي القالب اتعمل بيه'],
     ['البلد', profLabel(p)],
     ['العملة', p.currency || '—'],
     ['نسبة الضريبة %', Number(p.vatRate) > 0 ? p.vatRate : '— (مش محددة)'],
@@ -2026,7 +2026,7 @@ async function downloadTemplate(){
     [],
     ['معادلة الضريبة في القالب اتعملت بالنسبة اللي فوق. لو غيّرت الملف في الأداة، نزّل القالب تاني.']
   ];
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(profRows), 'ملف البلد');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(profRows), 'معايير الفحص');
   const out = XLSX.write(wb, {type:'array', bookType:'xlsx'});
   saveBlob(new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'invoice-template.xlsx');
 }
@@ -2067,7 +2067,7 @@ async function downloadSample(kind){
 }
 
 /* ============================================================
-   ملف البلد — الكارت والمودال
+   معايير الفحص — الكارت والمودال
    ============================================================ */
 const PROF_FIELDS = [
   {k:'currency',    label:'العملة', en:'Currency', t:'text', ph:'EGP / SAR / AED'},
@@ -2776,7 +2776,7 @@ function setModeCopy(){
     : (fm
       ? T('اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تقولك الملف ده إيه، وإيه اللي موجود وإيه اللي ناقص وليه.',
           'Write your requirements one per line, upload the file, and it tells you what the file is, what it has, what is missing and why.')
-      : T('الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع ملف البلد وورقة المراجعة.',
+      : T('الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع معايير الفحص وورقة المراجعة.',
           'The original mode: check one invoice or a batch, with the country profile and the review sheet.'));
 }
 

@@ -111,7 +111,7 @@
         <button type="button" class="psegbtn" data-m="bud">التكلفة ودراسة الجدوى</button>
         <button type="button" class="psegbtn" data-m="any">أي ملف</button>
       </div>
-      <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع ملف البلد وورقة المراجعة.</div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.</div>
     </div>
     <details class="morePanel" id="morePanel">
       <summary>الأوضاع الستة وإيه اللي بيتحقق منه</summary>
@@ -183,7 +183,7 @@
 
     <div class="card" id="profCard" style="margin-bottom:14px;padding:12px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec" style="margin:0">ملف البلد</h2>
+        <h2 class="sec" style="margin:0">معايير الفحص</h2>
         <span class="chip info" id="profChip">—</span>
         <div class="muted" style="font-size:12.5px" id="profSum">—</div>
         <div style="flex:1"></div>
@@ -200,13 +200,13 @@
       <ul class="checks">
         <li><span class="n">1</span><span><b>كود الصنف ناقص</b> — خانة الكود فاضية.</span></li>
         <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكتر من سطر في نفس الفاتورة.</span></li>
-        <li><span class="n">3</span><span><b>طول الكود</b> — مش مطابق لطول كود الصنف في ملف البلد. <i class="pf">حسب الملف</i></span></li>
-        <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة مش مطابقة لحساب رقم التحقق في ملف البلد (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">3</span><span><b>طول الكود</b> — مش مطابق لطول كود الصنف في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة مش مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
         <li><span class="n">5</span><span><b>حروف أو رموز في الكود</b> — حرف O بدل صفر، مسافة، شرطة.</span></li>
         <li><span class="n">6</span><span><b>بيانات السطر</b> — وصف فاضي، وحدة فاضية، كمية صفر أو سالبة، سعر فاضي، إجمالي أو ضريبة سطر فاضية.</span></li>
         <li><span class="n">7</span><span><b>إجمالي السطر</b> — مش مطابق للكمية × السعر − الخصم.</span></li>
-        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — مش نسبة الضريبة في ملف البلد. <i class="pf">حسب الملف</i></span></li>
-        <li><span class="n">9</span><span><b>بيانات الفاتورة</b> — رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب ملف البلد).</span></li>
+        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — مش نسبة الضريبة في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">9</span><span><b>بيانات الفاتورة</b> — رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب معايير الفحص).</span></li>
         <li><span class="n">10</span><span><b>إجماليات الفاتورة</b> — مش مطابقة لمجموع السطور.</span></li>
         <li><span class="n">11</span><span><b>حروف ومسافات غير طبيعية</b> — حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.</span></li>
       </ul>
@@ -359,7 +359,7 @@
 
     <div class="checkbar" id="checkbar">
       <div class="txt">
-        <b>الفحص بيدور على 11 حاجة:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب ملف البلد)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
+        <b>الفحص بيدور على 11 حاجة:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
         <div class="bar" id="bar"><i></i></div>
       </div>
       <button class="btn primary" id="btnCheck2" type="button">افحص الفاتورة</button>
@@ -562,12 +562,12 @@
   </footer>
 </div>
 
-<!-- ================= معايير ملف البلد ================= -->
+<!-- ================= معايير معايير الفحص ================= -->
 <div class="pmodal hidden" id="profModal">
   <div class="psheet">
     <div class="grab"></div>
     <div class="phead">
-      <h2 class="sec">معايير ملف البلد</h2>
+      <h2 class="sec">معايير معايير الفحص</h2>
       <div style="flex:1"></div>
       <button class="btn ghost sm" id="btnProfClose" type="button">تم</button>
     </div>

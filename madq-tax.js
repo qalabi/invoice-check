@@ -1048,7 +1048,7 @@
     var meta = '<table class="mini"><tbody>'
       + '<tr><th>' + E(t('الملف', 'File')) + '</th><td>' + E(p.file || '·') + '</td><th>' + E(t('رقم الفاتورة', 'Invoice number')) + '</th><td>' + E(p.no || '·') + '</td></tr>'
       + '<tr><th>' + E(t('التاريخ', 'Date')) + '</th><td>' + E(p.date || '·') + '</td><th>' + E(t('الاسم على الفاتورة', 'Name on the invoice')) + '</th><td>' + E(p.party || '·') + '</td></tr>'
-      + '<tr><th>' + E(t('الرقم الضريبي', 'Tax number')) + '</th><td>' + E(p.taxNo || '·') + '</td><th>' + E(t('ملف البلد', 'Country profile')) + '</th><td>' + E(p.profile || '·') + '</td></tr>'
+      + '<tr><th>' + E(t('الرقم الضريبي', 'Tax number')) + '</th><td>' + E(p.taxNo || '·') + '</td><th>' + E(t('معايير الفحص', 'Check settings')) + '</th><td>' + E(p.profile || '·') + '</td></tr>'
       + '</tbody></table>';
     var rulesRows = (p.rules || []).map(function (r) {
       return '<tr><td>' + E(r.id) + '</td><td>' + E(r.title) + '</td><td>' + sevChip(r.sev) + '</td><td>' + E(r.why) + '</td></tr>';
