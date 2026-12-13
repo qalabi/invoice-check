@@ -1,7 +1,8 @@
 /* ==========================================================================
    مدقق · الفحص الضريبي
    سبع شاشات على نفس بيانات الفاتورة اللي الأداة بتقراها:
-   1) قواعد مصلحة الضرائب (تكويد، رقم التسجيل، الختم الإلكتروني، تاريخ داخل الفترة، 14%)
+   1) قواعد فحص عامة لأي فاتورة من أي بلد (بيانات الطرفين، الرقم الضريبي، التكويد،
+      التوقيع الإلكتروني، التاريخ داخل الفترة، النسبة) على معايير مفتوحة عالمية
    2) تدقيق على مستوى السطر (مجموع السطر، ضريبة السطر، التقريب، الخصم قبل/بعد الضريبة)
    3) مطابقة ثلاثية (فاتورة / أمر شراء / إذن استلام)
    4) تسلسل أرقام الفواتير (ناقص، مكرر، خارج التسلسل) من السجل الموجود
@@ -18,19 +19,17 @@
   var KEY = 'madq.tax.v1';          // سجل الفحص الضريبي: الأرقام وأنواع الملاحظات
   var UI = 'madq.tax.ui';           // آخر تاب مفتوح
   var TOL = 0.05;                   // فرق التقريب المقبول
-  var ETA_RULES = 'https://sdk.invoicing.eta.gov.eg/document-validation-rules/';
-  var ETA_DOC = 'https://sdk.invoicing.eta.gov.eg/documents/invoice-v1-0/';
-  var DEC323 = 'قرار وزير المالية رقم 323 لسنة 2022 (الفاتورة الإلكترونية)';
 
   var st = {
-    tab: 'rules', country: '', period: '', po: null, grn: null, err: '',
+    tab: 'rules', period: '', rate: '', taxLen: '', po: null, grn: null, err: '',
     q: '', a: null, days: 7, flash: '', link: ''
   };
   try {
     var u = JSON.parse(localStorage.getItem(UI) || '{}');
     if (u && typeof u === 'object') {
       if (u.tab) st.tab = u.tab;
-      if (u.country) st.country = u.country;
+      if (u.rate !== undefined) st.rate = u.rate;
+      if (u.taxLen !== undefined) st.taxLen = u.taxLen;
       if (u.days) st.days = Number(u.days) || 7;
     }
   } catch (e) {}
@@ -89,8 +88,8 @@
     if (h != null && h > 0) return h;
     var p = n2(i.profile && i.profile.vatRate);
     if (p != null && p > 0) return p;
-    var std = STD[countryOf(i)];
-    return std ? std.rate : null;
+    if (st.rate != null && st.rate !== '' && isFinite(Number(st.rate))) return Number(st.rate);
+    return null;
   }
   function dpOf2(i) { var d = Number(i && i.profile && i.profile.decimals); return (d >= 0 && d <= 4) ? d : 2; }
   function curCode(i) { return String((i && i.profile && i.profile.currency) || (i && i.hdr && i.hdr.currency) || '').trim(); }
@@ -188,7 +187,11 @@
     window.runChecks = wrapped;
   }
 
-  /* ---------- قواعد مصلحة الضرائب ---------- */
+  /* ---------- قواعد الفحص: عامة، من غير أي بلد معيّن ---------- */
+  var SRC_PEPPOL = 'https://docs.peppol.eu/poacc/billing/3.0/';
+  var SRC_GS1 = 'https://www.gs1.org/standards/id-keys/gtin';
+  var SRC_UBL = 'https://docs.oasis-open.org/ubl/UBL-2.1.html';
+
   function gs1ok(code) {
     var s = latin(code).replace(/\D/g, '');
     if (s.length !== 13 && s.length !== 14) return null;
@@ -199,32 +202,20 @@
     var calc = (10 - (sum % 10)) % 10;
     return calc === check;
   }
-  var STD = {
-    eg: { rate: 14, codeLen: 13, taxNoLen: 9, scheme: 'gs1' },
-    sa: { rate: 15, codeLen: 0, taxNoLen: 15, scheme: 'none' },
-    ae: { rate: 5, codeLen: 0, taxNoLen: 15, scheme: 'none' }
-  };
+  /* المعايير اللي بتتطبق: اللي مكتوب في ملف الفاتورة، وبعده اللي المستخدم كتبه فوق. مفيش أي بلد مفترض. */
   function refParams(i) {
-    var ctry = countryOf(i);
     var p = (i && i.profile) || {};
-    var std = STD[ctry] || STD.eg;
-    var out = {
-      rate: Number(p.vatRate) > 0 ? Number(p.vatRate) : std.rate,
-      codeLen: Number(p.codeLen) > 0 ? Number(p.codeLen) : std.codeLen,
-      taxNoLen: Number(p.taxNoLen) > 0 ? Number(p.taxNoLen) : std.taxNoLen,
-      scheme: (p.checkScheme && p.checkScheme !== 'none') ? p.checkScheme : std.scheme
+    var rate = Number(p.vatRate) > 0 ? Number(p.vatRate) : (n2(i && i.hdr && i.hdr.vatRate) > 0 ? n2(i.hdr.vatRate) : null);
+    if (rate == null && st.rate != null && st.rate !== '' && isFinite(Number(st.rate))) rate = Number(st.rate);
+    var taxNoLen = Number(p.taxNoLen) > 0 ? Number(p.taxNoLen) : null;
+    if (!taxNoLen && st.taxLen != null && st.taxLen !== '' && Number(st.taxLen) > 0) taxNoLen = Number(st.taxLen);
+    return {
+      rate: rate,
+      codeLen: Number(p.codeLen) > 0 ? Number(p.codeLen) : null,
+      taxNoLen: taxNoLen,
+      scheme: (p.checkScheme && p.checkScheme !== 'none') ? p.checkScheme : null,
+      digitsOnly: p.taxNoShape === 'digits'
     };
-    return out;
-  }
-  function profBlankNow(i) {
-    var p = (i && i.profile) || {};
-    return !(Number(p.vatRate) > 0) && !Number(p.taxNoLen) && !Number(p.codeLen);
-  }
-  function countryOf(i) {
-    if (st.country) return st.country;
-    var k = String((i && i.profile && i.profile.key) || '').toLowerCase();
-    if (k === 'sa' || k === 'ae' || k === 'eg') return k;
-    return 'eg';
   }
   function periodOf(i) {
     if (st.period) return st.period;
@@ -250,121 +241,126 @@
   }
   function runRules(i) {
     var out = [];
-    var ctry = countryOf(i);
-    var rt = rateOf(i), net = netOf(i), vat = vatOf(i);
-    var lines = i.lines || [];
     var ref = refParams(i);
-    var prof = { codeLen: ref.codeLen, taxNoLen: ref.taxNoLen, checkScheme: ref.scheme, vatRate: ref.rate };
+    var rt = ref.rate, net = netOf(i), vat = vatOf(i);
+    var lines = i.lines || [];
 
-    /* 1 · تكويد السلع والخدمات */
-    var noCode = lines.filter(function (l) { return !String(l.code == null ? '' : l.code).trim(); });
-    if (ctry === 'eg') {
-      if (!lines.length) out.push({ id: 'R1', sev: 'note', title: t('تكويد السلع والخدمات', 'Goods and services coding'), why: t('مفيش سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: DEC323, src: ETA_RULES });
-      else if (!noCode.length) out.push({ id: 'R1', sev: 'ok', title: t('تكويد السلع والخدمات', 'Goods and services coding'), why: t('كل السطور ({n}) ليها كود صنف مكتوب.', 'All {n} lines carry an item code.', { n: lines.length }), ref: DEC323, src: ETA_RULES });
-      else out.push({
-        id: 'R1', sev: 'bad', title: t('تكويد السلع والخدمات', 'Goods and services coding'),
-        why: t('{n} من {m} سطر من غير كود صنف (السطور: {rows}). التكويد شرط في الفاتورة الإلكترونية.', '{n} of {m} lines have no item code (rows: {rows}). Coding is a requirement of the e-invoice.', { n: noCode.length, m: lines.length, rows: noCode.slice(0, 6).map(function (l) { return l.rowNo; }).join('، ') }),
-        fix: t('اكتب كود كل صنف (GS1 أو كود السلعة المعتمد) في عمود الكود.', 'Write each item code (GS1 or the approved goods code) in the code column.'),
-        ref: DEC323, src: ETA_RULES
+    /* R1 رقم الفاتورة */
+    var no = invNoOf(i);
+    var same = no ? (dupNumbers()[norm(no)] || []).filter(function (c) { return c.key !== recKeyOf(i); }) : [];
+    if (!no) {
+      out.push({ id: 'R1', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'), why: t('الفاتورة مفيهاش رقم.', 'The invoice has no number.'), fix: t('اكتب رقم الفاتورة زي ما هو في نظامك.', 'Enter the invoice number as it is in your system.'), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
+    } else if (same.length) {
+      out.push({
+        id: 'R1', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'),
+        why: t('الرقم «{no}» متسجل قبل كده {n} مرة في السجل (آخر مرة: {d}).', 'The number "{no}" is already in the record {n} time(s) (last: {d}).', { no: no, n: same.length, d: String(same[same.length - 1].date || '—') }),
+        fix: t('لو دي فاتورة تانية بنفس الرقم، الرقم لازم يتغيّر. ولو نفس الفاتورة، دي تكرار في الأرشيف.', 'If this is a different invoice with the same number, the number must change. If it is the same invoice, this is a duplicate in the archive.'),
+        ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL
       });
     } else {
-      out.push({ id: 'R1', sev: 'note', title: t('تكويد السلع والخدمات', 'Goods and services coding'), why: t('قواعد التكويد دي بتاعة مصر. ملف البلد الحالي مش مصر، فالفحص ده اتخطى.', 'These coding rules are the Egyptian ones. The current country profile is not Egypt, so this check was skipped.'), ref: DEC323, src: ETA_RULES });
+      out.push({ id: 'R1', sev: 'ok', title: t('رقم الفاتورة', 'Invoice number'), why: t('الرقم «{no}» موجود ومش متسجل قبل كده.', 'The number "{no}" is present and not already in the record.', { no: no }), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
     }
 
-    /* 2 · شكل كود الصنف */
-    var codeLen = Number(prof.codeLen);
-    if (codeLen > 0 && lines.length) {
-      var withCode = lines.filter(function (l) { return String(l.code == null ? '' : l.code).trim(); });
-      var wrongLen = withCode.filter(function (l) { return latin(l.code).replace(/\D/g, '').length !== codeLen; });
-      var badCheck = [];
-      if (prof.checkScheme === 'gs1') {
-        badCheck = withCode.filter(function (l) { var g = gs1ok(l.code); return g === false; });
-      }
-      if (!wrongLen.length && !badCheck.length) {
-        out.push({ id: 'R2', sev: 'ok', title: t('شكل كود الصنف', 'Item code format'), why: t('كل الأكواد طولها {n} رقم' + (prof.checkScheme === 'gs1' ? ' ورقم التحقق سليم' : '') + '.', 'Every code is {n} digits' + (prof.checkScheme === 'gs1' ? ' with a valid check digit' : '') + '.', { n: codeLen }), ref: t('ملف البلد', 'Country profile'), src: ETA_RULES });
-      } else {
-        var parts = [];
-        if (wrongLen.length) parts.push(t('{n} كود طوله مش {m} رقم', '{n} codes are not {m} digits', { n: wrongLen.length, m: codeLen }));
-        if (badCheck.length) parts.push(t('{n} كود رقم التحقق فيه غلط (GS1)', '{n} codes have a wrong GS1 check digit', { n: badCheck.length }));
-        out.push({
-          id: 'R2', sev: 'warn', title: t('شكل كود الصنف', 'Item code format'), why: parts.join(' · ') + '.',
-          fix: t('راجع الأكواد دي مع مصدر التكويد عندك.', 'Check these codes against your coding source.'),
-          ref: t('ملف البلد: كود {n} رقم', 'Country profile: {n}-digit code', { n: codeLen }), src: ETA_RULES
-        });
-      }
-    } else {
-      out.push({ id: 'R2', sev: 'note', title: t('شكل كود الصنف', 'Item code format'), why: t('مفيش طول كود محفوظ لملف البلد ده، فشكل الكود مااتفحصش.', 'No code length is saved for this country profile, so the code format was not checked.'), ref: t('ملف البلد', 'Country profile'), src: ETA_RULES });
-    }
-
-    /* 3 · الرقم الضريبي */
-    var taxNo = latin(i.hdr && i.hdr.taxNo).replace(/\s/g, '');
-    var wantLen = Number(prof.taxNoLen);
-    if (!taxNo) {
-      out.push({ id: 'R3', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الفاتورة مفيهاش رقم ضريبي.', 'The invoice carries no tax number.'), fix: t('اكتب الرقم الضريبي للمتعامل في خانته.', 'Enter the counterparty tax number in its field.'), ref: t('الرقم الضريبي · {n} رقم', 'Tax number · {n} digits', { n: wantLen || '·' }), src: ETA_DOC });
-    } else if (!/^\d+$/.test(taxNo)) {
-      out.push({ id: 'R3', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}».', 'The number contains letters or symbols: "{v}".', { v: taxNo }), fix: t('خليه أرقام بس.', 'Make it digits only.'), ref: t('الرقم الضريبي · {n} رقم', 'Tax number · {n} digits', { n: wantLen || '·' }), src: ETA_DOC });
-    } else if (wantLen > 0 && taxNo.length !== wantLen) {
-      out.push({ id: 'R3', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} رقم، والمطلوب {b} رقم في ملف البلد.', 'The number is {a} digits and the country profile requires {b}.', { a: taxNo.length, b: wantLen }), fix: t('راجع الرقم قبل الإرسال.', 'Check the number before sending.'), ref: t('الرقم الضريبي · {n} رقم', 'Tax number · {n} digits', { n: wantLen }), src: ETA_DOC });
-    } else {
-      out.push({ id: 'R3', sev: 'ok', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {n} رقم، وده المطلوب.', 'The number is {n} digits, as required.', { n: taxNo.length }), ref: t('الرقم الضريبي · {n} رقم', 'Tax number · {n} digits', { n: wantLen || taxNo.length }), src: ETA_DOC });
-    }
-
-    /* 4 · الختم / التوقيع الإلكتروني */
-    out.push({
-      id: 'R4', sev: 'note', title: t('الختم أو التوقيع الإلكتروني', 'Electronic seal or signature'),
-      why: t('الملف اللي معانا جدول بيانات، ومفيهوش ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة المتوافق مع المصلحة، وأداة مدقق بتفحص البيانات ومش بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by an ETA-compatible billing system; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
-      fix: t('لو الملف ده رايح للمصلحة، اتأكد إن نظام الإصدار بيختمه قبل الرفع.', 'If this file is going to the authority, make sure the issuing system seals it before upload.'),
-      ref: DEC323, src: ETA_DOC
-    });
-
-    /* 5 · تاريخ الإصدار داخل الفترة */
+    /* R2 تاريخ الإصدار */
     var per = periodOf(i);
     var dObj = dateObj(i);
     if (!dateOf(i)) {
-      out.push({ id: 'R5', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('الفاتورة مفيهاش تاريخ إصدار.', 'The invoice has no issue date.'), fix: t('اكتب تاريخ الإصدار.', 'Enter the issue date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: ETA_RULES });
+      out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('الفاتورة مفيهاش تاريخ إصدار.', 'The invoice has no issue date.'), fix: t('اكتب تاريخ الإصدار.', 'Enter the issue date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else if (!dObj) {
-      out.push({ id: 'R5', sev: 'warn', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ «{v}» مش بصيغة أقدر أقراها.', 'The date "{v}" is not in a format I can read.', { v: dateOf(i) }), fix: t('اكتب التاريخ زي 2026-12-02.', 'Write the date as 2026-12-02.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: ETA_RULES });
+      out.push({ id: 'R2', sev: 'warn', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ «{v}» مش بصيغة أقدر أقراها.', 'The date "{v}" is not in a format I can read.', { v: dateOf(i) }), fix: t('اكتب التاريخ زي 2026-12-02.', 'Write the date as 2026-12-02.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else if (inPeriod(i, per) === false) {
-      out.push({ id: 'R5', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('تاريخ الفاتورة {d} برّه الفترة المختارة ({p}).', 'The invoice date {d} is outside the selected period ({p}).', { d: dateOf(i), p: monthLabel(per) }), fix: t('غيّر الفترة من فوق، أو راجع تاريخ الفاتورة.', 'Change the period above, or check the invoice date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: ETA_RULES });
+      out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('تاريخ الفاتورة {d} برّه الفترة المختارة ({p}).', 'The invoice date {d} is outside the selected period ({p}).', { d: dateOf(i), p: monthLabel(per) }), fix: t('غيّر الفترة من فوق، أو راجع تاريخ الفاتورة.', 'Change the period above, or check the invoice date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else {
-      out.push({ id: 'R5', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} جوه الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: ETA_RULES });
+      out.push({ id: 'R2', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} جوه الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     }
 
-    /* 6 · نسبة الضريبة */
-    var want = rt;
-    if (want == null) {
-      out.push({ id: 'R6', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش نسبة ضريبة معروفة للفاتورة ولا لملف البلد، فالنسبة مااتفحصتش.', 'No VAT rate is known for the invoice or the country profile, so the rate was not checked.'), ref: t('ملف البلد', 'Country profile'), src: ETA_DOC });
+    /* R3 بيانات الطرف الآخر */
+    var party = partyOf(i);
+    if (!party) {
+      out.push({ id: 'R3', sev: 'bad', title: t('اسم الطرف الآخر', 'Other party name'), why: t('مفيش اسم للطرف التاني (المورّد أو العميل) في الفاتورة.', 'The invoice carries no name for the other party (supplier or customer).'), fix: t('اكتب اسم الطرف التاني زي ما هو مسجل عندك.', 'Enter the other party name as registered with you.'), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
+    } else if (party.length < 3) {
+      out.push({ id: 'R3', sev: 'warn', title: t('اسم الطرف الآخر', 'Other party name'), why: t('الاسم «{v}» قصير جدًا.', 'The name "{v}" is very short.', { v: party }), fix: t('راجع الاسم.', 'Check the name.'), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
+    } else {
+      out.push({ id: 'R3', sev: 'ok', title: t('اسم الطرف الآخر', 'Other party name'), why: t('الاسم مكتوب: {v}.', 'The name is present: {v}.', { v: party }), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
+    }
+
+    /* R4 الرقم الضريبي */
+    var taxNo = latin(i.hdr && i.hdr.taxNo).replace(/\s/g, '');
+    if (!taxNo) {
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الفاتورة مفيهاش رقم ضريبي.', 'The invoice carries no tax number.'), fix: t('اكتب الرقم الضريبي للطرف التاني في خانته.', 'Enter the other party tax number in its field.'), ref: t('الرقم الضريبي للطرفين', 'tax number for both parties'), src: SRC_PEPPOL });
+    } else if (ref.digitsOnly && !/^\d+$/.test(taxNo)) {
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}»، والمعيار عندك أرقام بس.', 'The number contains letters or symbols: "{v}", and your standard is digits only.', { v: taxNo }), fix: t('خليه أرقام بس، أو غيّر الشكل في معايير الفحص.', 'Make it digits only, or change the shape in the check settings.'), ref: t('أرقام بس', 'digits only'), src: SRC_PEPPOL });
+    } else if (ref.taxNoLen && taxNo.length !== ref.taxNoLen) {
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} خانة، والطول اللي محدد {b}.', 'The number is {a} characters and the set length is {b}.', { a: taxNo.length, b: ref.taxNoLen }), fix: t('راجع الرقم، أو غيّر الطول من فوق.', 'Check the number, or change the length above.'), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
+    } else if (!ref.taxNoLen) {
+      out.push({ id: 'R4', sev: 'note', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم موجود ({v})، بس مفيش طول أو شكل محدد أقارن بيه. حدد الطول من فوق لو عندك معيار.', 'The number is present ({v}), but no length or shape is set to compare against. Set the length above if you have a standard.', { v: taxNo }), ref: t('الطول مش محدد', 'length not set'), src: SRC_PEPPOL });
+    } else {
+      out.push({ id: 'R4', sev: 'ok', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {n} خانة، وده الطول المحدد.', 'The number is {n} characters, the set length.', { n: taxNo.length }), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
+    }
+
+    /* R5 تكويد الأصناف */
+    var noCode = lines.filter(function (l) { return !String(l.code == null ? '' : l.code).trim(); });
+    if (!lines.length) {
+      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('مفيش سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
+    } else if (!noCode.length) {
+      out.push({ id: 'R5', sev: 'ok', title: t('تكويد الأصناف', 'Item coding'), why: t('كل السطور ({n}) ليها كود صنف مكتوب.', 'All {n} lines carry an item code.', { n: lines.length }), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
+    } else {
+      out.push({
+        id: 'R5', sev: 'bad', title: t('تكويد الأصناف', 'Item coding'),
+        why: t('{n} من {m} سطر من غير كود صنف (السطور: {rows}).', '{n} of {m} lines have no item code (rows: {rows}).', { n: noCode.length, m: lines.length, rows: noCode.slice(0, 6).map(function (l) { return l.rowNo; }).join('، ') }),
+        fix: t('اكتب كود كل صنف في عمود الكود.', 'Write each item code in the code column.'),
+        ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1
+      });
+    }
+
+    /* R6 شكل الكود */
+    var withCode = lines.filter(function (l) { return String(l.code == null ? '' : l.code).trim(); });
+    var wrongLen = ref.codeLen ? withCode.filter(function (l) { return latin(l.code).replace(/\D/g, '').length !== ref.codeLen; }) : [];
+    var badCheck = withCode.filter(function (l) { var g = gs1ok(l.code); return g === false; });
+    if (!withCode.length) {
+      out.push({ id: 'R6', sev: 'note', title: t('شكل كود الصنف', 'Item code format'), why: t('مفيش أكواد في الملف، فشكل الكود مااتفحصش.', 'The file has no codes, so the code format was not checked.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+    } else if (!wrongLen.length && !badCheck.length) {
+      out.push({ id: 'R6', sev: 'ok', title: t('شكل كود الصنف', 'Item code format'), why: t('كل الأكواد سليمة' + (ref.codeLen ? ' وطولها {n} رقم' : '') + '، ورقم التحقق (GS1) صح في الأكواد اللي 13 أو 14 رقم.', 'Every code is valid' + (ref.codeLen ? ' and {n} digits long' : '') + ', and the GS1 check digit is right on the 13- or 14-digit codes.', { n: ref.codeLen }), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+    } else {
+      var parts = [];
+      if (wrongLen.length) parts.push(t('{n} كود طوله مش {m} رقم', '{n} codes are not {m} digits', { n: wrongLen.length, m: ref.codeLen }));
+      if (badCheck.length) parts.push(t('{n} كود رقم التحقق فيه غلط (GS1)', '{n} codes have a wrong GS1 check digit', { n: badCheck.length }));
+      out.push({ id: 'R6', sev: 'warn', title: t('شكل كود الصنف', 'Item code format'), why: parts.join(' · ') + '.', fix: t('راجع الأكواد دي مع مصدر التكويد عندك.', 'Check these codes against your coding source.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+    }
+
+    /* R7 نسبة الضريبة */
+    if (rt == null) {
+      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش نسبة ضريبة في الفاتورة ولا في المعايير، فمافيش نسبة أقارن بيها. اكتب النسبة المرجعية من فوق لو عندك واحدة.', 'There is no VAT rate on the invoice or in the settings, so there is nothing to compare against. Enter a reference rate above if you have one.'), ref: t('نسبة مرجعية', 'a reference rate'), src: SRC_PEPPOL });
     } else if (net != null && net > 0 && vat != null) {
       var eff = Math.round((vat / net) * 10000) / 100;
-      if (Math.abs(eff - want) <= 0.01) {
-        out.push({ id: 'R6', sev: 'ok', title: t('نسبة الضريبة', 'VAT rate'), why: t('الضريبة على الفاتورة {v}، يعني {p}% من الصافي · مطابقة للنسبة المعتمدة.', 'Invoice VAT is {v}, which is {p}% of the subtotal · the approved rate.', { v: money2(vat, i), p: want }), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: want }), src: ETA_DOC });
+      if (Math.abs(eff - rt) <= 0.01) {
+        out.push({ id: 'R7', sev: 'ok', title: t('نسبة الضريبة', 'VAT rate'), why: t('الضريبة على الفاتورة {v}، يعني {p}% من الصافي، مطابقة للنسبة المرجعية.', 'Invoice VAT is {v}, which is {p}% of the subtotal, matching the reference rate.', { v: money2(vat, i), p: rt }), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
       } else {
         out.push({
-          id: 'R6', sev: 'bad', title: t('نسبة الضريبة', 'VAT rate'),
-          why: t('الضريبة المحسوبة {p}% من الصافي ({v} على {n})، والنسبة المعتمدة {w}%. الفرق {d}.', 'The VAT works out to {p}% of the subtotal ({v} on {n}) while the approved rate is {w}%. The difference is {d}.', { p: eff, v: money2(vat, i), n: money2(net, i), w: want, d: money2(Math.abs(r2(vat - net * want / 100)), i) }),
+          id: 'R7', sev: 'bad', title: t('نسبة الضريبة', 'VAT rate'),
+          why: t('الضريبة المحسوبة {p}% من الصافي ({v} على {n})، والنسبة المرجعية {w}%. الفرق {d}.', 'The VAT works out to {p}% of the subtotal ({v} on {n}) while the reference rate is {w}%. The difference is {d}.', { p: eff, v: money2(vat, i), n: money2(net, i), w: rt, d: money2(Math.abs(r2(vat - net * rt / 100)), i) }),
           fix: t('راجع الضريبة على الفاتورة وعلى السطور.', 'Check the VAT on the invoice and on the lines.'),
-          ref: t('النسبة: {p}%', 'Rate: {p}%', { p: want }), src: ETA_DOC
+          ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL
         });
       }
     } else {
-      out.push({ id: 'R6', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش صافي أو ضريبة كفاية لحساب النسبة.', 'There is not enough subtotal or VAT to compute the rate.'), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: want }), src: ETA_DOC });
+      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش صافي أو ضريبة كفاية لحساب النسبة.', 'There is not enough subtotal or VAT to compute the rate.'), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
     }
 
-    /* 7 · رقم الفاتورة موجود وفريد */
-    var no = invNoOf(i);
-    var dups = dupNumbers();
-    var same = no ? (dups[norm(no)] || []).filter(function (c) { return c.key !== recKeyOf(i); }) : [];
-    if (!no) {
-      out.push({ id: 'R7', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'), why: t('الفاتورة مفيهاش رقم.', 'The invoice has no number.'), fix: t('اكتب رقم الفاتورة زي ما هو في نظامك.', 'Enter the invoice number as it is in your system.'), ref: DEC323, src: ETA_DOC });
-    } else if (same.length) {
-      out.push({
-        id: 'R7', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'),
-        why: t('الرقم «{no}» متسجل قبل كده {n} مرة في السجل (آخر مرة: {d}).', 'The number "{no}" is already in the record {n} time(s) (last: {d}).', { no: no, n: same.length, d: String(same[same.length - 1].date || '·') }),
-        fix: t('لو دي فاتورة تانية بنفس الرقم، الرقم لازم يتغيّر. ولو نفس الفاتورة، دي تكرار في الأرشيف.', 'If this is a different invoice with the same number, the number must change. If it is the same invoice, this is a duplicate in the archive.'),
-        ref: DEC323, src: ETA_DOC
-      });
+    /* R8 الختم أو التوقيع الإلكتروني */
+    out.push({
+      id: 'R8', sev: 'note', title: t('الختم أو التوقيع الإلكتروني', 'Electronic seal or signature'),
+      why: t('الملف اللي معانا جدول بيانات، ومفيهوش ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة نفسه، وأداة مدقق بتفحص البيانات ومش بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by the billing system itself; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
+      fix: t('لو الفاتورة دي هتتبعت لنظام أو جهة بتطلب توقيع إلكتروني، اتأكد إن نظام الإصدار بيختمها قبل الإرسال.', 'If this invoice goes to a system or a party that requires an electronic signature, make sure the issuing system seals it before sending.'),
+      ref: t('توقيع أو ختم إلكتروني للفاتورة', 'an electronic signature or seal on the invoice'), src: SRC_PEPPOL
+    });
+
+    /* R9 العملة */
+    var cur = curCode(i);
+    if (!cur) {
+      out.push({ id: 'R9', sev: 'warn', title: t('عملة الفاتورة', 'Invoice currency'), why: t('مفيش عملة مكتوبة في الفاتورة، والمبالغ من غير عملة مش واضحة للطرف التاني.', 'No currency is written on the invoice, and amounts without a currency are unclear to the other party.'), fix: t('اكتب العملة (زي USD أو EUR أو أي عملة تتعاملوا بيها).', 'Write the currency (such as USD, EUR or whatever you trade in).'), ref: t('عملة الفاتورة', 'invoice currency'), src: SRC_PEPPOL });
     } else {
-      out.push({ id: 'R7', sev: 'ok', title: t('رقم الفاتورة', 'Invoice number'), why: t('الرقم «{no}» موجود ومش متسجل قبل كده.', 'The number "{no}" is present and not already in the record.', { no: no }), ref: DEC323, src: ETA_DOC });
+      out.push({ id: 'R9', sev: 'ok', title: t('عملة الفاتورة', 'Invoice currency'), why: t('العملة مكتوبة: {v}.', 'The currency is present: {v}.', { v: cur }), ref: t('عملة الفاتورة', 'invoice currency'), src: SRC_PEPPOL });
     }
 
     return out;
@@ -758,9 +754,9 @@
       + (cta ? '<button class="btn primary" type="button" data-mt-go="upload">' + E(t('ارفع فاتورة', 'Upload an invoice')) + '</button>' : '') + '</div>';
   }
   function srcLine() {
-    return '<div class="mi-src">' + E(t('المصدر: قواعد تحقق الفاتورة الإلكترونية على ', 'Source: the e-invoice validation rules at ')) + ' ' + E(ETA_RULES)
-      + ' · ' + E(t('ودليل بنية الفاتورة على ', 'and the invoice structure guide at ')) + ' ' + E(ETA_DOC)
-      + ' · ' + E(DEC323) + '</div>';
+    return '<div class="mi-src">' + E(t('المصادر: معيار الفاتورة الإلكترونية Peppol BIS على ', 'Sources: the Peppol BIS e-invoicing standard at ')) + ' ' + E(SRC_PEPPOL)
+      + ' · ' + E(t('بنية الفاتورة UBL 2.1 على ', 'the UBL 2.1 invoice structure at ')) + ' ' + E(SRC_UBL)
+      + ' · ' + E(t('ومعيار أكواد الأصناف GS1 على ', 'and the GS1 item-code standard at ')) + ' ' + E(SRC_GS1) + '</div>';
   }
 
   function paneRules(i) {
@@ -769,7 +765,7 @@
     var warn = rules.filter(function (r) { return r.sev === 'warn'; }).length;
     var ok = rules.filter(function (r) { return r.sev === 'ok'; }).length;
     var per = periodOf(i);
-    var ctry = countryOf(i);
+    var ref = refParams(i);
     var head = '<div class="mi-kpis">'
       + kpi(t('قواعد مطابقة', 'Rules passed'), String(ok), t('من {n} قاعدة', 'of {n} rules', { n: rules.length }))
       + kpi(t('مخالفة', 'Violations'), String(bad), t('محتاجة تعديل قبل الإرسال', 'fix before sending'))
@@ -777,21 +773,18 @@
       + kpi(t('الفترة المفحوصة', 'Period checked'), monthLabel(per), t('تاريخ الفاتورة لازم يكون جواها', 'the invoice date must fall inside it'))
       + '</div>';
 
-    var controls = '<div class="mi-card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">'
+    var controls = '<div class="mi-card"><div class="mi-h">' + E(t('معايير الفحص', 'Check settings'))
+      + '<span class="mi-hs">' + E(t('كلها اختيارية', 'all optional')) + '</span></div>'
+      + '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">'
       + '<label style="font-size:12px;color:var(--ink2)">' + E(t('الفترة (شهر)', 'Period (month)')) + '<br>'
       + '<input type="month" id="mtPeriod" value="' + E(per) + '" style="font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
-      + '<label style="font-size:12px;color:var(--ink2)">' + E(t('الدولة', 'Country')) + '<br>'
-      + '<select id="mtCountry" style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:9px">'
-      + ['eg', 'sa', 'ae'].map(function (k) {
-        var nm = k === 'eg' ? t('مصر', 'Egypt') : k === 'sa' ? t('السعودية', 'Saudi Arabia') : t('الإمارات', 'UAE');
-        return '<option value="' + k + '"' + (ctry === k ? ' selected' : '') + '>' + E(nm) + '</option>';
-      }).join('') + '</select></label>'
-      + '<div class="mi-cap" style="margin:0;max-width:52ch">' + E(t('قواعد التكويد والختم دي بتاعة مصر. التاريخ والنسبة بيتطبقوا على أي بلد بنسبة ملف البلد.',
-        'The coding and seal rules are the Egyptian ones. Date and rate apply to any country, using the country profile rate.'))
-      + (profBlankNow(i) ? ' ' + E(t('شاشة الفحص الأساسية بتتخطى فحوص الضريبة لأن ملف البلد فاضي، وهنا بنستخدم القيم المحفوظة في الأداة لمصر: ضريبة 14%، رقم ضريبي 9 أرقام، كود 13 رقم.',
-        'The main check screen skips the VAT checks because the country profile is empty; here we use the values the tool already holds for Egypt: 14% VAT, a 9-digit tax number, a 13-digit code.')) : '')
-      + '</div>'
-      + '</div>';
+      + '<label style="font-size:12px;color:var(--ink2)">' + E(t('النسبة المرجعية %', 'Reference rate %')) + '<br>'
+      + '<input type="number" id="mtRate" min="0" max="100" step="0.01" value="' + E(st.rate == null || st.rate === '' ? '' : String(st.rate)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
+      + '<label style="font-size:12px;color:var(--ink2)">' + E(t('طول الرقم الضريبي', 'Tax number length')) + '<br>'
+      + '<input type="number" id="mtTaxLen" min="0" max="40" step="1" value="' + E(st.taxLen == null || st.taxLen === '' ? '' : String(st.taxLen)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
+      + '<div class="mi-cap" style="margin:0;max-width:48ch">' + E(t('الفحص شغال على أي فاتورة من أي بلد من غير أي افتراض. اللي تسيبه فاضي، الفحص اللي بيعتمد عليه بيتكتب «ملاحظة» أو بيتخطى، مش «خطأ».',
+        'The check works on any invoice from anywhere with no assumptions. Anything you leave empty turns the dependent check into a note or a skip, never an error.')) + '</div>'
+      + '</div></div>';
 
     var rows = rules.map(function (r) {
       return '<tr><td class="c">' + E(r.id) + '</td>'
@@ -803,8 +796,8 @@
     return head + controls + srcLine()
       + '<div class="mi-card"><div class="mi-h">' + E(t('القواعد واحدة واحدة', 'Rule by rule')) + '<span class="mi-hs">' + E(t('كل قاعدة بمرجعها', 'each rule with its reference')) + '</span></div>'
       + '<div class="table-scroll"><table class="mi-table"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      + '<div class="mi-cap">' + E(t('القواعد اللي المصدر مش واضح فيها بتتكتب «ملاحظة» أو بتتخطى، مش بتتحول لخطأ. وأي نتيجة هنا إرشادية، والمراجعة النهائية على المحاسب.',
-        'Rules whose source is not clear are shown as a note or skipped, never turned into an error. Any result here is indicative; the final review is the accountant\u2019s.')) + '</div></div>';
+      + '<div class="mi-cap">' + E(t('المصادر معايير مفتوحة ومستخدمة عالميًا، مش قواعد بلد معيّن. وأي نتيجة هنا إرشادية، والمراجعة النهائية على المحاسب.',
+        'The sources are open standards used worldwide, not one country\u2019s rules. Any result here is indicative; the final review is the accountant\u2019s.')) + '</div></div>';
   }
 
   function paneLines(i) {
@@ -1077,7 +1070,7 @@
       + '<div class="muted">' + E(t('مدقق · تقرير للمراجع، إرشادي', 'Mudaqqiq · a report for the reviewer, indicative')) + '</div></div>'
       + '<div class="stamp">' + E(t('تاريخ التقرير', 'Report date')) + '<small>' + E(atStr) + '</small></div></div>'
       + meta + boxes
-      + '<h3 class="pt">' + E(t('قواعد المصلحة', 'Authority rules')) + '</h3>'
+      + '<h3 class="pt">' + E(t('قواعد الفحص', 'Check rules')) + '</h3>'
       + '<table class="mini"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rulesRows + '</tbody></table>'
       + (findRows ? '<h3 class="pt">' + E(t('ملاحظات الفحص', 'Check findings')) + '</h3><table class="mini"><thead><tr><th>' + E(t('الموضع', 'Where')) + '</th><th>' + E(t('الملاحظة', 'Note')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('التفصيل', 'Detail')) + '</th></tr></thead><tbody>' + findRows + '</tbody></table>' : '')
       + (lineRows ? '<h3 class="pt">' + E(t('تدقيق السطور', 'Line audit')) + '</h3><table class="mini"><thead><tr><th>#</th><th>' + E(t('الكود', 'Code')) + '</th><th>' + E(t('الوصف', 'Description')) + '</th><th>' + E(t('كمية', 'Qty')) + '</th><th>' + E(t('سعر', 'Price')) + '</th><th>' + E(t('الإجمالي', 'Total')) + '</th><th>' + E(t('الفرق', 'Difference')) + '</th><th>' + E(t('الحكم', 'Verdict')) + '</th></tr></thead><tbody>' + lineRows + '</tbody></table>' : '')
@@ -1147,7 +1140,7 @@
 
   /* ---------- الشاشة ---------- */
   var TABS = [
-    { k: 'rules', ar: 'قواعد المصلحة', en: 'Authority rules' },
+    { k: 'rules', ar: 'قواعد الفحص', en: 'Check rules' },
     { k: 'lines', ar: 'تدقيق السطور', en: 'Line audit' },
     { k: 'match', ar: 'المطابقة الثلاثية', en: 'Three-way match' },
     { k: 'seq', ar: 'تسلسل الأرقام', en: 'Number sequence' },
@@ -1167,8 +1160,8 @@
     st.flash = '';
     var head = '<div class="mi-head"><div>'
       + '<h2 class="mi-title">' + E(t('الفحص الضريبي', 'Tax check')) + '</h2>'
-      + '<div class="mi-sub">' + E(t('قواعد المصلحة، تدقيق السطور، المطابقة الثلاثية، تسلسل الأرقام، سؤال بالعربي عن الفاتورة، لوحة الشهر، وتقرير للمراجع.',
-        'Authority rules, line audit, three-way match, number sequence, a question in Arabic about the invoice, the month dashboard, and a report for the reviewer.')) + '</div>'
+      + '<div class="mi-sub">' + E(t('قواعد الفحص، تدقيق السطور، المطابقة الثلاثية، تسلسل الأرقام، سؤال عن الفاتورة، لوحة الشهر، وتقرير للمراجع.',
+        'Check rules, line audit, three-way match, number sequence, a question about the invoice, the month dashboard, and a report for the reviewer.')) + '</div>'
       + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
       + '<label style="font-size:11.5px;color:var(--ink2)">' + E(t('اللينك شغال', 'Link valid')) + ' '
       + '<input id="mtDays" type="number" min="1" max="365" value="' + E(String(st.days)) + '" style="width:62px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px"> ' + E(t('يوم', 'days')) + '</label>'
@@ -1207,7 +1200,7 @@
       b.onclick = function () {
         st.tab = b.getAttribute('data-mt-tab');
         st.link = '';
-        try { localStorage.setItem(UI, JSON.stringify({ tab: st.tab, country: st.country, days: st.days })); } catch (e) {}
+        try { localStorage.setItem(UI, JSON.stringify({ tab: st.tab, rate: st.rate, taxLen: st.taxLen, days: st.days })); } catch (e) {}
         render();
       };
     });
@@ -1219,8 +1212,10 @@
     });
     var per = el('mtPeriod');
     if (per) per.onchange = function () { st.period = per.value; render(); };
-    var ctry = el('mtCountry');
-    if (ctry) ctry.onchange = function () { st.country = ctry.value; render(); };
+    var rateEl = el('mtRate');
+    if (rateEl) rateEl.onchange = function () { st.rate = rateEl.value === '' ? '' : Number(rateEl.value); render(); };
+    var lenEl = el('mtTaxLen');
+    if (lenEl) lenEl.onchange = function () { st.taxLen = lenEl.value === '' ? '' : Number(lenEl.value); render(); };
     var days = el('mtDays');
     if (days) days.onchange = function () { st.days = Math.max(1, Math.min(365, Number(days.value) || 7)); render(); };
     var rep = el('mtRepBtn');
