@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة عائد شهادات الادخار | مدقّق</title>
-<meta name="description" content="احسب عائد شهادات الادخار بالجنيه المصري: شهريًا وربع سنويًا وسنويًا وفي نهاية المدة، على أي مبلغ وأي سعر. الحساب يتم على جهازك.">
+<title>حاسبة عائد الادخار | مدقّق</title>
+<meta name="description" content="احسب عائد أي مبلغ ادخار: سنوي وشهري وربع سنوي وإجمالي المدة، بأي عملة وبأي سعر تكتبه. الحساب كله على جهازك.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
 <style>
@@ -21,6 +21,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans A
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
 .bname{font-weight:600;font-size:18px}
+.right{display:flex;align-items:center;gap:8px}
+.langsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.langsw button{border:0;background:transparent;font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;color:var(--ink2)}
+.langsw button.on{background:var(--brand);color:#fff}
 .back{color:var(--ink2);font-size:14px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
 .back:hover{color:var(--ink)}
 h1{font-size:clamp(1.3rem,4.5vw,1.6rem);line-height:1.4;margin:22px 0 6px}
@@ -31,77 +35,93 @@ label{display:block;font-size:.9rem;color:var(--ink2);margin:12px 0 4px}
 label:first-child{margin-top:0}
 input,select{width:100%;font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px}
 input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-button{margin-top:16px;width:100%;min-height:46px;font-family:inherit;font-size:1rem;font-weight:600;color:#fff;background:var(--brand);border:1px solid var(--brand);border-radius:10px;cursor:pointer}
+button.go{margin-top:16px;width:100%;min-height:46px;font-family:inherit;font-size:1rem;font-weight:600;color:#fff;background:var(--brand);border:1px solid var(--brand);border-radius:10px;cursor:pointer}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .res div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .res span{display:block;font-size:.82rem;color:var(--ink2)}
 .res b{font-size:1.08rem;color:var(--brand)}
 .res div.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#c9e2d8}
-table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right}
-th{background:var(--card);font-weight:600}
-tr:last-child td{border-bottom:0}
 .note{color:var(--ink2);font-size:.85rem}
 footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink2)}
-@media(max-width:480px){.res{grid-template-columns:1fr}.res div.wide{grid-column:auto}th,td{padding:8px}}
+html[lang="en"] .i18n-ar{display:none}
+html[lang="ar"] .i18n-en{display:none}
+@media(max-width:480px){.res{grid-template-columns:1fr}.res div.wide{grid-column:auto}}
 @media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}}
 </style>
-<link rel="canonical" href="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:title" content="حاسبة عائد شهادات الادخار | مدقّق"><meta property="og:description" content="احسب عائد شهادات الادخار بالجنيه المصري: شهريًا وربع سنويًا وسنويًا وفي نهاية المدة، على أي مبلغ وأي سعر. الحساب يتم على جهازك."><meta property="og:url" content="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"></head>
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:title" content="حاسبة عائد الادخار | مدقّق"><meta property="og:description" content="احسب عائد أي مبلغ ادخار بأي عملة وبأي سعر تكتبه. الحساب على جهازك."><meta property="og:url" content="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"></head>
 <body>
 <div class="app">
   <header class="topbar">
     <a class="brand" href="../"><div class="logo">ف</div><div class="bname">مدقّق</div></a>
-    <a class="back" href="../">← رجوع لمدقّق</a>
+    <div class="right">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-l="ar" class="on">ع</button>
+        <button type="button" data-l="en">EN</button>
+      </div>
+      <a class="back" href="../"><span class="i18n-ar">← رجوع لمدقّق</span><span class="i18n-en">Back to Madq →</span></a>
+    </div>
   </header>
   <main>
-    <h1>حاسبة عائد شهادات الادخار</h1>
-    <p class="lead">اعرف كام هتاخد شهريًا وربع سنويًا وسنويًا وفي نهاية المدة على أي مبلغ تحطه في شهادة بالجنيه المصري. الحساب كله على جهازك، ومفيش حاجة بتتبعت لأي مكان.</p>
+    <h1><span class="i18n-ar">حاسبة عائد الادخار</span><span class="i18n-en">Savings yield calculator</span></h1>
+    <p class="lead"><span class="i18n-ar">اكتب المبلغ والعملة والسعر اللي عندك، والأداة تقولك العائد السنوي والشهري والربع سنوي وإجمالي المدة. مفيش أسعار جاهزة ولا بنك معيّن، والحساب كله على جهازك.</span><span class="i18n-en">Enter the amount, the currency and your own rate, and the tool shows the annual, monthly and quarterly yield and the total for the term. No preset rates and no particular bank; everything is computed on your device.</span></p>
     <div class="card">
-      <label for="pre">نوع الشهادة (أسعار البنك الأهلي المصري، نوفمبر 2026)</label>
-      <select id="pre">
-        <option value="18.75">البلاتينية ثابتة العائد، صرف شهري: 18.75%</option>
-        <option value="18.85">البلاتينية ثابتة العائد، صرف ربع سنوي: 18.85%</option>
-        <option value="20.5">البلاتينية متغيرة العائد، صرف شهري: 20.5% (يتغير)</option>
-        <option value="custom">سعر آخر أدخله بنفسي</option>
-      </select>
-      <label for="rate">سعر العائد السنوي (%)</label>
-      <input id="rate" type="number" inputmode="decimal" step="0.01" min="0" value="18.75">
-      <label for="amt">المبلغ (جنيه)</label>
-      <input id="amt" type="number" inputmode="decimal" min="0" value="100000">
-      <label for="yrs">مدة الشهادة (سنوات)</label>
-      <input id="yrs" type="number" inputmode="decimal" min="1" max="10" step="1" value="3">
-      <button id="go" type="button">احسب</button>
+      <label for="amt"><span class="i18n-ar">المبلغ</span><span class="i18n-en">Amount</span></label>
+      <input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="100000">
+      <label for="cur"><span class="i18n-ar">العملة (رمز أو اسم، زي USD أو EUR)</span><span class="i18n-en">Currency (a code or a name, such as USD or EUR)</span></label>
+      <input id="cur" type="text" maxlength="12" placeholder="USD">
+      <label for="rate"><span class="i18n-ar">سعر العائد السنوي (%)</span><span class="i18n-en">Annual yield rate (%)</span></label>
+      <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5">
+      <label for="yrs"><span class="i18n-ar">المدة (سنوات)</span><span class="i18n-en">Term (years)</span></label>
+      <input id="yrs" type="number" inputmode="decimal" min="0" max="50" step="0.25" value="1">
+      <button class="go" id="go" type="button"><span class="i18n-ar">احسب</span><span class="i18n-en">Calculate</span></button>
       <div class="res" id="out" aria-live="polite"></div>
     </div>
-    <h2>إزاي بنحسب العائد؟</h2>
-    <p>في الشهادات ثابتة العائد: العائد السنوي = المبلغ × السعر ÷ 100. العائد الشهري = العائد السنوي ÷ 12، والربع سنوي = العائد السنوي ÷ 4. المبلغ الأصلي بيرجع لك في نهاية المدة ولا بيتأثر بالعائد المصروف.</p>
-    <p>مثال: 100,000 جنيه بسعر 18.75% = 18,750 جنيه في السنة، يعني 1,562.5 جنيه في الشهر. على 3 سنوات = 56,250 جنيه عائد.</p>
-    <h2>أسعار الشهادات الحالية</h2>
-    <table>
-      <tr><th>الشهادة</th><th>العائد</th></tr>
-      <tr><td>البلاتينية ثابتة، 3 سنوات</td><td>18.75% شهري / 18.85% ربع سنوي (من 8 نوفمبر 2026)</td></tr>
-      <tr><td>البلاتينية متدرجة سنوية</td><td>22% ثم 17.5% ثم 13% (سنة أولى، تانية، تالتة)</td></tr>
-      <tr><td>البلاتينية متدرجة شهرية</td><td>21% ثم 16.25% ثم 12%</td></tr>
-      <tr><td>البلاتينية متغيرة</td><td>20.5% حاليًا، بتتغير مع أسعار الفائدة</td></tr>
-    </table>
-    <p class="note">آخر مراجعة: 30 نوفمبر 2026. المصدر: <a href="https://www.egypttelegraph.com/article/300375/%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-2026" rel="noopener" target="_blank">egypttelegraph.com</a>. الأسعار بتتغير، راجع البنك قبل ما تشتري.</p>
+    <h2><span class="i18n-ar">إزاي بنحسب؟</span><span class="i18n-en">How is it computed?</span></h2>
+    <p><span class="i18n-ar">العائد السنوي = المبلغ × السعر ÷ 100. العائد الشهري = العائد السنوي ÷ 12، والربع سنوي = العائد السنوي ÷ 4. إجمالي المدة = العائد السنوي × عدد السنوات، والمبلغ الأصلي بيرجع في النهاية زي ما هو.</span><span class="i18n-en">Annual yield = amount × rate ÷ 100. Monthly yield = annual ÷ 12, quarterly = annual ÷ 4. Total for the term = annual × the number of years, and the principal comes back unchanged at the end.</span></p>
+    <p class="note"><span class="i18n-ar">الحساب بسيط: مفيش تراكم عائد على عائد، ومفيش ضريبة ولا رسوم. لو السعر بيتغيّر مع الوقت، احسب كل فترة لوحدها بسعرها.</span><span class="i18n-en">The calculation is simple: no compounding, no tax and no fees. If the rate changes over time, calculate each period on its own with its own rate.</span></p>
+    <p class="note"><span class="i18n-ar">مثال: 10,000 بأي عملة وبسعر 5% = 500 في السنة، يعني 41.67 في الشهر، وعلى سنتين = 1,000 عائد.</span><span class="i18n-en">Example: 10,000 in any currency at 5% = 500 a year, which is 41.67 a month, and over two years = 1,000 of yield.</span></p>
   </main>
-  <footer>أداة حساب تقريبية للتعريف فقط، مش نصيحة مالية. الحساب بسيط (من غير ضريبة أو رسوم) وبيتم على جهازك.</footer>
+  <footer><span class="i18n-ar">أداة حساب تقريبية للتعريف فقط، مش نصيحة مالية. الحساب بسيط (من غير ضريبة أو رسوم) وبيتم على جهازك.</span><span class="i18n-en">An approximate calculator for information only, not financial advice. The calculation is simple (no tax or fees) and runs on your device.</span></footer>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const f=n=>n.toLocaleString('ar-EG',{maximumFractionDigits:2});
-$('pre').onchange=()=>{if($('pre').value!=='custom')$('rate').value=$('pre').value};
-$('rate').oninput=()=>{if($('rate').value!==$('pre').value)$('pre').value='custom'};
-$('go').onclick=()=>{
-  const a=+$('amt').value||0,r=(+$('rate').value||0)/100,y=+$('yrs').value||0,yr=a*r;
-  $('out').innerHTML='<div><span>العائد السنوي</span><b>'+f(yr)+' ج.م</b></div>'
-   +'<div><span>العائد الشهري</span><b>'+f(yr/12)+' ج.م</b></div>'
-   +'<div><span>العائد الربع سنوي</span><b>'+f(yr/4)+' ج.م</b></div>'
-   +'<div><span>إجمالي العائد على '+f(y)+' سنة</span><b>'+f(yr*y)+' ج.م</b></div>'
-   +'<div class="wide"><span>المبلغ + العائد في النهاية</span><b>'+f(a+yr*y)+' ج.م</b></div>';
-};
-$('go').click();
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var LANG='ar';
+  try{ LANG = localStorage.getItem('madq.calc.lang')==='en' ? 'en' : 'ar'; }catch(e){}
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = (LANG==='en') ? 'ltr' : 'rtl';
+    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-l')===LANG);
+    });
+    try{ localStorage.setItem('madq.calc.lang', LANG); }catch(e){}
+    calc();
+  }
+  function fmt(n){
+    if(!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function calc(){
+    var a=+$('amt').value||0, r=(+$('rate').value||0)/100, y=+$('yrs').value||0;
+    var cur=String($('cur').value||'').trim().toUpperCase();
+    var yearly=a*r, total=yearly*y;
+    var L=(LANG==='en')
+      ? {y:'Annual yield',m:'Monthly yield',q:'Quarterly yield',t:'Total yield over {y} year(s)',g:'Amount plus yield at the end',u:cur}
+      : {y:'العائد السنوي',m:'العائد الشهري',q:'العائد الربع سنوي',t:'إجمالي العائد على {y} سنة',g:'المبلغ + العائد في النهاية',u:cur};
+    var u = cur ? ' '+cur : '';
+    $('out').innerHTML='<div><span>'+L.y+'</span><b>'+fmt(yearly)+u+'</b></div>'
+      +'<div><span>'+L.m+'</span><b>'+fmt(yearly/12)+u+'</b></div>'
+      +'<div><span>'+L.q+'</span><b>'+fmt(yearly/4)+u+'</b></div>'
+      +'<div><span>'+L.t.replace('{y}', String(y))+'</span><b>'+fmt(total)+u+'</b></div>'
+      +'<div class="wide"><span>'+L.g+'</span><b>'+fmt(a+total)+u+'</b></div>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+    b.onclick=function(){ LANG=b.getAttribute('data-l'); applyLang(); };
+  });
+  ['amt','cur','rate','yrs'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  $('go').onclick=calc;
+  applyLang();
+})();
 </script>
 <div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 مدقق · Madq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.</div>
 </body>
