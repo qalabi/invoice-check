@@ -562,7 +562,7 @@ html[dir="ltr"]{--sf:"IBM Plex Sans",'Sora','Alexandria',system-ui,sans-serif,-a
 
 body{background:var(--bg);color:var(--ink);
   background-image:radial-gradient(1200px 380px at 50% -140px, #FAFDF9 0%, rgba(255,253,248,0) 70%)}
-.app{max-width:1100px;padding:0 20px 44px}
+.app{max-width:1100px;padding:0 20px 12px}
 
 /* ---------- الهيدر: شريط غامق، عنوان كبير، خط نحاسي رفيع ---------- */
 .topbar{
