@@ -2272,6 +2272,7 @@ function init(){
   if ($('btnBudRun')) $('btnBudRun').onclick = budRun;
   if ($('btnBudRun2')) $('btnBudRun2').onclick = budRun;
   if ($('btnBudPrint')) $('btnBudPrint').onclick = () => window.print();
+  if ($('btnBudExport')) $('btnBudExport').onclick = budExport;
   if ($('btnBudEdit')) $('btnBudEdit').onclick = () => go('bud');
   if ($('btnBudBack')) $('btnBudBack').onclick = () => go('upload');
   if ($('btnBudFile')) $('btnBudFile').onclick = () => { S.coTab = 'file'; go('upload'); };
@@ -4185,6 +4186,22 @@ function budRun(){
   S.budRes = budCalc(S.bud);
   renderBudRep();
   go('budrep');
+}
+
+
+/* حفظ الدراسة كملف: نفس الأرقام اللي على الشاشة، ملف ينزل عند الزائر ويفضل معاه. */
+function budExport(){
+  const bud = S.bud || (typeof budLoad === 'function' ? budLoad() : null);
+  const res = S.budRes || (bud && typeof budCalc === 'function' ? budCalc(bud) : null);
+  if (!bud) return;
+  const name = String((bud && bud.name) || 'study').replace(/[^0-9A-Za-z\u0600-\u06FF-]+/g, '-').slice(0, 40) || 'study';
+  const payload = { tool: 'Mudaqqiq', mode: 'feasibility', savedAt: new Date().toISOString(), inputs: bud, result: res };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feasibility-' + name + '.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
 }
 
 function renderBudRep(){
