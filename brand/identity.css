@@ -35,3 +35,5 @@ html[dir="ltr"]{--sf:'Sora','Alexandria',system-ui,-apple-system,"Segoe UI",sans
 .brand .logoimg{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
 .brand .bname{font-family:'Sora','Alexandria',system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
 .btn.link{font-weight:600}
+/* الاسم بالإنجليزي ياخد الخط اللاتيني (Sora) */
+html[lang="en"] .brand .bname{font-family:'Sora',system-ui,sans-serif}
