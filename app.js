@@ -737,6 +737,7 @@ async function loadFiles(fileList){
   if (S.mode === 'file') return loadFileForReqs(files);
   if (S.mode === 'any') return loadAnyFile(files);
   if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
+  if (S.mode === 'month') return (window.MDQ_MONTH ? window.MDQ_MONTH.load(files) : Promise.resolve());
   const invs = [], errors = [];
   for (let i = 0; i < files.length; i++){
     const wb = await readWorkbook(files[i]);
@@ -2729,6 +2730,14 @@ function setModeCopy(){
       : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
   }
+  if (S.mode === 'month'){
+    const mc2 = $('modeChip'); if (mc2) mc2.textContent = T('تقرير مالي شهري', 'Monthly financial report');
+    const ut2 = $('uploadTitle'); if (ut2) ut2.textContent = T('ارفع ملف الشهر', 'Upload the month file');
+    const us2 = $('uploadSub'); if (us2) us2.textContent = T('ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر اللي فات معاه لو عايز مقارنة.', 'An xlsx or csv with a date and an amount. Add last month\'s file too if you want the comparison.');
+    const dt2 = $('dropTitle'); if (dt2) dt2.textContent = T('اسحب ملف الشهر هنا', 'Drop the month file here');
+    const ds2 = $('dropSub'); if (ds2) ds2.textContent = T('xlsx / xls / csv · بيتقرا في المتصفح بس', 'xlsx / xls / csv · read in the browser only');
+    ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e2 = $(id); if (e2) e2.classList.add('hidden'); });
+  }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
   if (ut) ut.textContent = au ? T('ارفع الملف', 'Upload the file')
     : am ? T('ارفع أي ملف جدول', 'Upload any table file')
@@ -2782,7 +2791,7 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month') ? m : 'auto';
   setModeCopy();
   setSteps();
   go('upload');
