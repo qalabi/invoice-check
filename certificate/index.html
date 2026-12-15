@@ -5,17 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة عائد الادخار | مدقّق</title>
 <meta name="description" content="احسب عائد أي مبلغ ادخار: سنوي وشهري وربع سنوي وإجمالي المدة، بأي عملة وبأي سعر تكتبه. الحساب كله على جهازك.">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="apple-touch-icon" href="../favicon.svg">
 <style>
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
-@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sora','Alexandria',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Sora','Alexandria',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:'Sora','Alexandria',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'Sora','Alexandria',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
 :root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--line:#dde2e8;--brand:#0b6b4d;--brand-soft:#e7f3ee}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sora','Alexandria',system-ui,sans-serif,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
 .app{max-width:760px;margin:0 auto;padding:14px 14px 28px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
@@ -48,7 +46,13 @@ html[lang="ar"] .i18n-en{display:none}
 @media(max-width:480px){.res{grid-template-columns:1fr}.res div.wide{grid-column:auto}}
 @media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}}
 </style>
-<link rel="canonical" href="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:title" content="حاسبة عائد الادخار | مدقّق"><meta property="og:description" content="احسب عائد أي مبلغ ادخار بأي عملة وبأي سعر تكتبه. الحساب على جهازك."><meta property="og:url" content="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"></head>
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:title" content="حاسبة عائد الادخار | مدقّق"><meta property="og:description" content="احسب عائد أي مبلغ ادخار بأي عملة وبأي سعر تكتبه. الحساب على جهازك."><meta property="og:url" content="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"><link rel="stylesheet" href="../brand/identity.css">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="../brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png">
+</head>
 <body>
 <div class="app">
   <header class="topbar">
