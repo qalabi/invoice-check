@@ -1178,8 +1178,8 @@
     var pane = '';
     if (!hasInv(i)) {
       pane = emptyBox(t('مفيش فاتورة مفتوحة', 'No invoice open'),
-        t('الشاشة دي بتشتغل على الفاتورة اللي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد المصلحة وتدقيق السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
-          'This screen works on the invoice you checked. Upload a file, check it, then come back: the authority rules and line audit need the invoice itself. The month dashboard and the sequence work from the record, even with no invoice open.'), true);
+        t('الشاشة دي بتشتغل على الفاتورة اللي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد الضريبة وتدقيق السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
+          'This screen works on the invoice you checked. Upload a file, check it, then come back: the tax rules and the line audit need the invoice itself. The month dashboard and the sequence work from the record, even with no invoice open.'), true);
       if (st.tab === 'month') pane = paneMonth();
       if (st.tab === 'seq') pane = paneSeq(i);
     } else {
