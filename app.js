@@ -319,6 +319,7 @@ const EN = {
   'عندي ملف بدل الأرقام': 'I have a file instead',
   'طباعة / PDF': 'Print / PDF',
   'تنزيل الدراسة (ملف)': 'Download the study (file)',
+  'تقرير مالي شهري': 'Monthly financial report',
   'مدقق': 'Mudaqqiq',
   'الأرشيف': 'Archive',
   'الفواتير': 'Invoices',
