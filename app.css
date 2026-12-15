@@ -709,7 +709,7 @@ footer{color:var(--ink3);font-size:12px;border-top:1px solid var(--line);margin-
 
 /* ---------- الموبايل ---------- */
 @media (max-width:560px){
-  .app{padding:0 14px 34px}
+  .app{padding:0 14px 14px}
   .topbar{margin:0 -14px 18px;padding:14px 14px 16px;border-radius:0 0 20px 20px}
   .ltitle{font-size:30px}
   .lsub{font-size:13px;margin-bottom:12px}
