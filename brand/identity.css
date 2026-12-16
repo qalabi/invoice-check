@@ -45,14 +45,14 @@ html[lang="en"] .brand .bname{font-family:'Sora',system-ui,sans-serif}
 .proof-i span{font-size:12.5px;color:var(--ink2);line-height:1.5}
 @media(max-width:700px){#proofStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-#modeSeg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:transparent;border:0;padding:0;margin-top:0}
-#modeSeg .psegbtn{display:block;text-align:start;white-space:normal;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0;box-shadow:0 1px 2px rgba(14,21,18,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
-#modeSeg .psegbtn b{display:block;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:3px;letter-spacing:-.2px}
-#modeSeg .psegbtn i{font-style:normal;font-size:13px;line-height:1.65;color:var(--ink2)}
+body #modeSeg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;background:transparent!important;border:0!important;padding:0!important;margin-top:0}
+body #modeSeg .psegbtn{display:block!important;text-align:start!important;white-space:normal!important;background:#fff;border:1px solid var(--line)!important;border-radius:14px!important;padding:14px 16px!important;min-width:0!important;box-shadow:0 1px 2px rgba(14,21,18,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+body #modeSeg .psegbtn b{display:block!important;font-size:16px!important;font-weight:700;color:var(--ink);margin-bottom:3px;letter-spacing:-.2px}
+body #modeSeg .psegbtn i{font-style:normal!important;font-size:13px!important;line-height:1.65!important;color:var(--ink2)}
 #modeSeg .psegbtn:hover{border-color:var(--brand);transform:translateY(-1px)}
-#modeSeg .psegbtn.on{background:var(--brand-soft);border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,92,67,.12)}
-#modeSeg .psegbtn.on b{color:var(--brand2)}
-@media(max-width:640px){#modeSeg{grid-template-columns:1fr}}
+body #modeSeg .psegbtn.on{background:var(--brand-soft);border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,92,67,.12)}
+body #modeSeg .psegbtn.on b{color:var(--brand2)}
+@media(max-width:640px){body #modeSeg{grid-template-columns:1fr!important}}
 
 .drop{min-height:200px;border-width:2px;border-radius:18px;display:flex;flex-direction:column;justify-content:center}
 .drop .ic{width:60px;height:60px;font-size:26px;border-radius:16px}
