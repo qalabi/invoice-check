@@ -554,11 +554,11 @@ html[dir="ltr"] .coproblem{text-align:left}
   --blue:#2B5F8A;
   --track:#E7EEE9;
   --radius:16px;
-  --sf:'Sora','Alexandria',system-ui,sans-serif,"SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --sf:'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,"SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
   --shadow:0 1px 2px rgba(11,43,38,.05), 0 18px 40px -32px rgba(11,43,38,.45);
   --hair:1px solid var(--line);
 }
-html[dir="ltr"]{--sf:"IBM Plex Sans",'Sora','Alexandria',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+html[dir="ltr"]{--sf:"IBM Plex Sans",'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
 
 body{background:var(--bg);color:var(--ink);
   background-image:radial-gradient(1200px 380px at 50% -140px, #FAFDF9 0%, rgba(255,253,248,0) 70%)}
@@ -725,8 +725,8 @@ footer{color:var(--ink3);font-size:12px;border-top:1px solid var(--line);margin-
    الخط: IBM Plex Sans Arabic مُستضاف معانا (brand/fonts)
    أوزان 400/500/600/700 وأحجام وتباعد أسطر حقيقية.
    ============================================================ */
-:root{--sf:'Sora','Alexandria',system-ui,sans-serif,'Sora','Alexandria',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
-html[dir="ltr"]{--sf:'Sora','Alexandria',system-ui,sans-serif,'Sora','Alexandria',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+:root{--sf:'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
+html[dir="ltr"]{--sf:'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,'IBM Plex Sans Arabic','IBM Plex Sans Arabic',system-ui,sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Arial,sans-serif}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--sf);font-size:15px;line-height:1.75;letter-spacing:0;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
