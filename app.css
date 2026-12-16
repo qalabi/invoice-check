@@ -940,3 +940,10 @@ html[lang="en"] .proof-i span.t-en{display:block}
 .savrow:first-child{border-top:0}
 .savrow b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .savrow.sum{background:var(--brand-soft)}
+
+/* ===== تقدير: حاسبة نسبة — كارت مفصول عن أوضاع التحليل المالي ===== */
+#modeSeg.modecards .psegbtn.sep{border-style:dashed;border-color:#d9c9a8;background:#fffdf6}
+#modeSeg.modecards .psegbtn.sep.on{background:#fdf3e2;border-color:#c9a464;color:#7a5310}
+.chip.note-chip{background:#fff4e5;border-color:#f0d3a8;color:#8a5a10}
+.savgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){ .savgrid.two{grid-template-columns:1fr} }

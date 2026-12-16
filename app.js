@@ -511,6 +511,16 @@ const EN = {
   'تم': 'Done',
   'تمام': 'OK',
   'رجّع قيم البلد': 'Reset to profile values',
+  'تقدير — حاسبة نسبة': 'Taqdeer — percentage calculator',
+  'حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.': 'A percentage calculator for any marks — not financial analysis.',
+  'تقدير — حاسبة النسبة المئوية': 'Taqdeer — percentage calculator',
+  'مش تحليل مالي': 'Not financial analysis',
+  'حاسبة نسبة عامة لأي درجات: اكتب مجموعك والنهاية العظمى، وتعرف نسبتك وكام درجة ناقصة لنسبة معينة. مش أداة تحليل مالي، وملهاش علاقة بالفواتير.': 'A general percentage calculator for any marks: enter your total and the maximum to see your percentage and how many marks you are short of a target. It is not a financial analysis tool and has nothing to do with invoices.',
+  'النهاية العظمى (المجموع الكلي)': 'Maximum (total marks)',
+  'مجموعك': 'Your total',
+  'النسبة المطلوبة (%)': 'Percentage you want (%)',
+  'إزاي بتتحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.': 'How it is worked out: percentage = (your total ÷ the maximum) × 100. You enter the maximum, so the calculator works for any school, university or exam. Example: 150 out of 200 = 75%.',
+  'حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. مش تحليل مالي.': 'A percentage calculator for any marks: your total, the maximum, and the marks missing for a target. Not financial analysis.',
   'كل الأوضاع وإيه اللي بيتحقق منه': 'Every mode and what it checks',
   'فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.': 'One invoice or a batch, with codes, totals and a review sheet.',
   'تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
@@ -607,6 +617,7 @@ function refreshLang(){
     if (S.lastView === 'bud') renderBudForm();
     if (S.lastView === 'budrep') renderBudRep();
     if (S.lastView === 'sav' && typeof renderSavings === 'function') renderSavings();
+    if (S.lastView === 'score' && typeof renderScore === 'function') renderScore();
     if (typeof profSyncUI === 'function') profSyncUI(true);
   } catch(e){}
 }
@@ -936,7 +947,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav', score:'s-score'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -959,6 +970,7 @@ function go(name){
   if (name === 'bud') renderBudForm();
   if (name === 'budrep') renderBudRep();
   if (name === 'sav') renderSavings();
+  if (name === 'score') renderScore();
   window.scrollTo(0, 0);
 }
 function setSteps(){
@@ -977,6 +989,7 @@ function setSteps(){
     budrep: !!S.budRes,
     any: !!(S.any && S.any.sheets && S.any.sheets.length),
     sav: true,
+    score: true,
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -2291,6 +2304,50 @@ function renderSavings(){
     '<div class="savrow' + (i === rows.length - 1 ? ' sum' : '') + '"><span>' + savEsc(r[0]) + '</span><b>' + savEsc(savNum(r[1]) + ' ' + cur) + '</b></div>'
   ).join('') + '</div>';
 }
+/* ============================================================
+   وضع تقدير: حاسبة النسبة المئوية — نسبة عامة، مش تحليل مالي
+   ============================================================ */
+function renderScore(){
+  const maxIn = $('scMax'), totIn = $('scTot'), wantIn = $('scWant');
+  const out = $('scOut'), out2 = $('scOut2');
+  if (!out) return;
+  const max = Number(maxIn && maxIn.value) || 0;
+  const tot = Number(totIn && totIn.value) || 0;
+  const want = Number(wantIn && wantIn.value) || 0;
+  const row = (k, v, sum) => '<div class="savrow' + (sum ? ' sum' : '') + '"><span>' + savEsc(k) + '</span><b>' + savEsc(v) + '</b></div>';
+  const marks = T('درجة', 'marks');
+  let html;
+  if (!(max > 0)){
+    html = row(T('اكتب النهاية العظمى الأول.', 'Enter the maximum total first.'), '—');
+  } else if (tot > max){
+    html = row(T('المجموع أكبر من ' + savNum(max), 'Your total is above ' + savNum(max)), T('راجع الرقم', 'check the number'));
+  } else {
+    html = row(T('النسبة المئوية', 'Percentage'), savNum(tot / max * 100) + '%', true) +
+           row(T('المتبقي للنهاية العظمى', 'Left to the maximum'), savNum(max - tot) + ' ' + marks);
+  }
+  out.innerHTML = '<div class="savout">' + html + '</div>';
+
+  if (!out2) return;
+  let html2;
+  if (!(max > 0)){
+    html2 = row(T('اكتب النهاية العظمى عشان نعرف الدرجة المطلوبة.', 'Enter the maximum total to work out the marks you need.'), '—');
+  } else {
+    const need = Math.ceil(max * want / 100 * 2) / 2;
+    html2 = row(T('المجموع المطلوب', 'Total you need'), savNum(need) + ' ' + T('من', 'out of') + ' ' + savNum(max), true);
+    if (!tot){
+      html2 += row(T('اكتب مجموعك عشان تشوف الفرق.', 'Enter your total to see the gap.'), '—');
+    } else {
+      const d = Math.round((need - tot) * 2) / 2;
+      const lbl = d > 0 ? T('ناقصك', 'You are short by') : (d < 0 ? T('ده أعلى من مجموعك بـ', 'That is above your total by') : T('انت واصلها بالفعل', 'You already have it'));
+      html2 += row(lbl, (d === 0 ? '0 ' : savNum(Math.abs(d)) + ' ') + marks);
+    }
+  }
+  out2.innerHTML = '<div class="savout">' + html2 + '</div>';
+}
+function bindScore(){
+  ['scMax','scTot','scWant'].forEach(id => { const e = $(id); if (e) e.oninput = renderScore; });
+}
+
 function bindSavings(){
   ['svAmt','svRate','svYrs'].forEach(id => { const e = $(id); if (e) e.oninput = renderSavings; });
   const c = $('svCur'); if (c) c.onchange = renderSavings;
@@ -2300,6 +2357,7 @@ function bindSavings(){
 function init(){
   bindGo();
   if (typeof bindSavings === 'function') bindSavings();
+  if (typeof bindScore === 'function') bindScore();
   const drop = $('drop'), file = $('file');
   $('pick').onclick = e => { e.stopPropagation(); file.click(); };
   drop.onclick = () => file.click();
@@ -2349,7 +2407,7 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع اللي جاي من الرابط بيفضل ثابت، مش بيتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month','sav'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav','score'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
@@ -2804,6 +2862,14 @@ function setModeCopy(){
     if (typeof renderSavings === 'function') renderSavings();
     return;
   }
+  if (S.mode === 'score'){
+    /* وضع تقدير: حاسبة نسبة عامة — مفيش ملف، ومفيش أي علاقة بالتحليل المالي */
+    ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e4 = $(id); if (e4) e4.classList.add('hidden'); });
+    const mc4 = $('modeChip'); if (mc4){ mc4.textContent = T('تقدير — حاسبة نسبة', 'Taqdeer — percentage calculator'); mc4.className = 'chip info'; }
+    const mn4 = $('modeNote'); if (mn4) mn4.textContent = T('وضع تقدير: حاسبة نسبة مئوية لأي درجات — مش تحليل مالي. اكتب مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة.', 'Taqdeer mode: a percentage calculator for any marks — not financial analysis. Enter your total and the maximum, and see the marks missing for a target percentage.');
+    if (typeof renderScore === 'function') renderScore();
+    return;
+  }
   if (S.mode === 'month'){
     const mc2 = $('modeChip'); if (mc2) mc2.textContent = T('تقرير مالي شهري', 'Monthly financial report');
     const ut2 = $('uploadTitle'); if (ut2) ut2.textContent = T('ارفع ملف الشهر', 'Upload the month file');
@@ -2868,10 +2934,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score') ? m : 'auto';
   setModeCopy();
   setSteps();
-  go(S.mode === 'sav' ? 'sav' : 'upload');
+  go(S.mode === 'sav' ? 'sav' : (S.mode === 'score' ? 'score' : 'upload'));
 }
 
 /* ============================================================
