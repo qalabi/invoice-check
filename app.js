@@ -510,7 +510,23 @@ const EN = {
   'معايير معايير الفحص': 'Check settings parameters',
   'تم': 'Done',
   'تمام': 'OK',
-  'رجّع قيم البلد': 'Reset to profile values'
+  'رجّع قيم البلد': 'Reset to profile values',
+  'كل الأوضاع وإيه اللي بيتحقق منه': 'Every mode and what it checks',
+  'فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.': 'One invoice or a batch, with codes, totals and a review sheet.',
+  'تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
+  'جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.': 'Stock counts, pricing, budget and data errors in the company file.',
+  'تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.': 'Unit cost, break-even and cash flow, from a factory file or your own numbers.',
+  'أي جدول، والأداة تقولك فيه إيه وتطلع خطة من أرقامه.': 'Any table: it tells you what is in it and gives you a plan from its numbers.',
+  'ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.': 'The month file, and the report compared with last month.',
+  'حصيلة — عائد الادخار': 'Haseela — savings yield',
+  'المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.': 'Amount, rate and term: monthly, quarterly and yearly yield.',
+  'حصيلة — حاسبة عائد الادخار': 'Haseela — savings yield calculator',
+  'اكتب المبلغ ونسبة العائد والمدة، وتعرف كام هتاخد شهريًا وربع سنويًا وسنويًا، وفي نهاية المدة.': 'Enter the amount, the annual rate and the term to see what you get monthly, quarterly, yearly and at maturity.',
+  'سعر العائد السنوي (%)': 'Annual rate (%)',
+  'مدة الشهادة (سنوات)': 'Certificate term (years)',
+  'احسب العائد': 'Calculate the yield',
+  'إزاي بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي بيرجع في نهاية المدة ومش بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.': 'How it is worked out: yearly yield = amount × rate ÷ 100. Monthly = yearly ÷ 12, quarterly = yearly ÷ 4. The principal comes back at maturity and is not affected by the yield paid out. The calculator shows the gross yield before any tax or fees.',
+  'تكتب المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي وإجمالي المدة، بأي عملة.': 'Enter the amount, rate and term to see the monthly, quarterly, yearly and total yield, in any currency.'
 };
 
 
@@ -590,6 +606,7 @@ function refreshLang(){
   if (S.lastView === 'invoices' && window.madqModules && window.madqModules.invoices) window.madqModules.invoices();
     if (S.lastView === 'bud') renderBudForm();
     if (S.lastView === 'budrep') renderBudRep();
+    if (S.lastView === 'sav' && typeof renderSavings === 'function') renderSavings();
     if (typeof profSyncUI === 'function') profSyncUI(true);
   } catch(e){}
 }
@@ -919,7 +936,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -941,6 +958,7 @@ function go(name){
   if (name === 'co') renderCo();
   if (name === 'bud') renderBudForm();
   if (name === 'budrep') renderBudRep();
+  if (name === 'sav') renderSavings();
   window.scrollTo(0, 0);
 }
 function setSteps(){
@@ -958,6 +976,7 @@ function setSteps(){
     bud: true,
     budrep: !!S.budRes,
     any: !!(S.any && S.any.sheets && S.any.sheets.length),
+    sav: true,
   };
   $$('.step').forEach(st => {
     const m = st.dataset.mode || 'invoice';
@@ -2244,8 +2263,43 @@ function renderProfileInit(){
   profSyncUI(true);
 }
 
+/* ============================================================
+   وضع حصيلة: عائد الادخار — كل رقم من اللي المستخدم كتبه
+   ============================================================ */
+function savNum(n){
+  if (!isFinite(n)) n = 0;
+  return n.toLocaleString('en-US', {maximumFractionDigits: 2, minimumFractionDigits: 0});
+}
+function savEsc(s){ return String(s).replace(/[&<>\"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c])); }
+function renderSavings(){
+  const out = $('svOut'); if (!out) return;
+  const amt = Number(($('svAmt') || {}).value) || 0;
+  const rate = (Number(($('svRate') || {}).value) || 0) / 100;
+  const yrs = Math.max(1, Math.floor(Number(($('svYrs') || {}).value) || 1));
+  const cur = ($('svCur') || {}).value || 'USD';
+  const yr = amt * rate;
+  const yrsAr = yrs === 1 ? 'سنة' : (yrs === 2 ? 'سنتين' : (yrs <= 10 ? yrs + ' سنوات' : yrs + ' سنة'));
+  const yrsEn = yrs === 1 ? '1 year' : yrs + ' years';
+  const rows = [
+    [T('العائد السنوي', 'Yearly yield'), yr],
+    [T('العائد الشهري', 'Monthly yield'), yr / 12],
+    [T('العائد الربع سنوي', 'Quarterly yield'), yr / 4],
+    [T('إجمالي العائد على ' + yrsAr, 'Total yield over ' + yrsEn), yr * yrs],
+    [T('المبلغ + العائد في النهاية', 'Amount plus yield at maturity'), amt + yr * yrs]
+  ];
+  out.innerHTML = '<div class="savout">' + rows.map((r, i) =>
+    '<div class="savrow' + (i === rows.length - 1 ? ' sum' : '') + '"><span>' + savEsc(r[0]) + '</span><b>' + savEsc(savNum(r[1]) + ' ' + cur) + '</b></div>'
+  ).join('') + '</div>';
+}
+function bindSavings(){
+  ['svAmt','svRate','svYrs'].forEach(id => { const e = $(id); if (e) e.oninput = renderSavings; });
+  const c = $('svCur'); if (c) c.onchange = renderSavings;
+  const b = $('btnSavRun'); if (b) b.onclick = renderSavings;
+}
+
 function init(){
   bindGo();
+  if (typeof bindSavings === 'function') bindSavings();
   const drop = $('drop'), file = $('file');
   $('pick').onclick = e => { e.stopPropagation(); file.click(); };
   drop.onclick = () => file.click();
@@ -2295,7 +2349,7 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع اللي جاي من الرابط بيفضل ثابت، مش بيتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
@@ -2724,7 +2778,7 @@ async function loadFileForReqs(fileList){
 /* ---------- تبديل الوضع ---------- */
 function setModeCopy(){
   const au = S.mode === 'auto';
-  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any';
+  const fm = S.mode === 'file', cm = S.mode === 'co', im = S.mode === 'invoice', bm = S.mode === 'bud', am = S.mode === 'any', sm = S.mode === 'sav';
   document.body.classList.toggle('autoMode', au);
   if (au) showAutoNotice(null);
   const show = (id, on) => { const el = $(id); if (el) el.classList.toggle('hidden', !on); };
@@ -2741,6 +2795,14 @@ function setModeCopy(){
       : (cm ? T('تحليل ملف شركة', 'Company file analysis')
       : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
+  }
+  if (S.mode === 'sav'){
+    /* وضع حصيلة: حساب بس، مفيش ملف ولا تعيين أعمدة */
+    ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e3 = $(id); if (e3) e3.classList.add('hidden'); });
+    const mc3 = $('modeChip'); if (mc3){ mc3.textContent = T('حصيلة — عائد الادخار', 'Haseela — savings yield'); mc3.className = 'chip info'; }
+    const mn3 = $('modeNote'); if (mn3) mn3.textContent = T('وضع حصيلة: اكتب المبلغ والنسبة والمدة، وتشوف العائد الشهري والربع سنوي والسنوي وإجمالي المدة — بأي عملة، من غير ملف.', 'Haseela mode: enter the amount, the rate and the term to see monthly, quarterly, yearly and total yield, in any currency, with no file.');
+    if (typeof renderSavings === 'function') renderSavings();
+    return;
   }
   if (S.mode === 'month'){
     const mc2 = $('modeChip'); if (mc2) mc2.textContent = T('تقرير مالي شهري', 'Monthly financial report');
@@ -2806,10 +2868,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav') ? m : 'auto';
   setModeCopy();
   setSteps();
-  go('upload');
+  go(S.mode === 'sav' ? 'sav' : 'upload');
 }
 
 /* ============================================================

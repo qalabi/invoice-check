@@ -923,3 +923,20 @@ html[lang="en"] .proof-i span.t-en{display:block}
   .navright{gap:5px}
   .navright .btn.link{font-size:12.5px;padding:6px 5px}
 }
+
+/* ===== الأوضاع ككروت: كل وضع اسمه وسطر واحد بيوصفه (بدل شرايط طویلة) ===== */
+#modeSeg.modecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px;background:transparent;border:0;padding:0}
+#modeSeg.modecards .psegbtn{display:block;flex:none;width:auto;min-width:0;white-space:normal;text-align:start;line-height:1.45;padding:10px 12px}
+#modeSeg.modecards .psegbtn b{display:block;font-size:13.5px;font-weight:700;color:inherit}
+#modeSeg.modecards .psegbtn i{display:block;font-style:normal;font-size:11.5px;font-weight:500;color:var(--ink2);margin-top:2px}
+#modeSeg.modecards .psegbtn.on i{color:var(--brand2)}
+@media (max-width:560px){ #modeSeg.modecards{grid-template-columns:1fr} }
+
+/* ===== وضع حصيلة: عائد الادخار ===== */
+.savgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 4px}
+@media (max-width:760px){ .savgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.savout{margin-top:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.savrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.savrow:first-child{border-top:0}
+.savrow b{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.savrow.sum{background:var(--brand-soft)}
