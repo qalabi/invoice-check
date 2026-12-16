@@ -2749,6 +2749,9 @@ function setModeCopy(){
     const dt2 = $('dropTitle'); if (dt2) dt2.textContent = T('اسحب ملف الشهر هنا', 'Drop the month file here');
     const ds2 = $('dropSub'); if (ds2) ds2.textContent = T('xlsx / xls / csv · بيتقرا في المتصفح بس', 'xlsx / xls / csv · read in the browser only');
     ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e2 = $(id); if (e2) e2.classList.add('hidden'); });
+    const mn2 = $('modeNote'); if (mn2) mn2.textContent = T('الوضع السادس: تقرير مالي شهري — ارفع ملف الشهر، والتقرير يطلع من أرقامك مع مقارنة بالشهر اللي فات.', 'Sixth mode: monthly financial report — upload the month file and the report is built from your numbers, compared with last month.');
+    /* نصوص وضع الشهر اتظبطت فوق؛ من غير الخروج هنا كانت بتتبدّل بنصوص وضع الفواتير. */
+    return;
   }
   const ut = $('uploadTitle'), us = $('uploadSub'), dt = $('dropTitle'), ds = $('dropSub');
   if (ut) ut.textContent = au ? T('ارفع الملف', 'Upload the file')
