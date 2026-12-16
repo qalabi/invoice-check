@@ -2292,8 +2292,16 @@ function init(){
   if ($('btnPartsPrint')) $('btnPartsPrint').onclick = () => window.print();
   if ($('btnPartsOther')) $('btnPartsOther').onclick = () => { go('upload'); file.click(); };
   if ($('dlCoSample')) $('dlCoSample').onclick = buildCoSample;
-  setMode('auto');
-  S.modeSet = false;
+  /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
+     الوضع اللي جاي من الرابط بيفضل ثابت، مش بيتمسح بالـauto. */
+  const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
+  const __MODES = ['invoice','file','co','bud','any','month'];
+  if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
+    setMode(__urlMode);
+  } else {
+    setMode('auto');
+    S.modeSet = false;
+  }
   if ($('btnModePanel')) $('btnModePanel').onclick = () => openModePanel();
   $('btnProfEdit').onclick = openProf;
   if ($('btnProfClose')) $('btnProfClose').onclick = closeProf;
