@@ -5576,7 +5576,15 @@ function autoFillMapping(inv){
     let best = 0, bi = -1;
     hs.forEach((h, i) => {
       if (!h || taken[i]) return;
-      const sc = afHit(h, AF_KEYS[k] || []);
+      let sc = afHit(h, AF_KEYS[k] || []);
+      /* الرقم الضريبي المطلوب بتاع العميل: عمود البائع/المورد ما ياخده، والعميل يترجّح. */
+      if (k === 'taxNo'){
+        const hh = normTxt(h);
+        const isSeller = /بائع|مورد|seller|vendor|supplier/.test(hh);
+        const isBuyer = /عميل|مشتري|customer|buyer|client/.test(hh);
+        if (isSeller && !isBuyer) sc = 0;
+        else if (isBuyer) sc += 20;
+      }
       if (sc > best){ best = sc; bi = i; }
     });
     if (bi >= 0 && best >= 30){ inv.mapping[k] = bi; taken[bi] = k; guess[k] = bi; }
