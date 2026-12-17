@@ -52,5 +52,7 @@ select option{background:var(--card);color:var(--ink)}
 .chip.bad{background:var(--red-bg);color:var(--red)}
 .chip.warn{background:var(--amber-bg);color:var(--amber)}
 .chip.info{background:var(--brand-soft);color:#F2D58A}
+body #modeSeg .psegbtn{background:var(--card);border-color:var(--line)}
+body #modeSeg .psegbtn.on{background:var(--brand-soft);border-color:var(--brand)}
 .paper,.psheet,.review-wrap .paper{--bg:#F5F3EC;--card:#fff;--ink:#0E1512;--ink2:#54615B;--ink3:#78857E;--line:#DFDACD;--sep:#D2CCBE;--track:#EAE6DA;--brand:#0A5C43;--brand-soft:#E8F1EC;--red:#A62A22;--red-bg:#FBEDEA;--amber:#8A5A00;--amber-bg:#FBF2E1;--green:#1E6B4F;--green-bg:#EAF5EF;background:#fff;color:#0E1512}
 }
