@@ -55,6 +55,13 @@ body #modeSeg .psegbtn.on b{color:var(--brand2)}
 @media(max-width:640px){body #modeSeg{grid-template-columns:1fr!important}}
 
 .drop{min-height:200px;border-width:2px;border-radius:18px;display:flex;flex-direction:column;justify-content:center}
+/* صندوق الرفع: أقصر بكتير (حوالي ثلث الارتفاع القديم) — نفس الوظيفة، والصفحة تبان مليانة والنتائج تقرب. */
+.drop{min-height:104px;padding:14px 16px!important;border-width:1.5px;gap:2px}
+.drop .ic{width:36px;height:36px;font-size:16px;border-radius:11px;margin-bottom:4px}
+.drop h3{font-size:16px;margin:0 0 2px}
+.drop p{font-size:12.5px;margin:0 0 9px}
+.hero .drop{padding:14px 16px!important;max-width:100%}
+@media (max-width:640px){.drop{min-height:96px;padding:12px 12px!important}.drop .ic{width:32px;height:32px;font-size:14px}.drop h3{font-size:15px}.drop p{font-size:12px}.hero .drop{padding:12px 12px!important}}
 .drop .ic{width:60px;height:60px;font-size:26px;border-radius:16px}
 .drop h3{font-size:20px}
 .drop p{font-size:13.5px}
