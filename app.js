@@ -197,10 +197,18 @@ const CUR = () => S.invoices[S.cur] || null;
 function guessField(head){
   const h = normTxt(head);
   if (!h) return null;
-  const has = (...ws) => ws.some(w => h.includes(normTxt(w)));
+  /* «ال» التعريف كانت بتكسر المطابقة: «الرقم الضريبي للعميل» مش بيحتوي «رقم ضريبي»،
+     فعمود الرقم الضريبي كان بيتساب فاضي وأي عمود ضريبي تاني (بتاع البائع) كان بيكسب.
+     بنطابق النسخة من غير «ال» كمان. */
+  const stripAl = (v) => String(v).replace(/(^|[\s\-_/])ال/g, '$1');
+  const hs = stripAl(h);
+  const has = (...ws) => ws.some(w => { const n = normTxt(w); return h.includes(n) || hs.includes(stripAl(n)); });
+  /* الرقم الضريبي المطلوب هو بتاع العميل/المشتري، مش البائع/المورد. */
+  const sellerCol = /بائع|مورد|seller|vendor|supplier/.test(h);
+  const buyerCol = /عميل|مشتري|customer|buyer|client/.test(h);
   if (has('رمز qr','رمز الاستجابة','qr','كيو ار')) return 'qr';
   if (has('باركود','بار كود','barcode','gtin','ean','كود الصنف','كود صنف','كود المنتج','item code','item no','sku','upc')) return 'code';
-  if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return 'taxNo';
+  if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return (sellerCol && !buyerCol) ? null : 'taxNo';
   if (has('ضريبة السطر','ضريبه السطر','vat','tax','ضريبة','ضريبه')) return 'lineVat';
   if (has('خصم','discount')) return 'discount';
   if (has('اجمالي','total','amount','قيمة','قيمه','net')) return 'lineTotal';
