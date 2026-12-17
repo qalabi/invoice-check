@@ -659,7 +659,16 @@ function loadMapping(sig){
 async function readWorkbook(file){
   const name = file.name || T('ملف', 'file');
   const ext = (name.split('.').pop() || '').toLowerCase();
-  if (['xlsx','xls','csv'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv', 'The file must be xlsx, xls or csv'), sheets:[]};
+  if (['xlsx','xls','csv','xml','json'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv أو xml أو json', 'The file must be xlsx, xls, csv, xml or json'), sheets:[]};
+  if ((ext === 'xml' || ext === 'json') && window.MDQ_XML){
+    try {
+      const sheets = window.MDQ_XML.toSheets(await file.text(), ext);
+      if (!sheets.length) return {name, error:T('ملف ' + ext.toUpperCase() + ' ده مفيهوش سطور أصناف أقدر أقراها (كمية وسعر). جرّب تصدّره Excel.', 'No readable item lines (quantity and price) in this ' + ext.toUpperCase() + ' file. Try exporting it to Excel.'), sheets:[]};
+      return {name, sheets};
+    } catch (e){
+      return {name, error:T('مش قادر أقرا ملف ' + ext.toUpperCase() + ' ده — شكله مش سليم.', 'I cannot read this ' + ext.toUpperCase() + ' file — it looks malformed.'), sheets:[]};
+    }
+  }
   try {
     await loadXLSX();
     const buf = await file.arrayBuffer();
@@ -746,7 +755,7 @@ function makeInvoice(fileName, sheetName, t){
   const inv = {
     id: fileName + '::' + sheetName,
     fileName, sheetName,
-    headers: t.headers, data: t.data, headerRow: t.headerRow,
+    headers: t.headers, data: t.data, headerRow: t.headerRow, rowsAll: t.rowsAll || null, rowsOffset: t.rowsOffset || 0,
     mapping, hdr, hdrSrc: hv.src || {}, profile: prof,
     remembered: !!saved,
     needsMap: (mapping.code === '' || mapping.code == null),
@@ -778,7 +787,7 @@ async function loadFiles(fileList){
     wb.sheets.forEach(sh => {
       const t = detectTable(sh.rows, sh.offset);
       if (!t || !t.data.length) return;
-      t.rowsAll = sh.rows;
+      t.rowsAll = sh.rows; t.rowsOffset = sh.offset || 0;
       const inv = makeInvoice(wb.name, sh.name, t);
       if (!inv.needsMap && inv.lines.length === 0){ errors.push(wb.name + ' / ' + sh.name + ': ' + T('الجدول فاضي — املا سطور الأصناف الأول', 'the table is empty — fill the item rows first')); return; }
       invs.push(inv);

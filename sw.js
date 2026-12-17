@@ -1,8 +1,8 @@
 /* مدقّق — service worker: يشتغل أوفلاين بعد أول زيارة. لا يلمس أي طلب خارج نفس الموقع. */
-const VER = 'madq-v6';
+const VER = 'madq-v7';
 const SHELL = ['./', 'index.html', 'app.css', 'restyle.css', 'madq-modules.css', 'brand/identity.css',
   'app.js', 'app2.js', 'madq-insights.js', 'madq-invoices.js', 'madq-tax.js', 'madq-month-core.js',
-  'madq-month.js', 'madq-archive-io.js', 'xlsx.full.min.js', 'manifest.webmanifest', 'icon-192.png'];
+  'madq-month.js', 'madq-archive-io.js', 'madq-autofix.js', 'madq-a11y.js', 'madq-xml.js', 'madq-theme.css', 'xlsx.full.min.js', 'manifest.webmanifest', 'icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
