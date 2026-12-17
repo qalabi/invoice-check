@@ -414,7 +414,7 @@ const EN = {
   'ارفع ملفات الفواتير': 'Upload your invoices',
   'ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.': 'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.',
   'اسحب ملفات الفواتير هنا': 'Drop your invoices here',
-  'Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة': 'Excel or CSV — xlsx / xls / csv · several files at once',
+  'Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكتر من ملف مرة واحدة': 'Excel, CSV, XML or JSON — xlsx / xls / csv / xml / json · several files at once',
   'اختار ملفات من جهازك': 'Choose files from your device',
   'نزّل قالب فاضي واملا فيه، أو جرّب نموذج جاهز:': 'Download an empty template, or try a sample file:',
   'قالب فاضي (Excel)': 'Empty template (Excel)',
@@ -659,7 +659,16 @@ function loadMapping(sig){
 async function readWorkbook(file){
   const name = file.name || T('ملف', 'file');
   const ext = (name.split('.').pop() || '').toLowerCase();
-  if (['xlsx','xls','csv'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv', 'The file must be xlsx, xls or csv'), sheets:[]};
+  if (['xlsx','xls','csv','xml','json'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv أو xml أو json', 'The file must be xlsx, xls, csv, xml or json'), sheets:[]};
+  if ((ext === 'xml' || ext === 'json') && window.MDQ_XML){
+    try {
+      const sheets = window.MDQ_XML.toSheets(await file.text(), ext);
+      if (!sheets.length) return {name, error:T('ملف ' + ext.toUpperCase() + ' ده مفيهوش سطور أصناف أقدر أقراها (كمية وسعر). جرّب تصدّره Excel.', 'No readable item lines (quantity and price) in this ' + ext.toUpperCase() + ' file. Try exporting it to Excel.'), sheets:[]};
+      return {name, sheets};
+    } catch (e){
+      return {name, error:T('مش قادر أقرا ملف ' + ext.toUpperCase() + ' ده — شكله مش سليم.', 'I cannot read this ' + ext.toUpperCase() + ' file — it looks malformed.'), sheets:[]};
+    }
+  }
   try {
     await loadXLSX();
     const buf = await file.arrayBuffer();
@@ -746,7 +755,7 @@ function makeInvoice(fileName, sheetName, t){
   const inv = {
     id: fileName + '::' + sheetName,
     fileName, sheetName,
-    headers: t.headers, data: t.data, headerRow: t.headerRow,
+    headers: t.headers, data: t.data, headerRow: t.headerRow, rowsAll: t.rowsAll || null, rowsOffset: t.rowsOffset || 0,
     mapping, hdr, hdrSrc: hv.src || {}, profile: prof,
     remembered: !!saved,
     needsMap: (mapping.code === '' || mapping.code == null),
@@ -778,7 +787,7 @@ async function loadFiles(fileList){
     wb.sheets.forEach(sh => {
       const t = detectTable(sh.rows, sh.offset);
       if (!t || !t.data.length) return;
-      t.rowsAll = sh.rows;
+      t.rowsAll = sh.rows; t.rowsOffset = sh.offset || 0;
       const inv = makeInvoice(wb.name, sh.name, t);
       if (!inv.needsMap && inv.lines.length === 0){ errors.push(wb.name + ' / ' + sh.name + ': ' + T('الجدول فاضي — املا سطور الأصناف الأول', 'the table is empty — fill the item rows first')); return; }
       invs.push(inv);
@@ -1111,6 +1120,8 @@ function codeFinding(l, prof){
   }
   const codeRules = !!(Number(p.codeLen) || p.codeNumeric || (p.checkScheme && p.checkScheme !== 'none'));
   const shapeFrom = codeRules ? from : '';
+  /* كود EGS في الفاتورة الإلكترونية المصرية: EG-<الرقم الضريبي ٩ خانات>-<كود داخلي>. الشرطة فيه سليمة، فمنعلّمهاش غلط إلا لو ملف الفحص بيطلب أرقام بس أو طول معيّن (وساعتها اتفحصت فوق). */
+  if (/^EG-\d{9}-[A-Za-z0-9._-]+$/i.test(String(l.code == null ? '' : l.code).trim())) return null;
   if (a.hadO || a.hadSep){
     const what = a.hadO ? T('حرف O بدل صفر', 'the letter O instead of a zero') : T('مسافة أو شرطة', 'a space or a dash');
     if (p.checkScheme && p.checkScheme !== 'none' && !a.ok && a.correct){
@@ -2815,7 +2826,7 @@ async function loadFileForReqs(fileList){
     return;
   }
   if (['xlsx', 'xls', 'csv'].indexOf(ext) < 0){
-    $('loadErr').textContent = T('الملف لازم يكون xlsx أو xls أو csv.', 'The file must be xlsx, xls or csv.');
+    $('loadErr').textContent = T('الملف لازم يكون xlsx أو xls أو csv أو xml أو json.', 'The file must be xlsx, xls, csv, xml or json.');
     return;
   }
   const wb = await readWorkbook(f);
@@ -2875,7 +2886,7 @@ function setModeCopy(){
     const ut2 = $('uploadTitle'); if (ut2) ut2.textContent = T('ارفع ملف الشهر', 'Upload the month file');
     const us2 = $('uploadSub'); if (us2) us2.textContent = T('ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر اللي فات معاه لو عايز مقارنة.', 'An xlsx or csv with a date and an amount. Add last month\'s file too if you want the comparison.');
     const dt2 = $('dropTitle'); if (dt2) dt2.textContent = T('اسحب ملف الشهر هنا', 'Drop the month file here');
-    const ds2 = $('dropSub'); if (ds2) ds2.textContent = T('xlsx / xls / csv · بيتقرا في المتصفح بس', 'xlsx / xls / csv · read in the browser only');
+    const ds2 = $('dropSub'); if (ds2) ds2.textContent = T('xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس', 'xlsx / xls / csv / xml / json · read in the browser only');
     ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e2 = $(id); if (e2) e2.classList.add('hidden'); });
     const mn2 = $('modeNote'); if (mn2) mn2.textContent = T('الوضع السادس: تقرير مالي شهري — ارفع ملف الشهر، والتقرير يطلع من أرقامك مع مقارنة بالشهر اللي فات.', 'Sixth mode: monthly financial report — upload the month file and the report is built from your numbers, compared with last month.');
     /* نصوص وضع الشهر اتظبطت فوق؛ من غير الخروج هنا كانت بتتبدّل بنصوص وضع الفواتير. */
