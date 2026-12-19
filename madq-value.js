@@ -1227,6 +1227,7 @@
     st.textContent = ''
       + '.mv-oneline{display:flex;gap:16px;flex-wrap:wrap;align-items:center;border:1px solid #CFE6DC;background:#F3F8F6;border-radius:10px;padding:7px 12px;margin:0 0 12px;font-size:11.5px;color:#20463A}'
       + '.mv-oneline b{font-size:13.5px;font-variant-numeric:tabular-nums}'
+      + '@media (max-width:820px){.navrow{flex-wrap:wrap}.navright{flex-wrap:wrap;justify-content:flex-end;row-gap:4px}.brand{flex:0 0 auto}}'
       + '@media print{.mv-oneline{border-color:#bbb;background:#fff}}';
     document.head.appendChild(st);
   }

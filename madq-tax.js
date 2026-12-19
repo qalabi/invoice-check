@@ -759,6 +759,54 @@
       + ' · ' + E(t('ومعيار أكواد الأصناف GS1 على ', 'and the GS1 item-code standard at ')) + ' ' + E(SRC_GS1) + '</div>';
   }
 
+  /* ---------- المبلغ اللي كل قاعدة بتحرّكه (محسوب من الفاتورة نفسها) ---------- */
+  function lineValue(l) {
+    if (!l) return 0;
+    if (l.lt != null && isFinite(n2(l.lt))) return Math.abs(n2(l.lt));
+    if (l.qty != null && l.price != null) return Math.abs(r2(n2(l.qty) * n2(l.price) - (n2(l.disc) || 0)));
+    return 0;
+  }
+  function ruleMoney(i, r) {
+    if (!r || r.sev === 'ok' || r.sev === 'note') return { amt: 0, group: 'none' };
+    var gross = grossOf(i), net = netOf(i), vat = vatOf(i), rt = rateOf(i), ref = refParams(i);
+    var lines = (i && i.lines) || [];
+    var sum = 0;
+    if (r.id === 'R1' || r.id === 'R2' || r.id === 'R3' || r.id === 'R8') return { amt: gross || 0, group: 'invoice' };
+    if (r.id === 'R4') return { amt: vat || 0, group: 'vat' };
+    if (r.id === 'R5') {
+      lines.forEach(function (l) { if (!String(l.code == null ? '' : l.code).trim()) sum += lineValue(l); });
+      return { amt: r2(sum), group: 'lines' };
+    }
+    if (r.id === 'R6') {
+      lines.forEach(function (l) {
+        var c = String(l.code == null ? '' : l.code).trim();
+        if (!c) return;
+        var badLen = ref.codeLen ? latin(c).replace(/[^0-9]/g, '').length !== ref.codeLen : false;
+        var badCheck = gs1ok(c) === false;
+        if (badLen || badCheck) sum += lineValue(l);
+      });
+      return { amt: r2(sum), group: 'lines' };
+    }
+    if (r.id === 'R7') {
+      if (rt == null || net == null || vat == null || !(net > 0)) return { amt: 0, group: 'none' };
+      return { amt: r2(Math.abs(vat - net * rt / 100)), group: 'arith' };
+    }
+    return { amt: 0, group: 'none' };
+  }
+  function rulesMoney(i, rules) {
+    var invoice = 0, lines = 0, arith = 0, vatRisk = 0;
+    rules.forEach(function (r) {
+      var m = ruleMoney(i, r);
+      if (m.group === 'invoice') invoice = Math.max(invoice, m.amt);
+      else if (m.group === 'lines') lines += m.amt;
+      else if (m.group === 'arith') arith += m.amt;
+      else if (m.group === 'vat') vatRisk = Math.max(vatRisk, m.amt);
+    });
+    if (invoice > 0) return { exposure: r2(invoice), arith: r2(arith), total: r2(invoice + arith), cur: curCode(i) };
+    var ex = r2(lines + vatRisk);
+    return { exposure: ex, arith: r2(arith), total: r2(ex + arith), cur: curCode(i) };
+  }
+
   function paneRules(i) {
     var rules = runRules(i);
     var bad = rules.filter(function (r) { return r.sev === 'bad'; }).length;
@@ -766,10 +814,12 @@
     var ok = rules.filter(function (r) { return r.sev === 'ok'; }).length;
     var per = periodOf(i);
     var ref = refParams(i);
+    var rm = rulesMoney(i, rules);
     var head = '<div class="mi-kpis">'
       + kpi(t('قواعد مطابقة', 'Rules passed'), String(ok), t('من {n} قاعدة', 'of {n} rules', { n: rules.length }))
       + kpi(t('مخالفة', 'Violations'), String(bad), t('محتاجة تعديل قبل الإرسال', 'fix before sending'))
       + kpi(t('محتاجة مراجعة', 'To review'), String(warn), t('مش مخالفة صريحة', 'not a clear violation'))
+      + kpi(t('المال على المحك', 'Money at stake'), money2(rm.total, i), t('قيمة السطور أو الفروق اللي القواعد شايفاها', 'line value or the gaps the rules see'))
       + kpi(t('الفترة المفحوصة', 'Period checked'), monthLabel(per), t('تاريخ الفاتورة لازم يكون جواها', 'the invoice date must fall inside it'))
       + '</div>';
 
@@ -787,15 +837,17 @@
       + '</div></div>';
 
     var rows = rules.map(function (r) {
+      var rmf = ruleMoney(i, r);
       return '<tr><td class="c">' + E(r.id) + '</td>'
         + '<td>' + E(r.title) + '<div class="muted" style="font-size:11.5px">' + E(r.ref) + '</div></td>'
         + '<td>' + chipFor(r.sev) + '</td>'
+        + '<td class="c" style="white-space:nowrap;font-variant-numeric:tabular-nums">' + (rmf.amt > 0 ? E(money2(rmf.amt, i)) : '<span class="muted">·</span>') + '</td>'
         + '<td style="font-size:12.5px;line-height:1.7">' + E(r.why) + (r.fix ? '<div class="muted" style="font-size:11.5px;margin-top:3px">' + E(t('الإصلاح: ', 'Fix: ')) + E(r.fix) + '</div>' : '') + '</td></tr>';
     }).join('');
 
     return head + controls + srcLine()
       + '<div class="mi-card"><div class="mi-h">' + E(t('القواعد واحدة واحدة', 'Rule by rule')) + '<span class="mi-hs">' + E(t('كل قاعدة بمرجعها', 'each rule with its reference')) + '</span></div>'
-      + '<div class="table-scroll"><table class="mi-table"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+      + '<div class="table-scroll"><table class="mi-table"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('المبلغ', 'Amount')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '<div class="mi-cap">' + E(t('المصادر معايير مفتوحة ومستخدمة عالميًا، مش قواعد بلد معيّن. وأي نتيجة هنا إرشادية، والمراجعة النهائية على المحاسب.',
         'The sources are open standards used worldwide, not one country\u2019s rules. Any result here is indicative; the final review is the accountant\u2019s.')) + '</div></div>';
   }
@@ -1071,7 +1123,7 @@
       + '<div class="stamp">' + E(t('تاريخ التقرير', 'Report date')) + '<small>' + E(atStr) + '</small></div></div>'
       + meta + boxes
       + '<h3 class="pt">' + E(t('قواعد الفحص', 'Check rules')) + '</h3>'
-      + '<table class="mini"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rulesRows + '</tbody></table>'
+      + '<table class="mini"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('المبلغ', 'Amount')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rulesRows + '</tbody></table>'
       + (findRows ? '<h3 class="pt">' + E(t('ملاحظات الفحص', 'Check findings')) + '</h3><table class="mini"><thead><tr><th>' + E(t('الموضع', 'Where')) + '</th><th>' + E(t('الملاحظة', 'Note')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('التفصيل', 'Detail')) + '</th></tr></thead><tbody>' + findRows + '</tbody></table>' : '')
       + (lineRows ? '<h3 class="pt">' + E(t('تدقيق السطور', 'Line audit')) + '</h3><table class="mini"><thead><tr><th>#</th><th>' + E(t('الكود', 'Code')) + '</th><th>' + E(t('الوصف', 'Description')) + '</th><th>' + E(t('كمية', 'Qty')) + '</th><th>' + E(t('سعر', 'Price')) + '</th><th>' + E(t('الإجمالي', 'Total')) + '</th><th>' + E(t('الفرق', 'Difference')) + '</th><th>' + E(t('الحكم', 'Verdict')) + '</th></tr></thead><tbody>' + lineRows + '</tbody></table>' : '')
       + '<div class="sign"><div>' + E(t('اسم المراجع', 'Reviewer name')) + ': ______________________</div>'
