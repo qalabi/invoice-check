@@ -39,6 +39,32 @@ h5{font-size:clamp(16px,0.5vw + 15px,20px) !important}
 h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
 .lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
 small,.note,.muted{font-size:13px}
+
+.frgrid{display:flex;gap:12px;flex-wrap:wrap}
+.frfield{flex:1;min-width:220px}
+.frfield label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.frfield input[type=file],.frfield input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--card,#fff);color:inherit}
+.frstats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.frstat{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.frstat b{display:block;font-size:18px;line-height:1.35}
+.frstat span{font-size:11.5px;color:var(--ink2)}
+.frnote{background:var(--soft,#f4f7f6);border-inline-start:3px solid var(--brand,#0A5C43);padding:9px 12px;border-radius:6px;font-size:12.5px;margin:12px 0}
+.frnote.warn{background:#fdf6ec;border-inline-start-color:#b5761f}
+.frnote.ok{background:#eef7f1;border-inline-start-color:#2e7d4f}
+.frsec{font-size:15px;margin:18px 0 6px}
+.frmuted{color:var(--ink2)}
+.frtable{overflow-x:auto}
+.frtable table{width:100%;border-collapse:collapse;font-size:12.5px}
+.frtable th,.frtable td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.frtable th{font-size:11.5px;color:var(--ink2);background:var(--soft,#f4f7f6)}
+.frtable .frnum{font-variant-numeric:tabular-nums;white-space:nowrap}
+.frcands{display:grid;gap:10px;margin-top:10px}
+.frcand{border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.frrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:15px;direction:ltr}
+.frpill{font-size:11px;background:var(--soft,#eaf3f1);color:var(--brand,#0A5C43);border-radius:20px;padding:1px 8px}
+.frdesc{font-size:13.5px;margin:3px 0}
+.frlink{font-size:12px;color:#1c5f86}
 </style>
 </head>
 <body>
@@ -93,7 +119,7 @@ small,.note,.muted{font-size:13px}
   <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
   <div class="proof" id="proofStrip">
     <div class="proof-i"><b>8</b><span class="t-ar">أوضاع فحص</span><span class="t-en">check modes</span></div>
-    <div class="proof-i"><b>4</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
+    <div class="proof-i"><b id="proofProfiles">7</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
     <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
     <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
   </div>
@@ -140,6 +166,8 @@ small,.note,.muted{font-size:13px}
         <button type="button" class="psegbtn" data-m="any"><b>أي ملف</b><i>أي جدول، والأداة تقولك فيه إيه وتطلع خطة من أرقامه.</i></button>
         <button type="button" class="psegbtn" data-m="month"><b>تقرير مالي شهري</b><i>ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</i></button>
         <button type="button" class="psegbtn" data-m="sav"><b>حصيلة — عائد الادخار</b><i>المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</i></button>
+        <button type="button" class="psegbtn" data-m="freight"><b>فواتير الشحن</b><i>فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</i></button>
+        <button type="button" class="psegbtn" data-m="hs"><b>اقتراح كود HS</b><i>اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</i></button>
         <button type="button" class="psegbtn sep" data-m="score"><b>تقدير — حاسبة نسبة</b><i>حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</i></button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.</div>
@@ -634,6 +662,47 @@ small,.note,.muted{font-size:13px}
     </div>
   </section>
 
+  <!-- ================= وضع فواتير الشحن ================= -->
+  <section id="s-freight" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">فواتير الشحن</h2>
+        <span class="chip info">مقارنة بالسعر المتفق عليه</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 12px">ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بند بند، وتفصل المؤكد عن اللي محتاج مراجعة. الملفات بتتقرا في المتصفح بس.</div>
+      <div class="frgrid">
+        <div class="frfield"><label for="frInv">فاتورة الناقل</label><input type="file" id="frInv" accept=".csv,.xlsx,.xls,text/csv"></div>
+        <div class="frfield"><label for="frRate">ورقة الأسعار المتفق عليها</label><input type="file" id="frRate" accept=".csv,.xlsx,.xls,text/csv"></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="frRun" type="button">قارن الفاتورة</button>
+        <button class="btn ghost" id="frSample" type="button">جرّب على عيّنة وهمية</button>
+        <button class="btn ghost" id="frTpl" type="button">نزّل العيّنة CSV</button>
+      </div>
+      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة بتتحسب لوحدها.</div>
+      <div id="frOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع اقتراح كود HS ================= -->
+  <section id="s-hs" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">اقتراح كود HS</h2>
+        <span class="chip info">اقتراح مش تصنيف معتمد</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 10px">اكتب وصف المنتج بالإنجليزي. الأداة بتسأل جدول التعريفة الرسمي (GOV.UK) وترجّع أقرب أكواد مع وصفها ولينك الصفحة الرسمية.</div>
+      <div class="frgrid">
+        <div class="frfield" style="flex:2"><label for="hsQ">وصف المنتج</label><input type="text" id="hsQ" placeholder="cotton t-shirts"></div>
+        <div class="frfield" style="flex:0 0 auto;display:flex;align-items:flex-end"><button class="btn primary" id="hsRun" type="button">اقترح أكواد</button></div>
+      </div>
+      <div class="frnote warn" style="margin-top:12px">الاقتراح مش تصنيف معتمد: التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وبيتغير حسب الخامة والاستخدام والتغليف. راجعه مع مخلّص جمركي قبل أي إقرار.</div>
+      <div class="frmuted" style="font-size:12px">البحث بيتبعت لخدمة التعريفة الرسمية وقت الضغط بس. متكتبش أسماء عملاء أو أسعار أو أي بيانات خاصة.</div>
+      <div id="hsOut" aria-live="polite"></div>
+      <div class="frmuted" style="font-size:12px;margin-top:12px">مصادر رسمية: <a href="https://www.trade-tariff.service.gov.uk/" target="_blank" rel="noopener">UK Trade Tariff</a> · <a href="https://hts.usitc.gov/" target="_blank" rel="noopener">US HTS</a> · <a href="https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx" target="_blank" rel="noopener">WCO HS 2022</a></div>
+    </div>
+  </section>
+
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <a class="acclink" href="?mode=sav">حاسبة عائد الادخار</a>
@@ -677,13 +746,14 @@ window.loadXLSX = function(){
 };
 </script>
 <script src="madq-xml.js?v=1"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 
 <script src="app2.js?v=21"></script>
 
 <script src="madq-insights.js"></script>
 <script src="madq-invoices.js"></script>
 <script src="madq-tax.js?v=21"></script>
+<script src="madq-freight.js?v=1"></script>
 <script src="madq-month-core.js"></script>
 <script src="madq-month.js?v=21"></script>
 <script src="madq-archive-io.js"></script>

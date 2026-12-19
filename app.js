@@ -99,10 +99,24 @@ function analyzeCode(raw, prof){
    ملفات البلد — معايير قابلة للتعديل
    ============================================================ */
 const PROFILES = [
-  {key:'custom', name:'مخصص', nameEn:'Custom', currency:'', decimals:2, vatRate:'', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+  {key:'custom', name:'عام / دولي', nameEn:'General / international', currency:'', decimals:2, vatRate:'', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
    src:'',
-   note:'مفيش قواعد محفوظة للملف ده. اكتب نسبة الضريبة وطول الرقم الضريبي وطول كود الصنف بنفسك. أي فحص بيعتمد على خانة فاضية بيتخطى، والأداة بتقولك إنه اتخطى.',
-   noteEn:'No saved rules for this profile. Enter the VAT rate, the tax number length and the item code length yourself. Any check that depends on an empty field is skipped, and the tool tells you it was skipped.'},
+   note:'إعداد عام: مفيش نسبة ضريبة أو طول رقم ضريبي مفروض. اكتب نسبتك وطول الرقم بنفسك، أو اختار بلد من القايمة. أي فحص بيعتمد على خانة فاضية بيتخطى، والأداة بتقولك إنه اتخطى.',
+   noteEn:'General profile: no VAT rate or tax-number length is assumed. Enter your own, or pick a country from the list. Any check that depends on an empty field is skipped, and the tool tells you it was skipped.'},
+  {key:'sa', name:'السعودية', nameEn:'Saudi Arabia', currency:'SAR', decimals:2, vatRate:'15', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://zatca.gov.sa/', note:'نسبة ضريبة القيمة المضافة القياسية 15%. طول الرقم الضريبي مش مفروض هنا — سيبه فاضي لو مش متأكد.', noteEn:'Standard VAT rate 15%. Tax-number length is not assumed here; leave it empty unless you are sure.'},
+  {key:'ae', name:'الإمارات', nameEn:'United Arab Emirates', currency:'AED', decimals:2, vatRate:'5', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://tax.gov.ae/', note:'نسبة ضريبة القيمة المضافة القياسية 5%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 5%. Tax-number length is not assumed here.'},
+  {key:'gb', name:'بريطانيا', nameEn:'United Kingdom', currency:'GBP', decimals:2, vatRate:'20', taxNoLen:'9', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.gov.uk/vat-registration', note:'نسبة الضريبة القياسية 20%، ورقم تسجيل الضريبة 9 أرقام.', noteEn:'Standard VAT rate 20%, and a VAT registration number of 9 digits.'},
+  {key:'de', name:'ألمانيا', nameEn:'Germany', currency:'EUR', decimals:2, vatRate:'19', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.bzst.de/', note:'نسبة الضريبة القياسية 19%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 19%. Tax-number length is not assumed here.'},
+  {key:'fr', name:'فرنسا', nameEn:'France', currency:'EUR', decimals:2, vatRate:'20', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.impots.gouv.fr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
+  {key:'tr', name:'تركيا', nameEn:'Turkey', currency:'TRY', decimals:2, vatRate:'20', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.gib.gov.tr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
+  {key:'eg', name:'مصر', nameEn:'Egypt', currency:'EGP', decimals:2, vatRate:'14', taxNoLen:'9', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'', note:'نسبة الضريبة 14%، والرقم الضريبي 9 أرقام. ده اختيار من القايمة، مش الافتراضي.', noteEn:'VAT rate 14% and a 9-digit tax number. One option in the list, not the default.'}
 ];
 function profClone(p){ return JSON.parse(JSON.stringify(p)); }
 function profMerge(p){
@@ -964,7 +978,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav', score:'s-score'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -2426,13 +2440,18 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع اللي جاي من الرابط بيفضل ثابت، مش بيتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month','sav','score'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
     setMode('auto');
     S.modeSet = false;
   }
+  /* عدّاد ملفات البلد في الهيرو بيتحسب من القايمة نفسها، مش رقم مكتوب بإيد. */
+  (function(){
+    const el = $('proofProfiles');
+    if (el) el.textContent = String(PROFILES.filter(p => p.key !== 'custom').length);
+  })();
   if ($('btnModePanel')) $('btnModePanel').onclick = () => openModePanel();
   $('btnProfEdit').onclick = openProf;
   if ($('btnProfClose')) $('btnProfClose').onclick = closeProf;
@@ -2873,6 +2892,17 @@ function setModeCopy(){
       : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
     mc.className = 'chip info';
   }
+  if (S.mode === 'freight' || S.mode === 'hs'){
+    const isFr = S.mode === 'freight';
+    ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard','coSampleRow'].forEach(id => { const e5 = $(id); if (e5) e5.classList.add('hidden'); });
+    const mc5 = $('modeChip');
+    if (mc5){ mc5.textContent = isFr ? T('فواتير الشحن', 'Freight invoices') : T('اقتراح كود HS', 'HS code suggestion'); mc5.className = 'chip info'; }
+    const mn5 = $('modeNote');
+    if (mn5) mn5.textContent = isFr
+      ? T('وضع فواتير الشحن: فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة. الفرق بيتسمى «للمراجعة» مش مسترد.', 'Freight mode: the carrier invoice against the agreed rate sheet, in any currency. Every difference is “to review”, not a refund.')
+      : T('وضع اقتراح كود HS: اقتراح من جدول تعريفة رسمي مع لينك المصدر — اقتراح مش تصنيف معتمد، ومش بديل عن مخلّص جمركي.', 'HS suggestion mode: a suggestion from an official tariff with its source link — not an approved classification, and not a substitute for a customs broker.');
+    return;
+  }
   if (S.mode === 'sav'){
     /* وضع حصيلة: حساب بس، مفيش ملف ولا تعيين أعمدة */
     ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e3 = $(id); if (e3) e3.classList.add('hidden'); });
@@ -2953,10 +2983,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs') ? m : 'auto';
   setModeCopy();
   setSteps();
-  go(S.mode === 'sav' ? 'sav' : (S.mode === 'score' ? 'score' : 'upload'));
+  go(S.mode === 'sav' ? 'sav' : (S.mode === 'score' ? 'score' : (S.mode === 'freight' ? 'freight' : (S.mode === 'hs' ? 'hs' : 'upload'))));
 }
 
 /* ============================================================
