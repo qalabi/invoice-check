@@ -39,7 +39,18 @@
   function fmc(n, inv) { var c = curI(inv); return fm(n, inv) + (c ? ' ' + c : ''); }
   function pct(n, d) { return (n == null || !isFinite(n)) ? '·' : (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%'; }
   function lnOf(inv, row) { if (!inv || !inv.lines) return null; for (var i = 0; i < inv.lines.length; i++) { if (inv.lines[i].rowNo === row) return inv.lines[i]; } return null; }
-  function netOf(l) { if (!l) return 0; if (typeof lineNet === 'function') return nz(lineNet(l)); return nz(l.qty) * nz(l.price) - nz(l.disc); }
+  /* القيمة المفوترة على السطر (زي ما هي في الملف) */
+  function netOf(l) {
+    if (!l) return 0;
+    if (isNum(l.lt)) return nz(l.lt);
+    if (isNum(l.qty) && isNum(l.price)) return r2(nz(l.qty) * nz(l.price) - nz(l.disc));
+    return 0;
+  }
+  /* القيمة الصح محسوبة من الكمية × السعر − الخصم */
+  function calcOf(l) {
+    if (!l || !isNum(l.qty) || !isNum(l.price)) return null;
+    return r2(nz(l.qty) * nz(l.price) - nz(l.disc));
+  }
   function cleanTxt(s) { return (typeof cleanText === 'function') ? cleanText(s) : String(s == null ? '' : s).replace(/[\u200b-\u200f\u00a0\u202a-\u202e]/g, '').trim(); }
   function grossOf(inv) {
     var s = inv.sums || {};
@@ -56,7 +67,9 @@
   function expVatOfLine(inv, l) {
     var rate = effRate(inv);
     if (!rate) return null;
-    return r2(netOf(l) * rate / 100);
+    var base = calcOf(l);
+    if (base == null) base = netOf(l);
+    return r2(base * rate / 100);
   }
 
   /* ---------- 1) فلوس على كل ملاحظة ---------- */
@@ -125,7 +138,8 @@
     if (rule.g === 'arith') {
       var t = String(f.type || '');
       if (/إجمالي السطر غلط|Wrong line total/.test(t) && l) {
-        out.amt = Math.abs(nz(l.lt) - netOf(l));
+        var cv = calcOf(l);
+        out.amt = (cv == null) ? 0 : Math.abs(nz(l.lt) - cv);
       } else if (/الضريبة مش|VAT is not|VAT isn/.test(t) && l) {
         var exp = expVatOfLine(inv, l);
         out.amt = (exp == null) ? 0 : Math.abs(nz(l.vat) - exp);
