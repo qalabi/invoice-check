@@ -912,8 +912,8 @@ table.axt td.num,table.axt th.num{text-align:left;font-variant-numeric:tabular-n
 .proof-i b{display:block;font-size:18px;line-height:1.25}
 .proof-i span{display:block;font-size:11.5px;line-height:1.35;color:var(--muted,#5b6470)}
 .proof-i span.t-en{display:none}
-html[lang="en"] .proof-i span.t-ar{display:none}
-html[lang="en"] .proof-i span.t-en{display:block}
+html:not([lang="ar"]) .proof-i span.t-ar{display:none}
+html:not([lang="ar"]) .proof-i span.t-en{display:block}
 @media(max-width:640px){.proof{grid-template-columns:repeat(2,1fr)}}
 
 /* الموبايل الضيق: اسم الموقع والأزرار كلها تبان كاملة من غير قص */

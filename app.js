@@ -357,12 +357,15 @@ function findHeaderValues(rows, upto){
    ============================================================ */
 const LS_LANG = 'mudaqqiq.lang';
 let LANG = 'ar';
-try { LANG = (localStorage.getItem(LS_LANG) === 'en') ? 'en' : 'ar'; } catch(e){}
-const isEN = () => LANG === 'en';
+try { LANG = (window.MQ_I18N ? MQ_I18N.detect() : 'ar'); } catch(e){}
+if (window.MQ_I18N) MQ_I18N.set(LANG);
+/* isEN معناها «الواجهة مش عربي» — أي لغة تانية بتاخد النص الإنجليزي كأساس،
+   وبعدها طبقة اللغات بتترجمه للغة الزائر. */
+const isEN = () => LANG !== 'ar';
 
 /* نص ديناميكي: T('عربي {n}', 'English {n}', {n: ...}) */
 function T(ar, en, vars){
-  let s = isEN() ? (en == null ? ar : en) : ar;
+  let s = window.MQ_I18N ? MQ_I18N.tr(ar, en, LANG) : (isEN() ? (en == null ? ar : en) : ar);
   if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
   return s;
 }
@@ -448,7 +451,7 @@ const EN = {
   'وضع الفحص': 'Check mode',
   'تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.': 'Check your invoices before you send them, analyse a company or factory file, and run a cost and feasibility study — all from your numbers.',
   'ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.': 'Drop any file and the tool works out what it is and analyses it.',
-  'الأوضاع الستة وإيه اللي بيتحقق منه': 'The six modes and what each one checks',
+  'كل الأوضاع وإيه اللي بيتحقق منه': 'Every mode and what it checks',
   'اختار الوضع بنفسك': 'Pick the mode yourself',
   'ارفع الملف وهو يختار الوضع المناسب لوحده.': 'Drop the file and it picks the right mode by itself.',
   'تلقائي': 'Automatic',
@@ -666,9 +669,11 @@ function dynAncestor(node){
 
 function applyStaticLang(){
   const en = isEN();
-  document.documentElement.lang = en ? 'en' : 'ar';
-  document.documentElement.dir = en ? 'ltr' : 'rtl';
-  document.title = en ? 'Mudaqqiq — check your files before you submit' : 'مدقق — فحص الملفات قبل الإرسال';
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = window.MQ_I18N ? MQ_I18N.dirOf(LANG) : (en ? 'ltr' : 'rtl');
+  document.title = window.MQ_I18N
+    ? MQ_I18N.tr('مدقق — فحص الملفات قبل الإرسال', 'Mudaqqiq — check your files before you submit', LANG)
+    : (en ? 'Mudaqqiq — check your files before you submit' : 'مدقق — فحص الملفات قبل الإرسال');
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   let n;
   while ((n = walker.nextNode())){
@@ -680,12 +685,9 @@ function applyStaticLang(){
     const ar = AR_ORIG.get(n);
     const key = ar.trim();
     if (!key) continue;
-    if (en){
-      const tr = EN[key];
-      n.nodeValue = tr ? ar.replace(key, tr) : ar;
-    } else {
-      n.nodeValue = ar;
-    }
+    n.nodeValue = window.MQ_I18N
+      ? MQ_I18N.staticText(ar, key, LANG, EN)
+      : (en ? (EN[key] ? ar.replace(key, EN[key]) : ar) : ar);
   }
   /* الخصائص: placeholder / title / aria-label */
   Array.prototype.slice.call(document.querySelectorAll('[placeholder],[title],[aria-label]')).forEach(el => {
@@ -697,10 +699,12 @@ function applyStaticLang(){
       const ar = store[at];
       const key = String(ar || '').trim();
       if (!key) return;
-      el.setAttribute(at, en ? (EN[key] || ar) : ar);
+      el.setAttribute(at, window.MQ_I18N ? MQ_I18N.staticText(ar, key, LANG, EN) : (en ? (EN[key] || ar) : ar));
     });
   });
-  $$('#langSw .lbtn').forEach(b => b.classList.toggle('on', b.dataset.l === (en ? 'en' : 'ar')));
+  $$('#langSw .lbtn').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  const langSel = document.getElementById('mqLang');
+  if (langSel && langSel.value !== LANG) langSel.value = LANG;
 }
 
 /* إعادة رسم الشاشات الديناميكية بعد تغيير اللغة */
@@ -734,8 +738,16 @@ function refreshLang(){
 }
 
 function setLang(l){
-  LANG = (l === 'en') ? 'en' : 'ar';
+  const ok = window.MQ_I18N ? MQ_I18N.norm(l) : (l === 'en' ? 'en' : 'ar');
+  LANG = ok || 'ar';
+  if (window.MQ_I18N) MQ_I18N.set(LANG);
   try { localStorage.setItem(LS_LANG, LANG); } catch(e){}
+  /* الرابط بيفضل شايل اللغة عشان المشاركة والسيو */
+  try {
+    const u = new URL(location.href);
+    if (LANG === 'ar') u.searchParams.delete('lang'); else u.searchParams.set('lang', LANG);
+    history.replaceState(null, '', u.toString());
+  } catch(e){}
   refreshLang();
   go(S.lastView || 'upload');
 }
