@@ -194,10 +194,17 @@ function detectHTML(){
     const weak = d.confidence === 'low'
       ? T('الإشارات اللي في الملف متعادلة أو ضعيفة، فمش هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
       : T('مفيش إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
+    const savedNote = S.invoices.some(i => i && i.remembered);
+    const applied = (S.profile && S.profile.key !== 'custom')
+      ? T('القواعد المطبقة دلوقتي: معايير «', 'Rules now applied: "') + profName(S.profile) + T('» — ', '" — ')
+        + (savedNote ? T('محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف. ', 'saved from an earlier file with the same columns, not from detection. ')
+                     : T('مش من التعرّف. ', 'not from detection. '))
+        + T('تقدر تغيّرها من القايمة اللي فوق.', 'You can change it from the list above.')
+      : T('الأداة ماشية على «عام / دولي»: مفيش نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.');
     return '<div class="dtcard unknown"><div class="dthead">'
       + '<span class="chip warn">' + esc(T('مش عارف بلد الفاتورة', 'Invoice country not detected')) + '</span>'
       + stdChip + '<div style="flex:1"></div>' + sel + '</div>'
-      + '<div class="dtn">' + esc(weak) + ' ' + esc(T('الأداة ماشية على «عام / دولي»: مفيش نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.')) + '</div></div>';
+      + '<div class="dtn">' + esc(weak) + ' ' + esc(applied) + '</div></div>';
   }
   const conf = d.confidence === 'high' ? T('إشارات قوية', 'strong signals') : T('إشارات متوسطة', 'medium signals');
   const chips = (d.reasons || []).map(r => '<span class="dtchip">' + esc(isEN() ? r.en : r.ar) + '</span>').join('');
@@ -206,7 +213,12 @@ function detectHTML(){
     + '<span class="dtconf">' + esc(conf) + '</span>' + stdChip
     + '<div style="flex:1"></div>' + sel + '</div>'
     + '<div class="dtwhy">' + chips + '</div>'
-    + '<div class="dtn">' + esc(T('التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «', 'This comes from the file\'s own signals, not a tax classification. Rules now applied: "')) + esc(profName(S.profile)) + esc(T('».', '".')) + '</div></div>';
+    + '<div class="dtn">' + esc(T('التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «', 'This comes from the file\'s own signals, not a tax classification. Rules now applied: "')) + esc(profName(S.profile)) + esc(T('».', '".')) + '</div>'
+    + (S.profile.key !== d.country
+        ? '<div class="dtn dtmismatch">' + esc(T('الملف شكله من «', 'The file looks like "') + detectName(d.country) + T('» لكن المطبّق معايير «', '" but the rules applied are "') + profName(S.profile) + T('» (محفوظة لنفس الأعمدة).', '" (saved for the same columns).'))
+          + ' <button class="btn ghost sm" type="button" onclick="detectPick(\'' + d.country + '\')">' + esc(T('طبّق «', 'Apply "') + detectName(d.country) + T('»', '"')) + '</button></div>'
+        : '')
+    + '</div>';
 }
 
 function renderDetect(){
@@ -821,7 +833,7 @@ function hdrFromColumns(inv){
   inv.hdrAuto = inv.hdrAuto || [];
   const heads = inv.headers.map(function(h){ return normTxt(h); });
   const data = inv.data;
-  const keys = ['invoiceNo','date','customer','taxNo','statedNet','statedVat','statedGross'];
+  const keys = ['invoiceNo','date','customer','taxNo','statedNet','statedVat','statedGross','currency'];
   keys.forEach(function(key){
     const cur = String(inv.hdr[key] == null ? '' : inv.hdr[key]).trim();
     if (cur) return;
@@ -983,7 +995,13 @@ function dpOf(inv){
   const d = inv && inv.profile ? Number(inv.profile.decimals) : 2;
   return (d >= 0 && d <= 4) ? d : 2;
 }
-function curOf(inv){ return (inv && inv.profile && inv.profile.currency) ? String(inv.profile.currency) : ''; }
+/* عملة العرض: عملة الملف نفسه الأول (لو فيه عمود عملة)، وبعدها عملة معايير الفحص.
+   عشان ما نعرضش مبالغ بعملة بروفايل محفوظ على ملف بعملة تانية. */
+function curOf(inv){
+  const own = (inv && inv.hdr && inv.hdr.currency) ? String(inv.hdr.currency).trim() : '';
+  if (own) return own;
+  return (inv && inv.profile && inv.profile.currency) ? String(inv.profile.currency) : '';
+}
 function moneyC(inv, n){ const c = curOf(inv); return money(n, dpOf(inv)) + (c ? ' ' + c : ''); }
 function showRemembered(inv){
   const el = $('rememberNote');
