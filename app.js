@@ -28,6 +28,13 @@ function normTxt(v){
     .replace(/[\u064B-\u0652\u0640]/g, '')
     .replace(/\s+/g, ' ').trim();
 }
+/* عناوين الأعمدة: الشرطة السفلية والشرطة والنقطة والمسافات كلها فاصل واحد،
+   عشان invoice_no = invoice no = Invoice-No = invoice.no. ده للعناوين بس،
+   مش لقيم الخلايا (مقارنة الأكواد والأرقام ليها قواعدها). */
+function normHead(v){
+  return normTxt(String(v == null ? '' : v).replace(/[_\-\u2013\u2014.\/\\]+/g, ' '));
+}
+
 function toNum(v){
   if (v == null) return null;
   let s = toLatinDigits(String(v)).trim();
@@ -292,7 +299,7 @@ const CUR = () => S.invoices[S.cur] || null;
 
 /* ---------- column guessing ---------- */
 function guessField(head){
-  const h = normTxt(head);
+  const h = normHead(head);
   if (!h) return null;
   /* «ال» التعريف كانت بتكسر المطابقة: «الرقم الضريبي للعميل» مش بيحتوي «رقم ضريبي»،
      فعمود الرقم الضريبي كان بيتساب فاضي وأي عمود ضريبي تاني (بتاع البائع) كان بيكسب.
@@ -350,7 +357,7 @@ function findHeaderValues(rows, upto){
   for (let i = 0; i < upto; i++){
     const r = rows[i] || [];
     for (let c = 0; c < r.length; c++){
-      const t = normTxt(r[c]).replace(/[.:\-\u2013\u2014\s]+$/, '');
+      const t = normHead(r[c]).replace(/[.:\-\u2013\u2014\s]+$/, '');
       if (!t || t.length > 40) continue;
       for (let h = 0; h < HKEYS.length; h++){
         const key = HKEYS[h][0], kws = HKEYS[h][1];
@@ -836,7 +843,7 @@ async function readWorkbook(file){
 function hdrFromColumns(inv){
   if (!inv || !inv.headers || !inv.data) return inv;
   inv.hdrAuto = inv.hdrAuto || [];
-  const heads = inv.headers.map(function(h){ return normTxt(h); });
+  const heads = inv.headers.map(function(h){ return normHead(h); });
   const data = inv.data;
   const keys = ['invoiceNo','date','customer','taxNo','statedNet','statedVat','statedGross','currency'];
   keys.forEach(function(key){
