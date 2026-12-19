@@ -2139,7 +2139,7 @@ async function downloadSample(kind){
    معايير الفحص — الكارت والمودال
    ============================================================ */
 const PROF_FIELDS = [
-  {k:'currency',    label:'العملة', en:'Currency', t:'text', ph:'EGP / SAR / AED'},
+  {k:'currency',    label:'العملة', en:'Currency', t:'text', ph:'USD / EUR / SAR'},
   {k:'decimals',    label:'خانات عشرية', en:'Decimal places', t:'number', min:0, max:4},
   {k:'vatRate',     label:'نسبة الضريبة %', en:'VAT rate %', t:'number', step:'0.01', min:0, max:100},
   {k:'taxNoLen',    label:'طول الرقم الضريبي (خانات)', en:'Tax number length (digits)', t:'number', min:0, max:30},
