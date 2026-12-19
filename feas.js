@@ -94,7 +94,7 @@
       + '<div class="card" style="padding:16px">'
       + '<div class="fg">'
       + field('fName', 'اسم المشروع', '', 'text', { ph: 'مثال: ورشة صغيرة' })
-      + field('fCur', 'العملة', 'الرمز اللي تحب يظهر جنب الأرقام', 'text', { ph: 'ج.م' })
+      + field('fCur', 'العملة', 'الرمز اللي تحب يظهر جنب الأرقام', 'text', { ph: 'USD' })
       + field('fUnit', 'اسم الوحدة', 'اللي بتبيعه', 'text', { ph: 'قطعة' })
       + field('fDesc', 'وصف قصير', '', 'textarea', { wide: true, ph: 'المشروع بيعمل إيه، لمين' })
       + field('fPrice', 'سعر بيع الوحدة', 'رقم', 'number')

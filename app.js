@@ -2142,8 +2142,9 @@ function buildTemplate(){
   return head.concat(rows);
 }
 function demoRate(){
+  /* نسبة المثال: بتتبع معايير الفحص المختارة. لو مفيش نسبة محددة بنستخدم 10% كمثال واضح إنه مثال. */
   const r = toNum(S.profile && S.profile.vatRate);
-  return (r != null && r > 0) ? r : 14;
+  return (r != null && r > 0) ? r : 10;
 }
 function mkCode(seq){
   const base = '622103110' + String(seq).padStart(3, '0');
@@ -2156,21 +2157,21 @@ function oCode(){
 }
 function buildSample(){
   const items = [
-    {code:mkCode(1),  desc:'أسمنت بورتلاندي — شيكارة 50 كجم', unit:'شيكارة', qty:40,  price:185.00},
-    {code:mkCode(2),  desc:'حديد تسليح 12 مم', unit:'طن', qty:2, price:38500.00},
-    {code:mkCode(3),  desc:'رمل بناء مغسول', unit:'متر مكعب', qty:12, price:420.00, total:5400},
-    {code:mkCode(4),  desc:'طوب طفلي مثقب', unit:'ألف طوبة', qty:5, price:3200.00},
-    {code:mkCode(5),  desc:'دهان بلاستيك أبيض 20 لتر', unit:'برميل', qty:6, price:1450.00},
-    {code:'',         desc:'سيراميك أرضيات 60×60 سم', unit:'متر مربع', qty:85, price:275.00},
-    {code:mkCode(6),  desc:'ورق طباعة A4 — 80 جم', unit:'رزمة', qty:30, price:95.00},
-    {code:mkCode(7).slice(0, 12), desc:'حبر طابعة أسود — خرطوشة', unit:'خرطوشة', qty:4, price:780.00},
-    {code:mkCode(5),  desc:'كابل كهرباء 3 أطراف 2.5 مم', unit:'متر', qty:200, price:34.50},
-    {code:oCode(),    desc:'لمبة LED 12 وات', unit:'قطعة', qty:50, price:68.00},
-    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:46.00},
-    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:46.00},
-    {code:mkCode(10).slice(0, 12) + String((Number(mkCode(10)[12]) + 1) % 10), desc:'صاج مجلفن 1 مم', unit:'متر مربع', qty:25, price:310.00},
-    {code:mkCode(11), desc:'مسامير صاج 5 سم', unit:'كيلو', qty:15, price:55.00},
-    {code:mkCode(12), desc:'خدمة نقل وتوريد', unit:'نقلة', qty:2, price:1500.00, vat:360}
+    {code:mkCode(1),  desc:'ورق طباعة A4 — 80 جم', unit:'رزمة', qty:40,  price:18.50},
+    {code:mkCode(2),  desc:'كرتون تغليف مموّج', unit:'رزمة', qty:2, price:385.00},
+    {code:mkCode(3),  desc:'حبر طابعة أسود', unit:'خرطوشة', qty:12, price:42.00, total:540},
+    {code:mkCode(4),  desc:'لمبة LED 12 وات', unit:'قطعة', qty:5, price:32.00},
+    {code:mkCode(5),  desc:'دهان بلاستيك أبيض 20 لتر', unit:'برميل', qty:6, price:145.00},
+    {code:'',         desc:'قفازات عمل — مقاس كبير', unit:'زوج', qty:85, price:27.50},
+    {code:mkCode(6),  desc:'ورق طباعة A3 — 80 جم', unit:'رزمة', qty:30, price:95.00},
+    {code:mkCode(7).slice(0, 12), desc:'خرطوشة حبر ملوّن', unit:'خرطوشة', qty:4, price:78.00},
+    {code:mkCode(5),  desc:'كابل كهرباء 3 أطراف 2.5 مم', unit:'متر', qty:200, price:3.45},
+    {code:oCode(),    desc:'لمبة LED 9 وات', unit:'قطعة', qty:50, price:6.80},
+    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:4.60},
+    {code:mkCode(9),  desc:'ماسورة PVC 2 بوصة', unit:'متر', qty:60, price:4.60},
+    {code:mkCode(10).slice(0, 12) + String((Number(mkCode(10)[12]) + 1) % 10), desc:'صاج مجلفن 1 مم', unit:'متر مربع', qty:25, price:31.00},
+    {code:mkCode(11), desc:'مسامير صاج 5 سم', unit:'كيلو', qty:15, price:5.50},
+    {code:mkCode(12), desc:'خدمة نقل وتوريد', unit:'نقلة', qty:2, price:150.00, vat:36}
   ];
   const table = ['#', 'كود الصنف', 'وصف الصنف', 'الوحدة', 'الكمية', 'سعر الوحدة', 'الخصم', 'إجمالي السطر', 'ضريبة السطر'];
   const rows = [];
@@ -2188,8 +2189,9 @@ function buildSample(){
     ['فاتورة إلكترونية — نموذج تجريبي (بيانات وهمية، عشان تشوف الأداة شغالة)'],
     ['رقم الفاتورة', 'INV-2026-0451'],
     ['تاريخ الفاتورة', '2026-12-02'],
-    ['اسم العميل', 'شركة الدلتا للتوريدات الصناعية'],
-    ['الرقم الضريبي للعميل', '214-875-96'],
+    ['اسم العميل', 'شركة توريدات عالمية — مثال'],
+    ['الرقم الضريبي للعميل', '123456789'],
+    ['العملة', 'USD'],
     ['الإجمالي قبل الضريبة', statedNet],
     ['ضريبة القيمة المضافة', statedVat],
     ['الإجمالي المستحق', statedGross],
