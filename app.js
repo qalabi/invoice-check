@@ -414,8 +414,8 @@ function sheetCount(n){ return T(plCount(n, 'شيت واحد', 'شيتين', 'ش
 /* أسماء حقول التعيين بالعربي والإنجليزي */
 const FLD_EN = {code:'Item code', desc:'Item description', unit:'Unit', qty:'Quantity', price:'Unit price', discount:'Discount', lineTotal:'Line total', lineVat:'Line VAT', taxNo:'Tax number (if there is a column)'};
 const HDR_EN = {invoiceNo:'Invoice number', date:'Invoice date', customer:'Customer name', taxNo:'Customer tax number', vatRate:'VAT rate %', statedNet:'Subtotal (from file)', statedVat:'VAT (from file)', statedGross:'Amount due (from file)'};
-function fLabel(f){ return (typeof isEN === 'function' && isEN()) ? (FLD_EN[f.k] || f.label) : f.label; }
-function hLabel(f){ return (typeof isEN === 'function' && isEN()) ? (HDR_EN[f.k] || f.label) : f.label; }
+function fLabel(f){ return T(f.label, FLD_EN[f.k] || f.label); }
+function hLabel(f){ return T(f.label, HDR_EN[f.k] || f.label); }
 
 /* قاموس النصوص الثابتة في الصفحة (مفتاحه النص العربي زي ما هو) */
 const EN = {
@@ -5939,6 +5939,23 @@ function verdictInvData(){
   };
 }
 
+/* تعبئة متغيّرات في نص جاهز (للعربي والإنجليزي اللي بيتكتبوا هنا مباشرة) */
+function fmt(tpl, vars){
+  let s = tpl;
+  if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
+  return s;
+}
+/* جملة الحكم: لو اللغة ليها ترجمة بالمعرّف بنستخدمها، وإلا العربي أو الإنجليزي زي الأول */
+function VS(id, params, arText, enText){
+  try {
+    if (window.MQ_I18N && MQ_I18N.tpl){
+      const r = MQ_I18N.tpl(id, params);
+      if (r != null) return r;
+    }
+  } catch (e) {}
+  return isEN() ? enText : arText;
+}
+
 function renderVerdictInv(){
   const el = $('verdict');
   if (!el) return;
@@ -5953,43 +5970,64 @@ function renderVerdictInv(){
   if (D.badRows || D.headerBad){
     kind = 'bad';
     if (D.badRows){
+      const arRows = VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows);
+      const enRows = VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need');
       head = D.invs > 1
-        ? T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل الإرسال، في ' + VW.invs(D.invs) + '.',
-            VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send them, across ' + VW.invsEn(D.invs) + '.')
-        : T(VW.rows(D.badRows) + ' ' + VW.rowsAdj(D.badRows) + ' قبل الإرسال.',
-            VW.rowsEn(D.badRows) + (D.badRows === 1 ? ' needs' : ' need') + ' fixing before you send it.');
+        ? VS('verdict.rowsBadMulti', {rows: D.badRows, invs: D.invs},
+            arRows + ' قبل الإرسال، في ' + VW.invs(D.invs) + '.',
+            enRows + ' fixing before you send them, across ' + VW.invsEn(D.invs) + '.')
+        : VS('verdict.rowsBadOne', {rows: D.badRows},
+            arRows + ' قبل الإرسال.',
+            enRows + ' fixing before you send it.');
     } else {
-      head = T(VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
+      head = VS('verdict.headerBad', {notes: D.headerBad},
+        VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
         VW.notesEn(D.headerBad) + (D.headerBad === 1 ? ' in the invoice details needs' : ' in the invoice details need') + ' fixing before you send.');
     }
+    const shareVars = {v: money0(D.badVal), t: money0(D.totalVal), p: budShare(share)};
     sub = D.badKnown && share != null
-      ? T('السطور دي قيمتها {v} من {t} في الملف — يعني {p} من قيمة الفواتير.', 'Those rows carry {v} of {t} in the file — {p} of the invoices value.', {v: money0(D.badVal), t: money0(D.totalVal), p: budShare(share)})
-      : T('مش كل السطور اللي عليها أخطاء فيها إجمالي أو كمية وسعر، فمش كلها ليها قيمة تتحسب.', 'Not every flagged row has a line total or a quantity and price, so not all of them have a value to count.');
+      ? VS('verdict.badShare', shareVars,
+          fmt('السطور دي قيمتها {v} من {t} في الملف — يعني {p} من قيمة الفواتير.', shareVars),
+          fmt('Those rows carry {v} of {t} in the file — {p} of the invoices value.', shareVars))
+      : VS('verdict.badNoValue', {},
+          'مش كل السطور اللي عليها أخطاء فيها إجمالي أو كمية وسعر، فمش كلها ليها قيمة تتحسب.',
+          'Not every flagged row has a line total or a quantity and price, so not all of them have a value to count.');
   } else if (D.warnRows || D.headerWarn){
     kind = 'warn';
     const w = D.warnRows + D.headerWarn;
-    head = T('مفيش حاجة بتوقف القبول. ' + VW.notes(w) + ' تستاهل نظرة قبل الإرسال.',
+    head = VS('verdict.warnHead', {notes: w},
+      'مفيش حاجة بتوقف القبول. ' + VW.notes(w) + ' تستاهل نظرة قبل الإرسال.',
       'Nothing blocks acceptance. ' + VW.notesEn(w) + ' worth a look before sending.');
-    sub = T('الملاحظات دي مش أخطاء حساب، لكنها بتخلي الفاتورة أضعف في المراجعة.', 'These are not arithmetic errors, but they make the invoice weaker under review.');
+    sub = VS('verdict.warnSub', {},
+      'الملاحظات دي مش أخطاء حساب، لكنها بتخلي الفاتورة أضعف في المراجعة.',
+      'These are not arithmetic errors, but they make the invoice weaker under review.');
   } else {
     kind = 'ok';
-    head = T('الملف عدّى الفحص. جاهز للإرسال.', 'The file passed. Ready to send.');
-    sub = D.totalVal > 0 ? T('قيمة الفواتير {t}. مفيش سطر فيه خطأ حساب ولا بيانات ناقصة.', 'The invoices come to {t}. No row has an arithmetic error or missing data.', {t: money0(D.totalVal)}) : '';
+    head = VS('verdict.ok', {}, 'الملف عدّى الفحص. جاهز للإرسال.', 'The file passed. Ready to send.');
+    sub = D.totalVal > 0 ? VS('verdict.okSub', {t: money0(D.totalVal)},
+      fmt('قيمة الفواتير {t}. مفيش سطر فيه خطأ حساب ولا بيانات ناقصة.', {t: money0(D.totalVal)}),
+      fmt('The invoices come to {t}. No row has an arithmetic error or missing data.', {t: money0(D.totalVal)})) : '';
   }
 
   /* الترتيب: إيه اللي تبدأ بيه */
   const steps = [];
   D.types.filter(t => t.bad).slice(0, 2).forEach(t => {
-    steps.push(T('«' + t.type + '» — ' + VW.rows(t.rows) + '. دي اللي بتوقف القبول، ابدأ بيها.', '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. These block acceptance, start here.'));
+    steps.push(VS('verdict.stepBlock', {type: t.type, rows: t.rows},
+      '«' + t.type + '» — ' + VW.rows(t.rows) + '. دي اللي بتوقف القبول، ابدأ بيها.',
+      '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. These block acceptance, start here.'));
   });
-  if (D.headerBad) steps.push(T(VW.notes(D.headerBad) + ' على بيانات الفاتورة نفسها (رقم أو تاريخ أو رقم ضريبي).', VW.notesEn(D.headerBad) + ' on the invoice details themselves (number, date or tax number).'));
+  if (D.headerBad) steps.push(VS('verdict.stepHeader', {notes: D.headerBad},
+    VW.notes(D.headerBad) + ' على بيانات الفاتورة نفسها (رقم أو تاريخ أو رقم ضريبي).',
+    VW.notesEn(D.headerBad) + ' on the invoice details themselves (number, date or tax number).'));
   D.types.filter(t => !t.bad).slice(0, 2).forEach(t => {
-    steps.push(T('«' + t.type + '» — ' + VW.rows(t.rows) + '. تحسين، مش شرط قبول.', '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. A tidy-up, not a condition for acceptance.'));
+    steps.push(VS('verdict.stepTidy', {type: t.type, rows: t.rows},
+      '«' + t.type + '» — ' + VW.rows(t.rows) + '. تحسين، مش شرط قبول.',
+      '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. A tidy-up, not a condition for acceptance.'));
   });
 
   const hdrCols = (inv0.hdrAuto || []).map(g => {
     const hf = HDR_FIELDS.filter(x => x.k === g.k)[0] || {label: g.k};
-    return (isEN() ? (HDR_EN[g.k] || hf.label) : hf.label) + ' ← «' + g.name + '»';
+    return T(hf.label, HDR_EN[g.k] || hf.label) + ' ← «' + g.name + '»';
   });
   const cols = (inv0.autoMap || []).map(g => {
     const lbl = {code: T('الكود', 'Code'), desc: T('الوصف', 'Description'), unit: T('الوحدة', 'Unit'), qty: T('الكمية', 'Quantity'), price: T('السعر', 'Price'), discount: T('الخصم', 'Discount'), lineTotal: T('إجمالي السطر', 'Line total'), lineVat: T('الضريبة', 'VAT'), taxNo: T('الرقم الضريبي', 'Tax number')}[g.k] || g.k;
@@ -6037,16 +6075,24 @@ function renderVerdictAny(){
   let kind = 'ok', head = '', sub = '';
   if (high.length){
     kind = 'bad';
-    head = T('{n} حاجة في الملف ده بتغيّر أي رقم هتحسبه من غير ما تعدّها.', '{n} things in this file change any number you calculate unless you deal with them.', {n: high.length});
-    sub = T('أولها: {t}.', 'First: {t}.', {t: high[0].title});
+    head = VS('verdict.anyHigh', {things: high.length},
+      fmt('{n} حاجة في الملف ده بتغيّر أي رقم هتحسبه من غير ما تعدّها.', {n: high.length}),
+      fmt('{n} things in this file change any number you calculate unless you deal with them.', {n: high.length}));
+    sub = VS('verdict.anyFirst', {t: high[0].title}, fmt('أولها: {t}.', {t: high[0].title}), fmt('First: {t}.', {t: high[0].title}));
   } else if (med.length){
     kind = 'warn';
-    head = T('الحساب ماشي، بس {n} حاجة بتخلي أرقامك أقل دقة.', 'The maths holds, but {n} things make your numbers less reliable.', {n: med.length});
-    sub = T('أولها: {t}.', 'First: {t}.', {t: med[0].title});
+    head = VS('verdict.anyMed', {things: med.length},
+      fmt('الحساب ماشي، بس {n} حاجة بتخلي أرقامك أقل دقة.', {n: med.length}),
+      fmt('The maths holds, but {n} things make your numbers less reliable.', {n: med.length}));
+    sub = VS('verdict.anyFirst', {t: med[0].title}, fmt('أولها: {t}.', {t: med[0].title}), fmt('First: {t}.', {t: med[0].title}));
   } else {
     kind = 'ok';
-    head = T('الملف نضيف من ناحية البيانات: مفيش تكرار، ولا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.', 'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
-    sub = T('الخطوة اللي بعده: قوللي عايز تعرف إيه منه، وأنا أحسبه من نفس الأرقام.', 'Next: tell me what you want out of it and I work it out from the same numbers.');
+    head = VS('verdict.anyOk', {},
+      'الملف نضيف من ناحية البيانات: مفيش تكرار، ولا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.',
+      'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
+    sub = VS('verdict.anyOkSub', {},
+      'الخطوة اللي بعده: قوللي عايز تعرف إيه منه، وأنا أحسبه من نفس الأرقام.',
+      'Next: tell me what you want out of it and I work it out from the same numbers.');
   }
   let plan = [];
   try { plan = anPlan(A.P, F).slice(0, 3); } catch (e) { plan = []; }

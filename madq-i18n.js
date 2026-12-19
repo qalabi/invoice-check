@@ -77,12 +77,235 @@
     return keys.length ? Math.round(have * 100 / keys.length) : 0;
   }
 
+  /* أسماء معدودة: كل لغة بصيغ الجمع اللي Intl.PluralRules بيحددها */
+  var NOUNS = {
+  "en": {
+    "row": {
+      "one": "{n} row",
+      "other": "{n} rows"
+    },
+    "invoice": {
+      "one": "{n} invoice",
+      "other": "{n} invoices"
+    },
+    "note": {
+      "one": "{n} note",
+      "other": "{n} notes"
+    },
+    "thing": {
+      "one": "{n} thing",
+      "other": "{n} things"
+    }
+  },
+  "fr": {
+    "row": {
+      "one": "{n} ligne",
+      "other": "{n} lignes"
+    },
+    "invoice": {
+      "one": "{n} facture",
+      "other": "{n} factures"
+    },
+    "note": {
+      "one": "{n} remarque",
+      "other": "{n} remarques"
+    },
+    "thing": {
+      "one": "{n} point",
+      "other": "{n} points"
+    }
+  },
+  "es": {
+    "row": {
+      "one": "{n} línea",
+      "other": "{n} líneas"
+    },
+    "invoice": {
+      "one": "{n} factura",
+      "other": "{n} facturas"
+    },
+    "note": {
+      "one": "{n} nota",
+      "other": "{n} notas"
+    },
+    "thing": {
+      "one": "{n} cosa",
+      "other": "{n} cosas"
+    }
+  },
+  "de": {
+    "row": {
+      "one": "{n} Zeile",
+      "other": "{n} Zeilen"
+    },
+    "invoice": {
+      "one": "{n} Rechnung",
+      "other": "{n} Rechnungen"
+    },
+    "note": {
+      "one": "{n} Hinweis",
+      "other": "{n} Hinweise"
+    },
+    "thing": {
+      "one": "{n} Punkt",
+      "other": "{n} Punkte"
+    }
+  },
+  "pt": {
+    "row": {
+      "one": "{n} linha",
+      "other": "{n} linhas"
+    },
+    "invoice": {
+      "one": "{n} fatura",
+      "other": "{n} faturas"
+    },
+    "note": {
+      "one": "{n} nota",
+      "other": "{n} notas"
+    },
+    "thing": {
+      "one": "{n} ponto",
+      "other": "{n} pontos"
+    }
+  },
+  "ru": {
+    "row": {
+      "one": "{n} строка",
+      "few": "{n} строки",
+      "many": "{n} строк",
+      "other": "{n} строки"
+    },
+    "invoice": {
+      "one": "{n} счёт",
+      "few": "{n} счёта",
+      "many": "{n} счетов",
+      "other": "{n} счёта"
+    },
+    "note": {
+      "one": "{n} замечание",
+      "few": "{n} замечания",
+      "many": "{n} замечаний",
+      "other": "{n} замечания"
+    },
+    "thing": {
+      "one": "{n} вещь",
+      "few": "{n} вещи",
+      "many": "{n} вещей",
+      "other": "{n} вещи"
+    }
+  },
+  "zh": {
+    "row": {
+      "other": "{n} 行"
+    },
+    "invoice": {
+      "other": "{n} 张发票"
+    },
+    "note": {
+      "other": "{n} 条备注"
+    },
+    "thing": {
+      "other": "{n} 处问题"
+    }
+  },
+  "hi": {
+    "row": {
+      "one": "{n} पंक्ति",
+      "other": "{n} पंक्तियाँ"
+    },
+    "invoice": {
+      "one": "{n} इनवॉइस",
+      "other": "{n} इनवॉइस"
+    },
+    "note": {
+      "one": "{n} टिप्पणी",
+      "other": "{n} टिप्पणियाँ"
+    },
+    "thing": {
+      "one": "{n} बात",
+      "other": "{n} बातें"
+    }
+  },
+  "id": {
+    "row": {
+      "other": "{n} baris"
+    },
+    "invoice": {
+      "other": "{n} faktur"
+    },
+    "note": {
+      "other": "{n} catatan"
+    },
+    "thing": {
+      "other": "{n} hal"
+    }
+  },
+  "tr": {
+    "row": {
+      "other": "{n} satır"
+    },
+    "invoice": {
+      "other": "{n} fatura"
+    },
+    "note": {
+      "other": "{n} not"
+    },
+    "thing": {
+      "other": "{n} şey"
+    }
+  },
+  "ur": {
+    "row": {
+      "one": "{n} سطر",
+      "other": "{n} سطریں"
+    },
+    "invoice": {
+      "one": "{n} انوائس",
+      "other": "{n} انوائس"
+    },
+    "note": {
+      "one": "{n} نوٹ",
+      "other": "{n} نوٹ"
+    },
+    "thing": {
+      "one": "{n} چیز",
+      "other": "{n} چیزیں"
+    }
+  }
+};
+  function pluralCat(L, n) {
+    try { return new Intl.PluralRules(L).select(n); } catch (e) { return n === 1 ? 'one' : 'other'; }
+  }
+  function noun(kind, n, L) {
+    var t = (NOUNS[L] || NOUNS.en)[kind];
+    if (!t) return String(n);
+    var f = t[pluralCat(L, n)] || t.other || t.one;
+    return f ? f.split('{n}').join(String(n)) : String(n);
+  }
+  /* جملة ديناميكية بمعرّف ثابت: {rows} و{invs} و{notes} و{things} بتتحوّل لأسماء معدودة */
+  var NOUN_OF = { rows: 'row', invs: 'invoice', notes: 'note', things: 'thing' };
+  function tpl(id, params) {
+    var L = current;
+    if (L === 'ar' || L === 'en') return null;
+    var set = (window.MQ_I18N_T || {})[id];
+    if (!set) return null;
+    var s = set[L];
+    if (s == null) return null;
+    var p = params || {}, out = s;
+    Object.keys(NOUN_OF).forEach(function (k) {
+      if (p[k] != null) out = out.split('{' + k + '}').join(noun(NOUN_OF[k], p[k], L));
+    });
+    Object.keys(p).forEach(function (k) { out = out.split('{' + k + '}').join(String(p[k])); });
+    return out;
+  }
+
   var current = detect();
 
   window.MQ_I18N = {
     LANGS: LANGS, CODES: CODES, STORE: STORE,
     norm: norm, dirOf: dirOf, nameOf: nameOf, detect: detect,
-    tr: tr, staticText: staticText, coverage: coverage,
+    tr: tr, staticText: staticText, coverage: coverage, noun: noun, tpl: tpl,
     get: function () { return current; },
     set: function (c) { current = norm(c) || 'ar'; return current; }
   };
