@@ -186,7 +186,12 @@ function detectName(key){
 function detectHTML(){
   const d = S.detect;
   if (!d) return '';
-  const opts = PROFILES.map(p => '<option value="' + p.key + '"' + (p.key === S.profile.key ? ' selected' : '') + '>' + esc(profName(p)) + '</option>').join('');
+  /* القواعد اللي بتتطبق فعلاً على الفاتورة المعروضة — ممكن تكون بروفايل محفوظ للملف
+     نفسه، مش بالضرورة S.profile. الكارت لازم يقول الحقيقة اللي الفحص بيمشي عليها. */
+  const invNow = (S.invoices && S.invoices[S.cur]) || null;
+  const pNow = (invNow && invNow.profile) || S.profile || PROFILES[0];
+  const savedFromFile = !!(invNow && invNow.remembered);
+  const opts = PROFILES.map(p => '<option value="' + p.key + '"' + (p.key === pNow.key ? ' selected' : '') + '>' + esc(profName(p)) + '</option>').join('');
   const stdChip = d.standard ? '<span class="dtchip">' + esc(T('معيار الفاتورة: ', 'invoice standard: ') + (isEN() ? d.standard.en : d.standard.ar)) + '</span>' : '';
   const sel = '<label class="dtlab" for="dtSel">' + esc(T('مش ده؟ غيّره', 'Not this? Change it')) + '</label>'
     + '<select id="dtSel" class="dtsel" onchange="detectPick(this.value)">' + opts + '</select>';
@@ -194,9 +199,9 @@ function detectHTML(){
     const weak = d.confidence === 'low'
       ? T('الإشارات اللي في الملف متعادلة أو ضعيفة، فمش هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
       : T('مفيش إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
-    const savedNote = S.invoices.some(i => i && i.remembered);
-    const applied = (S.profile && S.profile.key !== 'custom')
-      ? T('القواعد المطبقة دلوقتي: معايير «', 'Rules now applied: "') + profName(S.profile) + T('» — ', '" — ')
+    const savedNote = savedFromFile;
+    const applied = (pNow && pNow.key !== 'custom')
+      ? T('القواعد المطبقة دلوقتي: معايير «', 'Rules now applied: "') + profName(pNow) + T('» — ', '" — ')
         + (savedNote ? T('محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف. ', 'saved from an earlier file with the same columns, not from detection. ')
                      : T('مش من التعرّف. ', 'not from detection. '))
         + T('تقدر تغيّرها من القايمة اللي فوق.', 'You can change it from the list above.')
@@ -213,9 +218,9 @@ function detectHTML(){
     + '<span class="dtconf">' + esc(conf) + '</span>' + stdChip
     + '<div style="flex:1"></div>' + sel + '</div>'
     + '<div class="dtwhy">' + chips + '</div>'
-    + '<div class="dtn">' + esc(T('التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «', 'This comes from the file\'s own signals, not a tax classification. Rules now applied: "')) + esc(profName(S.profile)) + esc(T('».', '".')) + '</div>'
-    + (S.profile.key !== d.country
-        ? '<div class="dtn dtmismatch">' + esc(T('الملف شكله من «', 'The file looks like "') + detectName(d.country) + T('» لكن المطبّق معايير «', '" but the rules applied are "') + profName(S.profile) + T('» (محفوظة لنفس الأعمدة).', '" (saved for the same columns).'))
+    + '<div class="dtn">' + esc(T('التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «', 'This comes from the file\'s own signals, not a tax classification. Rules now applied: "')) + esc(profName(pNow)) + esc(T('».', '".')) + '</div>'
+    + (pNow.key !== d.country
+        ? '<div class="dtn dtmismatch">' + esc(T('الملف شكله من «', 'The file looks like "') + detectName(d.country) + T('» لكن المطبّق معايير «', '" but the rules applied are "') + profName(pNow) + (savedFromFile ? T('» (محفوظة لنفس الأعمدة).', '" (saved for the same columns).') : T('».', '".')))
           + ' <button class="btn ghost sm" type="button" onclick="detectPick(\'' + d.country + '\')">' + esc(T('طبّق «', 'Apply "') + detectName(d.country) + T('»', '"')) + '</button></div>'
         : '')
     + '</div>';
