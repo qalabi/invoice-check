@@ -405,11 +405,17 @@ function optLabel(f, o){
 }
 
 /* عدّادات جاهزة */
-function noteCount(n){ return T(plCount(n, 'ملاحظة واحدة', 'ملاحظتين', 'ملاحظات', 'ملاحظة'), pl(n, 'one note', 'notes')); }
-function invCount(n){ return T(plCount(n, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'), pl(n, 'one invoice', 'invoices')); }
-function rowCount(n){ return T(plCount(n, 'سطر واحد', 'سطرين', 'سطور', 'سطر'), pl(n, 'one row', 'rows')); }
-function colCount(n){ return T(plCount(n, 'عمود واحد', 'عمودين', 'أعمدة', 'عمود'), pl(n, 'one column', 'columns')); }
-function sheetCount(n){ return T(plCount(n, 'شيت واحد', 'شيتين', 'شيتات', 'شيت'), pl(n, 'one sheet', 'sheets')); }
+/* العدّادات: العربي بصيغه، وأي لغة تانية بصيغة الجمع بتاعتها من طبقة اللغات */
+function counted(kind, n, arPhrase, enPhrase){
+  if (LANG === 'ar') return arPhrase;
+  const s = (window.MQ_I18N && MQ_I18N.noun) ? MQ_I18N.noun(kind, n, LANG) : null;
+  return s || enPhrase;
+}
+function noteCount(n){ return counted('note', n, plCount(n, 'ملاحظة واحدة', 'ملاحظتين', 'ملاحظات', 'ملاحظة'), pl(n, 'one note', 'notes')); }
+function invCount(n){ return counted('invoice', n, plCount(n, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'), pl(n, 'one invoice', 'invoices')); }
+function rowCount(n){ return counted('row', n, plCount(n, 'سطر واحد', 'سطرين', 'سطور', 'سطر'), pl(n, 'one row', 'rows')); }
+function colCount(n){ return counted('row', n, plCount(n, 'عمود واحد', 'عمودين', 'أعمدة', 'عمود'), pl(n, 'one column', 'columns')); }
+function sheetCount(n){ return counted('row', n, plCount(n, 'شيت واحد', 'شيتين', 'شيتات', 'شيت'), pl(n, 'one sheet', 'sheets')); }
 
 /* أسماء حقول التعيين بالعربي والإنجليزي */
 const FLD_EN = {code:'Item code', desc:'Item description', unit:'Unit', qty:'Quantity', price:'Unit price', discount:'Discount', lineTotal:'Line total', lineVat:'Line VAT', taxNo:'Tax number (if there is a column)'};
