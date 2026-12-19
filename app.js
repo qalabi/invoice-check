@@ -115,8 +115,14 @@ const PROFILES = [
    src:'https://www.impots.gouv.fr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
   {key:'tr', name:'تركيا', nameEn:'Turkey', currency:'TRY', decimals:2, vatRate:'20', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
    src:'https://www.gib.gov.tr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي مش مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
-  {key:'eg', name:'مصر', nameEn:'Egypt', currency:'EGP', decimals:2, vatRate:'14', taxNoLen:'9', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'', note:'نسبة الضريبة 14%، والرقم الضريبي 9 أرقام. ده اختيار من القايمة، مش الافتراضي.', noteEn:'VAT rate 14% and a 9-digit tax number. One option in the list, not the default.'}
+  {key:'it', name:'إيطاليا', nameEn:'Italy', currency:'EUR', decimals:2, vatRate:'22', taxNoLen:'11', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.agenziaentrate.gov.it/', note:'نسبة الضريبة القياسية 22%، ورقم ضريبة القيمة المضافة 11 رقم.', noteEn:'Standard VAT rate 22%, and an 11-digit VAT number.'},
+  {key:'es', name:'إسبانيا', nameEn:'Spain', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://sede.agenciatributaria.gob.es/', note:'نسبة الضريبة القياسية 21%. الرقم الضريبي 9 خانات فيها حروف، فطول الأرقام مش مفروض هنا.', noteEn:'Standard VAT rate 21%. The tax number is 9 characters and includes letters, so no digit length is assumed here.'},
+  {key:'nl', name:'هولندا', nameEn:'Netherlands', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.belastingdienst.nl/', note:'نسبة الضريبة القياسية 21%. رقم الضريبة الهولندي فيه حرف B جوه، فطول الأرقام مش مفروض هنا.', noteEn:'Standard VAT rate 21%. The Dutch VAT number contains a B, so no digit length is assumed here.'},
+  {key:'pl', name:'بولندا', nameEn:'Poland', currency:'PLN', decimals:2, vatRate:'23', taxNoLen:'10', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
+   src:'https://www.podatki.gov.pl/', note:'نسبة الضريبة القياسية 23%، والرقم الضريبي 10 أرقام.', noteEn:'Standard VAT rate 23%, and a 10-digit tax number.'}
 ];
 function profClone(p){ return JSON.parse(JSON.stringify(p)); }
 function profMerge(p){
@@ -152,6 +158,65 @@ function profStrip(inv){
     + '<span class="muted" style="font-size:12.5px">' + esc(profShort(p)) + '</span>'
     + '<div style="flex:1"></div>'
     + '<button class="btn ghost sm" onclick="openProf()" type="button">' + esc(T('تعديل المعايير', 'Edit parameters')) + '</button>';
+}
+
+/* ============================================================
+   تعرّف تلقائي على مصدر الفاتورة — البلد ومعيار الفاتورة
+   ============================================================ */
+function detectApply(fileTexts, invs){
+  if (!window.MADQ_DETECT){ S.detect = null; renderDetect(); return; }
+  let d = null;
+  try { d = window.MADQ_DETECT.detect({ texts: fileTexts || [], invs: invs || [] }); } catch(e){ d = null; }
+  S.detect = d;
+  const savedProfile = (invs || []).some(i => i && i.remembered && i.profile && i.profile.key !== 'custom');
+  const untouched = !S.profile || (S.profile.key === 'custom' && !S.profile.edited);
+  if (d && d.country && untouched && !savedProfile && (d.confidence === 'high' || d.confidence === 'medium')){
+    const p = profFind(d.country);
+    if (p){ S.profile = p; S.profile.edited = false; profApplyToInvoices(); }
+  }
+  profSyncUI(false);
+  renderDetect();
+}
+
+function detectName(key){
+  const p = profFind(key);
+  return p ? profName(p) : '';
+}
+
+function detectHTML(){
+  const d = S.detect;
+  if (!d) return '';
+  const opts = PROFILES.map(p => '<option value="' + p.key + '"' + (p.key === S.profile.key ? ' selected' : '') + '>' + esc(profName(p)) + '</option>').join('');
+  const stdChip = d.standard ? '<span class="dtchip">' + esc(T('معيار الفاتورة: ', 'invoice standard: ') + (isEN() ? d.standard.en : d.standard.ar)) + '</span>' : '';
+  const sel = '<label class="dtlab" for="dtSel">' + esc(T('مش ده؟ غيّره', 'Not this? Change it')) + '</label>'
+    + '<select id="dtSel" class="dtsel" onchange="detectPick(this.value)">' + opts + '</select>';
+  if (!d.country){
+    const weak = d.confidence === 'low'
+      ? T('الإشارات اللي في الملف متعادلة أو ضعيفة، فمش هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
+      : T('مفيش إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
+    return '<div class="dtcard unknown"><div class="dthead">'
+      + '<span class="chip warn">' + esc(T('مش عارف بلد الفاتورة', 'Invoice country not detected')) + '</span>'
+      + stdChip + '<div style="flex:1"></div>' + sel + '</div>'
+      + '<div class="dtn">' + esc(weak) + ' ' + esc(T('الأداة ماشية على «عام / دولي»: مفيش نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.')) + '</div></div>';
+  }
+  const conf = d.confidence === 'high' ? T('إشارات قوية', 'strong signals') : T('إشارات متوسطة', 'medium signals');
+  const chips = (d.reasons || []).map(r => '<span class="dtchip">' + esc(isEN() ? r.en : r.ar) + '</span>').join('');
+  return '<div class="dtcard"><div class="dthead">'
+    + '<span class="chip ok">' + esc(T('اتعرّفت على: ', 'Detected: ') + detectName(d.country)) + '</span>'
+    + '<span class="dtconf">' + esc(conf) + '</span>' + stdChip
+    + '<div style="flex:1"></div>' + sel + '</div>'
+    + '<div class="dtwhy">' + chips + '</div>'
+    + '<div class="dtn">' + esc(T('التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «', 'This comes from the file\'s own signals, not a tax classification. Rules now applied: "')) + esc(profName(S.profile)) + esc(T('».', '".')) + '</div></div>';
+}
+
+function renderDetect(){
+  ['dtMap','dtSheet'].forEach(id => { const el = $(id); if (el) el.innerHTML = detectHTML(); });
+}
+
+function detectPick(key){
+  pickProfile(key);
+  if (S.detect) S.detect.manual = true;
+  renderDetect();
 }
 
 /* ---------- constants ---------- */
@@ -201,7 +266,8 @@ const S = {
   cur: 0,         // الفاتورة المفتوحة
   filter: 'all',
   checkedAt: '',
-  lastView: 'upload'
+  lastView: 'upload',
+  detect: null       // نتيجة التعرّف التلقائي على مصدر الفاتورة
 };
 const LS_KEY = 'invoiceCheck.mapping.v3';
 const LS_ARCHIVE = 'invoiceCheck.archive.v1';
@@ -824,6 +890,8 @@ async function loadFiles(fileList){
   if (S.mode === 'co' || S.mode === 'bud') return loadCoFile(files);
   if (S.mode === 'month') return (window.MDQ_MONTH ? window.MDQ_MONTH.load(files) : Promise.resolve());
   const invs = [], errors = [];
+  let fileTexts = [];
+  try { if (window.MADQ_DETECT && window.MADQ_DETECT.readTexts) fileTexts = await window.MADQ_DETECT.readTexts(files); } catch(e){ fileTexts = []; }
   for (let i = 0; i < files.length; i++){
     const wb = await readWorkbook(files[i]);
     if (!wb || wb.error){ errors.push((wb && wb.name || files[i].name) + ': ' + ((wb && wb.error) || T('مش قادر أقراه', 'cannot read it'))); continue; }
@@ -846,6 +914,7 @@ async function loadFiles(fileList){
   }
   S.invoices = invs;
   S.cur = 0;
+  try { detectApply(fileTexts, invs); } catch(e){}
   if (errors.length) $('loadErr').textContent = T('اتخطى: ', 'Skipped: ') + errors.join(' · ');
   const firstNeeds = S.invoices.findIndex(i => i.needsMap);
   if (S.invoices.length === 1 && firstNeeds < 0){
@@ -1165,8 +1234,9 @@ function codeFinding(l, prof){
   }
   const codeRules = !!(Number(p.codeLen) || p.codeNumeric || (p.checkScheme && p.checkScheme !== 'none'));
   const shapeFrom = codeRules ? from : '';
-  /* كود EGS في الفاتورة الإلكترونية المصرية: EG-<الرقم الضريبي ٩ خانات>-<كود داخلي>. الشرطة فيه سليمة، فمنعلّمهاش غلط إلا لو ملف الفحص بيطلب أرقام بس أو طول معيّن (وساعتها اتفحصت فوق). */
-  if (/^EG-\d{9}-[A-Za-z0-9._-]+$/i.test(String(l.code == null ? '' : l.code).trim())) return null;
+  /* كود مركّب بصيغة <حرفين>-<٩ أرقام>-<كود داخلي>: الشرطة جزء من الكود نفسه، فمنعلّمهاش غلط
+     إلا لو ملف الفحص بيطلب أرقام بس أو طول معيّن (وساعتها اتفحصت فوق). */
+  if (/^[A-Z]{2}-\d{9}-[A-Za-z0-9._-]+$/i.test(String(l.code == null ? '' : l.code).trim())) return null;
   if (a.hadO || a.hadSep){
     const what = a.hadO ? T('حرف O بدل صفر', 'the letter O instead of a zero') : T('مسافة أو شرطة', 'a space or a dash');
     if (p.checkScheme && p.checkScheme !== 'none' && !a.ok && a.correct){
@@ -2184,6 +2254,7 @@ function profSyncUI(rebuild){
   const sum = $('profSum'); if (sum) sum.textContent = profShort(p);
   const nt = $('profNoteTxt'); if (nt) nt.textContent = profNote(p);
   const mn = $('profModalNote'); if (mn) mn.textContent = profNote(p) + (profSrc(p) ? ' ' + profSrc(p) : '');
+  if (typeof renderDetect === 'function') renderDetect();
   if (rebuild) renderProfFields();
 }
 
@@ -2533,14 +2604,15 @@ function numOf(v){
   return isNaN(n) ? null : n;
 }
 
-/* رقم صريح: الخلية كلها رقم (بتسمح بفاصلة آلاف ونقطة عشرية وكلمة جنيه/ريال/درهم أو % بعد الرقم)
+/* رقم صريح: الخلية كلها رقم (بتسمح بفاصلة آلاف ونقطة عشرية وكود عملة من ٣ حروف أو رمز عملة أو % بعد الرقم)
    عشان «عميل 2» أو SKU-2001 مايتعاملوش كأرقام في شروط المقارنة */
 function numStrict(v){
   if (v == null) return null;
   let s = toLatinDigits(String(v)).trim();
   if (!s) return null;
   s = s.replace(/\u066C/g, ',').replace(/\u066B/g, '.').replace(/\s+/g, '');
-  s = s.replace(/(جنيه|ريال|درهم|ج\.م|EGP|SAR|AED|%)+$/i, '');
+  s = s.replace(/\s*(?:[$€£¥₺₽₹₩₪₫₴%])+$/, '');
+  s = s.replace(/\s[A-Za-z]{3}$/, '');
   if (!/^[+-]?[0-9][0-9,]*(\.[0-9]+)?$/.test(s)) return null;
   const n = parseFloat(s.replace(/,/g, ''));
   return isNaN(n) ? null : n;

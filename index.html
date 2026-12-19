@@ -66,6 +66,19 @@ small,.note,.muted{font-size:13px}
 .frdesc{font-size:13.5px;margin:3px 0}
 .frlink{font-size:12px;color:#1c5f86}
 </style>
+<style id="dtStyles">
+.dtstrip{margin:0 0 10px}
+.dtstrip:empty{display:none}
+.dtcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft,#f6f8f7)}
+.dtcard.unknown{background:#fdf6ec;border-color:#e6d3b3}
+.dthead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dtconf{font-size:11.5px;color:var(--ink2)}
+.dtwhy{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.dtchip{font-size:11.5px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;background:var(--card,#fff)}
+.dtn{font-size:12px;color:var(--ink2);margin-top:7px;line-height:1.65}
+.dtlab{font-size:12px;color:var(--ink2)}
+.dtsel{font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit}
+</style>
 </head>
 <body>
 <div class="app">
@@ -315,6 +328,7 @@ small,.note,.muted{font-size:13px}
         <div class="muted" style="font-size:12px">اللي جبته من الملف علّمت عليه «من الملف». عدّل اللي محتاج تعديل.</div>
       </div>
       <div class="hgrid" data-dyn id="hdrGrid"></div>
+      <div class="dtstrip" id="dtMap"></div>
       <div class="pstrip" data-dyn id="mapProfStrip"></div>
 
       <div class="mapfoot">
@@ -392,6 +406,7 @@ small,.note,.muted{font-size:13px}
         </div>
       </div>
       <div class="fields" id="hdrFields"></div>
+      <div class="dtstrip" id="dtSheet"></div>
       <div class="pstrip" id="sheetProfStrip" style="border-top:0;padding:10px 0 0;background:transparent"></div>
     </div>
 
@@ -745,8 +760,9 @@ window.loadXLSX = function(){
   return window.__xlsxP;
 };
 </script>
-<script src="madq-xml.js?v=1"></script>
-<script src="app.js?v=27"></script>
+<script src="madq-xml.js?v=2"></script>
+<script src="madq-detect.js?v=1"></script>
+<script src="app.js?v=28"></script>
 
 <script src="app2.js?v=21"></script>
 

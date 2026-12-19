@@ -1,4 +1,4 @@
-/* مدقّق — قراءة فواتير XML (UBL زي ZATCA وغيره) وJSON (زي الفاتورة الإلكترونية المصرية) وتحويلها لنفس شكل جدول الإكسل.
+/* مدقّق — قراءة فواتير XML (UBL وCII زي ZATCA وZUGFeRD) وJSON بصيغ الفواتير الإلكترونية، وتحويلها لنفس شكل جدول الإكسل.
    كل حاجة بتتقرا في المتصفح. اللي الأداة مش قادرة تعرّفه مش بتخمّنه: بيظهر في شاشة تعيين الأعمدة. */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
     desc: [/(^|\.)item\.name$/, /(^|\.)(itemname|productname)$/, /(^|\.)description$/, /(^|\.)name$/],
     unit: [/(^|\.)(unitcode|unittype|uom|unit)$/, /quantity@unitcode$/],
     qty: [/(invoiced|credited|debited)?quantity$/, /(^|\.)qty$/],
-    price: [/unitvalue\.amount(egp)?$/, /price\.priceamount$/, /(^|\.)(unitprice|priceamount|price)$/],
+    price: [/unitvalue\.amount([a-z]{3})?$/, /price\.priceamount$/, /(^|\.)(unitprice|priceamount|price)$/],
     disc: [/discount\.amount$/, /allowancecharge.*amount$/, /(^|\.)discount$/],
     lineTotal: [/(^|\.)nettotal$/, /lineextensionamount$/, /(^|\.)(linetotal)$/, /(^|\.)salestotal$/, /(^|\.)total$/],
     lineVat: [/taxtotal\.taxamount$/, /(^|\.)(taxamount|vatamount)$/, /taxableitems.*amount$/]
