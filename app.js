@@ -2447,10 +2447,13 @@ function init(){
     setMode('auto');
     S.modeSet = false;
   }
-  /* عدّاد ملفات البلد في الهيرو بيتحسب من القايمة نفسها، مش رقم مكتوب بإيد. */
+  /* عدّادات الهيرو بتتحسب من الصفحة نفسها، مش أرقام مكتوبة بإيد. */
   (function(){
     const el = $('proofProfiles');
     if (el) el.textContent = String(PROFILES.filter(p => p.key !== 'custom').length);
+    const em = $('proofModes');
+    const n = document.querySelectorAll('#modeSeg .psegbtn[data-m]').length;
+    if (em && n) em.textContent = String(n);
   })();
   if ($('btnModePanel')) $('btnModePanel').onclick = () => openModePanel();
   $('btnProfEdit').onclick = openProf;
