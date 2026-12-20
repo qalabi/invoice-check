@@ -1,0 +1,162 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API — مدقّق</title>
+<meta name="description" content="واجهة برمجية بسيطة لتسجيل نتيجة فحص في مدقّق: الحقول، المفتاح، مثال curl ومثال JavaScript، وإيه اللي أي زائر يقدر يعمله.">
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/api/">
+<meta name="robots" content="index">
+<meta name="theme-color" content="#0A5C43">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../brand/identity.css?v=25">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--id-paper,#F5F3EC);color:var(--id-ink,#0E1512);font-family:'Alexandria','Sora',system-ui,sans-serif;line-height:1.75}
+html[lang="en"] body{font-family:'Sora','Alexandria',system-ui,sans-serif}
+.app{max-width:900px;margin:0 auto;padding:14px 14px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line,#DFDACD);border-radius:12px;padding:10px 14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand img{width:32px;height:32px;border-radius:8px}
+.bname{font-weight:700;font-size:17px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langsw{display:flex;border:1px solid var(--line,#DFDACD);border-radius:999px;overflow:hidden;background:#fff}
+.langsw button{font:inherit;font-size:12.5px;font-weight:600;color:#54615B;background:#fff;border:0;padding:5px 12px;cursor:pointer}
+.langsw button.on{background:#0A5C43;color:#fff}
+.back{font-size:13px;color:#54615B;text-decoration:none;border:1px solid var(--line,#DFDACD);border-radius:999px;padding:5px 13px;background:#fff}
+h1{font-size:clamp(24px,3vw,34px);margin:22px 0 6px}
+h2{font-size:19px;margin:26px 0 8px}
+h3{font-size:15px;margin:16px 0 6px}
+p,li{font-size:14px}
+.lead{color:#54615B;margin:0 0 14px}
+.card{background:#fff;border:1px solid var(--line,#DFDACD);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+pre{background:#0E1512;color:#E8F1EC;border-radius:10px;padding:12px 14px;overflow:auto;direction:ltr;text-align:left}
+code.inline{background:#F3F7F5;border:1px solid #DCE7E1;border-radius:5px;padding:1px 6px;direction:ltr;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line,#DFDACD);padding:7px 8px;text-align:start}
+th{background:#F7F8F6;color:#54615B;font-size:12px}
+.ok{background:#EFF7F2;border:1px solid #CFE6DA;border-radius:9px;padding:10px 12px;font-size:13.5px}
+.warn{background:#FDF6E8;border:1px solid #EDDDBB;border-radius:9px;padding:10px 12px;font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.btn{font:inherit;font-size:13.5px;font-weight:600;border:1px solid #0A5C43;background:#0A5C43;color:#fff;border-radius:9px;padding:8px 14px;cursor:pointer}
+input[type=text]{font:inherit;font-size:13px;padding:7px 9px;border:1px solid var(--line,#DFDACD);border-radius:8px;min-width:180px}
+#tryOut{font-size:13px;margin-top:8px}
+footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line,#DFDACD);font-size:12px;color:#54615B;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer a{color:#54615B}
+html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="../"><img src="../brand/mark-on-dark.svg" alt=""><span class="bname"><span class="t-ar">مدقق</span><span class="t-en">Mudaqqiq</span></span></a>
+    <div class="tools">
+      <div class="langsw" id="langSw"><button data-lang="ar" class="on">العربية</button><button data-lang="en">English</button></div>
+      <a class="back" href="../"><span class="t-ar">رجوع للأداة</span><span class="t-en">Back to the tool</span></a>
+    </div>
+  </header>
+
+  <main>
+    <h1><span class="t-ar">API مدقّق</span><span class="t-en">Mudaqqiq API</span></h1>
+    <p class="lead">
+      <span class="t-ar">واجهة واحدة بسيطة: تسجّل نتيجة فحص في مدقّق من نظامك إنت. مفيش قراءة، ومفيش بيانات حد تاني.</span>
+      <span class="t-en">One simple endpoint: record a check result from your own system. No reading, and no access to anyone else's data.</span>
+    </p>
+
+    <div class="card">
+      <h2><span class="t-ar">العنوان والمفتاح</span><span class="t-en">Endpoint and key</span></h2>
+      <p><span class="t-ar">العنوان:</span><span class="t-en">Endpoint:</span><br><code class="inline">POST https://looepytttvyowhtenmnp.supabase.co/rest/v1/mudq_api_events</code></p>
+      <p><span class="t-ar">المفتاح (public، مصمم للمتصفح):</span><span class="t-en">Key (public, built for the browser):</span><br><code class="inline">sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df</code></p>
+      <p class="warn"><span class="t-ar">المفتاح ده بيسمح بالإضافة بس. مفيش مفتاح إداري في أي كود بيوصل للمتصفح، ومفيش حد يقدر يقرا السجلات من غير حساب صاحب المشروع.</span>
+      <span class="t-en">This key allows inserts only. No admin key is ever shipped to a browser, and nobody can read the records without the project owner's account.</span></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="t-ar">الحقول المسموحة</span><span class="t-en">Allowed fields</span></h2>
+      <table>
+        <thead><tr><th><span class="t-ar">الحقل</span><span class="t-en">Field</span></th><th><span class="t-ar">النوع والحد</span><span class="t-en">Type and limit</span></th><th><span class="t-ar">إجباري</span><span class="t-en">Required</span></th></tr></thead>
+        <tbody>
+          <tr><td><code class="inline">kind</code></td><td>invoice_check | monthly_report | seasonality | item_master | other</td><td><span class="t-ar">أيوه</span><span class="t-en">yes</span></td></tr>
+          <tr><td><code class="inline">client_ref</code></td><td><span class="t-ar">نص لحد ٨٠ حرف، مرجعك إنت</span><span class="t-en">text, up to 80 characters, your own reference</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
+          <tr><td><code class="inline">issues_count</code></td><td><span class="t-ar">عدد صحيح من ٠ لحد ١٠٠٠٠٠٠</span><span class="t-en">integer from 0 to 1,000,000</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
+          <tr><td><code class="inline">total_amount</code></td><td><span class="t-ar">رقم بحد أقصى منزلتين عشريتين</span><span class="t-en">number, up to two decimals</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
+          <tr><td><code class="inline">payload</code></td><td><span class="t-ar">JSON لحد ٦٤ كيلوبايت</span><span class="t-en">JSON up to 64 KB</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
+        </tbody>
+      </table>
+      <p class="warn"><span class="t-ar">متحطّش في <code class="inline">payload</code> بيانات شخصية أو أسعار عملاء. اللي بتبعتة بيتحفظ زي ما هو، وأي زائر عنده المفتاح يقدر يبعت.</span>
+      <span class="t-en">Do not put personal data or customer prices in <code class="inline">payload</code>. What you send is stored as sent, and anyone holding the key can send.</span></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="t-ar">مثال curl</span><span class="t-en">curl example</span></h2>
+<pre>curl -X POST "https://looepytttvyowhtenmnp.supabase.co/rest/v1/mudq_api_events" \
+  -H "apikey: sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df" \
+  -H "Authorization: Bearer sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: return=minimal" \
+  -d '{"kind":"invoice_check","client_ref":"INV-2026-03","issues_count":4,"total_amount":1250.5,"payload":{"mode":"invoice"}}'</pre>
+      <p><span class="t-ar">الرد الناجح: </span><span class="t-en">Success response: </span><code class="inline">201 Created</code></p>
+      <h3><span class="t-ar">مثال JavaScript</span><span class="t-en">JavaScript example</span></h3>
+<pre>await fetch("https://looepytttvyowhtenmnp.supabase.co/rest/v1/mudq_api_events", {
+  method: "POST",
+  headers: {
+    "apikey": KEY,
+    "Authorization": "Bearer " + KEY,
+    "Content-Type": "application/json",
+    "Prefer": "return=minimal"
+  },
+  body: JSON.stringify({ kind: "item_master", issues_count: 2 })
+});</pre>
+    </div>
+
+    <div class="card">
+      <h2><span class="t-ar">إيه اللي أي زائر يقدر يعمله وإيه اللي لأ</span><span class="t-en">What anyone can and cannot do</span></h2>
+      <p class="ok"><span class="t-ar"><b>يقدر:</b> يضيف سجل واحد في المرة، بالحقول المسموحة بس، وبحد أقصى للحجم.</span><span class="t-en"><b>Can:</b> add one record at a time, with the allowed fields only, within the size limits.</span></p>
+      <p class="warn"><span class="t-ar"><b>ما يقدرش:</b> يقرا أي سجل (حتى اللي هو كتبه)، يعدّل، يمسح، يشوف بيانات حد تاني، أو يستخدم مفتاح إداري.</span><span class="t-en"><b>Cannot:</b> read any record (not even the one it wrote), update, delete, see anyone else's data, or use an admin key.</span></p>
+      <p><span class="t-ar">القراءة والتصدير من لوحة صاحب المشروع بس. القيود على مستوى الجدول: Row Level Security مفعّلة، والصلاحية الممنوحة للمفتاح العام هي «إضافة» فقط.</span>
+      <span class="t-en">Reading and exporting happen only in the project owner's dashboard. The restrictions are enforced on the table: Row Level Security is on, and the public key is granted insert only.</span></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="t-ar">جرّبها من هنا</span><span class="t-en">Try it here</span></h2>
+      <p><span class="t-ar">هيبت سجل تجريبي واحد بالحقول المسموحة، ويوريك كود الرد.</span><span class="t-en">This sends one test record with the allowed fields and shows the response code.</span></p>
+      <div class="row">
+        <input type="text" id="tryRef" value="test-001" maxlength="80">
+        <button class="btn" id="tryBtn"><span class="t-ar">ابعت سجل تجريبي</span><span class="t-en">Send a test record</span></button>
+      </div>
+      <div id="tryOut"></div>
+    </div>
+
+    <footer>
+      <div><span class="t-ar">مدقّق: API. المفتاح العام للإضافة بس.</span><span class="t-en">Mudaqqiq API. The public key is insert only.</span></div>
+      <a href="../"><span class="t-ar">افحص ملفك</span><span class="t-en">Check your file</span></a>
+    </footer>
+  </main>
+</div>
+<script>
+(function(){
+  var K='sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+  var U='https://looepytttvyowhtenmnp.supabase.co/rest/v1/mudq_api_events';
+  function lang(){return (document.documentElement.lang||'ar').indexOf('ar')===0?'ar':'en';}
+  function paint(){
+    document.documentElement.lang=lang();document.documentElement.dir=lang()==='ar'?'rtl':'ltr';
+    Array.prototype.forEach.call(document.querySelectorAll('#langSw button'),function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang());});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#langSw button'),function(b){
+    b.onclick=function(){try{localStorage.setItem('mudaqqiq.lang',b.getAttribute('data-lang'));}catch(e){}paint();};
+  });
+  try{var s=localStorage.getItem('mudaqqiq.lang');if(s)document.documentElement.lang=s.indexOf('ar')===0?'ar':'en';}catch(e){}
+  paint();
+  document.getElementById('tryBtn').onclick=function(){
+    var out=document.getElementById('tryOut');
+    out.textContent='…';
+    fetch(U,{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json','Prefer':'return=minimal'},
+      body:JSON.stringify({kind:'other',client_ref:document.getElementById('tryRef').value.slice(0,80),issues_count:0,payload:{source:'api-docs-test'}})})
+      .then(function(r){out.textContent=(lang()==='ar'?'كود الرد: ':'Response code: ')+r.status;})
+      .catch(function(e){out.textContent=(lang()==='ar'?'فشل الاتصال: ':'Request failed: ')+e.message;});
+  };
+})();
+</script>
+</body>
+</html>
