@@ -1,0 +1,148 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد | مدقّق</title>
+<meta name="description" content="ثلاث أدوات شغالة جوه مدقّق على ملفك: تنبيه الموسمية من تاريخ المبيعات، تقرير شهري تنفيذي بالفلوس والاتجاه، وسجل تدقيق واعتماد بيطلع معاك. كل الحساب في المتصفح.">
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/decision/">
+<link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/decision/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/decision/?lang=en">
+<meta property="og:title" content="أدوات القرار | مدقّق">
+<meta property="og:description" content="تنبيه الموسمية، تقرير شهري تنفيذي، وسجل تدقيق واعتماد — كلها على ملفك وجوه المتصفح.">
+<meta property="og:url" content="https://qalabi.github.io/invoice-check/decision/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مدقق">
+<meta name="theme-color" content="#0A5C43">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../brand/identity.css?v=25">
+<link rel="stylesheet" href="tools.css?v=1">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="logoimg" src="../brand/mark-on-dark.svg" alt="" width="32" height="32">
+      <span class="bname"><span class="t-ar">مدقق</span><span class="t-en">Mudaqqiq</span></span>
+    </a>
+    <div class="tools">
+      <div class="langsw" id="langSw" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" class="on">العربية</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+      <a class="back" href="../"><span class="t-ar">رجوع للأداة</span><span class="t-en">Back to the tool</span></a>
+    </div>
+  </header>
+
+  <main>
+    <h1><span class="t-ar">أدوات القرار</span><span class="t-en">Decision tools</span></h1>
+    <p class="lead">
+      <span class="t-ar">ثلاث أدوات بتشتغل على ملفك جوه المتصفح: تنبيه الموسمية، تقرير شهري تنفيذي، وسجل تدقيق واعتماد. مفيش ملف بيطلع من جهازك، وكل رقم محسوب من بياناتك.</span>
+      <span class="t-en">Three tools that run on your file in the browser: a seasonality alert, an executive monthly report, and an audit and approval log. No file leaves your device, and every number is computed from your own data.</span>
+    </p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="season"><span class="t-ar">تنبيه الموسمية</span><span class="t-en">Seasonality alert</span></button>
+      <button type="button" class="tab" data-tab="report"><span class="t-ar">تقرير شهري تنفيذي</span><span class="t-en">Executive monthly report</span></button>
+      <button type="button" class="tab" data-tab="log"><span class="t-ar">سجل التدقيق والاعتماد</span><span class="t-en">Audit and approval log</span></button>
+    </div>
+
+    <!-- ============ 1) الموسمية ============ -->
+    <section class="pane on" id="pane-season">
+      <div class="card">
+        <h2><span class="t-ar">١) تنبيه الموسمية من تاريخ المبيعات</span><span class="t-en">1) Seasonality alert from sales history</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع ملف مبيعات فيه شهر ومبلغ (Excel أو CSV)، أو الصق الأرقام سطر لكل شهر. الأداة تحسب موسمية كل شهر، وتقولك الشهور الجاية أعلى ولا أقل من المتوسط، وبكام.</span>
+          <span class="t-en">Upload a sales file with a month and an amount (Excel or CSV), or paste one line per month. The tool works out each month's seasonality and tells you whether the coming months run above or below average, and by how much.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn">
+            <span class="t-ar">اختار ملف</span><span class="t-en">Choose a file</span>
+            <input type="file" id="fSeason" accept=".xlsx,.xls,.csv,text/csv" hidden>
+          </label>
+          <span class="muted" id="seasonFileName"></span>
+        </div>
+        <div class="row" id="seasonMap" hidden>
+          <label><span class="t-ar">عمود الشهر</span><span class="t-en">Month column</span><select id="sMonthCol"></select></label>
+          <label><span class="t-ar">عمود المبلغ</span><span class="t-en">Amount column</span><select id="sAmtCol"></select></label>
+        </div>
+        <details class="paste">
+          <summary><span class="t-ar">أو الصق الأرقام</span><span class="t-en">Or paste the numbers</span></summary>
+          <textarea id="sPaste" rows="6" placeholder="2025-01, 12000&#10;2025-02, 9800&#10;2025-03, 15400"></textarea>
+          <button type="button" class="btn primary" id="sPasteGo"><span class="t-ar">احسب من الأرقام الملصوقة</span><span class="t-en">Compute from pasted numbers</span></button>
+        </details>
+        <div id="seasonOut" class="out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 2) التقرير الشهري ============ -->
+    <section class="pane" id="pane-report">
+      <div class="card">
+        <h2><span class="t-ar">٢) تقرير شهري تنفيذي بالفلوس والاتجاه</span><span class="t-en">2) Executive monthly report with money and trend</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع ملف حركة (تاريخ ومبلغ، ونوع دخل/مصروف لو موجود) وتطلع صفحة واحدة: دخل ومصروف وصافي كل شهر، والتغيّر عن الشهر اللي فات، والاتجاه، وأكبر بند. تطبعها PDF من المتصفح.</span>
+          <span class="t-en">Upload a transactions file (date and amount, plus an income/expense type if you have one) and get one page: income, expenses and net per month, the change on the previous month, the trend and the biggest item. Print it to PDF from the browser.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn">
+            <span class="t-ar">اختار ملف</span><span class="t-en">Choose a file</span>
+            <input type="file" id="fRep" accept=".xlsx,.xls,.csv,text/csv" hidden>
+          </label>
+          <span class="muted" id="repFileName"></span>
+          <label class="cur"><span class="t-ar">العملة (اختياري)</span><span class="t-en">Currency (optional)</span><input type="text" id="repCur" maxlength="6" placeholder="USD"></label>
+        </div>
+        <div class="row" id="repMap" hidden>
+          <label><span class="t-ar">عمود التاريخ</span><span class="t-en">Date column</span><select id="rDateCol"></select></label>
+          <label><span class="t-ar">عمود المبلغ</span><span class="t-en">Amount column</span><select id="rAmtCol"></select></label>
+          <label><span class="t-ar">عمود النوع (اختياري)</span><span class="t-en">Type column (optional)</span><select id="rTypeCol"></select></label>
+          <label><span class="t-ar">عمود البند (اختياري)</span><span class="t-en">Category column (optional)</span><select id="rCatCol"></select></label>
+          <button type="button" class="btn primary" id="rGo"><span class="t-ar">اعمل التقرير</span><span class="t-en">Build the report</span></button>
+        </div>
+        <div id="repOut" class="out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 3) السجل ============ -->
+    <section class="pane" id="pane-log">
+      <div class="card">
+        <h2><span class="t-ar">٣) سجل تدقيق واعتماد</span><span class="t-en">3) Audit and approval log</span></h2>
+        <p class="hint">
+          <span class="t-ar">كل مراجعة أو اعتماد أو رفض بيتسجل بوقته واسم اللي راجعه والمبلغ اللي كان على المحك. السجل على جهازك، وتقدر تطلّعه ملف وتدخّله على جهاز تاني.</span>
+          <span class="t-en">Every review, approval or rejection is recorded with its time, the reviewer's name and the money at stake. The log lives on your device, and you can export it as a file and import it on another one.</span>
+        </p>
+        <div class="form">
+          <label><span class="t-ar">الملف أو الفاتورة</span><span class="t-en">File or invoice</span><input type="text" id="lFile" placeholder="invoice-2026-03.xlsx"></label>
+          <label><span class="t-ar">المراجع</span><span class="t-en">Reviewer</span><input type="text" id="lWho" placeholder=""></label>
+          <label><span class="t-ar">القرار</span><span class="t-en">Decision</span>
+            <select id="lDec">
+              <option value="reviewed">مراجعة</option>
+              <option value="approved">اعتماد</option>
+              <option value="rejected">رفض</option>
+            </select>
+          </label>
+          <label><span class="t-ar">المبلغ على المحك (اختياري)</span><span class="t-en">Money at stake (optional)</span><input type="text" id="lAmt" inputmode="decimal" placeholder="0"></label>
+          <label class="wide"><span class="t-ar">ملاحظة (اختياري)</span><span class="t-en">Note (optional)</span><input type="text" id="lNote" placeholder=""></label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="lAdd"><span class="t-ar">سجّل</span><span class="t-en">Record</span></button>
+          <button type="button" class="btn" id="lCsv"><span class="t-ar">نزّل CSV</span><span class="t-en">Download CSV</span></button>
+          <button type="button" class="btn" id="lJson"><span class="t-ar">نزّل نسخة JSON</span><span class="t-en">Download JSON copy</span></button>
+          <label class="btn filebtn"><span class="t-ar">ادخّل نسخة JSON</span><span class="t-en">Import a JSON copy</span><input type="file" id="lImp" accept=".json,application/json" hidden></label>
+        </div>
+        <div id="logOut" class="out"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div><span class="t-ar">مدقّق — أدوات القرار. كل الحساب في المتصفح، ومفيش ملف بيترفع على سيرفر.</span><span class="t-en">Mudaqqiq decision tools. Everything is computed in the browser; no file is uploaded to a server.</span></div>
+      <a href="../"><span class="t-ar">افحص ملفك</span><span class="t-en">Check your file</span></a>
+    </footer>
+  </main>
+</div>
+
+<script src="../xlsx.full.min.js"></script>
+<script src="tools.js?v=1"></script>
+</body>
+</html>
