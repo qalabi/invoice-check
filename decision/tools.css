@@ -173,3 +173,19 @@ td.nowrap{white-space:nowrap}
   .sheet{page-break-inside:avoid}
   h1,.lead{display:none}
 }
+
+/* ===== أداة القرار ===== */
+.subtabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 14px}
+.subtab{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2,#54615B);background:#fff;
+  border:1px solid var(--line,#DFDACD);border-radius:999px;padding:6px 13px;cursor:pointer}
+.subtab.on{background:#E7F3EC;border-color:#9CC7B2;color:var(--id-brand,#0A5C43)}
+.subpane{display:none}
+.subpane.on{display:block}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.form2 label{font-size:12.5px;color:var(--ink2,#54615B);display:flex;flex-direction:column;gap:4px}
+.form2 .wide{grid-column:1 / -1}
+.limits{border:1px solid var(--line,#DFDACD);border-radius:10px;background:#FBF7EC;padding:10px 13px;margin:0 0 14px}
+.limits summary{cursor:pointer;font-size:13px;font-weight:700;color:#7A5A16}
+.limlist{margin:8px 0 0;padding-inline-start:18px;font-size:12.5px;color:#5B4A1E}
+.limlist li{margin:0 0 4px}
+@media(max-width:760px){.form2{grid-template-columns:1fr}}

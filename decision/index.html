@@ -17,7 +17,7 @@
 <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="../brand/identity.css?v=25">
-<link rel="stylesheet" href="tools.css?v=3">
+<link rel="stylesheet" href="tools.css?v=4">
 </head>
 <body>
 <div class="app">
@@ -46,6 +46,7 @@
     <div class="tabs" role="tablist">
       <button type="button" class="tab on" data-tab="season"><span class="t-ar">تنبيه الموسمية</span><span class="t-en">Seasonality alert</span></button>
       <button type="button" class="tab" data-tab="report"><span class="t-ar">تقرير شهري تنفيذي</span><span class="t-en">Executive monthly report</span></button>
+      <button type="button" class="tab" data-tab="opt"><span class="t-ar">أداة قرار: التخصيص والمزيج والشيفتات</span><span class="t-en">Decision tool: allocation, mix, shifts</span></button>
       <button type="button" class="tab" data-tab="log"><span class="t-ar">سجل التدقيق والاعتماد</span><span class="t-en">Audit and approval log</span></button>
     </div>
 
@@ -104,6 +105,68 @@
       </div>
     </section>
 
+    <!-- ============ 2.5) أداة القرار ============ -->
+    <section class="pane" id="pane-opt">
+      <div class="card">
+        <h2><span class="t-ar">أداة قرار: توزيع الكمية، مزيج الشراء، توزيع الشيفتات</span><span class="t-en">Decision tool: quantity allocation, purchase mix, shift allocation</span></h2>
+        <p class="hint">
+          <span class="t-ar">دي أداة قرار، مش محرك تحسين كامل. بتحل تلات مسائل بقيود بسيطة اللي إنت بتكتبها، والنتيجة خطة قابلة للتنفيذ، مش نموذج رياضي للمصنع كله. الأرقام كلها من اللي بتدخله.</span>
+          <span class="t-en">This is a decision tool, not a full optimisation engine. It solves three problems with the simple constraints you enter, and the result is an executable plan, not a mathematical model of the whole plant. Every number comes from what you enter.</span>
+        </p>
+        <details class="limits">
+          <summary><span class="t-ar">حدود الأداة (اقراها قبل ما تعتمد على النتيجة)</span><span class="t-en">Limits of this tool (read before relying on the result)</span></summary>
+          <ul class="limlist">
+            <li><span class="t-ar">تكلفة خطية لكل وحدة، مفيش تكاليف ثابتة ولا خصومات كمية.</span><span class="t-en">Linear cost per unit; no fixed costs and no volume discounts.</span></li>
+            <li><span class="t-ar">قيود واحدة في المرة: سعة، أو ميزانية، أو توفر شخص في يوم. مفيش قيود مركبة زي زمن الخط وتوازن المواد مع بعض.</span><span class="t-en">One kind of constraint at a time: capacity, budget, or a person's availability. No combined constraints such as line time together with material balance.</span></li>
+            <li><span class="t-ar">مفيش ربط بأنظمة المخزون أو الإنتاج، ومفيش تحديث تلقائي للأسعار.</span><span class="t-en">No connection to inventory or production systems, and no automatic price updates.</span></li>
+            <li><span class="t-ar">القرار النهائي مسؤوليتك: الأداة بتقترح، وإنت اللي تعتمد.</span><span class="t-en">The final decision is yours: the tool proposes, you approve.</span></li>
+          </ul>
+        </details>
+
+        <div class="subtabs" role="tablist">
+          <button type="button" class="subtab on" data-sub="alloc"><span class="t-ar">توزيع كمية على مخازن</span><span class="t-en">Allocate a quantity across warehouses</span></button>
+          <button type="button" class="subtab" data-sub="mix"><span class="t-ar">أفضل مزيج شراء بميزانية</span><span class="t-en">Best purchase mix within a budget</span></button>
+          <button type="button" class="subtab" data-sub="shift"><span class="t-ar">توزيع الشيفتات</span><span class="t-en">Shift allocation</span></button>
+        </div>
+
+        <div class="subpane on" id="sub-alloc">
+          <p class="hint"><span class="t-ar">اكتب المخازن وسعة كل واحد وتكلفة الوحدة فيه، والكمية اللي محتاج توزعها. الأداة تملأ الأرخص الأول وتقولك التكلفة الكلية، ولو السعة مش كفاية تقولك النقص.</span><span class="t-en">Enter each warehouse, its capacity and its unit cost, plus the quantity you need to place. The tool fills the cheapest first, gives the total cost, and tells you the shortfall if capacity is not enough.</span></p>
+          <div class="row">
+            <label><span class="t-ar">الكمية المطلوبة</span><span class="t-en">Quantity needed</span><input type="text" id="aQty" inputmode="decimal" placeholder="10000"></label>
+            <button type="button" class="btn primary" id="aGo"><span class="t-ar">وزّع</span><span class="t-en">Allocate</span></button>
+            <button type="button" class="btn" id="aTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <textarea id="aIn" rows="6" placeholder="warehouse,capacity,cost&#10;Cairo,6000,12&#10;Alexandria,5000,9&#10;Giza,4000,15"></textarea>
+          <div id="aOut" class="out"></div>
+        </div>
+
+        <div class="subpane" id="sub-mix">
+          <p class="hint"><span class="t-ar">اكتب الأصناف: تكلفة الوحدة، ربح الوحدة، وأقصى كمية تقدر تشتريها، والميزانية. الأداة تشتري بالأولوية للأعلى ربح لكل وحدة تكلفة، وتقولك الربح المتوقع والميزانية اللي فضلت.</span><span class="t-en">Enter each item: unit cost, unit profit, the maximum quantity you can buy, and the budget. The tool buys in order of profit per unit of cost, and reports the expected profit and the budget left.</span></p>
+          <div class="row">
+            <label><span class="t-ar">الميزانية</span><span class="t-en">Budget</span><input type="text" id="mBudget" inputmode="decimal" placeholder="50000"></label>
+            <button type="button" class="btn primary" id="mGo"><span class="t-ar">احسب المزيج</span><span class="t-en">Compute the mix</span></button>
+            <button type="button" class="btn" id="mTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <textarea id="mIn" rows="6" placeholder="item,cost,profit,max&#10;Item A,100,25,400&#10;Item B,60,18,600&#10;Item C,250,40,200"></textarea>
+          <div id="mOut" class="out"></div>
+        </div>
+
+        <div class="subpane" id="sub-shift">
+          <p class="hint"><span class="t-ar">اكتب الشيفتات المطلوبة لكل يوم، والأشخاص والحد الأقصى لشيفتات كل واحد، والأيام اللي كل واحد يقدر يشتغل فيها. الأداة توزّع لتغطية أكبر عدد شيفت، وتقولك الشيفتات اللي ما اتغطتش.</span><span class="t-en">Enter the shifts needed per day, each person's maximum shifts, and the days each person can work. The tool assigns to cover the most shifts and tells you which shifts stayed uncovered.</span></p>
+          <div class="row">
+            <button type="button" class="btn primary" id="sGo"><span class="t-ar">وزّع الشيفتات</span><span class="t-en">Allocate shifts</span></button>
+            <button type="button" class="btn" id="sTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <div class="form2">
+            <label><span class="t-ar">الأشخاص والحد الأقصى</span><span class="t-en">People and their maximum</span><textarea id="sPeople" rows="5" placeholder="person,max&#10;Sara,3&#10;Omar,2&#10;Lina,4"></textarea></label>
+            <label><span class="t-ar">الأيام المطلوبة</span><span class="t-en">Days needed</span><textarea id="sDays" rows="5" placeholder="day,needed&#10;Mon,2&#10;Tue,1&#10;Wed,2"></textarea></label>
+            <label class="wide"><span class="t-ar">مين يقدر يشتغل في أي يوم</span><span class="t-en">Who can work which day</span><textarea id="sAvail" rows="5" placeholder="person,day&#10;Sara,Mon&#10;Omar,Tue"></textarea></label>
+          </div>
+          <div id="sOut" class="out"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 3) السجل ============ -->
     <section class="pane" id="pane-log">
       <div class="card">
@@ -143,6 +206,7 @@
 </div>
 
 <script src="../xlsx.full.min.js"></script>
-<script src="tools.js?v=3"></script>
+<script src="tools.js?v=4"></script>
+<script src="opt.js?v=2"></script>
 </body>
 </html>
