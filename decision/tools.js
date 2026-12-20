@@ -1,4 +1,4 @@
-/* مدقّق — أدوات القرار: الموسمية، التقرير الشهري التنفيذي، سجل التدقيق والاعتماد.
+/* مدقّق: أدوات القرار: الموسمية، التقرير الشهري التنفيذي، سجل التدقيق والاعتماد.
    كل رقم محسوب من ملف الزائر. مفيش رقم مقدّر ومفيش رقم مكتوب بالإيد. */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
     });
   }
   function num(n) {
-    if (n == null || !isFinite(n)) return '—';
+    if (n == null || !isFinite(n)) return '·';
     var s = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
     return s;
   }
@@ -244,15 +244,15 @@
           : d > 0 ? T('أعلى من المتوسط بـ ' + num(d) + '٪', num(d) + '% above average')
             : d < 0 ? T('أقل من المتوسط بـ ' + num(Math.abs(d)) + '٪', num(Math.abs(d)) + '% below average')
               : T('زي المتوسط', 'in line with average');
-        return '<li class="alert ' + cls + '"><b>' + esc(mName(f.cal) + ' ' + f.m.slice(0, 4)) + '</b> — ' + esc(txt) + ' · ' + esc(T('توقع ', 'forecast ') + num(f.v)) + '</li>';
+        return '<li class="alert ' + cls + '"><b>' + esc(mName(f.cal) + ' ' + f.m.slice(0, 4)) + '</b>: ' + esc(txt) + ' · ' + esc(T('توقع ', 'forecast ') + num(f.v)) + '</li>';
       }).join('');
       h += '<h3>' + esc(T('التنبيه للشهور الجاية', 'Alert for the coming months')) + '</h3><ul class="alerts">' + alerts + '</ul>';
-      h += '<p class="line">' + esc(T('أعلى شهر في السنة عندك: ' + mName(+r.peak) + ' (' + num(Math.round((r.idx[r.peak] - 1) * 1000) / 10) + '٪ عن المتوسط). وأضعف شهر: ' + mName(+r.trough) + ' (' + num(Math.round((r.idx[r.trough] - 1) * 1000) / 10) + '٪).',
-        'Your strongest month is ' + mName(+r.peak) + ' (' + num(Math.round((r.idx[r.peak] - 1) * 1000) / 10) + '% vs average) and the weakest is ' + mName(+r.trough) + ' (' + num(Math.round((r.idx[r.trough] - 1) * 1000) / 10) + '%).')) + '</p>';
+      h += '<p class="line">' + esc(T('أعلى شهر في السنة عندك: ' + mName(+r.peak) + '، بيبيع ' + num(Math.round(r.idx[r.peak] * 1000) / 10) + '٪ من المتوسط. وأضعف شهر: ' + mName(+r.trough) + '، بيبيع ' + num(Math.round(r.idx[r.trough] * 1000) / 10) + '٪ من المتوسط.',
+        'Your strongest month is ' + mName(+r.peak) + ', at ' + num(Math.round(r.idx[r.peak] * 1000) / 10) + '% of the average. The weakest is ' + mName(+r.trough) + ', at ' + num(Math.round(r.idx[r.trough] * 1000) / 10) + '% of the average.')) + '</p>';
       var rowsHtml = '';
       for (var c = 1; c <= 12; c++) {
         var v = r.idx[c];
-        rowsHtml += '<tr><td>' + esc(mName(c)) + '</td><td class="n">' + (v == null ? '—' : num(Math.round(v * 1000) / 1000)) + '</td><td class="n">' + (v == null ? '—' : pct(Math.round((v - 1) * 1000) / 10)) + '</td></tr>';
+        rowsHtml += '<tr><td>' + esc(mName(c)) + '</td><td class="n">' + (v == null ? '·' : num(Math.round(v * 1000) / 1000)) + '</td><td class="n">' + (v == null ? '·' : num(Math.round(v * 1000) / 10) + '٪') + '</td></tr>';
       }
       h += '<details class="tbl"><summary>' + esc(T('جدول الموسمية لكل شهر', 'Seasonality table for every month')) + '</summary><table><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('المعامل', 'Index')) + '</th><th>' + esc(T('عن المتوسط', 'vs average')) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></details>';
     } else {
@@ -284,7 +284,7 @@
     var ti = document.getElementById('rTypeCol').value === '' ? -1 : +document.getElementById('rTypeCol').value;
     var ci = document.getElementById('rCatCol').value === '' ? -1 : +document.getElementById('rCatCol').value;
     var cur = (document.getElementById('repCur').value || '').trim();
-    var byM = {}, cats = {};
+    var byM = {};
     var used = 0;
     for (var r = repHi + 1; r < repRows.length; r++) {
       var m = toMonth(repRows[r][di]);
@@ -299,7 +299,14 @@
       } else if (a < 0) t = 'out';
       var val = Math.abs(a);
       var o = byM[m] = byM[m] || { inc: 0, exp: 0 };
-      if (t === 'out') { o.exp += val; if (ci >= 0) { var c = String(repRows[r][ci] || '').trim() || T('بدون بند', 'Uncategorised'); cats[c] = (cats[c] || 0) + val; } }
+      if (t === 'out') {
+        o.exp += val;
+        if (ci >= 0) {
+          var c = String(repRows[r][ci] || '').trim() || T('بدون بند', 'Uncategorised');
+          o.cats = o.cats || {};
+          o.cats[c] = (o.cats[c] || 0) + val;
+        }
+      }
       else o.inc += val;
       used++;
     }
@@ -313,8 +320,9 @@
     var net = L.inc - L.exp, pnet = P ? P.inc - P.exp : null;
     var chg = (pnet != null && pnet !== 0) ? ((net - pnet) / Math.abs(pnet)) * 100 : null;
     var margin = L.inc ? (net / L.inc) * 100 : null;
+    var lc = L.cats || {};
     var topCat = null;
-    Object.keys(cats).forEach(function (c) { if (topCat == null || cats[c] > cats[topCat]) topCat = c; });
+    Object.keys(lc).forEach(function (c) { if (topCat == null || lc[c] > lc[topCat]) topCat = c; });
 
     var h = '<div class="sheet" id="repSheet">';
     h += '<div class="sh-head"><div><b>' + esc(T('تقرير شهري تنفيذي', 'Executive monthly report')) + '</b><span>' + esc(repName) + '</span></div><div class="sh-per">' + esc(last) + '</div></div>';
@@ -322,12 +330,12 @@
     h += kpi(cur + ' ' + num(L.inc), T('الدخل', 'Income'));
     h += kpi(cur + ' ' + num(L.exp), T('المصروفات', 'Expenses'));
     h += kpi(cur + ' ' + num(net), T('الصافي', 'Net'));
-    h += kpi(chg == null ? '—' : pct(chg), T('الصافي عن الشهر اللي فات', 'Net vs previous month'));
+    h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر اللي فات', 'Net vs previous month'));
     h += '</div>';
     h += '<p class="line">' + esc(T(
       'الشهر ده: دخل ' + num(L.inc) + '، مصروف ' + num(L.exp) + '، صافي ' + num(net) + (margin == null ? '' : ' (هامش ' + num(Math.round(margin * 10) / 10) + '٪)') + '.',
       'This month: income ' + num(L.inc) + ', expenses ' + num(L.exp) + ', net ' + num(net) + (margin == null ? '' : ' (margin ' + num(Math.round(margin * 10) / 10) + '%)') + '.')) + '</p>';
-    if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف: ' + topCat + ' بـ ' + num(cats[topCat]) + '، يعني ' + num(Math.round((cats[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'Biggest expense item: ' + topCat + ' at ' + num(cats[topCat]) + ', which is ' + num(Math.round((cats[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
+    if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر ده: ' + topCat + ' بـ ' + num(lc[topCat]) + '، يعني ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
 
     h += '<table class="rep"><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('الدخل', 'Income')) + '</th><th>' + esc(T('المصروفات', 'Expenses')) + '</th><th>' + esc(T('الصافي', 'Net')) + '</th><th>' + esc(T('التغيّر', 'Change')) + '</th></tr></thead><tbody>';
     var maxAbs = 0;
@@ -338,7 +346,7 @@
       var pv = pk ? pk.inc - pk.exp : null;
       var ch = (pv != null && pv !== 0) ? ((nn - pv) / Math.abs(pv)) * 100 : null;
       var barW = maxAbs ? Math.round((Math.abs(nn) / maxAbs) * 100) : 0;
-      h += '<tr><td>' + esc(k) + '</td><td class="n">' + num(o.inc) + '</td><td class="n">' + num(o.exp) + '</td><td class="n"><span class="bar ' + (nn < 0 ? 'neg' : '') + '" style="width:' + barW + '%"></span>' + num(nn) + '</td><td class="n">' + (ch == null ? '—' : pct(ch)) + '</td></tr>';
+      h += '<tr><td>' + esc(k) + '</td><td class="n">' + num(o.inc) + '</td><td class="n">' + num(o.exp) + '</td><td class="n"><span class="bar ' + (nn < 0 ? 'neg' : '') + '" style="width:' + barW + '%"></span>' + num(nn) + '</td><td class="n">' + (ch == null ? '·' : pct(ch)) + '</td></tr>';
     });
     h += '</tbody></table>';
     h += '<p class="sh-note">' + esc(T('كل رقم في التقرير محسوب من الملف اللي رفعته، ومفيش رقم مقدّر. الملف: ' + repName + ' · ' + used + ' صف.', 'Every figure is computed from the file you uploaded; nothing is estimated. File: ' + repName + ' · ' + used + ' rows.')) + '</p>';
@@ -390,7 +398,7 @@
     };
     var h = '<table class="rep"><thead><tr><th>' + esc(T('الوقت', 'Time')) + '</th><th>' + esc(T('الملف', 'File')) + '</th><th>' + esc(T('المراجع', 'Reviewer')) + '</th><th>' + esc(T('القرار', 'Decision')) + '</th><th>' + esc(T('المبلغ', 'Amount')) + '</th><th>' + esc(T('ملاحظة', 'Note')) + '</th><th></th></tr></thead><tbody>';
     list.forEach(function (e) {
-      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB')) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '—' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
+      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB')) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '·' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
     });
     h += '</tbody></table>';
     out.innerHTML = h;
