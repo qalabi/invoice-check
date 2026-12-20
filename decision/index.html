@@ -39,13 +39,14 @@
   <main>
     <h1><span class="t-ar">أدوات القرار</span><span class="t-en">Decision tools</span></h1>
     <p class="lead">
-      <span class="t-ar">ثلاث أدوات بتشتغل على ملفك جوه المتصفح: تنبيه الموسمية، تقرير شهري تنفيذي، وسجل تدقيق واعتماد. مفيش ملف بيطلع من جهازك، وكل رقم محسوب من بياناتك.</span>
-      <span class="t-en">Three tools that run on your file in the browser: a seasonality alert, an executive monthly report, and an audit and approval log. No file leaves your device, and every number is computed from your own data.</span>
+      <span class="t-ar">أربع أدوات بتشتغل على ملفك جوه المتصفح: تنبيه الموسمية، تقرير شهري تنفيذي، سجل تدقيق واعتماد، وأداة قرار للتخصيص. مفيش ملف بيطلع من جهازك، وكل رقم محسوب من بياناتك.</span>
+      <span class="t-en">Four tools that run on your file in the browser: a seasonality alert, an executive monthly report, an audit and approval log, and a decision tool for allocation. No file leaves your device, and every number is computed from your own data.</span>
     </p>
 
     <div class="tabs" role="tablist">
       <button type="button" class="tab on" data-tab="season"><span class="t-ar">تنبيه الموسمية</span><span class="t-en">Seasonality alert</span></button>
       <button type="button" class="tab" data-tab="report"><span class="t-ar">تقرير شهري تنفيذي</span><span class="t-en">Executive monthly report</span></button>
+      <button type="button" class="tab" data-tab="master"><span class="t-ar">دليل الأصناف</span><span class="t-en">Item master</span></button>
       <button type="button" class="tab" data-tab="opt"><span class="t-ar">أداة قرار: التخصيص والمزيج والشيفتات</span><span class="t-en">Decision tool: allocation, mix, shifts</span></button>
       <button type="button" class="tab" data-tab="log"><span class="t-ar">سجل التدقيق والاعتماد</span><span class="t-en">Audit and approval log</span></button>
     </div>
@@ -105,6 +106,42 @@
       </div>
     </section>
 
+    <!-- ============ 2.2) دليل الأصناف ============ -->
+    <section class="pane" id="pane-master">
+      <div class="card">
+        <h2><span class="t-ar">دليل الأصناف: طابق فاتورتك على دليلك إنت</span><span class="t-en">Item master: match your invoice against your own catalogue</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع دليل الأصناف بتاعك (كود، وصف، وحدة، سعر)، وبعده ملف الفاتورة (كود، وصف، كمية، سعر). الأداة تطابق كل سطر على الدليل وتطلع: كود مش موجود، وصف مختلف، سعر مختلف، وقيمة السطور اللي فيها مشكلة. المطابقة على دليلك إنت، مفيش دليل عالمي هنا.</span>
+          <span class="t-en">Upload your own item master (code, description, unit, price), then the invoice file (code, description, quantity, price). The tool matches every line against your catalogue and reports codes that do not exist, descriptions that differ, prices that differ, and the value of the lines with a problem. Matching is against your catalogue; there is no global catalogue here.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn"><span class="t-ar">دليل الأصناف</span><span class="t-en">Item master</span><input type="file" id="fMaster" accept=".xlsx,.xls,.csv,text/csv" hidden></label>
+          <span class="muted" id="masterName"></span>
+        </div>
+        <div class="row" id="masterMap" hidden>
+          <label><span class="t-ar">عمود الكود</span><span class="t-en">Code column</span><select id="mcCode"></select></label>
+          <label><span class="t-ar">عمود الوصف</span><span class="t-en">Description</span><select id="mcDesc"></select></label>
+          <label><span class="t-ar">عمود الوحدة</span><span class="t-en">Unit</span><select id="mcUnit"></select></label>
+          <label><span class="t-ar">عمود السعر</span><span class="t-en">Price</span><select id="mcPrice"></select></label>
+        </div>
+        <div class="row">
+          <label class="btn primary filebtn"><span class="t-ar">ملف الفاتورة</span><span class="t-en">Invoice file</span><input type="file" id="fInv" accept=".xlsx,.xls,.csv,text/csv" hidden></label>
+          <span class="muted" id="invName"></span>
+        </div>
+        <div class="row" id="invMap" hidden>
+          <label><span class="t-ar">عمود الكود</span><span class="t-en">Code column</span><select id="icCode"></select></label>
+          <label><span class="t-ar">عمود الوصف</span><span class="t-en">Description</span><select id="icDesc"></select></label>
+          <label><span class="t-ar">عمود الكمية</span><span class="t-en">Quantity</span><select id="icQty"></select></label>
+          <label><span class="t-ar">عمود السعر</span><span class="t-en">Price</span><select id="icPrice"></select></label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="mtGo"><span class="t-ar">طابق الفاتورة على الدليل</span><span class="t-en">Match the invoice</span></button>
+          <button type="button" class="btn" id="mtTpl"><span class="t-ar">تنزيل قالب الدليل CSV</span><span class="t-en">Download master template CSV</span></button>
+        </div>
+        <div id="mtOut" class="out"></div>
+      </div>
+    </section>
+
     <!-- ============ 2.5) أداة القرار ============ -->
     <section class="pane" id="pane-opt">
       <div class="card">
@@ -136,7 +173,7 @@
             <button type="button" class="btn primary" id="aGo"><span class="t-ar">وزّع</span><span class="t-en">Allocate</span></button>
             <button type="button" class="btn" id="aTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
           </div>
-          <textarea id="aIn" rows="6" placeholder="warehouse,capacity,cost&#10;Cairo,6000,12&#10;Alexandria,5000,9&#10;Giza,4000,15"></textarea>
+          <textarea id="aIn" rows="6" placeholder="warehouse,capacity,cost&#10;Warehouse A,6000,12&#10;Warehouse B,5000,9&#10;Warehouse C,4000,15"></textarea>
           <div id="aOut" class="out"></div>
         </div>
 
@@ -208,5 +245,6 @@
 <script src="../xlsx.full.min.js"></script>
 <script src="tools.js?v=4"></script>
 <script src="opt.js?v=3"></script>
+<script src="master.js?v=1"></script>
 </body>
 </html>
