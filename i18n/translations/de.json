@@ -20,5 +20,6 @@
  "المرجع: ": "Referenz: ",
  "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Das ist eine rechnerische Prüfung der Rechnung, keine Vorhersage einer Behördenentscheidung.",
  "إجمالي السطر مش مطابق": "Zeilensumme stimmt nicht",
- "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Zeilensumme = Menge × Einzelpreis − Rabatt."
+ "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Zeilensumme = Menge × Einzelpreis − Rabatt.",
+ "تنزيل الملاحظات (CSV)": "Hinweise herunterladen (CSV)"
 }

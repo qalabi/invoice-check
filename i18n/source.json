@@ -1,5 +1,5 @@
 {
- "count": 1125,
+ "count": 1126,
  "strings": [
   {
    "key": "فاتورة {a} من {b}",
@@ -13,7 +13,7 @@
    "en": "I used the column mapping you saved before for the same headers — change it if you need.",
    "uses": [
     "app.js:1055",
-    "app.js:3309"
+    "app.js:3311"
    ]
   },
   {
@@ -21,7 +21,7 @@
    "en": "not present",
    "uses": [
     "app.js:1060",
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
@@ -348,17 +348,17 @@
     "app.js:1350",
     "app.js:1404",
     "app.js:1426",
-    "app.js:2867",
-    "app.js:2981",
-    "app.js:3885",
-    "app.js:3897",
-    "app.js:3936",
-    "app.js:3945",
-    "app.js:3985",
-    "app.js:3993",
-    "app.js:4031",
-    "app.js:4368",
-    "app.js:4688"
+    "app.js:2869",
+    "app.js:2983",
+    "app.js:3887",
+    "app.js:3899",
+    "app.js:3938",
+    "app.js:3947",
+    "app.js:3987",
+    "app.js:3995",
+    "app.js:4033",
+    "app.js:4370",
+    "app.js:4690"
    ]
   },
   {
@@ -827,7 +827,7 @@
    "en": "of",
    "uses": [
     "app.js:1484",
-    "app.js:2511"
+    "app.js:2513"
    ]
   },
   {
@@ -1118,7 +1118,7 @@
    "en": "VAT",
    "uses": [
     "app.js:1635",
-    "app.js:6039",
+    "app.js:6068",
     "app2.js:145",
     "madq-invoices.js:376"
    ]
@@ -1250,8 +1250,8 @@
     "app.js:1689",
     "app.js:1751",
     "app.js:2032",
-    "app.js:4595",
-    "app.js:6039",
+    "app.js:4597",
+    "app.js:6068",
     "madq-invoices.js:369",
     "madq-invoices.js:451"
    ]
@@ -1261,7 +1261,7 @@
    "en": "Price",
    "uses": [
     "app.js:1689",
-    "app.js:6039",
+    "app.js:6068",
     "madq-invoices.js:369"
    ]
   },
@@ -1272,7 +1272,7 @@
     "app.js:1689",
     "app.js:1753",
     "app.js:2032",
-    "app.js:6039",
+    "app.js:6068",
     "madq-invoices.js:370",
     "madq-invoices.js:452"
    ]
@@ -1314,7 +1314,7 @@
    "en": "Tax no.",
    "uses": [
     "app.js:1698",
-    "app.js:6039"
+    "app.js:6068"
    ]
   },
   {
@@ -1388,8 +1388,8 @@
    "en": "Code",
    "uses": [
     "app.js:1711",
-    "app.js:3603",
-    "app.js:6039"
+    "app.js:3605",
+    "app.js:6068"
    ]
   },
   {
@@ -1399,8 +1399,8 @@
     "app.js:1711",
     "app.js:2025",
     "app.js:2032",
-    "app.js:3603",
-    "app.js:4595"
+    "app.js:3605",
+    "app.js:4597"
    ]
   },
   {
@@ -1410,9 +1410,9 @@
     "app.js:1711",
     "app.js:1755",
     "app.js:2114",
-    "app.js:4640",
-    "app.js:5334",
-    "app.js:5366",
+    "app.js:4642",
+    "app.js:5336",
+    "app.js:5368",
     "madq-invoices.js:291"
    ]
   },
@@ -1451,9 +1451,9 @@
     "app.js:1750",
     "app.js:2025",
     "app.js:2032",
-    "app.js:3650",
-    "app.js:3675",
-    "app.js:3704"
+    "app.js:3652",
+    "app.js:3677",
+    "app.js:3706"
    ]
   },
   {
@@ -1479,7 +1479,7 @@
    "en": "Unit",
    "uses": [
     "app.js:1751",
-    "app.js:6039",
+    "app.js:6068",
     "madq-invoices.js:369",
     "madq-invoices.js:450"
    ]
@@ -1489,8 +1489,8 @@
    "en": "Unit price",
    "uses": [
     "app.js:1752",
-    "app.js:4425",
-    "app.js:4595",
+    "app.js:4427",
+    "app.js:4597",
     "madq-invoices.js:451"
    ]
   },
@@ -1499,7 +1499,7 @@
    "en": "Discount",
    "uses": [
     "app.js:1752",
-    "app.js:6039",
+    "app.js:6068",
     "madq-invoices.js:451"
    ]
   },
@@ -1508,7 +1508,7 @@
    "en": "empty",
    "uses": [
     "app.js:1769",
-    "app.js:5039"
+    "app.js:5041"
    ]
   },
   {
@@ -1864,7 +1864,7 @@
    "en": "File: ",
    "uses": [
     "app.js:1999",
-    "app.js:2953"
+    "app.js:2955"
    ]
   },
   {
@@ -2094,8 +2094,8 @@
    "en": "Totals",
    "uses": [
     "app.js:2097",
-    "app.js:4652",
-    "app.js:4656",
+    "app.js:4654",
+    "app.js:4658",
     "madq-invoices.js:291",
     "madq-invoices.js:377",
     "madq-month.js:129"
@@ -2127,7 +2127,7 @@
    "en": "Month",
    "uses": [
     "app.js:2107",
-    "app.js:5360",
+    "app.js:5362",
     "madq-month.js:86",
     "madq-insights.js:177"
    ]
@@ -2165,7 +2165,7 @@
    "en": "Rows",
    "uses": [
     "app.js:2114",
-    "app.js:2938",
+    "app.js:2940",
     "madq-invoices.js:366"
    ]
   },
@@ -2174,7 +2174,7 @@
    "en": "Notes",
    "uses": [
     "app.js:2114",
-    "app.js:5098",
+    "app.js:5100",
     "madq-insights.js:178",
     "madq-insights.js:193"
    ]
@@ -2229,16 +2229,6 @@
    ]
   },
   {
-   "key": "مش قادر أحمّل مكتبة الإكسل",
-   "en": "Could not load the spreadsheet library",
-   "uses": [
-    "app.js:2208",
-    "app.js:2245",
-    "app.js:2265",
-    "app.js:4157"
-   ]
-  },
-  {
    "key": "إشارات قوية",
    "en": "strong signals",
    "uses": [
@@ -2250,6 +2240,16 @@
    "en": "medium signals",
    "uses": [
     "app.js:221"
+   ]
+  },
+  {
+   "key": "مش قادر أحمّل مكتبة الإكسل",
+   "en": "Could not load the spreadsheet library",
+   "uses": [
+    "app.js:2210",
+    "app.js:2247",
+    "app.js:2267",
+    "app.js:4159"
    ]
   },
   {
@@ -2291,7 +2291,7 @@
    "key": " · فاضي",
    "en": " · empty",
    "uses": [
-    "app.js:2301"
+    "app.js:2303"
    ]
   },
   {
@@ -2305,673 +2305,673 @@
    "key": "سيبه فاضي لو مش عارف النسبة — فحوص الضريبة هتتخطى.",
    "en": "Leave it empty if you do not know the rate: the VAT checks will be skipped.",
    "uses": [
-    "app.js:2325"
+    "app.js:2327"
    ]
   },
   {
    "key": "فاضي = فحص طول الكود هيتخطى.",
    "en": "Empty = the code length check is skipped.",
    "uses": [
-    "app.js:2326"
+    "app.js:2328"
    ]
   },
   {
    "key": "فاضي = فحص طول الرقم الضريبي هيتخطى.",
    "en": "Empty = the tax number length check is skipped.",
    "uses": [
-    "app.js:2327"
+    "app.js:2329"
    ]
   },
   {
    "key": "خلص الفحص:",
    "en": "Check done:",
    "uses": [
-    "app.js:2425"
+    "app.js:2427"
    ]
   },
   {
    "key": "{n} على {r}",
    "en": "{n} across {r}",
    "uses": [
-    "app.js:2425"
+    "app.js:2427"
    ]
   },
   {
    "key": " — {n} سطر فيهم مشاكل.",
    "en": " — {n} rows have problems.",
    "uses": [
-    "app.js:2426"
+    "app.js:2428"
    ]
   },
   {
    "key": " — مفيش مشاكل.",
    "en": " — no problems.",
    "uses": [
-    "app.js:2426"
+    "app.js:2428"
    ]
   },
   {
    "key": "كل ملاحظة مكتوب جنبها سببها والإجراء المطلوب. الملاحظات اللي على بيانات الفاتورة فوق في خطوة الأعمدة.",
    "en": "Every note shows its reason and the action needed. Notes about the invoice details are up in the columns step.",
    "uses": [
-    "app.js:2427"
+    "app.js:2429"
    ]
   },
   {
    "key": "شوف الملاحظات ({n})",
    "en": "See the notes ({n})",
    "uses": [
-    "app.js:2429"
+    "app.js:2431"
    ]
   },
   {
    "key": "النتائج ({n})",
    "en": "Results ({n})",
    "uses": [
-    "app.js:2432"
+    "app.js:2434"
    ]
   },
   {
    "key": "{n} فاتورة ({s} محتاجة تعيين أعمدة)",
    "en": "{n} invoices ({s} need column mapping)",
    "uses": [
-    "app.js:2446"
+    "app.js:2448"
    ]
   },
   {
    "key": "العائد السنوي",
    "en": "Yearly yield",
    "uses": [
-    "app.js:2472"
+    "app.js:2474"
    ]
   },
   {
    "key": "العائد الشهري",
    "en": "Monthly yield",
    "uses": [
-    "app.js:2473"
+    "app.js:2475"
    ]
   },
   {
    "key": "العائد الربع سنوي",
    "en": "Quarterly yield",
    "uses": [
-    "app.js:2474"
+    "app.js:2476"
    ]
   },
   {
    "key": "إجمالي العائد على ",
    "en": null,
    "uses": [
-    "app.js:2475"
+    "app.js:2477"
    ]
   },
   {
    "key": "المبلغ + العائد في النهاية",
    "en": "Amount plus yield at maturity",
    "uses": [
-    "app.js:2476"
+    "app.js:2478"
    ]
   },
   {
    "key": "درجة",
    "en": "marks",
    "uses": [
-    "app.js:2493"
+    "app.js:2495"
    ]
   },
   {
    "key": "اكتب النهاية العظمى الأول.",
    "en": "Enter the maximum total first.",
    "uses": [
-    "app.js:2496"
+    "app.js:2498"
    ]
   },
   {
    "key": "المجموع أكبر من ",
    "en": null,
    "uses": [
-    "app.js:2498"
+    "app.js:2500"
    ]
   },
   {
    "key": "راجع الرقم",
    "en": "check the number",
    "uses": [
-    "app.js:2498"
+    "app.js:2500"
    ]
   },
   {
    "key": "النسبة المئوية",
    "en": "Percentage",
    "uses": [
-    "app.js:2500"
+    "app.js:2502"
    ]
   },
   {
    "key": "المتبقي للنهاية العظمى",
    "en": "Left to the maximum",
    "uses": [
-    "app.js:2501"
+    "app.js:2503"
    ]
   },
   {
    "key": "اكتب النهاية العظمى عشان نعرف الدرجة المطلوبة.",
    "en": "Enter the maximum total to work out the marks you need.",
    "uses": [
-    "app.js:2508"
+    "app.js:2510"
    ]
   },
   {
    "key": "المجموع المطلوب",
    "en": "Total you need",
    "uses": [
-    "app.js:2511"
+    "app.js:2513"
    ]
   },
   {
    "key": "اكتب مجموعك عشان تشوف الفرق.",
    "en": "Enter your total to see the gap.",
    "uses": [
-    "app.js:2513"
+    "app.js:2515"
    ]
   },
   {
    "key": "ناقصك",
    "en": "You are short by",
    "uses": [
-    "app.js:2516"
+    "app.js:2518"
    ]
   },
   {
    "key": "ده أعلى من مجموعك بـ",
    "en": "That is above your total by",
    "uses": [
-    "app.js:2516"
+    "app.js:2518"
    ]
   },
   {
    "key": "انت واصلها بالفعل",
    "en": "You already have it",
    "uses": [
-    "app.js:2516"
+    "app.js:2518"
    ]
   },
   {
    "key": "ارفع ملف الأول، وبعدها المتطلبات هتتقيّم عليه.",
    "en": "Upload a file first, then the requirements will be evaluated against it.",
    "uses": [
-    "app.js:2555"
+    "app.js:2557"
    ]
   },
   {
    "key": "مفيش سطور بيانات في الشيت ده.",
    "en": "No data rows in this sheet.",
    "uses": [
-    "app.js:2613"
+    "app.js:2615"
    ]
   },
   {
    "key": "تمسح أرشيف الفحص كله من المتصفح ده؟ مش هينفع نرجّعه.",
    "en": "Delete the whole check archive from this browser? It cannot be undone.",
    "uses": [
-    "app.js:2631"
+    "app.js:2633"
    ]
   },
   {
    "key": "جدول أصناف أو فاتورة: كود صنف مع كمية وسعر وإجماليات.",
    "en": "An item or invoice table: item code with quantity, price and totals.",
    "uses": [
-    "app.js:2782"
+    "app.js:2784"
    ]
   },
   {
    "key": "سجل حركة مالية أو مدفوعات: مبالغ وتواريخ.",
    "en": "A financial movement or payments log: amounts and dates.",
    "uses": [
-    "app.js:2784"
+    "app.js:2786"
    ]
   },
   {
    "key": "جدول مخزون: أصناف وأرصدة أو كميات.",
    "en": "A stock table: items and balances or quantities.",
    "uses": [
-    "app.js:2786"
+    "app.js:2788"
    ]
   },
   {
    "key": "قائمة عملاء أو جهات اتصال: بيانات تواصل.",
    "en": "A customer or contacts list: contact details.",
    "uses": [
-    "app.js:2788"
+    "app.js:2790"
    ]
   },
   {
    "key": "بيانات وظائف أو توظيف.",
    "en": "Job or recruitment data.",
    "uses": [
-    "app.js:2790"
+    "app.js:2792"
    ]
   },
   {
    "key": "جدول بيانات عادي: {l}{more}.",
    "en": "A plain data table: {l}{more}.",
    "uses": [
-    "app.js:2791"
+    "app.js:2793"
    ]
   },
   {
    "key": " وغيرها",
    "en": " and more",
    "uses": [
-    "app.js:2791"
+    "app.js:2793"
    ]
   },
   {
    "key": "ملف CSV (شيت واحد)",
    "en": "CSV file (one sheet)",
    "uses": [
-    "app.js:2794"
+    "app.js:2796"
    ]
   },
   {
    "key": "ملف Excel قديم (xls) — {n}",
    "en": "Old Excel file (xls) — {n}",
    "uses": [
-    "app.js:2795"
+    "app.js:2797"
    ]
   },
   {
    "key": "ملف Excel (xlsx) — {n}",
    "en": "Excel file (xlsx) — {n}",
    "uses": [
-    "app.js:2796"
+    "app.js:2798"
    ]
   },
   {
    "key": "شيت {s} · الخانة «{c}» في السطر {r}",
    "en": "sheet {s} · the cell \"{c}\" on row {r}",
    "uses": [
-    "app.js:2814"
+    "app.js:2816"
    ]
   },
   {
    "key": "لقيتها كخانة في الملف، مش كعمود في جدول.",
    "en": "found as a cell in the file, not as a table column",
    "uses": [
-    "app.js:2836"
+    "app.js:2838"
    ]
   },
   {
    "key": "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.",
    "en": "No column or cell in the file is close to \"{f}\". Check the name or write it exactly as it appears in the file.",
    "uses": [
-    "app.js:2841"
+    "app.js:2843"
    ]
   },
   {
    "key": "شيت {s} · عمود «{c}»{h}",
    "en": "sheet {s} · column \"{c}\"{h}",
    "uses": [
-    "app.js:2846"
+    "app.js:2848"
    ]
   },
   {
    "key": " (السطر {r} فيه عناوين الأعمدة)",
    "en": " (row {r} holds the headers)",
    "uses": [
-    "app.js:2846"
+    "app.js:2848"
    ]
   },
   {
    "key": "العمود «{c}» موجود، بس الجدول تحته مفيهوش سطور بيانات.",
    "en": "The column \"{c}\" exists, but the table under it has no data rows.",
    "uses": [
-    "app.js:2851"
+    "app.js:2853"
    ]
   },
   {
    "key": "العمود «{c}» موجود في شيت {s}، بس كل خلاياه فاضية (0 من {n} سطر).",
    "en": "The column \"{c}\" exists in sheet {s}, but every cell is empty (0 of {n} rows).",
    "uses": [
-    "app.js:2856"
+    "app.js:2858"
    ]
   },
   {
    "key": "العمود موجود، بس فيه {e} سطر فاضي من {t} (السطور: {r}).",
    "en": "The column exists, but {e} of {t} rows are empty (rows: {r}).",
    "uses": [
-    "app.js:2867"
+    "app.js:2869"
    ]
   },
   {
    "key": "الشرط رقمي، والعمود اللي طابقته فيه نص مش أرقام{e}، فمقدرتش أقيّم الشرط بدل ما أخمّن.",
    "en": "The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.",
    "uses": [
-    "app.js:2897"
+    "app.js:2899"
    ]
   },
   {
    "key": " (مثال: «",
    "en": null,
    "uses": [
-    "app.js:2897"
+    "app.js:2899"
    ]
   },
   {
    "key": "الشرط اللي كتبته على أرقام، والعمود ده مش فيه أرقام أقدر أقيّمها.",
    "en": "Your condition is numeric, and this column has no numbers I can evaluate.",
    "uses": [
-    "app.js:2902"
+    "app.js:2904"
    ]
   },
   {
    "key": "بين {a} و {b}",
    "en": "between {a} and {b}",
    "uses": [
-    "app.js:2912"
+    "app.js:2914"
    ]
   },
   {
    "key": "{b} قيمة من {n} مش مطابقة للشرط ({op}) — مثلًا السطر {r} = {v}{r2}.",
    "en": "{b} of {n} values are outside the condition ({op}) — for example row {r} = {v}{r2}.",
    "uses": [
-    "app.js:2915"
+    "app.js:2917"
    ]
   },
   {
    "key": "، والسطر ",
    "en": null,
    "uses": [
-    "app.js:2915"
+    "app.js:2917"
    ]
   },
   {
    "key": "الشيتات",
    "en": "Sheets",
    "uses": [
-    "app.js:2937"
+    "app.js:2939"
    ]
   },
   {
    "key": "متطلبات موجودة",
    "en": "Found",
    "uses": [
-    "app.js:2939"
+    "app.js:2941"
    ]
   },
   {
    "key": "ناقصة جزئيًا",
    "en": "Partly missing",
    "uses": [
-    "app.js:2940"
+    "app.js:2942"
    ]
   },
   {
    "key": "ناقصة",
    "en": "Missing",
    "uses": [
-    "app.js:2941"
+    "app.js:2943"
    ]
   },
   {
    "key": "العناوين في السطر {r}",
    "en": "headers on row {r}",
    "uses": [
-    "app.js:2947"
+    "app.js:2949"
    ]
   },
   {
    "key": "مفيش متطلبات",
    "en": "No requirements",
    "uses": [
-    "app.js:2958"
+    "app.js:2960"
    ]
   },
   {
    "key": "مكتبتش متطلبات. ارجع لخطوة الملف واكتب اللي بتدور عليه، سطر لكل حاجة، وبعدها دوس «افحص المتطلبات».",
    "en": "You wrote no requirements. Go back to the file step, write what you are looking for one per line, then press \"Check requirements\".",
    "uses": [
-    "app.js:2959"
+    "app.js:2961"
    ]
   },
   {
    "key": "{ok} موجود، {p} ناقص جزئيًا، {b} ناقص",
    "en": "{ok} found, {p} partly missing, {b} missing",
    "uses": [
-    "app.js:2965"
+    "app.js:2967"
    ]
   },
   {
    "key": "، {s} مش متقيّم",
    "en": ", {s} not evaluated",
    "uses": [
-    "app.js:2966"
+    "app.js:2968"
    ]
   },
   {
    "key": "موجود",
    "en": "Found",
    "uses": [
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
    "key": "ناقص جزئيًا",
    "en": "Partly missing",
    "uses": [
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
    "key": "موجود بس فاضي",
    "en": "Present but empty",
    "uses": [
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
    "key": "قيم برا الشرط",
    "en": "Values outside the condition",
    "uses": [
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
    "key": "مش متقيّم",
    "en": "Not evaluated",
    "uses": [
-    "app.js:2975"
+    "app.js:2977"
    ]
   },
   {
    "key": "فين:",
    "en": "Where:",
    "uses": [
-    "app.js:2977"
+    "app.js:2979"
    ]
   },
   {
    "key": "القيم:",
    "en": "Values:",
    "uses": [
-    "app.js:2978"
+    "app.js:2980"
    ]
   },
   {
    "key": "كل القيم مطابقة للشرط اللي كتبته.",
    "en": "Every value meets your condition.",
    "uses": [
-    "app.js:2980"
+    "app.js:2982"
    ]
   },
   {
    "key": "السطور اللي برا الشرط: {r}.",
    "en": "Rows outside the condition: {r}.",
    "uses": [
-    "app.js:2981"
+    "app.js:2983"
    ]
   },
   {
    "key": "موجود في كل السطور.",
    "en": "Present on every row.",
    "uses": [
-    "app.js:2982"
+    "app.js:2984"
    ]
   },
   {
    "key": "مطابقة تقريبية ",
    "en": "Approximate match ",
    "uses": [
-    "app.js:2986"
+    "app.js:2988"
    ]
   },
   {
    "key": "ملفات PDF مش مدعومة لسه في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات اللي عندك.",
    "en": "PDF files are not supported yet. Convert the file to Excel or CSV, or use the invoice mode for the files you have.",
    "uses": [
-    "app.js:2998"
+    "app.js:3000"
    ]
   },
   {
    "key": "الملف لازم يكون xlsx أو xls أو csv أو xml أو json.",
    "en": "The file must be xlsx, xls, csv, xml or json.",
    "uses": [
-    "app.js:3002"
+    "app.js:3004"
    ]
   },
   {
    "key": "مش قادر أقرا الملف.",
    "en": "I cannot read this file.",
    "uses": [
-    "app.js:3006",
-    "app.js:3275",
-    "app.js:5175",
-    "app.js:5497"
+    "app.js:3008",
+    "app.js:3277",
+    "app.js:5177",
+    "app.js:5499"
    ]
   },
   {
    "key": "مفيش جدول مفهوم في الملف ده (مفيش صف عناوين وسطور بيانات تحته).",
    "en": "No readable table in this file (no header row with data under it).",
    "uses": [
-    "app.js:3010",
-    "app.js:3279"
+    "app.js:3012",
+    "app.js:3281"
    ]
   },
   {
    "key": "اتفحص أول ملف بس ({n}). لو عايز ملف تاني، ارفعه لوحده.",
    "en": "Only the first file was checked ({n}). For another file, upload it on its own.",
    "uses": [
-    "app.js:3014"
+    "app.js:3016"
    ]
   },
   {
    "key": "تلقائي",
    "en": "Automatic",
    "uses": [
-    "app.js:3034",
-    "app.js:5462"
+    "app.js:3036",
+    "app.js:5464"
    ]
   },
   {
    "key": "تحليل أي ملف",
    "en": "Any file analysis",
    "uses": [
-    "app.js:3035"
+    "app.js:3037"
    ]
   },
   {
    "key": "التكلفة ودراسة الجدوى",
    "en": "Cost and feasibility",
    "uses": [
-    "app.js:3036",
-    "app.js:5448"
+    "app.js:3038",
+    "app.js:5450"
    ]
   },
   {
    "key": "تحليل ملف شركة",
    "en": "Company file analysis",
    "uses": [
-    "app.js:3037",
-    "app.js:3811"
+    "app.js:3039",
+    "app.js:3813"
    ]
   },
   {
    "key": "فحص ملف مقابل متطلباتك",
    "en": "File vs your requirements",
    "uses": [
-    "app.js:3038"
+    "app.js:3040"
    ]
   },
   {
    "key": "فحص فواتير",
    "en": "Invoice check",
    "uses": [
-    "app.js:3038",
-    "app.js:5446"
+    "app.js:3040",
+    "app.js:5448"
    ]
   },
   {
    "key": "فواتير الشحن",
    "en": "Freight invoices",
    "uses": [
-    "app.js:3045"
+    "app.js:3047"
    ]
   },
   {
    "key": "اقتراح كود HS",
    "en": "HS code suggestion",
    "uses": [
-    "app.js:3045"
+    "app.js:3047"
    ]
   },
   {
    "key": "وضع فواتير الشحن: فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة. الفرق بيتسمى «للمراجعة» مش مسترد.",
    "en": "Freight mode: the carrier invoice against the agreed rate sheet, in any currency. Every difference is “to review”, not a refund.",
    "uses": [
-    "app.js:3048"
+    "app.js:3050"
    ]
   },
   {
    "key": "وضع اقتراح كود HS: اقتراح من جدول تعريفة رسمي مع لينك المصدر — اقتراح مش تصنيف معتمد، ومش بديل عن مخلّص جمركي.",
    "en": "HS suggestion mode: a suggestion from an official tariff with its source link — not an approved classification, and not a substitute for a customs broker.",
    "uses": [
-    "app.js:3049"
+    "app.js:3051"
    ]
   },
   {
    "key": "حصيلة — عائد الادخار",
    "en": "Haseela — savings yield",
    "uses": [
-    "app.js:3055"
+    "app.js:3057"
    ]
   },
   {
    "key": "وضع حصيلة: اكتب المبلغ والنسبة والمدة، وتشوف العائد الشهري والربع سنوي والسنوي وإجمالي المدة — بأي عملة، من غير ملف.",
    "en": "Haseela mode: enter the amount, the rate and the term to see monthly, quarterly, yearly and total yield, in any currency, with no file.",
    "uses": [
-    "app.js:3056"
+    "app.js:3058"
    ]
   },
   {
    "key": "تقدير — حاسبة نسبة",
    "en": "Taqdeer — percentage calculator",
    "uses": [
-    "app.js:3063"
+    "app.js:3065"
    ]
   },
   {
    "key": "وضع تقدير: حاسبة نسبة مئوية لأي درجات — مش تحليل مالي. اكتب مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة.",
    "en": "Taqdeer mode: a percentage calculator for any marks — not financial analysis. Enter your total and the maximum, and see the marks missing for a target percentage.",
    "uses": [
-    "app.js:3064"
+    "app.js:3066"
    ]
   },
   {
    "key": "تقرير مالي شهري",
    "en": "Monthly financial report",
    "uses": [
-    "app.js:3069",
+    "app.js:3071",
     "madq-month.js:84"
    ]
   },
@@ -2979,673 +2979,673 @@
    "key": "ارفع ملف الشهر",
    "en": "Upload the month file",
    "uses": [
-    "app.js:3070"
+    "app.js:3072"
    ]
   },
   {
    "key": "ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر اللي فات معاه لو عايز مقارنة.",
    "en": "An xlsx or csv with a date and an amount. Add last month's file too if you want the comparison.",
    "uses": [
-    "app.js:3071"
+    "app.js:3073"
    ]
   },
   {
    "key": "اسحب ملف الشهر هنا",
    "en": "Drop the month file here",
    "uses": [
-    "app.js:3072"
+    "app.js:3074"
    ]
   },
   {
    "key": "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس",
    "en": "xlsx / xls / csv / xml / json · read in the browser only",
    "uses": [
-    "app.js:3073"
+    "app.js:3075"
    ]
   },
   {
    "key": "الوضع السادس: تقرير مالي شهري — ارفع ملف الشهر، والتقرير يطلع من أرقامك مع مقارنة بالشهر اللي فات.",
    "en": "Sixth mode: monthly financial report — upload the month file and the report is built from your numbers, compared with last month.",
    "uses": [
-    "app.js:3075"
+    "app.js:3077"
    ]
   },
   {
    "key": "ارفع الملف",
    "en": "Upload the file",
    "uses": [
-    "app.js:3080"
+    "app.js:3082"
    ]
   },
   {
    "key": "ارفع أي ملف جدول",
    "en": "Upload any table file",
    "uses": [
-    "app.js:3081"
+    "app.js:3083"
    ]
   },
   {
    "key": "ارفع ملف المصنع أو الإنتاج",
    "en": "Upload the factory or production file",
    "uses": [
-    "app.js:3082"
+    "app.js:3084"
    ]
   },
   {
    "key": "ارفع ملف الشركة",
    "en": "Upload the company file",
    "uses": [
-    "app.js:3083"
+    "app.js:3085"
    ]
   },
   {
    "key": "ارفع الملف اللي عايز تفحصه",
    "en": "Upload the file you want to check",
    "uses": [
-    "app.js:3084"
+    "app.js:3086"
    ]
   },
   {
    "key": "ارفع ملفات الفواتير",
    "en": "Upload your invoices",
    "uses": [
-    "app.js:3084"
+    "app.js:3086"
    ]
   },
   {
    "key": "أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.",
    "en": "Any Excel or CSV file — the tool works out what it is and gives you the result straight away.",
    "uses": [
-    "app.js:3086"
+    "app.js:3088"
    ]
   },
   {
    "key": "أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا اللي فيه، تقولك فيه إيه، وتطلعلك خطة عمل من أرقامه.",
    "en": "Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.",
    "uses": [
-    "app.js:3089"
+    "app.js:3091"
    ]
   },
   {
    "key": "ملف واحد (xlsx / xls / csv) فيه أصناف وكميات وأسعار وتكلفة الوحدة. الأداة تحسب تكلفة الوحدة وربحها ونقطة التعادل لكل منتج، وبنفس شكل التقرير.",
    "en": "One file (xlsx / xls / csv) with items, quantities, prices and unit cost. It works out unit cost, contribution and break-even per product, in the same report style.",
    "uses": [
-    "app.js:3092"
+    "app.js:3094"
    ]
   },
   {
    "key": "ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه إزاي اتحسب.",
    "en": "One file at a time (xlsx / xls / csv). It analyses shortages and surpluses, pricing, budget and data errors, and shows how every finding was calculated.",
    "uses": [
-    "app.js:3095"
+    "app.js:3097"
    ]
   },
   {
    "key": "ملف واحد في المرة. الأداة تقولك الملف ده إيه، وإيه اللي موجود فيه وإيه اللي ناقص وليه.",
    "en": "One file at a time. It tells you what the file is, what it has, what is missing and why.",
    "uses": [
-    "app.js:3098"
+    "app.js:3100"
    ]
   },
   {
    "key": "ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.",
    "en": "One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.",
    "uses": [
-    "app.js:3100"
+    "app.js:3102"
    ]
   },
   {
    "key": "اسحب الملف هنا",
    "en": "Drop the file here",
    "uses": [
-    "app.js:3102",
-    "app.js:3106"
+    "app.js:3104",
+    "app.js:3108"
    ]
   },
   {
    "key": "اسحب أي ملف هنا",
    "en": "Drop any file here",
    "uses": [
-    "app.js:3103"
+    "app.js:3105"
    ]
   },
   {
    "key": "اسحب ملف المصنع هنا",
    "en": "Drop the factory file here",
    "uses": [
-    "app.js:3104"
+    "app.js:3106"
    ]
   },
   {
    "key": "اسحب ملف الشركة هنا",
    "en": "Drop the company file here",
    "uses": [
-    "app.js:3105"
+    "app.js:3107"
    ]
   },
   {
    "key": "اسحب ملفات الفواتير هنا",
    "en": "Drop your invoices here",
    "uses": [
-    "app.js:3106"
+    "app.js:3108"
    ]
   },
   {
    "key": "xlsx / xls / csv · بيتقرا في المتصفح بس",
    "en": "xlsx / xls / csv · read in the browser only",
    "uses": [
-    "app.js:3107"
+    "app.js:3109"
    ]
   },
   {
    "key": "Excel أو CSV — xlsx / xls / csv · ملف واحد",
    "en": "Excel or CSV — xlsx / xls / csv · one file",
    "uses": [
-    "app.js:3107"
+    "app.js:3109"
    ]
   },
   {
    "key": "Excel أو CSV — xlsx / xls / csv",
    "en": "Excel or CSV — xlsx / xls / csv",
    "uses": [
-    "app.js:3108"
+    "app.js:3110"
    ]
   },
   {
    "key": "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة",
    "en": "Excel or CSV — xlsx / xls / csv · several files at once",
    "uses": [
-    "app.js:3109"
+    "app.js:3111"
    ]
   },
   {
    "key": "الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي تحت لو عايز تتحكم إنت.",
    "en": "Automatic: upload and the tool picks. Pick manually below if you want control.",
    "uses": [
-    "app.js:3112"
+    "app.js:3114"
    ]
   },
   {
    "key": "الوضع الخامس: أي ملف — تحليل لأي جدول وخطة عمل من أرقامه، من غير تعيين أعمدة.",
    "en": "Fifth mode: any file — an analysis of any table and a plan built from its numbers, with no column mapping.",
    "uses": [
-    "app.js:3115"
+    "app.js:3117"
    ]
   },
   {
    "key": "الوضع الرابع: التكلفة ودراسة الجدوى — من ملف مصنع أو من أرقامك، وتقرير واحد بنفس الشكل.",
    "en": "Fourth mode: cost and feasibility — from a factory file or from your own numbers, one report in the same style.",
    "uses": [
-    "app.js:3118"
+    "app.js:3120"
    ]
   },
   {
    "key": "الوضع التالت: تحليل ملف شركة — جرد وتسعير وموازنة وأخطاء بيانات، وخطط مكتوبة لكل مشكلة.",
    "en": "Third mode: company file analysis — stock counts, pricing, budget and data errors, with a written plan for each problem.",
    "uses": [
-    "app.js:3121"
+    "app.js:3123"
    ]
   },
   {
    "key": "اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تقولك الملف ده إيه، وإيه اللي موجود وإيه اللي ناقص وليه.",
    "en": "Write your requirements one per line, upload the file, and it tells you what the file is, what it has, what is missing and why.",
    "uses": [
-    "app.js:3124"
+    "app.js:3126"
    ]
   },
   {
    "key": "الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع معايير الفحص وورقة المراجعة.",
    "en": "The original mode: check one invoice or a batch, with the country profile and the review sheet.",
    "uses": [
-    "app.js:3126"
+    "app.js:3128"
    ]
   },
   {
    "key": "الوضع ده بيحلل ملف واحد. هحلل أول ملف ({n}).",
    "en": "This mode analyses one file. Analysing the first one ({n}).",
    "uses": [
-    "app.js:3273",
-    "app.js:5173"
+    "app.js:3275",
+    "app.js:5175"
    ]
   },
   {
    "key": "خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.",
    "en": "I guessed the mapping from the headers. Check every field and correct it if it is wrong.",
    "uses": [
-    "app.js:3310"
+    "app.js:3312"
    ]
   },
   {
    "key": "احسب التكلفة",
    "en": "Work out the cost",
    "uses": [
-    "app.js:3314"
+    "app.js:3316"
    ]
   },
   {
    "key": "حلّل الملف",
    "en": "Analyse the file",
    "uses": [
-    "app.js:3314"
+    "app.js:3316"
    ]
   },
   {
    "key": "مش في الملف",
    "en": "not in the file",
    "uses": [
-    "app.js:3318"
+    "app.js:3320"
    ]
   },
   {
    "key": "حدد عمود سعر البيع — من غيره مفيش ربح للوحدة.",
    "en": "Pick the selling price column — without it there is no profit per unit.",
    "uses": [
-    "app.js:3342"
+    "app.js:3344"
    ]
   },
   {
    "key": "حدد عمود تكلفة الوحدة — من غيره مفيش تكلفة تتحسب.",
    "en": "Pick the unit cost column — without it there is no cost to work out.",
    "uses": [
-    "app.js:3343"
+    "app.js:3345"
    ]
   },
   {
    "key": "حدد عمود الكمية — من غيره مفيش حجم يتحسب عليه.",
    "en": "Pick the quantity column — without it there is no volume to work on.",
    "uses": [
-    "app.js:3344"
+    "app.js:3346"
    ]
   },
   {
    "key": "حدد عمود اسم الصنف أو كوده — من غيرهم مفيش تحليل أصناف.",
    "en": "Pick the item name or code column — without one there is no item analysis.",
    "uses": [
-    "app.js:3353"
+    "app.js:3355"
    ]
   },
   {
    "key": "محتاج الكمية المسجلة والمعدودة عشان العجز والزيادة. من غيرهم هيفحص التسعير والموازنة بس.",
    "en": "Recorded and counted quantities are needed for shortages. Without them only pricing and budget are checked.",
    "uses": [
-    "app.js:3354"
+    "app.js:3356"
    ]
   },
   {
    "key": "مفيش تكلفة ولا سعر — العجز هيتحسب بالوحدات بس من غير فلوس.",
    "en": "No cost and no price — the shortage will be counted in units only, without money.",
    "uses": [
-    "app.js:3355"
+    "app.js:3357"
    ]
   },
   {
    "key": "مفيش تاريخ جرد — مفيش تتبع من جرد للتاني.",
    "en": "No count date — no count-to-count trend.",
    "uses": [
-    "app.js:3356"
+    "app.js:3358"
    ]
   },
   {
    "key": "قسم العجز والزيادة ماتحسبش: لازم عمود الكمية المسجلة وعمود الكمية المعدودة.",
    "en": "The shortage section was not computed: it needs both the recorded and the counted quantity columns.",
    "uses": [
-    "app.js:3576"
+    "app.js:3578"
    ]
   },
   {
    "key": "مفيش عمود تاريخ جرد، فمفيش تتبع من أول جرد لآخره ولا مقارنة بين الجردات.",
    "en": "There is no count date column, so there is no trend from the first count to the last, and no comparison between counts.",
    "uses": [
-    "app.js:3577"
+    "app.js:3579"
    ]
   },
   {
    "key": "العجز اتعدّ بالوحدات بس: مفيش عمود تكلفة ولا سعر يتحوّل بيه لفلوس.",
    "en": "The shortage is counted in units only: there is no cost or price column to turn it into money.",
    "uses": [
-    "app.js:3578"
+    "app.js:3580"
    ]
   },
   {
    "key": "قيمة العجز اتحسبت بسعر البيع (مفيش عمود تكلفة) — دي قيمة بيع مش تكلفة.",
    "en": "The shortage value used the selling price (no cost column) — that is a sales value, not a cost.",
    "uses": [
-    "app.js:3579"
+    "app.js:3581"
    ]
   },
   {
    "key": "فحص التسعير ماتحسبش: مفيش عمود سعر بيع.",
    "en": "Pricing was not checked: there is no selling price column.",
    "uses": [
-    "app.js:3580"
+    "app.js:3582"
    ]
   },
   {
    "key": "الهامش والبيع تحت التكلفة ماتحسبوش: مفيش عمود تكلفة.",
    "en": "Margin and selling below cost were not computed: there is no cost column.",
    "uses": [
-    "app.js:3581"
+    "app.js:3583"
    ]
   },
   {
    "key": "قسم الموازنة ماتحسبش: لازم عمود الموازنة وعمود الفعلي مع بعض.",
    "en": "The budget section was not computed: it needs the budget and actual columns together.",
    "uses": [
-    "app.js:3582"
+    "app.js:3584"
    ]
   },
   {
    "key": "تجميع العجز بالتصنيف ماتحسبش: مفيش عمود تصنيف.",
    "en": "Grouping the shortage by category was not computed: there is no category column.",
    "uses": [
-    "app.js:3583"
+    "app.js:3585"
    ]
   },
   {
    "key": "تجميع العجز بالموقع ماتحسبش: مفيش عمود موقع أو مخزن.",
    "en": "Grouping the shortage by location was not computed: there is no location or store column.",
    "uses": [
-    "app.js:3584"
+    "app.js:3586"
    ]
   },
   {
    "key": "وحدات",
    "en": "Units",
    "uses": [
-    "app.js:3603"
+    "app.js:3605"
    ]
   },
   {
    "key": "القيمة",
    "en": "Value",
    "uses": [
-    "app.js:3603"
+    "app.js:3605"
    ]
   },
   {
    "key": "عدد الجردات",
    "en": "Counts",
    "uses": [
-    "app.js:3603"
+    "app.js:3605"
    ]
   },
   {
    "key": "إجمالي العجز {u} وحدة بقيمة {v}",
    "en": "Total shortage {u} units, worth {v}",
    "uses": [
-    "app.js:3610"
+    "app.js:3612"
    ]
   },
   {
    "key": "إجمالي العجز {u} وحدة",
    "en": "Total shortage {u} units",
    "uses": [
-    "app.js:3611"
+    "app.js:3613"
    ]
   },
   {
    "key": "الحكم: مجموع (الكمية المسجلة − الكمية المعدودة) لكل سطر فيه فرق موجب. المصدر: {n} سطر في الملف.",
    "en": "Rule: sum of (recorded − counted) for every row with a positive difference. Source: {n} rows in the file.",
    "uses": [
-    "app.js:3612"
+    "app.js:3614"
    ]
   },
   {
    "key": "وحدات ناقصة",
    "en": "Short units",
    "uses": [
-    "app.js:3614",
-    "app.js:3818"
+    "app.js:3616",
+    "app.js:3820"
    ]
   },
   {
    "key": "أعلى صنف بيمثل {p}% من قيمة العجز.",
    "en": "The top item accounts for {p}% of the shortage value.",
    "uses": [
-    "app.js:3615"
+    "app.js:3617"
    ]
   },
   {
    "key": "العجز من أول جرد لآخر جرد: {d}",
    "en": "Shortage from the first count to the last: {d}",
    "uses": [
-    "app.js:3626"
+    "app.js:3628"
    ]
   },
   {
    "key": "زاد",
    "en": "up",
    "uses": [
-    "app.js:3626",
-    "app.js:5020"
+    "app.js:3628",
+    "app.js:5022"
    ]
   },
   {
    "key": "قل",
    "en": "down",
    "uses": [
-    "app.js:3626",
-    "app.js:5020"
+    "app.js:3628",
+    "app.js:5022"
    ]
   },
   {
    "key": "فضل زي ما هو",
    "en": "flat",
    "uses": [
-    "app.js:3626"
+    "app.js:3628"
    ]
   },
   {
    "key": "الحكم: قيمة العجز لكل تاريخ جرد على حدة، مرتبة بالتاريخ. المقارنة بين أول جرد ({a}) وآخر جرد ({b}).",
    "en": "Rule: shortage value per count date, sorted by date. Comparison between the first count ({a}) and the last ({b}).",
    "uses": [
-    "app.js:3627"
+    "app.js:3629"
    ]
   },
   {
    "key": "أول جرد: {a} · آخر جرد: {b} · فرق {c}.",
    "en": "First count: {a} · last count: {b} · change {c}.",
    "uses": [
-    "app.js:3629"
+    "app.js:3631"
    ]
   },
   {
    "key": "{n} صنف اتكرر عجزهم في أكتر من جرد",
    "en": "{n} items were short in more than one count",
    "uses": [
-    "app.js:3637"
+    "app.js:3639"
    ]
   },
   {
    "key": "الحكم: نفس الصنف (بالكود لو موجود، وإلا بالاسم) طلع عليه عجز في أكتر من تاريخ جرد.",
    "en": "Rule: the same item (by code when present, otherwise by name) was short on more than one count date.",
    "uses": [
-    "app.js:3638"
+    "app.js:3640"
    ]
   },
   {
    "key": "جردات",
    "en": "Counts",
    "uses": [
-    "app.js:3640",
-    "app.js:3817"
+    "app.js:3642",
+    "app.js:3819"
    ]
   },
   {
    "key": "زيادة في العدّ {u} وحدة في {n} سطر",
    "en": "Surplus of {u} units across {n} rows",
    "uses": [
-    "app.js:3647"
+    "app.js:3649"
    ]
   },
   {
    "key": "الحكم: الكمية المعدودة أكبر من المسجلة. يعني إما استلام مش مسجل، أو خطأ في العدّ أو التسجيل.",
    "en": "Rule: counted quantity is higher than recorded. That means either an unrecorded receipt, or a counting/recording error.",
    "uses": [
-    "app.js:3648"
+    "app.js:3650"
    ]
   },
   {
    "key": "زيادة",
    "en": "Surplus",
    "uses": [
-    "app.js:3650"
+    "app.js:3652"
    ]
   },
   {
    "key": "المجموعة",
    "en": "Group",
    "uses": [
-    "app.js:3658"
+    "app.js:3660"
    ]
   },
   {
    "key": "نسبة من العجز",
    "en": "Share of shortage",
    "uses": [
-    "app.js:3658"
+    "app.js:3660"
    ]
   },
   {
    "key": "العجز مركّز في: {k}",
    "en": "Shortage concentrated in: {k}",
    "uses": [
-    "app.js:3661",
-    "app.js:3665"
+    "app.js:3663",
+    "app.js:3667"
    ]
   },
   {
    "key": "الحكم: تجميع قيمة العجز على عمود التصنيف زي ما هو في الملف.",
    "en": "Rule: shortage value grouped by the category column as it is in the file.",
    "uses": [
-    "app.js:3663"
+    "app.js:3665"
    ]
   },
   {
    "key": "الحكم: تجميع قيمة العجز على عمود الموقع / المخزن زي ما هو في الملف.",
    "en": "Rule: shortage value grouped by the location / store column as it is in the file.",
    "uses": [
-    "app.js:3667"
+    "app.js:3669"
    ]
   },
   {
    "key": "{n} أصناف بتتباع تحت التكلفة",
    "en": "{n} items are sold below cost",
    "uses": [
-    "app.js:3673"
+    "app.js:3675"
    ]
   },
   {
    "key": "الحكم: سعر البيع أقل من تكلفة الوحدة في نفس السطر.",
    "en": "Rule: selling price is below unit cost on the same row.",
    "uses": [
-    "app.js:3674"
+    "app.js:3676"
    ]
   },
   {
    "key": "سعر البيع",
    "en": "Price",
    "uses": [
-    "app.js:3675"
+    "app.js:3677"
    ]
   },
   {
    "key": "التكلفة",
    "en": "Cost",
    "uses": [
-    "app.js:3675",
-    "app.js:5335",
-    "app.js:5360"
+    "app.js:3677",
+    "app.js:5337",
+    "app.js:5362"
    ]
   },
   {
    "key": "الهامش",
    "en": "Margin",
    "uses": [
-    "app.js:3675",
-    "app.js:4595"
+    "app.js:3677",
+    "app.js:4597"
    ]
   },
   {
    "key": "{n} أصناف سعرها اتغير بشكل حاد",
    "en": "{n} items changed price sharply",
    "uses": [
-    "app.js:3683"
+    "app.js:3685"
    ]
   },
   {
    "key": "الحكم: نفس الصنف ليه أكتر من سعر في الملف، والفرق بين أقل سعر وأعلى سعر 20% أو أكتر.",
    "en": "Rule: the same item has more than one price in the file, and the gap between its lowest and highest price is 20% or more.",
    "uses": [
-    "app.js:3684"
+    "app.js:3686"
    ]
   },
   {
    "key": "أقل سعر",
    "en": "Lowest",
    "uses": [
-    "app.js:3686"
+    "app.js:3688"
    ]
   },
   {
    "key": "أعلى سعر",
    "en": "Highest",
    "uses": [
-    "app.js:3686"
+    "app.js:3688"
    ]
   },
   {
    "key": "الفرق",
    "en": "Gap",
    "uses": [
-    "app.js:3686",
-    "app.js:3704",
-    "app.js:4640"
+    "app.js:3688",
+    "app.js:3706",
+    "app.js:4642"
    ]
   },
   {
    "key": "متوسط الهامش {m}% على {n} سطر فيه سعر وتكلفة",
    "en": "Average margin {m}% across {n} rows with price and cost",
    "uses": [
-    "app.js:3691"
+    "app.js:3693"
    ]
   },
   {
    "key": "الحكم: متوسط (سعر البيع − التكلفة) ÷ سعر البيع لكل سطر فيه السعر والتكلفة. ده متوسط بسيط لسطور الملف، مش متوسط للسوق.",
    "en": "Rule: average of (price − cost) ÷ price for every row with both. A simple average of the rows in this file, not a market average.",
    "uses": [
-    "app.js:3692"
+    "app.js:3694"
    ]
   },
   {
    "key": "أقل هامش: {n} — {m}% (سطر {r})",
    "en": "Lowest margin: {n} — {m}% (row {r})",
    "uses": [
-    "app.js:3694"
+    "app.js:3696"
    ]
   },
   {
    "key": "عجز في الموازنة {v}",
    "en": "Budget overspend of {v}",
    "uses": [
-    "app.js:3701"
+    "app.js:3703"
    ]
   },
   {
    "key": "الحكم: مجموع (الفعلي − الموازنة) لكل سطر، والمصروف فوق المخطط. الموازنة الكلية {b} والفعلي {a}.",
    "en": "Rule: sum of (actual − budget) per row where spending exceeded the plan. Total budget {b}, actual {a}.",
    "uses": [
-    "app.js:3702"
+    "app.js:3704"
    ]
   },
   {
    "key": "البند",
    "en": "Line",
    "uses": [
-    "app.js:3704",
-    "app.js:4622",
-    "app.js:4652",
-    "app.js:4656",
+    "app.js:3706",
+    "app.js:4624",
+    "app.js:4654",
+    "app.js:4658",
     "madq-month.js:126",
     "madq-month.js:172"
    ]
@@ -3654,308 +3654,308 @@
    "key": "الموازنة",
    "en": "Budget",
    "uses": [
-    "app.js:3704",
-    "app.js:3797"
+    "app.js:3706",
+    "app.js:3799"
    ]
   },
   {
    "key": "الفعلي",
    "en": "Actual",
    "uses": [
-    "app.js:3704"
+    "app.js:3706"
    ]
   },
   {
    "key": "أعلى {n} سطر بيمثلوا {p}% من إجمالي الزيادة ({s}). وفيه {u} سطر مصروفه أقل من الموازنة.",
    "en": "The top {n} lines account for {p}% of the total overspend ({s}). {u} lines came in under budget.",
    "uses": [
-    "app.js:3705"
+    "app.js:3707"
    ]
   },
   {
    "key": "مفيش عجز في الموازنة",
    "en": "No budget overspend",
    "uses": [
-    "app.js:3709"
+    "app.js:3711"
    ]
   },
   {
    "key": "الحكم: مجموع الفعلي ({a}) أقل من أو يساوي مجموع الموازنة ({b}).",
    "en": "Rule: total actual ({a}) is at or below total budget ({b}).",
    "uses": [
-    "app.js:3710"
+    "app.js:3712"
    ]
   },
   {
    "key": "{n} سطر مكرر",
    "en": "{n} duplicate rows",
    "uses": [
-    "app.js:3715"
+    "app.js:3717"
    ]
   },
   {
    "key": "الحكم: نفس الصنف (أو نفس الكود) في نفس تاريخ الجرد ظهر في أكتر من سطر.",
    "en": "Rule: the same item (or code) on the same count date appears on more than one row.",
    "uses": [
-    "app.js:3716"
+    "app.js:3718"
    ]
   },
   {
    "key": "السطور: {r}",
    "en": "Rows: {r}",
    "uses": [
-    "app.js:3717",
-    "app.js:3722",
-    "app.js:3727",
-    "app.js:3732",
-    "app.js:3737"
+    "app.js:3719",
+    "app.js:3724",
+    "app.js:3729",
+    "app.js:3734",
+    "app.js:3739"
    ]
   },
   {
    "key": "{n} سطر ناقص بيانات",
    "en": "{n} rows with missing data",
    "uses": [
-    "app.js:3720"
+    "app.js:3722"
    ]
   },
   {
    "key": "الحكم: سطر مفيهوش اسم ولا كود صنف، أو الكمية اللي عليها الحساب فاضية.",
    "en": "Rule: a row with no item name or code, or an empty quantity that a calculation depends on.",
    "uses": [
-    "app.js:3721"
+    "app.js:3723"
    ]
   },
   {
    "key": "{n} سطر بكمية سالبة",
    "en": "{n} rows with a negative quantity",
    "uses": [
-    "app.js:3725"
+    "app.js:3727"
    ]
   },
   {
    "key": "الحكم: الكمية المسجلة أو المعدودة فيها رقم أقل من صفر.",
    "en": "Rule: the recorded or counted quantity is below zero.",
    "uses": [
-    "app.js:3726"
+    "app.js:3728"
    ]
   },
   {
    "key": "{n} سطر تاريخه مش مفهوم",
    "en": "{n} rows with an unreadable date",
    "uses": [
-    "app.js:3730"
+    "app.js:3732"
    ]
   },
   {
    "key": "الحكم: الخانة فيها قيمة لكن مش قادر أقراها كتاريخ، فالسطر ده مش داخل في التتبع بالتاريخ.",
    "en": "Rule: the cell has a value that cannot be read as a date, so that row is left out of the date trend.",
    "uses": [
-    "app.js:3731"
+    "app.js:3733"
    ]
   },
   {
    "key": "{n} سطر تاريخه مش في ترتيبه",
    "en": "{n} rows are out of date order",
    "uses": [
-    "app.js:3735"
+    "app.js:3737"
    ]
   },
   {
    "key": "الحكم: تاريخ السطر أقدم من اللي قبله في الملف. مش غلط بالضرورة، بس ممكن يلخبط أي مقارنة بالترتيب.",
    "en": "Rule: a row date is older than the one before it. Not necessarily wrong, but it can confuse any order-based comparison.",
    "uses": [
-    "app.js:3736"
+    "app.js:3738"
    ]
   },
   {
    "key": "{n} كود بأكتر من اسم",
    "en": "{n} codes with more than one name",
    "uses": [
-    "app.js:3740"
+    "app.js:3742"
    ]
   },
   {
    "key": "الحكم: نفس الكود ظهر باسم صنف مختلف. واحد منهم غالبًا غلط، وممكن يخلي العجز يتوزع على صنفين.",
    "en": "Rule: the same code appears under a different item name. One of them is probably wrong, and it can split the shortage across two items.",
    "uses": [
-    "app.js:3741"
+    "app.js:3743"
    ]
   },
   {
    "key": "الكود {c}: {n}",
    "en": "Code {c}: {n}",
    "uses": [
-    "app.js:3742"
+    "app.js:3744"
    ]
   },
   {
    "key": "الملف فيه {n} سطر على {c} جرد من {a} لـ{b}.",
    "en": "The file has {n} rows across {c} counts, from {a} to {b}.",
    "uses": [
-    "app.js:3768"
+    "app.js:3770"
    ]
   },
   {
    "key": "الملف فيه {n} سطر{when}.",
    "en": "The file has {n} rows{when}.",
    "uses": [
-    "app.js:3769"
+    "app.js:3771"
    ]
   },
   {
    "key": " في جرد ",
    "en": null,
    "uses": [
-    "app.js:3769"
+    "app.js:3771"
    ]
   },
   {
    "key": "إجمالي العجز {u} وحدة بقيمة {v} في {n} سطر.",
    "en": "Total shortage is {u} units, worth {v}, across {n} rows.",
    "uses": [
-    "app.js:3773"
+    "app.js:3775"
    ]
   },
   {
    "key": "إجمالي العجز {u} وحدة في {n} سطر.",
    "en": "Total shortage is {u} units across {n} rows.",
    "uses": [
-    "app.js:3774"
+    "app.js:3776"
    ]
   },
   {
    "key": "أكبر صنف ناقص هو «{n}» بـ{u} وحدة{v}.",
    "en": "The largest short item is \"{n}\", {u} units{v}.",
    "uses": [
-    "app.js:3775"
+    "app.js:3777"
    ]
   },
   {
    "key": "{n} صنف عجزهم متكرر في أكتر من جرد، وده اللي يستاهل مراجعة الأول.",
    "en": "{n} items were short in more than one count, and that is what deserves attention first.",
    "uses": [
-    "app.js:3776"
+    "app.js:3778"
    ]
   },
   {
    "key": "قيمة العجز {d} من {a} لـ{b}.",
    "en": "Shortage value went {d} from {a} to {b}.",
    "uses": [
-    "app.js:3779"
+    "app.js:3781"
    ]
   },
   {
    "key": "زادت",
    "en": "up",
    "uses": [
-    "app.js:3779"
+    "app.js:3781"
    ]
   },
   {
    "key": "قلت",
    "en": "down",
    "uses": [
-    "app.js:3779"
+    "app.js:3781"
    ]
   },
   {
    "key": "فضلت زي ما هي",
    "en": "flat",
    "uses": [
-    "app.js:3779"
+    "app.js:3781"
    ]
   },
   {
    "key": "مفيش فرق بين الكمية المسجلة والمعدودة في أي سطر.",
    "en": "Recorded and counted quantities match on every row.",
    "uses": [
-    "app.js:3782"
+    "app.js:3784"
    ]
   },
   {
    "key": "وفيه زيادة في العدّ {u} وحدة في {n} سطر.",
    "en": "There is also a surplus of {u} units across {n} rows.",
    "uses": [
-    "app.js:3784"
+    "app.js:3786"
    ]
   },
   {
    "key": "{n} صنف سعر بيعه أقل من تكلفته.",
    "en": "{n} items are priced below cost.",
    "uses": [
-    "app.js:3786"
+    "app.js:3788"
    ]
   },
   {
    "key": "متوسط الهامش على السطور اللي فيها سعر وتكلفة {m}%.",
    "en": "Average margin on rows with price and cost is {m}%.",
    "uses": [
-    "app.js:3787"
+    "app.js:3789"
    ]
   },
   {
    "key": "المصروف فوق الموازنة بـ{v}، وأكبر {n} بند بيمثلوا {p}% من الزيادة.",
    "en": "Spending is over budget by {v}, and the top {n} lines account for {p}% of it.",
    "uses": [
-    "app.js:3789"
+    "app.js:3791"
    ]
   },
   {
    "key": "المصروف في حدود الموازنة (فرق {v}).",
    "en": "Spending is within budget (difference {v}).",
    "uses": [
-    "app.js:3790"
+    "app.js:3792"
    ]
   },
   {
    "key": "وفيه {n} حاجة في الملف نفسه محتاجة تنظيف (تكرار، خانة فاضية، كمية سالبة، تاريخ مش مفهوم) — مذكورة تحت.",
    "en": "There are also {n} issues in the file itself that need cleaning (duplicates, blank cells, negative quantities, unreadable dates) — listed below.",
    "uses": [
-    "app.js:3793"
+    "app.js:3795"
    ]
   },
   {
    "key": "العجز والزيادة",
    "en": "Shortages and surpluses",
    "uses": [
-    "app.js:3797"
+    "app.js:3799"
    ]
   },
   {
    "key": "التركيز",
    "en": "Concentration",
    "uses": [
-    "app.js:3797"
+    "app.js:3799"
    ]
   },
   {
    "key": "التسعير",
    "en": "Pricing",
    "uses": [
-    "app.js:3797"
+    "app.js:3799"
    ]
   },
   {
    "key": "أخطاء البيانات",
    "en": "Data errors",
    "uses": [
-    "app.js:3797"
+    "app.js:3799"
    ]
   },
   {
    "key": "خطورة عالية",
    "en": "High",
    "uses": [
-    "app.js:3798",
-    "app.js:5102"
+    "app.js:3800",
+    "app.js:5104"
    ]
   },
   {
    "key": "متوسط",
    "en": "Medium",
    "uses": [
-    "app.js:3798",
-    "app.js:5102",
+    "app.js:3800",
+    "app.js:5104",
     "madq-insights.js:231"
    ]
   },
@@ -3963,219 +3963,205 @@
    "key": "بسيط",
    "en": "Low",
    "uses": [
-    "app.js:3798",
-    "app.js:5102"
+    "app.js:3800",
+    "app.js:5104"
    ]
   },
   {
    "key": "فيه مشاكل محتاجة مراجعة",
    "en": "Has issues to review",
    "uses": [
-    "app.js:3807"
+    "app.js:3809"
    ]
   },
   {
    "key": "مفيش مشاكل محسوبة",
    "en": "No computed issues",
    "uses": [
-    "app.js:3807"
+    "app.js:3809"
    ]
   },
   {
    "key": "شيت «{s}»",
    "en": "sheet \"{s}\"",
    "uses": [
-    "app.js:3812"
+    "app.js:3814"
    ]
   },
   {
    "key": "{n} سطر · {c} جرد · كل الأرقام من الملف نفسه",
    "en": "{n} rows · {c} counts · every number comes from the file itself",
    "uses": [
-    "app.js:3813"
+    "app.js:3815"
    ]
   },
   {
    "key": "سطور الملف",
    "en": "Rows",
    "uses": [
-    "app.js:3816"
+    "app.js:3818"
    ]
   },
   {
    "key": "قيمة العجز",
    "en": "Shortage value",
    "uses": [
-    "app.js:3819"
+    "app.js:3821"
    ]
   },
   {
    "key": "بالوحدات بس",
    "en": "units only",
    "uses": [
-    "app.js:3819"
+    "app.js:3821"
    ]
   },
   {
    "key": "عجز الموازنة",
    "en": "Budget overspend",
    "uses": [
-    "app.js:3820"
+    "app.js:3822"
    ]
   },
   {
    "key": "المشكلة",
    "en": "The problem",
    "uses": [
-    "app.js:3824"
+    "app.js:3826"
    ]
   },
   {
    "key": "الخلاصة",
    "en": "Summary",
    "uses": [
-    "app.js:3825",
-    "app.js:5120"
+    "app.js:3827",
+    "app.js:5122"
    ]
   },
   {
    "key": "الملف فيه شيتات تانية: {l} — للتحليل بتاعهم ارجع لـ«الأعمدة» واختار الشيت.",
    "en": "The file has other sheets: {l} — to analyse them, go back to \"Columns\" and pick the sheet.",
    "uses": [
-    "app.js:3827"
+    "app.js:3829"
    ]
   },
   {
    "key": "الخطة — مقسومة على اللي بتعالجه",
    "en": "The plan — split by what it treats",
    "uses": [
-    "app.js:3841"
+    "app.js:3843"
    ]
   },
   {
    "key": "مين: {w} · تقيس بعدها: {m}",
    "en": "Who: {w} · Measure next: {m}",
    "uses": [
-    "app.js:3845"
+    "app.js:3847"
    ]
   },
   {
    "key": "طريقة الشغل — إزاي يتقسم العمل",
    "en": "How the work is split",
    "uses": [
-    "app.js:3848"
+    "app.js:3850"
    ]
   },
   {
    "key": "اللي ماتحسبش وليه",
    "en": "Not computed, and why",
    "uses": [
-    "app.js:3853"
+    "app.js:3855"
    ]
   },
   {
    "key": "التواريخ اللي شكلها يوم/شهر اتقريت على إنها يوم/شهر. لو ملفك شهر/يوم، رتّب التواريخ في الملف أو اكتبها سنة-شهر-يوم.",
    "en": "Dates written day/month were read as day/month. If your file is month/day, sort the dates or write them as year-month-day.",
    "uses": [
-    "app.js:3855"
+    "app.js:3857"
    ]
   },
   {
    "key": "مفيش مقارنة بشركات تانية، ولا متوسط صناعة، ولا نسبة من عندنا: كل رقم فوق متحسب من سطور ملفك، وكل حكم مكتوب جنبه إزاي اتاخد. الحاجات اللي الملف مافيهاش بياناتها مكتوبة فوق إنها مش متحسبة. الأداة مابتعرفش سبب العجز من الملف لوحده — بتقولك فين وكام، والسبب انت اللي تسجله.",
    "en": "No comparison with other companies, no industry average, no figure of our own: every number above is computed from your rows, and every finding shows how it was reached. Anything the file has no data for is listed above as not computed. The tool cannot know the cause of a shortage from the file alone — it tells you where and how much; you record the cause.",
    "uses": [
-    "app.js:3859"
+    "app.js:3861"
    ]
   },
   {
    "key": "عجز في المخزون {u} وحدة{v}{rep}",
    "en": "A stock shortage of {u} units{v}{rep}",
    "uses": [
-    "app.js:3869"
+    "app.js:3871"
    ]
   },
   {
    "key": " بقيمة {x}",
    "en": ", worth {x}",
    "uses": [
-    "app.js:3871"
+    "app.js:3873"
    ]
   },
   {
    "key": "، وأغلبه متكرر في {n} صنف",
    "en": ", mostly repeating across {n} items",
    "uses": [
-    "app.js:3872"
+    "app.js:3874"
    ]
   },
   {
    "key": "{n} صنف بيتباع تحت التكلفة",
    "en": "{n} items sold below cost",
    "uses": [
-    "app.js:3875"
+    "app.js:3877"
    ]
   },
   {
    "key": "مصروف فوق الموازنة بـ{v}",
    "en": "spending over budget by {v}",
    "uses": [
-    "app.js:3876"
+    "app.js:3878"
    ]
   },
   {
    "key": "الملف مافيهوش عجز محسوب ولا بيع تحت التكلفة ولا فرق موازنة. المشكلة مش في الأرقام اللي في الملف — شوف اللي مش متحسب تحت.",
    "en": "The file shows no computed shortage, no selling below cost and no budget gap. The problem is not in the numbers in this file — see what was not computed below.",
    "uses": [
-    "app.js:3877"
+    "app.js:3879"
    ]
   },
   {
    "key": "، و",
    "en": ", and ",
    "uses": [
-    "app.js:3879"
+    "app.js:3881"
    ]
   },
   {
    "key": "ثبّت طريقة عدّ واحدة: نفس الأصناف، نفس اليوم من الشهر، نفس الترتيب. مفيش مقارنة بين جردين بطريقتين مختلفتين.",
    "en": "Fix one counting method: same items, same day of the month, same order. You cannot compare two counts taken two different ways.",
    "uses": [
-    "app.js:3889"
+    "app.js:3891"
    ]
   },
   {
    "key": "اللي بيعدّ ينفّذ، والمحاسب يراجع الورقة قبل ما تتسجل.",
    "en": "The counter does it; the accountant reviews the sheet before it is recorded.",
    "uses": [
-    "app.js:3891"
+    "app.js:3893"
    ]
   },
   {
    "key": "هل الأرقام بقت قابلة للمقارنة من جرد للتاني (فرق العجز بين الجردين)",
    "en": "whether the numbers are comparable count to count (the shortage change between counts)",
    "uses": [
-    "app.js:3892"
+    "app.js:3894"
    ]
   },
   {
    "key": "ابدأ بالأصناف اللي عجزها متكرر: {l}. عدّهم فعليًا وسجّل سبب كل فرق (سرقة / تلف / استلام مش مسجل / خطأ تسجيل) جنب السطر.",
    "en": "Start with the repeat offenders: {l}. Count them physically and record the cause of every difference (theft / damage / unrecorded receipt / recording error) next to the row.",
    "uses": [
-    "app.js:3896"
-   ]
-  },
-  {
-   "key": "مسؤول المخزن يسجّل السبب، والمحاسب يتأكد إن السبب مكتوب مش تقدير.",
-   "en": "The storekeeper records the cause; the accountant checks it is written down, not estimated.",
-   "uses": [
     "app.js:3898"
-   ]
-  },
-  {
-   "key": "قيمة عجز الأصناف دي في الجرد الجاي",
-   "en": "the shortage value of these items in the next count",
-   "uses": [
-    "app.js:3899"
    ]
   },
   {
@@ -4186,1143 +4172,1157 @@
    ]
   },
   {
+   "key": "مسؤول المخزن يسجّل السبب، والمحاسب يتأكد إن السبب مكتوب مش تقدير.",
+   "en": "The storekeeper records the cause; the accountant checks it is written down, not estimated.",
+   "uses": [
+    "app.js:3900"
+   ]
+  },
+  {
+   "key": "قيمة عجز الأصناف دي في الجرد الجاي",
+   "en": "the shortage value of these items in the next count",
+   "uses": [
+    "app.js:3901"
+   ]
+  },
+  {
    "key": "راجع الزيادة في العدّ ({u} وحدة): إما استلام اتحسب مرتين، أو استلام مش متسجل في الدفاتر.",
    "en": "Review the surplus ({u} units): either a receipt counted twice, or a receipt missing from the books.",
    "uses": [
-    "app.js:3904"
+    "app.js:3906"
    ]
   },
   {
    "key": "أمين المخزن مع المشتريات.",
    "en": "The storekeeper with purchasing.",
    "uses": [
-    "app.js:3905"
+    "app.js:3907"
    ]
   },
   {
    "key": "عدد سطور الزيادة",
    "en": "the number of surplus rows",
    "uses": [
-    "app.js:3906"
+    "app.js:3908"
    ]
   },
   {
    "key": "قلّل صلاحية الوصول للمخازن اللي عليها أكبر عجز ({l}): اللي بيعدّ مايكونش هو اللي بيصرف.",
    "en": "Limit access to the stores carrying the biggest shortage ({l}): the person who counts should not be the person who issues stock.",
    "uses": [
-    "app.js:3911"
+    "app.js:3913"
    ]
   },
   {
    "key": "المدير يحدد صلاحيات الصرف لكل موقع.",
    "en": "The manager sets issue permissions per location.",
    "uses": [
-    "app.js:3912"
+    "app.js:3914"
    ]
   },
   {
    "key": "قيمة العجز لكل موقع",
    "en": "the shortage value per location",
    "uses": [
-    "app.js:3913"
+    "app.js:3915"
    ]
   },
   {
    "key": "اعتماد مزدوج: كل جرد عليه توقيع اللي عدّ واللي راجع، والفرق فوق حد معين يتوقف ويتشرح قبل ما يتقفل.",
    "en": "Double sign-off: every count is signed by the counter and the reviewer, and any difference above a set limit is held and explained before it is closed.",
    "uses": [
-    "app.js:3917"
+    "app.js:3919"
    ]
   },
   {
    "key": "اللي عدّ + المراجع + المدير يعتمد.",
    "en": "Counter + reviewer + manager approval.",
    "uses": [
-    "app.js:3918"
+    "app.js:3920"
    ]
   },
   {
    "key": "عدد الفروق اللي اتقفلت من غير سبب مكتوب",
    "en": "the number of differences closed without a written cause",
    "uses": [
-    "app.js:3919"
+    "app.js:3921"
    ]
   },
   {
    "key": "خطة معالجة العجوزات",
    "en": "Shortage plan",
    "uses": [
-    "app.js:3923"
+    "app.js:3925"
    ]
   },
   {
    "key": "مبنية على {n} سطر عجز في الملف{rep}.",
    "en": "Built on {n} shortage rows in the file{rep}.",
    "uses": [
-    "app.js:3925"
+    "app.js:3927"
    ]
   },
   {
    "key": " و{r} صنف متكرر",
    "en": " and {r} repeat items",
    "uses": [
-    "app.js:3925"
+    "app.js:3927"
    ]
   },
   {
    "key": "مفيش عجز في الملف — الخطة دي وقائية عشان يفضل كده.",
    "en": "No shortage in this file — this plan is preventive so it stays that way.",
    "uses": [
-    "app.js:3926"
+    "app.js:3928"
    ]
   },
   {
    "key": "الأصناف دي أعلى هامش في ملفك: {l}. لو بعت منها أكتر، كل وحدة بتجيب هامش أعلى من المتوسط.",
    "en": "These items carry your highest margin: {l}. Selling more of them means each unit brings in more margin than average.",
    "uses": [
-    "app.js:3934"
+    "app.js:3936"
    ]
   },
   {
    "key": "المبيعات تركز عليهم في العرض والزيارة.",
    "en": "Sales focuses on them in offers and visits.",
    "uses": [
-    "app.js:3937"
+    "app.js:3939"
    ]
   },
   {
    "key": "الهامش الإجمالي الشهري",
    "en": "total monthly margin",
    "uses": [
-    "app.js:3938"
+    "app.js:3940"
    ]
   },
   {
    "key": "الأصناف اللي بتتباع تحت التكلفة ({l}): قبل ما تبيع منها أكتر، عدّل السعر أو وقف البيع — كل وحدة زيادة بتخسّر.",
    "en": "Items sold below cost ({l}): before selling more of them, fix the price or stop selling — every extra unit loses money.",
    "uses": [
-    "app.js:3943"
+    "app.js:3945"
    ]
   },
   {
    "key": "المدير يقرر السعر، والمبيعات تلتزم بالسعر الجديد.",
    "en": "The manager sets the price; sales follows it.",
    "uses": [
-    "app.js:3946"
+    "app.js:3948"
    ]
   },
   {
    "key": "الهامش لكل صنف منهم",
    "en": "the margin on each of them",
    "uses": [
-    "app.js:3947",
-    "app.js:3979"
+    "app.js:3949",
+    "app.js:3981"
    ]
   },
   {
    "key": "حدّد لكل صنف سعر أدنى مسموح (أرضية) ومحدش يبيع تحته من غير موافقة.",
    "en": "Set a minimum allowed price (floor) per item, and nobody sells below it without approval.",
    "uses": [
-    "app.js:3951"
+    "app.js:3953"
    ]
   },
   {
    "key": "المدير يحدد الأرضية، والمحاسب يراجع الفواتير اللي تحت الأرضية.",
    "en": "The manager sets the floor; the accountant reviews invoices below it.",
    "uses": [
-    "app.js:3952"
+    "app.js:3954"
    ]
   },
   {
    "key": "عدد السطور اللي اتباعت تحت الأرضية",
    "en": "the number of rows sold below the floor",
    "uses": [
-    "app.js:3953"
+    "app.js:3955"
    ]
   },
   {
    "key": "قيس كل شهر: متوسط الهامش، وعدد الأصناف اللي هامشها أقل من المتوسط.",
    "en": "Measure every month: average margin, and how many items sit below that average.",
    "uses": [
-    "app.js:3956"
+    "app.js:3958"
    ]
   },
   {
    "key": "المحاسب يطلع الأرقام، والمدير يراجع.",
    "en": "The accountant produces the numbers; the manager reviews.",
    "uses": [
-    "app.js:3957"
+    "app.js:3959"
    ]
   },
   {
    "key": "متوسط الهامش ونصيب أعلى 5 أصناف من المبيعات",
    "en": "average margin and the share of the top 5 items",
    "uses": [
-    "app.js:3958"
+    "app.js:3960"
    ]
   },
   {
    "key": "ملفك مافيهوش سعر وتكلفة مع بعض، فمش قادر أقولك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع ده.",
    "en": "Your file has no price and cost together, so I cannot tell you which item has the higher margin. Add a cost column and come back to this mode.",
    "uses": [
-    "app.js:3961"
+    "app.js:3963"
    ]
   },
   {
    "key": "المحاسب.",
    "en": "The accountant.",
    "uses": [
-    "app.js:3962"
+    "app.js:3964"
    ]
   },
   {
    "key": "الهامش لكل صنف",
    "en": "the margin per item",
    "uses": [
-    "app.js:3963"
+    "app.js:3965"
    ]
   },
   {
    "key": "خطة زيادة المبيعات",
    "en": "Sales growth plan",
    "uses": [
-    "app.js:3967"
+    "app.js:3969"
    ]
   },
   {
    "key": "مبنية على هامش كل صنف من السعر والتكلفة اللي في الملف. الملف مافيهوش كميات مبيعات، فمفيش تقدير للطلب — دي توصية هامش مش توقع مبيعات.",
    "en": "Built on each item's margin from the price and cost in the file. The file has no sales quantities, so there is no demand estimate — this is a margin recommendation, not a sales forecast.",
    "uses": [
-    "app.js:3969"
+    "app.js:3971"
    ]
   },
   {
    "key": "مبنية على اللي في الملف؛ مفيش تكلفة، فالهامش مش محسوب.",
    "en": "Built on what the file has; there is no cost, so margin is not computed.",
    "uses": [
-    "app.js:3970"
+    "app.js:3972"
    ]
   },
   {
    "key": "عدّل سعر {n} اللي تحت التكلفة (أقل هامش {m}%).",
    "en": "Fix the price of {n} sold below cost (lowest margin {m}%).",
    "uses": [
-    "app.js:3977"
+    "app.js:3979"
    ]
   },
   {
    "key": "الصنف الوحيد",
    "en": "the single item",
    "uses": [
-    "app.js:3977"
+    "app.js:3979"
    ]
   },
   {
    "key": "{c} أصناف",
    "en": "{c} items",
    "uses": [
-    "app.js:3977"
+    "app.js:3979"
    ]
   },
   {
    "key": "المدير يعتمد السعر الجديد.",
    "en": "The manager approves the new price.",
    "uses": [
-    "app.js:3978"
+    "app.js:3980"
    ]
   },
   {
    "key": "راجع قفزات السعر: {l}. لو مش مقصودة، فيه سطر بسعر غلط.",
    "en": "Review the price jumps: {l}. If they were not intended, a row carries a wrong price.",
    "uses": [
-    "app.js:3984"
+    "app.js:3986"
    ]
   },
   {
    "key": "المحاسب يقارن بفواتير الشراء.",
    "en": "The accountant compares with purchase invoices.",
    "uses": [
-    "app.js:3986"
+    "app.js:3988"
    ]
   },
   {
    "key": "عدد الأصناف اللي سعرها اتغير من غير سبب",
    "en": "the number of items whose price changed without a reason",
    "uses": [
-    "app.js:3987"
+    "app.js:3989"
    ]
   },
   {
    "key": "حدّد سقف شهري للبنود اللي عليها أكبر فرق: {l}.",
    "en": "Set a monthly cap on the lines with the biggest gap: {l}.",
    "uses": [
-    "app.js:3992"
+    "app.js:3994"
    ]
   },
   {
    "key": "مسؤول كل بند يلتزم بالسقف، والمحاسب يراجع الفرق شهري.",
    "en": "Each line owner sticks to the cap; the accountant reviews the gap monthly.",
    "uses": [
-    "app.js:3994"
+    "app.js:3996"
    ]
   },
   {
    "key": "الفرق بين الفعلي والموازنة لكل بند",
    "en": "the actual-versus-budget gap per line",
    "uses": [
-    "app.js:3995"
+    "app.js:3997"
    ]
   },
   {
    "key": "الأصناف اللي هامشها أقل من المتوسط ({m}%): راجع تكلفة الشراء أو السعر — دي اللي بتاكل الربح.",
    "en": "Items below the average margin ({m}%): review purchase cost or price — these are the ones eating the profit.",
    "uses": [
-    "app.js:4000"
+    "app.js:4002"
    ]
   },
   {
    "key": "المشتريات تتفاوض على التكلفة، والمدير يقرر السعر.",
    "en": "Purchasing negotiates the cost; the manager sets the price.",
    "uses": [
-    "app.js:4001"
+    "app.js:4003"
    ]
   },
   {
    "key": "متوسط الهامش الشهري",
    "en": "the monthly average margin",
    "uses": [
-    "app.js:4002"
+    "app.js:4004"
    ]
   },
   {
    "key": "قيس بعد كل خطوة: متوسط الهامش، وفرق الموازنة، وقيمة العجز. التلاتة دول هما اللي بيقولوا إذا كانت الخطة شغالة.",
    "en": "Measure after every step: average margin, budget gap, and shortage value. Those three tell you whether the plan is working.",
    "uses": [
-    "app.js:4006"
+    "app.js:4008"
    ]
   },
   {
    "key": "المحاسب يطلع تقرير شهري صفحة واحدة.",
    "en": "The accountant produces a one-page monthly report.",
    "uses": [
-    "app.js:4007"
+    "app.js:4009"
    ]
   },
   {
    "key": "التلاتة مع بعض كل شهر",
    "en": "all three together, every month",
    "uses": [
-    "app.js:4008"
+    "app.js:4010"
    ]
   },
   {
    "key": "خطة زيادة الأرباح",
    "en": "Profit plan",
    "uses": [
-    "app.js:4012"
+    "app.js:4014"
    ]
   },
   {
    "key": "مبنية على التسعير والموازنة اللي في الملف.",
    "en": "Built on the pricing and budget in the file.",
    "uses": [
-    "app.js:4014"
+    "app.js:4016"
    ]
   },
   {
    "key": "مبنية على الهامش المحسوب من الملف.",
    "en": "Built on the margin computed from the file.",
    "uses": [
-    "app.js:4015"
+    "app.js:4017"
    ]
   },
   {
    "key": "التقسيم: اللي بيعدّ هو اللي بيسجّل السبب، والمحاسب بيراجع الورقة، والمدير بيعتمد الفرق اللي فوق الحد. مفيش حد يعمل التلاتة لوحده.",
    "en": "Division of work: the counter records the cause, the accountant reviews the sheet, and the manager approves differences above the limit. No one does all three alone.",
    "uses": [
-    "app.js:4026"
+    "app.js:4028"
    ]
   },
   {
    "key": "عدّ / مراجعة / اعتماد",
    "en": "count / review / approve",
    "uses": [
-    "app.js:4027"
+    "app.js:4029"
    ]
   },
   {
    "key": "كل موقع ليه مسؤول عدّ لوحده ({l})، والأرقام بتتجمع في ورقة واحدة قبل المراجعة.",
    "en": "Each location has its own counter ({l}), and the numbers are collected into one sheet before review.",
    "uses": [
-    "app.js:4031"
+    "app.js:4033"
    ]
   },
   {
    "key": "مسؤول لكل موقع",
    "en": "one owner per location",
    "uses": [
-    "app.js:4032"
+    "app.js:4034"
    ]
   },
   {
    "key": "لو الملف مفيهوش عمود موقع، اقسم العدّ بالمخزن أو الرف، وحدد مسؤول لكل جزء قبل الجرد الجاي.",
    "en": "If the file has no location column, split the count by store or shelf, and name an owner for each part before the next count.",
    "uses": [
-    "app.js:4036"
+    "app.js:4038"
    ]
   },
   {
    "key": "المدير يحدد",
    "en": "set by the manager",
    "uses": [
-    "app.js:4037"
+    "app.js:4039"
    ]
   },
   {
    "key": "الترتيب: عدّ فعلي → تسجيل السبب → مراجعة المحاسب → اعتماد المدير → خطة الشهر الجاي. نفس الترتيب كل شهر.",
    "en": "Order: physical count → record the cause → accountant review → manager approval → next month's plan. Same order every month.",
    "uses": [
-    "app.js:4041"
+    "app.js:4043"
    ]
   },
   {
    "key": "خطوات متسلسلة",
    "en": "sequential steps",
    "uses": [
-    "app.js:4042"
+    "app.js:4044"
    ]
   },
   {
    "key": "الموعد: جرد واحد في الشهر في يوم ثابت، والمراجعة في نفس الأسبوع، والتقرير قبل آخر الشهر.",
    "en": "Timing: one count a month on a fixed day, review in the same week, report before month end.",
    "uses": [
-    "app.js:4045"
+    "app.js:4047"
    ]
   },
   {
    "key": "مواعيد ثابتة",
    "en": "fixed dates",
    "uses": [
-    "app.js:4046"
+    "app.js:4048"
    ]
   },
   {
    "key": "الورقة: استخدم نفس الأعمدة اللي في الملف ده كل مرة، عشان الأداة تقراها وتقارن من غير تعيين جديد.",
    "en": "The sheet: use the same columns as this file every time, so the tool reads and compares it without a new mapping.",
    "uses": [
-    "app.js:4049"
+    "app.js:4051"
    ]
   },
   {
    "key": "قالب واحد ثابت",
    "en": "one fixed template",
    "uses": [
-    "app.js:4050"
+    "app.js:4052"
    ]
   },
   {
    "key": "أيام الشغل في الشهر {d} مش رقم شهر ({d} خارج 1–31)، فاتجاهلت.",
    "en": "Working days a month is {d}, outside 1–31, so it was ignored.",
    "uses": [
-    "app.js:4225"
+    "app.js:4227"
    ]
   },
   {
    "key": "مفيش تعادل: سعر البيع مش أعلى من التكلفة المتغيرة للوحدة، فكل وحدة بتبيعها بتزوّد الخسارة.",
    "en": "No break-even: the price is not above the variable cost per unit, so every unit sold adds to the loss.",
    "uses": [
-    "app.js:4249"
+    "app.js:4251"
    ]
   },
   {
    "key": "مفيش تكاليف شهرية مُدخلة، فالتعادل مش محسوب.",
    "en": "No monthly costs entered, so break-even is not computed.",
    "uses": [
-    "app.js:4251"
+    "app.js:4253"
    ]
   },
   {
    "key": "ترفع السعر لـ {p} بدل {q}، أي {d}.",
    "en": "Raise the price to {p} instead of {q}, a change of {d}.",
    "uses": [
-    "app.js:4298"
+    "app.js:4300"
    ]
   },
   {
    "key": "تبيع {u} وحدة شهرياً بدل {v}، أي {d}.",
    "en": "Sell {u} units a month instead of {v}, a change of {d}.",
    "uses": [
-    "app.js:4305"
+    "app.js:4307"
    ]
   },
   {
    "key": "مسار الحجم مش ممكن: هامش الوحدة صفر أو سالب.",
    "en": "The volume path is not possible: contribution per unit is zero or negative.",
    "uses": [
-    "app.js:4307"
+    "app.js:4309"
    ]
   },
   {
    "key": "تخفض التكاليف {g} شهرياً، أي {d} من تكاليفك الشهرية.",
    "en": "Cut costs by {g} a month, which is {d} of your monthly costs.",
    "uses": [
-    "app.js:4314"
+    "app.js:4316"
    ]
   },
   {
    "key": "نسبة هبوط السعر {v}% خارج 1–100، فاتجاهلت.",
    "en": "The price-drop percentage {v}% is outside 1–100, so it was ignored.",
    "uses": [
-    "app.js:4325"
+    "app.js:4327"
    ]
   },
   {
    "key": "نسبة ارتفاع المواد {v}% خارج 1–100، فاتجاهلت.",
    "en": "The materials-rise percentage {v}% is outside 1–100, so it was ignored.",
    "uses": [
-    "app.js:4326"
+    "app.js:4328"
    ]
   },
   {
    "key": "نسبة هبوط الحجم {v}% خارج 1–100، فاتجاهلت.",
    "en": "The volume-drop percentage {v}% is outside 1–100, so it was ignored.",
    "uses": [
-    "app.js:4327"
+    "app.js:4329"
    ]
   },
   {
    "key": "تبيع على الأقل {u} وحدة شهرياً، أي {p} من الحجم اللي في الملف.",
    "en": "Sell at least {u} units a month, which is {p} of the volume in the file.",
    "uses": [
-    "app.js:4343"
+    "app.js:4345"
    ]
   },
   {
    "key": "تبيع على الأقل {u} وحدة شهرياً ({d} يومياً)، أي {p} من طاقتك المُدخلة.",
    "en": "Sell at least {u} units a month ({d} a day), which is {p} of the volume you entered.",
    "uses": [
-    "app.js:4344"
+    "app.js:4346"
    ]
   },
   {
    "key": "يغطي الإيراد الشهري {r} على الأقل.",
    "en": "Monthly revenue covers at least {r}.",
    "uses": [
-    "app.js:4346"
+    "app.js:4348"
    ]
   },
   {
    "key": "الكاش بعد التأسيس يبقى موجب ({c}).",
    "en": "Cash after setup stays positive ({c}).",
    "uses": [
-    "app.js:4349"
+    "app.js:4351"
    ]
   },
   {
    "key": "الكاش المُدخل مايغطيش تكاليف التأسيس: الناقص {c}.",
    "en": "The cash entered does not cover setup costs: {c} short.",
    "uses": [
-    "app.js:4350"
+    "app.js:4352"
    ]
   },
   {
    "key": "مع الخسارة الحالية، الكاش المتبقي بعد التأسيس يكفي {m} شهر قبل ما يخلص.",
    "en": "At the current loss, the cash left after setup lasts {m} months before it runs out.",
    "uses": [
-    "app.js:4352"
+    "app.js:4354"
    ]
   },
   {
    "key": "الكاش المُدخل مايغطيش التأسيس، فالخسارة الشهرية بتتضاف على ناقص من أول شهر.",
    "en": "The cash entered does not cover setup, so the monthly loss is added to a shortfall from month one.",
    "uses": [
-    "app.js:4353"
+    "app.js:4355"
    ]
   },
   {
    "key": "رأس المال يرجع في {m} شهر لو الأرقام فضلت زي ما هي.",
    "en": "The capital comes back in {m} months if the numbers stay as they are.",
    "uses": [
-    "app.js:4354"
+    "app.js:4356"
    ]
   },
   {
    "key": "كل اللي بتنتجه/بتقدمه بيتباع: ده افتراض الأداة مش معلومة.",
    "en": "Everything you produce or deliver sells: this is the tool assumption, not a fact.",
    "uses": [
-    "app.js:4355"
+    "app.js:4357"
    ]
   },
   {
    "key": "سعر البيع للوحدة",
    "en": "the selling price per unit",
    "uses": [
-    "app.js:4360"
+    "app.js:4362"
    ]
   },
   {
    "key": "التكلفة المتغيرة للوحدة (مواد أو تشغيل لكل وحدة)",
    "en": "the variable cost per unit",
    "uses": [
-    "app.js:4361"
+    "app.js:4363"
    ]
   },
   {
    "key": "عدد الوحدات أو الخدمات في اليوم",
    "en": "units or services per day",
    "uses": [
-    "app.js:4362"
+    "app.js:4364"
    ]
   },
   {
    "key": "أيام الشغل في الشهر (1–31)",
    "en": "working days a month (1–31)",
    "uses": [
-    "app.js:4363"
+    "app.js:4365"
    ]
   },
   {
    "key": "التكاليف الشهرية",
    "en": "the monthly costs",
    "uses": [
-    "app.js:4364",
-    "app.js:4556"
+    "app.js:4366",
+    "app.js:4558"
    ]
   },
   {
    "key": "مش كفاية أرقام للحكم لسه. الناقص: {l}.",
    "en": "Not enough numbers to judge yet. Missing: {l}.",
    "uses": [
-    "app.js:4368"
+    "app.js:4370"
    ]
   },
   {
    "key": "تنفع بالأرقام دي: بتكسب {m} شهرياً ({y} في السنة).",
    "en": "It works at these numbers: it makes {m} a month ({y} a year).",
    "uses": [
-    "app.js:4372"
+    "app.js:4374"
    ]
   },
   {
    "key": "أضعف نقطة: {n} — عندها تتحول لخسارة {l} شهرياً.",
    "en": "Weakest point: {n} turns it into a loss of {l} a month.",
    "uses": [
-    "app.js:4373"
+    "app.js:4375"
    ]
   },
   {
    "key": "أضعف نقطة: {n} — الربح ينزل لـ {l} شهرياً.",
    "en": "Weakest point: {n} brings the profit down to {l} a month.",
    "uses": [
-    "app.js:4374"
+    "app.js:4376"
    ]
   },
   {
    "key": "بالأرقام دي هي بالظبط على التعادل: لا ربح ولا خسارة.",
    "en": "At these numbers it sits exactly at break-even: no profit, no loss.",
    "uses": [
-    "app.js:4376"
+    "app.js:4378"
    ]
   },
   {
    "key": "مش نافعة بالأرقام دي: بتخسر {m} شهرياً ({y} في السنة).",
    "en": "It does not work at these numbers: it loses {m} a month ({y} a year).",
    "uses": [
-    "app.js:4378"
+    "app.js:4380"
    ]
   },
   {
    "key": "أقرب مخرج: {l}",
    "en": "Nearest way out: {l}",
    "uses": [
-    "app.js:4380"
+    "app.js:4382"
    ]
   },
   {
    "key": "12 شهر في السنة بالعدد نفسه من أيام العمل.",
    "en": "12 months a year with the same working days.",
    "uses": [
-    "app.js:4385"
+    "app.js:4387"
    ]
   },
   {
    "key": "التكاليف الشهرية ثابتة ومابتتغيرش مع الحجم.",
    "en": "Monthly costs stay the same and do not change with volume.",
    "uses": [
-    "app.js:4386"
+    "app.js:4388"
    ]
   },
   {
    "key": "الأرقام قبل الضرايب والفوائد والتمويل.",
    "en": "Figures are before taxes, interest and financing.",
    "uses": [
-    "app.js:4387"
+    "app.js:4389"
    ]
   },
   {
    "key": "مفيش مواسم: الشغل ثابت طول السنة.",
    "en": "No seasonality: work is flat all year.",
    "uses": [
-    "app.js:4388"
+    "app.js:4390"
    ]
   },
   {
    "key": "مفيش سعر سوق مُضمَّن: كل رقم هنا من إدخالك أو مُعلَّم إنه تقدير.",
    "en": "No market prices are included: every number here is yours or marked as an estimate.",
    "uses": [
-    "app.js:4389"
+    "app.js:4391"
    ]
   },
   {
    "key": "اسم المشروع",
    "en": "Project name",
    "uses": [
-    "app.js:4422"
+    "app.js:4424"
    ]
   },
   {
    "key": "مثال: مغسلة عربيات",
    "en": "e.g. car wash",
    "uses": [
-    "app.js:4422"
+    "app.js:4424"
    ]
   },
   {
    "key": "المكان",
    "en": "Place",
    "uses": [
-    "app.js:4423"
+    "app.js:4425"
    ]
   },
   {
    "key": "المدينة أو الحي",
    "en": "City or area",
    "uses": [
-    "app.js:4423"
+    "app.js:4425"
    ]
   },
   {
    "key": "الوحدة اللي بتبيعها",
    "en": "What you sell (unit)",
    "uses": [
-    "app.js:4424"
+    "app.js:4426"
    ]
   },
   {
    "key": "غسلة، قطعة، ساعة",
    "en": "wash, piece, hour",
    "uses": [
-    "app.js:4424"
+    "app.js:4426"
    ]
   },
   {
    "key": "تكلفة الوحدة المتغيرة",
    "en": "Variable cost per unit",
    "uses": [
-    "app.js:4426"
+    "app.js:4428"
    ]
   },
   {
    "key": "المواد أو المستهلكات لكل وحدة، من غير الإيجار والمرتبات.",
    "en": "Materials or consumables per unit, excluding rent and salaries.",
    "uses": [
-    "app.js:4426"
+    "app.js:4428"
    ]
   },
   {
    "key": "كم وحدة في اليوم",
    "en": "Units per day",
    "uses": [
-    "app.js:4427"
+    "app.js:4429"
    ]
   },
   {
    "key": "أيام الشغل في الشهر",
    "en": "Working days a month",
    "uses": [
-    "app.js:4428"
+    "app.js:4430"
    ]
   },
   {
    "key": "من 1 لـ 31.",
    "en": "1 to 31.",
    "uses": [
-    "app.js:4428"
+    "app.js:4430"
    ]
   },
   {
    "key": "تكاليف التأسيس — بتدفعها مرة واحدة",
    "en": "Setup costs — paid once",
    "uses": [
-    "app.js:4432"
+    "app.js:4434"
    ]
   },
   {
    "key": "التكاليف الشهرية — بتدفعها كل شهر",
    "en": "Monthly costs — paid every month",
    "uses": [
-    "app.js:4436"
+    "app.js:4438"
    ]
   },
   {
    "key": "الكاش والهدف (اختياري)",
    "en": "Cash and target (optional)",
    "uses": [
-    "app.js:4440"
+    "app.js:4442"
    ]
   },
   {
    "key": "الكاش اللي معاك",
    "en": "Cash you have",
    "uses": [
-    "app.js:4442"
+    "app.js:4444"
    ]
   },
   {
    "key": "ربح سنوي مستهدف",
    "en": "Annual profit target",
    "uses": [
-    "app.js:4443"
+    "app.js:4445"
    ]
   },
   {
    "key": "كاش احتياطي يكفي كام شهر",
    "en": "Cash buffer, how many months",
    "uses": [
-    "app.js:4444"
+    "app.js:4446"
    ]
   },
   {
    "key": "هدفك أنت، مش معيار.",
    "en": "Your own target, not a benchmark.",
    "uses": [
-    "app.js:4444"
+    "app.js:4446"
    ]
   },
   {
    "key": "حساسية: هبوط السعر %",
    "en": "Sensitivity: price drop %",
    "uses": [
-    "app.js:4445"
+    "app.js:4447"
    ]
   },
   {
    "key": "حساسية: ارتفاع التكلفة %",
    "en": "Sensitivity: cost rise %",
    "uses": [
-    "app.js:4446"
+    "app.js:4448"
    ]
   },
   {
    "key": "حساسية: هبوط الحجم %",
    "en": "Sensitivity: volume drop %",
    "uses": [
-    "app.js:4447"
+    "app.js:4449"
    ]
   },
   {
    "key": "كل خانة اختيارية. الأداة بتحسب اللي تقدر عليه، واللي مش قادرة تحسبه بتقولك ناقص إيه بدل ما تخمّن. الأرقام دي بتتحفظ في المتصفح بتاعك بس.",
    "en": "Every field is optional. The tool computes what it can and tells you what is missing instead of guessing. These numbers are saved in your browser only.",
    "uses": [
-    "app.js:4451"
+    "app.js:4453"
    ]
   },
   {
    "key": "إجمالي التأسيس",
    "en": "Setup total",
    "uses": [
-    "app.js:4459"
+    "app.js:4461"
    ]
   },
   {
    "key": "إجمالي الشهري",
    "en": "Monthly total",
    "uses": [
-    "app.js:4460"
+    "app.js:4462"
    ]
   },
   {
    "key": "شهر 1",
    "en": "M1",
    "uses": [
-    "app.js:4513"
+    "app.js:4515"
    ]
   },
   {
    "key": "شهر 12",
    "en": "M12",
    "uses": [
-    "app.js:4514"
+    "app.js:4516"
    ]
   },
   {
    "key": "مشروع من غير اسم",
    "en": "Unnamed project",
    "uses": [
-    "app.js:4547"
+    "app.js:4549"
    ]
   },
   {
    "key": "الربح الشهري",
    "en": "Monthly profit",
    "uses": [
-    "app.js:4552",
-    "app.js:4640"
+    "app.js:4554",
+    "app.js:4642"
    ]
   },
   {
    "key": "الربح السنوي",
    "en": "Annual profit",
    "uses": [
-    "app.js:4553"
+    "app.js:4555"
    ]
   },
   {
    "key": "وحدات التعادل شهرياً",
    "en": "Break-even units a month",
    "uses": [
-    "app.js:4554",
-    "app.js:4615"
+    "app.js:4556",
+    "app.js:4617"
    ]
   },
   {
    "key": "تكاليف التأسيس",
    "en": "Setup costs",
    "uses": [
-    "app.js:4555"
+    "app.js:4557"
    ]
   },
   {
    "key": "التعادل مقابل طاقتك",
    "en": "Break-even against your volume",
    "uses": [
-    "app.js:4567"
+    "app.js:4569"
    ]
   },
   {
    "key": "طاقتك المُدخلة",
    "en": "Volume entered",
    "uses": [
-    "app.js:4569"
+    "app.js:4571"
    ]
   },
   {
    "key": "اللي لازم تبيعه",
    "en": "Needed to break even",
    "uses": [
-    "app.js:4570"
+    "app.js:4572"
    ]
   },
   {
    "key": "لازم تبيع {p} من طاقتك عشان تغطي التكاليف.",
    "en": "You need to sell {p} of your volume to cover costs.",
    "uses": [
-    "app.js:4572"
+    "app.js:4574"
    ]
   },
   {
    "key": "الكاش على 12 شهر",
    "en": "Cash over 12 months",
    "uses": [
-    "app.js:4575",
-    "app.js:4675"
+    "app.js:4577",
+    "app.js:4677"
    ]
   },
   {
    "key": "الكاش في آخر السنة {a}، والفرق عن البداية {d}.",
    "en": "Cash at the end of the year {a}, a change of {d} from the start.",
    "uses": [
-    "app.js:4577"
+    "app.js:4579"
    ]
   },
   {
    "key": "فين الفلوس بتروح كل شهر",
    "en": "Where the money goes each month",
    "uses": [
-    "app.js:4580"
+    "app.js:4582"
    ]
   },
   {
    "key": "أكبر بند {n} ({p})، وإجمالي اللي بيتصرف شهرياً {t}.",
    "en": "The biggest line is {n} ({p}), and the total spent a month is {t}.",
    "uses": [
-    "app.js:4582"
+    "app.js:4584"
    ]
   },
   {
    "key": "المنتجات في الملف",
    "en": "The products in the file",
    "uses": [
-    "app.js:4594"
+    "app.js:4596"
    ]
   },
   {
    "key": "تكلفة الوحدة",
    "en": "Unit cost",
    "uses": [
-    "app.js:4595"
+    "app.js:4597"
    ]
   },
   {
    "key": "أرقام التقرير فوق متوسط مرجح على كل المنتجات اللي في الملف، مش منتج واحد.",
    "en": "The report figures above are a weighted average across every product in the file, not one product.",
    "uses": [
-    "app.js:4596"
+    "app.js:4598"
    ]
   },
   {
    "key": "من ملف: ",
    "en": null,
    "uses": [
-    "app.js:4605"
+    "app.js:4607"
    ]
   },
   {
    "key": "من غير ملف — أرقامك اللي كتبتها",
    "en": "No file: the numbers you entered",
    "uses": [
-    "app.js:4605"
+    "app.js:4607"
    ]
   },
   {
    "key": "نظرة سريعة",
    "en": "At a glance",
    "uses": [
-    "app.js:4609"
+    "app.js:4611"
    ]
   },
   {
    "key": "التعادل",
    "en": "Break-even",
    "uses": [
-    "app.js:4612"
+    "app.js:4614"
    ]
   },
   {
    "key": "هامش الوحدة (السعر − المتغيرة)",
    "en": "Contribution per unit (price − variable)",
    "uses": [
-    "app.js:4614"
+    "app.js:4616"
    ]
   },
   {
    "key": "وحدات التعادل يومياً",
    "en": "Break-even units a day",
    "uses": [
-    "app.js:4616"
+    "app.js:4618"
    ]
   },
   {
    "key": "نسبة من طاقتك",
    "en": "Share of your volume",
    "uses": [
-    "app.js:4617"
+    "app.js:4619"
    ]
   },
   {
    "key": "إيراد التعادل شهرياً",
    "en": "Break-even revenue a month",
    "uses": [
-    "app.js:4618"
+    "app.js:4620"
    ]
   },
   {
    "key": "استرداد رأس المال (شهور)",
    "en": "Capital payback (months)",
    "uses": [
-    "app.js:4619"
+    "app.js:4621"
    ]
   },
   {
    "key": "الكاش يكفي (شهور)",
    "en": "Cash lasts (months)",
    "uses": [
-    "app.js:4620"
+    "app.js:4622"
    ]
   },
   {
    "key": "الكاش بعد التأسيس",
    "en": "Cash after setup",
    "uses": [
-    "app.js:4621"
+    "app.js:4623"
    ]
   },
   {
    "key": "الرقم",
    "en": "Figure",
    "uses": [
-    "app.js:4622"
+    "app.js:4624"
    ]
   },
   {
    "key": "الهدف السنوي",
    "en": "The annual target",
    "uses": [
-    "app.js:4626"
+    "app.js:4628"
    ]
   },
   {
    "key": "هدفك {g} في السنة يتحقق بالأرقام دي، وفوقه {s}.",
    "en": "Your target of {g} a year is met at these numbers, with {s} to spare.",
    "uses": [
-    "app.js:4628"
+    "app.js:4630"
    ]
   },
   {
    "key": "الهدف {g} في السنة مش بيتحقق بالأرقام دي. الطرق اللي توصله، مرتبة باللي تغييره أقل:",
    "en": "The target of {g} a year is not met at these numbers. Ways to reach it, ordered by the smallest change:",
    "uses": [
-    "app.js:4630"
+    "app.js:4632"
    ]
   },
   {
    "key": "المعادلة: ",
    "en": "Formula: ",
    "uses": [
-    "app.js:4631"
+    "app.js:4633"
    ]
   },
   {
    "key": "الترتيب حسابي، مش معناه إن التغيير سهل في السوق.",
    "en": "The order is arithmetic; it does not mean the change is easy in the market.",
    "uses": [
-    "app.js:4632"
+    "app.js:4634"
    ]
   },
   {
    "key": "لو الأرقام اتغيرت",
    "en": "If the numbers change",
    "uses": [
-    "app.js:4638"
+    "app.js:4640"
    ]
   },
   {
    "key": "اللي لازم يتحقق",
    "en": "What must be true",
    "uses": [
-    "app.js:4644"
+    "app.js:4646"
    ]
   },
   {
    "key": "الموازنة كاملة",
    "en": "The full budget",
    "uses": [
-    "app.js:4649"
+    "app.js:4651"
    ]
   },
   {
    "key": "مرة واحدة",
    "en": "Paid once",
    "uses": [
-    "app.js:4651"
+    "app.js:4653"
    ]
   },
   {
    "key": "المبلغ",
    "en": "Amount",
    "uses": [
-    "app.js:4652",
-    "app.js:4656",
+    "app.js:4654",
+    "app.js:4658",
     "madq-month.js:126",
     "madq-month.js:172"
    ]
@@ -5331,619 +5331,619 @@
    "key": "كل شهر",
    "en": "Every month",
    "uses": [
-    "app.js:4655"
+    "app.js:4657"
    ]
   },
   {
    "key": "كم وحدة بيشتريها عملاؤك المحتملون فعلاً كل شهر بسعرك؟",
    "en": "How many units do your likely customers actually buy each month at your price?",
    "uses": [
-    "app.js:4662"
+    "app.js:4664"
    ]
   },
   {
    "key": "إن كل اللي بتعمله بيتباع",
    "en": "That everything you make sells",
    "uses": [
-    "app.js:4663"
+    "app.js:4665"
    ]
   },
   {
    "key": "بكم بيبيع غيرك حاجة زيها لنفس نوع العميل؟",
    "en": "What do others charge for something similar to the same kind of customer?",
    "uses": [
-    "app.js:4664"
+    "app.js:4666"
    ]
   },
   {
    "key": "السعر اللي إنت حاططه",
    "en": "The price you entered",
    "uses": [
-    "app.js:4665"
+    "app.js:4667"
    ]
   },
   {
    "key": "هل العميل بيقبل أقل سعر؟ وأعلى سعر؟ وإيه اللي يخليه يرفض؟",
    "en": "Will the customer accept your lowest price? Your highest? What would make them refuse?",
    "uses": [
-    "app.js:4666"
+    "app.js:4668"
    ]
   },
   {
    "key": "السعر وسعر التعادل",
    "en": "The price and the break-even price",
    "uses": [
-    "app.js:4667"
+    "app.js:4669"
    ]
   },
   {
    "key": "هل سعر الخام أو المورد بيتغير خلال السنة، وممكن تثبته؟",
    "en": "Does the raw material price change during the year, and can you fix it?",
    "uses": [
-    "app.js:4668"
+    "app.js:4670"
    ]
   },
   {
    "key": "التكلفة المتغيرة للوحدة",
    "en": "Variable cost per unit",
    "uses": [
-    "app.js:4669"
+    "app.js:4671"
    ]
   },
   {
    "key": "إيه تكاليف النقل والتخزين والتوزيع اللي لسه ما دخلتهاش؟",
    "en": "What transport, storage and distribution costs have you not entered yet?",
    "uses": [
-    "app.js:4670"
+    "app.js:4672"
    ]
   },
   {
    "key": "التكلفة المتغيرة",
    "en": "Variable cost",
    "uses": [
-    "app.js:4671"
+    "app.js:4673"
    ]
   },
   {
    "key": "العميل بيدفع كاش ولا بأجل؟ وبيتأخر قد إيه؟",
    "en": "Do customers pay at once or later, and how late do payments run?",
    "uses": [
-    "app.js:4672"
+    "app.js:4674"
    ]
   },
   {
    "key": "الكاش اللي في إيدك",
    "en": "The cash you have",
    "uses": [
-    "app.js:4673"
+    "app.js:4675"
    ]
   },
   {
    "key": "كام شهر ممكن يعدي من غير بيع من أول ما تصرف؟",
    "en": "How many months can pass with no sales after you spend?",
    "uses": [
-    "app.js:4674"
+    "app.js:4676"
    ]
   },
   {
    "key": "فيه مواسم بيقف فيها البيع أو الشغل؟",
    "en": "Are there seasons when selling or work stops?",
    "uses": [
-    "app.js:4676"
+    "app.js:4678"
    ]
   },
   {
    "key": "أيام الشغل والحجم الشهري",
    "en": "Working days and monthly volume",
    "uses": [
-    "app.js:4677"
+    "app.js:4679"
    ]
   },
   {
    "key": "إيه التراخيص والموافقات والرسوم المطلوبة قبل ما تبدأ؟",
    "en": "What licences, approvals and fees are needed before you start?",
    "uses": [
-    "app.js:4678"
+    "app.js:4680"
    ]
   },
   {
    "key": "التكاليف اللي بتتدفع مرة واحدة",
    "en": "The costs paid once",
    "uses": [
-    "app.js:4679"
+    "app.js:4681"
    ]
   },
   {
    "key": "السوق",
    "en": "The market",
    "uses": [
-    "app.js:4681"
+    "app.js:4683"
    ]
   },
   {
    "key": "بيانات السوق غير مضمّنة في هذه الدراسة.",
    "en": "Market data is not included in this study.",
    "uses": [
-    "app.js:4682"
+    "app.js:4684"
    ]
   },
   {
    "key": "مافيش أرقام طلب ولا أسعار منافسين ولا معدلات نمو.",
    "en": "No demand figures, competitor prices or growth rates.",
    "uses": [
-    "app.js:4682"
+    "app.js:4684"
    ]
   },
   {
    "key": "اسأل عن الحاجات دي بنفسك. كل سؤال مربوط بافتراض في الأرقام اللي فوق:",
    "en": "Find these out yourself. Each question is tied to an assumption in the numbers above:",
    "uses": [
-    "app.js:4683"
+    "app.js:4685"
    ]
   },
   {
    "key": "سؤال تسأله",
    "en": "Question to find out",
    "uses": [
-    "app.js:4684"
+    "app.js:4686"
    ]
   },
   {
    "key": "الافتراض اللي بيختبره",
    "en": "The assumption it tests",
    "uses": [
-    "app.js:4684"
+    "app.js:4686"
    ]
   },
   {
    "key": "ناقص عشان الحكم يبقى أدق",
    "en": "Missing, for a sharper verdict",
    "uses": [
-    "app.js:4687"
+    "app.js:4689"
    ]
   },
   {
    "key": "حاجات اتجاهلت",
    "en": "Things ignored",
    "uses": [
-    "app.js:4691"
+    "app.js:4693"
    ]
   },
   {
    "key": "الافتراضات",
    "en": "Assumptions",
    "uses": [
-    "app.js:4695"
+    "app.js:4697"
    ]
   },
   {
    "key": "كل رقم في التقرير ده من إدخالك، أو محسوب من إدخالك بمعادلة مكتوبة جنبه. الأداة مابتدورش على أسعار السوق ومابتخترعش أرقام: لو عايز سعر حقيقي، بنجيبه من السوق وبنكتب إنه بحث مش إدخال منك.",
    "en": "Every figure here is yours or computed from yours with its formula written beside it. The tool does not look up market prices and does not invent numbers: if you want a real price, we research it and label it as researched, not as yours.",
    "uses": [
-    "app.js:4698"
+    "app.js:4700"
    ]
   },
   {
    "key": "مفيش سطر فيه كمية وسعر أو تكلفة. راجع تعيين الأعمدة.",
    "en": "No row has a quantity with a price or a cost. Check the column mapping.",
    "uses": [
-    "app.js:4721"
+    "app.js:4723"
    ]
   },
   {
    "key": "وحدة",
    "en": "unit",
    "uses": [
-    "app.js:4732"
+    "app.js:4734"
    ]
   },
   {
    "key": "فيه سطر إجمالي جوه البيانات",
    "en": "There is a totals row inside the data",
    "uses": [
-    "app.js:4918"
+    "app.js:4920"
    ]
   },
   {
    "key": "السطر {r} قيمته بتساوي مجموع باقي السطور، فلو حسبت المجموع كله هيتحسب مرتين. امسحه قبل أي حساب.",
    "en": "Row {r} equals the sum of every other row, so a total over the whole column counts it twice. Remove it before any calculation.",
    "uses": [
-    "app.js:4919"
+    "app.js:4921"
    ]
   },
   {
    "key": "القاعدة: قيمة السطر = مجموع باقي السطور ±0.5%.",
    "en": "Rule: the row equals the sum of the other rows ±0.5%.",
    "uses": [
-    "app.js:4920"
+    "app.js:4922"
    ]
   },
   {
    "key": "سطور مكررة",
    "en": "Duplicate rows",
    "uses": [
-    "app.js:4923"
+    "app.js:4925"
    ]
   },
   {
    "key": "{n} سطر متكرر بنفس القيم بالظبط (أولهم سطر {r}). أي مجموع فيه بيتضاعف بالتكرار ده.",
    "en": "{n} rows repeat the same values exactly (first at row {r}). Any total that includes them is doubled.",
    "uses": [
-    "app.js:4924"
+    "app.js:4926"
    ]
   },
   {
    "key": "القاعدة: كل خانات السطر متطابقة.",
    "en": "Rule: every cell in the row matches.",
    "uses": [
-    "app.js:4925"
+    "app.js:4927"
    ]
   },
   {
    "key": "كود أو رقم متكرر",
    "en": "A repeated code or number",
    "uses": [
-    "app.js:4931"
+    "app.js:4933"
    ]
   },
   {
    "key": "عمود «{c}» فيه {n} قيمة متكررة، أكترها «{v}» اتكررت {k} مرة. ده يا إما تكرار في التسجيل يا إما أكتر من سطر لنفس الحاجة.",
    "en": "Column \"{c}\" has {n} repeated values; the most repeated is \"{v}\" ({k} times). Either the same record is entered twice or one item spans several rows.",
    "uses": [
-    "app.js:4932"
+    "app.js:4934"
    ]
   },
   {
    "key": "القاعدة: تكرار القيمة في عمود الكود.",
    "en": "Rule: the same value in the code column.",
    "uses": [
-    "app.js:4933"
+    "app.js:4935"
    ]
   },
   {
    "key": "خانات فاضية",
    "en": "Empty cells",
    "uses": [
-    "app.js:4939"
+    "app.js:4941"
    ]
   },
   {
    "key": "{n} خانة فاضية من {t} ({p}). أكترها: {w}. الخانة الفاضية مش صفر، ولو حسبت متوسط عليها النتيجة بتتغير.",
    "en": "{n} empty cells out of {t} ({p}). Worst: {w}. An empty cell is not a zero, and it changes any average you take.",
    "uses": [
-    "app.js:4940"
+    "app.js:4942"
    ]
   },
   {
    "key": "القاعدة: عدد الخانات الفاضية ÷ كل الخانات.",
    "en": "Rule: empty cells ÷ all cells.",
    "uses": [
-    "app.js:4941"
+    "app.js:4943"
    ]
   },
   {
    "key": "قيم بعيدة عن باقي العمود",
    "en": "Values far from the rest of the column",
    "uses": [
-    "app.js:4945"
+    "app.js:4947"
    ]
   },
   {
    "key": "عمود «{c}» فيه {n} قيمة بعيدة (أكبرها {v} في سطر {r}). الوسيط {m}، فالقيمة دي مش من نفس النوع.",
    "en": "Column \"{c}\" has {n} far-off values (the largest is {v} at row {r}). The median is {m}, so it does not look like the same kind of entry.",
    "uses": [
-    "app.js:4946"
+    "app.js:4948"
    ]
   },
   {
    "key": "القاعدة: قيمة أكبر من الربع التالت + 3× المدى الربيعى، أو أصغر من الأول − 3× المدى.",
    "en": "Rule: above the third quartile + 3× IQR, or below the first − 3× IQR.",
    "uses": [
-    "app.js:4947"
+    "app.js:4949"
    ]
   },
   {
    "key": "قيم سالبة في عمود موجب",
    "en": "Negative values in a positive column",
    "uses": [
-    "app.js:4951"
+    "app.js:4953"
    ]
   },
   {
    "key": "عمود «{c}» فيه {n} قيمة سالبة من {t}. لو دي مرتجعات أو خصومات، لازم تتحسب لوحدها عشان المجموع يبقى مفهوم.",
    "en": "Column \"{c}\" has {n} negative values out of {t}. If those are returns or discounts, count them separately so the total reads correctly.",
    "uses": [
-    "app.js:4952"
+    "app.js:4954"
    ]
   },
   {
    "key": "القاعدة: عدد القيم السالبة ÷ القيم المليانة.",
    "en": "Rule: negative values ÷ filled values.",
    "uses": [
-    "app.js:4953"
+    "app.js:4955"
    ]
   },
   {
    "key": "عمود بقيمة واحدة",
    "en": "A column with one value",
    "uses": [
-    "app.js:4957"
+    "app.js:4959"
    ]
   },
   {
    "key": "عمود «{c}» فيه قيمة واحدة في كل السطور («{v}»). غالباً مش مفيد في التحليل، أو النوع ده كله واحد.",
    "en": "Column \"{c}\" holds one value on every row (\"{v}\"). It adds nothing to the analysis, or the whole set is the same type.",
    "uses": [
-    "app.js:4958"
+    "app.js:4960"
    ]
   },
   {
    "key": "القاعدة: عدد القيم المختلفة = 1.",
    "en": "Rule: distinct values = 1.",
    "uses": [
-    "app.js:4959"
+    "app.js:4961"
    ]
   },
   {
    "key": "عمود شبه فاضي",
    "en": "A mostly empty column",
    "uses": [
-    "app.js:4963"
+    "app.js:4965"
    ]
   },
   {
    "key": "عمود «{c}» مليان في {n} سطر بس من {t}.",
    "en": "Column \"{c}\" is filled on only {n} of {t} rows.",
    "uses": [
-    "app.js:4964"
+    "app.js:4966"
    ]
   },
   {
    "key": "القاعدة: أقل من 20% من السطور.",
    "en": "Rule: under 20% of the rows.",
    "uses": [
-    "app.js:4965"
+    "app.js:4967"
    ]
   },
   {
    "key": "عمود مخلوط أرقام ونص",
    "en": "A column mixing numbers and text",
    "uses": [
-    "app.js:4969"
+    "app.js:4971"
    ]
   },
   {
    "key": "عمود «{c}»: {p} من القيم أرقام والباقي نص. أي حساب عليه هيتخطى النص من غير ما يقول.",
    "en": "Column \"{c}\": {p} of the values are numbers and the rest are text. Any calculation on it silently drops the text.",
    "uses": [
-    "app.js:4970"
+    "app.js:4972"
    ]
   },
   {
    "key": "القاعدة: نسبة القيم الرقمية بين 30% و80%.",
    "en": "Rule: the share of numeric values is between 30% and 80%.",
    "uses": [
-    "app.js:4971"
+    "app.js:4973"
    ]
   },
   {
    "key": "تواريخ في المستقبل البعيد",
    "en": "Dates far in the future",
    "uses": [
-    "app.js:4976"
+    "app.js:4978"
    ]
   },
   {
    "key": "عمود «{c}» فيه تاريخ {d}. راجع التاريخ ده، غالباً غلطة كتابة.",
    "en": "Column \"{c}\" has a date of {d}. Check it; it is usually a typo.",
    "uses": [
-    "app.js:4977"
+    "app.js:4979"
    ]
   },
   {
    "key": "القاعدة: تاريخ بعد النهارده بأكتر من سنة.",
    "en": "Rule: a date more than a year from today.",
    "uses": [
-    "app.js:4978"
+    "app.js:4980"
    ]
   },
   {
    "key": "امسح سطر الإجمالي ({r}) من البيانات، وخلي المجاميع تتحسب من الأداة. من غير كده كل مجموع في التقرير ده بيتحسب مرتين.",
    "en": "Delete the totals row ({r}) from the data and let the tool add things up. Otherwise every total here counts it twice.",
    "uses": [
-    "app.js:4990"
+    "app.js:4992"
    ]
   },
   {
    "key": "اشيل {n} سطر مكرر قبل أي رفع أو تسليم، وراجع السطور اللي حواليهم.",
    "en": "Remove the {n} duplicate rows before you send or submit the file, and check the rows around them.",
    "uses": [
-    "app.js:4992"
+    "app.js:4994"
    ]
   },
   {
    "key": "راجع عمود «{c}»: فيه {n} قيمة مختلفة بس لـ {r} سطر. لو المفروض كل سطر رقمه مختلف، فيه تكرار.",
    "en": "Check column \"{c}\": {n} distinct values for {r} rows. If every row should have its own number, something repeats.",
    "uses": [
-    "app.js:4994"
+    "app.js:4996"
    ]
   },
   {
    "key": "املا الخانات الفاضية ({n}) أو سيبها فاضية بقرار: أي متوسط في التقرير ده اتحسب على المليان بس.",
    "en": "Fill the {n} empty cells or leave them out on purpose: every average here is over the filled cells only.",
    "uses": [
-    "app.js:4996"
+    "app.js:4998"
    ]
   },
   {
    "key": "«{n}» لوحده {p} من «{c}» ({v} من {t}). ده البند اللي يستاهل مراجعة الأول: راجع سعره أو تكلفته قبل أي حاجة تانية.",
    "en": "\"{n}\" alone is {p} of \"{c}\" ({v} of {t}). That is the line to review first: check its price or cost before anything else.",
    "uses": [
-    "app.js:5004"
+    "app.js:5006"
    ]
   },
   {
    "key": "«{c}» {dir} من {v1} في {m1} لـ {v2} في {m2} ({d}). راجع الشهرين دول الأول.",
    "en": "\"{c}\" went {dir} from {v1} in {m1} to {v2} in {m2} ({d}). Start with those two months.",
    "uses": [
-    "app.js:5020"
+    "app.js:5022"
    ]
   },
   {
    "key": "الملف نضيف من ناحية التكرار والخانات الفاضية. الخطوة اللي بعده: حدد إنت عايز تعرف إيه منه (أكبر بند، الاتجاه الشهري، أو مقارنة بمتطلبات)، وأنا أحسبه من نفس الأرقام.",
    "en": "The file is clean of duplicates and empty cells. Next step: say what you want from it (biggest line, monthly trend, or a check against your requirements) and I work it out from the same numbers.",
    "uses": [
-    "app.js:5024"
+    "app.js:5026"
    ]
   },
   {
    "key": "أرقام (فلوس)",
    "en": "Numbers (money)",
    "uses": [
-    "app.js:5036"
+    "app.js:5038"
    ]
   },
   {
    "key": "أرقام (كمية)",
    "en": "Numbers (quantity)",
    "uses": [
-    "app.js:5036"
+    "app.js:5038"
    ]
   },
   {
    "key": "أرقام",
    "en": "Numbers",
    "uses": [
-    "app.js:5036"
+    "app.js:5038"
    ]
   },
   {
    "key": "تواريخ",
    "en": "Dates",
    "uses": [
-    "app.js:5037"
+    "app.js:5039"
    ]
   },
   {
    "key": "نص",
    "en": "Text",
    "uses": [
-    "app.js:5038"
+    "app.js:5040"
    ]
   },
   {
    "key": "المجموع {s} · المتوسط {m} · من {a} لـ {b}",
    "en": "Total {s} · Average {m} · {a} to {b}",
    "uses": [
-    "app.js:5044"
+    "app.js:5046"
    ]
   },
   {
    "key": "من {a} لـ {b}",
    "en": "{a} to {b}",
    "uses": [
-    "app.js:5047"
+    "app.js:5049"
    ]
   },
   {
    "key": "أكترها تكراراً: {v} ({n})",
    "en": "Most common: {v} ({n})",
    "uses": [
-    "app.js:5050"
+    "app.js:5052"
    ]
   },
   {
    "key": "أكبر 5 بنود في «{c}»",
    "en": "The top 5 lines in \"{c}\"",
    "uses": [
-    "app.js:5067"
+    "app.js:5069"
    ]
   },
   {
    "key": "من الإجمالي",
    "en": "Of the total",
    "uses": [
-    "app.js:5068"
+    "app.js:5070"
    ]
   },
   {
    "key": "المجموع {t} على {n} سطر. النسبة = قيمة البند ÷ المجموع.",
    "en": "Total {t} across {n} rows. Share = the line ÷ the total.",
    "uses": [
-    "app.js:5069"
+    "app.js:5071"
    ]
   },
   {
    "key": "خطة عمل: مهام، مسؤولين، تواريخ وتكاليف. التقييم تحت مبني على الخلايا دي نفسها.",
    "en": "An action plan: tasks, owners, dates and costs. The assessment below is built from those cells.",
    "uses": [
-    "app.js:5089"
+    "app.js:5091"
    ]
   },
   {
    "key": " · من {a} إلى {b}",
    "en": " · {a} to {b}",
    "uses": [
-    "app.js:5092"
+    "app.js:5094"
    ]
   },
   {
    "key": "سطور",
    "en": "Rows",
    "uses": [
-    "app.js:5095",
-    "app.js:5115",
-    "app.js:6258"
+    "app.js:5097",
+    "app.js:5117",
+    "app.js:6290"
    ]
   },
   {
    "key": "أعمدة",
    "en": "Columns",
    "uses": [
-    "app.js:5096",
-    "app.js:5115"
+    "app.js:5098",
+    "app.js:5117"
    ]
   },
   {
    "key": "خانات مليانة",
    "en": "Cells filled",
    "uses": [
-    "app.js:5097"
+    "app.js:5099"
    ]
   },
   {
    "key": "خطوات الخطة",
    "en": "Plan steps",
    "uses": [
-    "app.js:5099"
+    "app.js:5101"
    ]
   },
   {
    "key": "مفيش حاجة غلط في البيانات نفسها: مفيش تكرار، مفيش سطر إجمالي جوّه البيانات، ومفيش قيم شاذة واضحة.",
    "en": "Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.",
    "uses": [
-    "app.js:5106"
+    "app.js:5108"
    ]
   },
   {
    "key": "شيت «{s}» · {r} سطر · {c} عمود",
    "en": "Sheet \"{s}\" · {r} rows · {c} columns",
    "uses": [
-    "app.js:5110"
+    "app.js:5112"
    ]
   },
   {
    "key": "الملفات اللي جوه الملف",
    "en": "The files inside",
    "uses": [
-    "app.js:5113"
+    "app.js:5115"
    ]
   },
   {
    "key": "الملف",
    "en": "File",
    "uses": [
-    "app.js:5115",
+    "app.js:5117",
     "madq-autofix.js:60"
    ]
   },
@@ -5951,57 +5951,57 @@
    "key": "شيتات",
    "en": "Sheets",
    "uses": [
-    "app.js:5115"
+    "app.js:5117"
    ]
   },
   {
    "key": "التحليل تحت مجمّع على كل الملفات. العمود اللي مش موجود في ملف بيسيب خانته فاضية.",
    "en": "The analysis below combines every file. A column that a file does not have is left blank for its rows.",
    "uses": [
-    "app.js:5116"
+    "app.js:5118"
    ]
   },
   {
    "key": "الملف فيه {n} حاجة لازم تتصلح قبل ما تعتمد عليه.",
    "en": "The file has {n} things to fix before you rely on it.",
    "uses": [
-    "app.js:5123"
+    "app.js:5125"
    ]
   },
   {
    "key": "الملف مقروء، وفيه {n} حاجة تتحسن.",
    "en": "The file reads fine, with {n} things worth improving.",
    "uses": [
-    "app.js:5124"
+    "app.js:5126"
    ]
   },
   {
    "key": "الملف نضيف من ناحية البيانات.",
    "en": "The data itself is clean.",
    "uses": [
-    "app.js:5124"
+    "app.js:5126"
    ]
   },
   {
    "key": "الأرقام كلها من الملف. مفيش أي رقم سوق أو متوسط قطاعي أو تخمين.",
    "en": "Every figure comes from the file. No market figure, sector average or guess.",
    "uses": [
-    "app.js:5125"
+    "app.js:5127"
    ]
   },
   {
    "key": "اللي في الملف",
    "en": "What the file holds",
    "uses": [
-    "app.js:5130"
+    "app.js:5132"
    ]
   },
   {
    "key": "العمود",
    "en": "Column",
    "uses": [
-    "app.js:5132",
-    "app.js:5140",
+    "app.js:5134",
+    "app.js:5142",
     "madq-autofix.js:60"
    ]
   },
@@ -6009,569 +6009,569 @@
    "key": "النوع",
    "en": "Type",
    "uses": [
-    "app.js:5132"
+    "app.js:5134"
    ]
   },
   {
    "key": "مليان",
    "en": "Filled",
    "uses": [
-    "app.js:5132"
+    "app.js:5134"
    ]
   },
   {
    "key": "قيم مختلفة",
    "en": "Distinct",
    "uses": [
-    "app.js:5132"
+    "app.js:5134"
    ]
   },
   {
    "key": "الأرقام",
    "en": "Figures",
    "uses": [
-    "app.js:5132"
+    "app.js:5134"
    ]
   },
   {
    "key": "أرقام الأعمدة الرقمية",
    "en": "Figures for the numeric columns",
    "uses": [
-    "app.js:5139"
+    "app.js:5141"
    ]
   },
   {
    "key": "المجموع",
    "en": "Total",
    "uses": [
-    "app.js:5140"
+    "app.js:5142"
    ]
   },
   {
    "key": "المتوسط",
    "en": "Average",
    "uses": [
-    "app.js:5140"
+    "app.js:5142"
    ]
   },
   {
    "key": "الأصغر",
    "en": "Smallest",
    "uses": [
-    "app.js:5140"
+    "app.js:5142"
    ]
   },
   {
    "key": "الأكبر",
    "en": "Largest",
    "uses": [
-    "app.js:5140"
+    "app.js:5142"
    ]
   },
   {
    "key": "ملاحظات على البيانات",
    "en": "Notes on the data",
    "uses": [
-    "app.js:5143"
+    "app.js:5145"
    ]
   },
   {
    "key": "الخطة",
    "en": "The plan",
    "uses": [
-    "app.js:5146"
+    "app.js:5148"
    ]
   },
   {
    "key": "الطريقة",
    "en": "How this was worked out",
    "uses": [
-    "app.js:5149"
+    "app.js:5151"
    ]
   },
   {
    "key": "كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت ده، ومفيش رقم من بره الملف.",
    "en": "Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.",
    "uses": [
-    "app.js:5151"
+    "app.js:5153"
    ]
   },
   {
    "key": "الخانة الفاضية بتتحسب فاضية مش صفر، والمتوسطات على المليان بس.",
    "en": "An empty cell counts as empty, not zero, and averages are over filled cells only.",
    "uses": [
-    "app.js:5152"
+    "app.js:5154"
    ]
   },
   {
    "key": "التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف اللي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.",
    "en": "Dates are read day/month/year; dates written with month names are left out rather than guessed.",
    "uses": [
-    "app.js:5153"
+    "app.js:5155"
    ]
   },
   {
    "key": "مفيش بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل ده.",
    "en": "There is no market data, competitor pricing or sector average in this analysis.",
    "uses": [
-    "app.js:5154"
+    "app.js:5156"
    ]
   },
   {
    "key": "الأداة بتقرا الملف في المتصفح بس، ومش بترفع حاجة لأي سيرفر. لو عايز تحليل أعمق لعمود معيّن أو مقارنة بمتطلباتك، قول وأنا أحسبها من نفس الأرقام.",
    "en": "The file is read in the browser only and nothing is uploaded. If you want a deeper look at one column or a check against your requirements, say so and I work it out from the same numbers.",
    "uses": [
-    "app.js:5157"
+    "app.js:5159"
    ]
   },
   {
    "key": "مفيش جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.",
    "en": "No readable table in this file. It needs a header row with data under it.",
    "uses": [
-    "app.js:5179"
+    "app.js:5181"
    ]
   },
   {
    "key": "مهام فات تاريخها",
    "en": "Tasks past their date",
    "uses": [
-    "app.js:5270"
+    "app.js:5272"
    ]
   },
   {
    "key": "{n} مهمة من {t} تاريخها عدّى ومكتوب إنها لسه مش خلصت، أولها «{x}». الخطة اللي فيها مهام فايتة بقت قائمة متأخرات.",
    "en": "{n} of {t} tasks are past their date and not marked done; the first is \"{x}\". A plan with overdue tasks has become a backlog.",
    "uses": [
-    "app.js:5271"
+    "app.js:5273"
    ]
   },
   {
    "key": "القاعدة: تاريخ النهاية قبل النهارده والحالة مش «تم».",
    "en": "Rule: the end date is before today and the status is not done.",
    "uses": [
-    "app.js:5272"
+    "app.js:5274"
    ]
   },
   {
    "key": "مهام بتنتهي قبل ما تبدأ",
    "en": "Tasks that end before they start",
    "uses": [
-    "app.js:5275"
+    "app.js:5277"
    ]
   },
   {
    "key": "{n} مهمة تاريخ نهايتها قبل بدايتها، فأي ترتيب زمني مبني عليها غلط.",
    "en": "{n} tasks end before they start, so any timeline built on them is wrong.",
    "uses": [
-    "app.js:5276"
+    "app.js:5278"
    ]
   },
   {
    "key": "القاعدة: تاريخ النهاية < تاريخ البداية.",
    "en": "Rule: end date < start date.",
    "uses": [
-    "app.js:5277"
+    "app.js:5279"
    ]
   },
   {
    "key": "مهام من غير مسؤول",
    "en": "Tasks with no owner",
    "uses": [
-    "app.js:5281"
+    "app.js:5283"
    ]
   },
   {
    "key": "{n} مهمة من {t} مفيش جنبها اسم حد. المهمة اللي ملهاش مسؤول مش بتتنفذ.",
    "en": "{n} of {t} tasks have no name against them. A task with no owner does not get done.",
    "uses": [
-    "app.js:5282"
+    "app.js:5284"
    ]
   },
   {
    "key": "القاعدة: خانة المسؤول فاضية.",
    "en": "Rule: the owner cell is empty.",
    "uses": [
-    "app.js:5283"
+    "app.js:5285"
    ]
   },
   {
    "key": "مفيش عمود مسؤول",
    "en": "No owner column",
    "uses": [
-    "app.js:5285"
+    "app.js:5287"
    ]
   },
   {
    "key": "الخطة مفيهاش عمود يقول مين المسؤول عن كل مهمة، فمفيش طريقة تعرف مين متأخر.",
    "en": "The plan has no column saying who owns each task, so there is no way to tell who is behind.",
    "uses": [
-    "app.js:5286"
+    "app.js:5288"
    ]
   },
   {
    "key": "القاعدة: مفيش عمود عناوينه فيها «مسؤول / مالك / owner».",
    "en": "Rule: no column headed owner, assignee or responsible.",
    "uses": [
-    "app.js:5287"
+    "app.js:5289"
    ]
   },
   {
    "key": "مهام من غير تاريخ",
    "en": "Tasks with no date",
    "uses": [
-    "app.js:5291"
+    "app.js:5293"
    ]
   },
   {
    "key": "{n} مهمة من {t} مفيش ليها تاريخ. اللي ملهوش تاريخ مينفعش يتحسب في أي جدول زمني، ومش هيظهر إنه اتأخر.",
    "en": "{n} of {t} tasks have no date. Anything without a date cannot sit on a timeline and will never show up as late.",
    "uses": [
-    "app.js:5292"
+    "app.js:5294"
    ]
   },
   {
    "key": "القاعدة: خانة التاريخ فاضية.",
    "en": "Rule: the date cell is empty.",
    "uses": [
-    "app.js:5293"
+    "app.js:5295"
    ]
   },
   {
    "key": "مهام من غير تكلفة",
    "en": "Tasks with no cost",
    "uses": [
-    "app.js:5296"
+    "app.js:5298"
    ]
   },
   {
    "key": "{n} مهمة من {t} مفيش ليها تكلفة، فالإجمالي {c} أقل من الحقيقة.",
    "en": "{n} of {t} tasks have no cost, so the total of {c} is below the real one.",
    "uses": [
-    "app.js:5297"
+    "app.js:5299"
    ]
   },
   {
    "key": "القاعدة: خانة التكلفة فاضية.",
    "en": "Rule: the cost cell is empty.",
    "uses": [
-    "app.js:5298"
+    "app.js:5300"
    ]
   },
   {
    "key": "الإيراد في الخطة أقل من التكلفة",
    "en": "The plan earns less than it costs",
    "uses": [
-    "app.js:5301"
+    "app.js:5303"
    ]
   },
   {
    "key": "الإيراد اللي في الخطة {r} والتكلفة {c}، فالفرق {d}. الخطة كده بتخسر بأرقامها هي، قبل أي ظرف خارجي.",
    "en": "The plan shows {r} of revenue against {c} of cost, a gap of {d}. On its own numbers it loses money before anything external goes wrong.",
    "uses": [
-    "app.js:5302"
+    "app.js:5304"
    ]
   },
   {
    "key": "القاعدة: مجموع الإيراد − مجموع التكلفة.",
    "en": "Rule: total revenue − total cost.",
    "uses": [
-    "app.js:5303"
+    "app.js:5305"
    ]
   },
   {
    "key": "اقفل أو أعد جدولة {n} مهمة فات تاريخها قبل أي حاجة تانية، واكتب لكل واحدة تاريخ جديد.",
    "en": "Close or reschedule the {n} overdue tasks first, and give each one a new date.",
    "uses": [
-    "app.js:5310"
+    "app.js:5312"
    ]
   },
   {
    "key": "صحّح {n} مهمة نهايتها قبل بدايتها، وإلا الترتيب كله غلط.",
    "en": "Fix the {n} tasks that end before they start, or the whole order is wrong.",
    "uses": [
-    "app.js:5311"
+    "app.js:5313"
    ]
   },
   {
    "key": "اكتب اسم مسؤول لكل مهمة ({n} مهمة ناقصة).",
    "en": "Put a name against every task ({n} are missing one).",
    "uses": [
-    "app.js:5313"
+    "app.js:5315"
    ]
   },
   {
    "key": "حدد تاريخ لكل مهمة ({n} مهمة من غير تاريخ).",
    "en": "Give every task a date ({n} have none).",
    "uses": [
-    "app.js:5315"
+    "app.js:5317"
    ]
   },
   {
    "key": "كمّل تكلفة المهام الناقصة ({n})، لأن الإجمالي الحالي {c} أقل من الحقيقة.",
    "en": "Fill in the missing task costs ({n}); the current total of {c} is below the real one.",
    "uses": [
-    "app.js:5316"
+    "app.js:5318"
    ]
   },
   {
    "key": "الخطة بأرقامها دي بتخسر {d}. قبل التنفيذ: قلل التكلفة، أو ارفع الإيراد، أو قسّمها مراحل تبدأ بالجزء اللي بيغطي نفسه.",
    "en": "On these numbers the plan loses {d}. Before starting: cut the cost, raise the revenue, or phase it so the first stage pays for itself.",
    "uses": [
-    "app.js:5317"
+    "app.js:5319"
    ]
   },
   {
    "key": "أكبر شهر في الصرف {m} ({v}). راجعه: لو المبلغ ده مش متاح في وقته، الخطة بتتوقف عنده.",
    "en": "The heaviest spending month is {m} ({v}). Check it: if that money is not available then, the plan stops there.",
    "uses": [
-    "app.js:5321"
+    "app.js:5323"
    ]
   },
   {
    "key": "المهمة",
    "en": "Task",
    "uses": [
-    "app.js:5330"
+    "app.js:5332"
    ]
   },
   {
    "key": "المسؤول",
    "en": "Owner",
    "uses": [
-    "app.js:5331"
+    "app.js:5333"
    ]
   },
   {
    "key": "البداية",
    "en": "Start",
    "uses": [
-    "app.js:5332"
+    "app.js:5334"
    ]
   },
   {
    "key": "النهاية",
    "en": "End",
    "uses": [
-    "app.js:5333"
+    "app.js:5335"
    ]
   },
   {
    "key": "الخطة اللي رفعتها",
    "en": "The plan you uploaded",
    "uses": [
-    "app.js:5348"
+    "app.js:5350"
    ]
   },
   {
    "key": "{n} مهمة. منها {d} بتاريخ، و{o} بمسؤول، و{c} بتكلفة. إجمالي التكلفة {t}{last}.",
    "en": "{n} tasks: {d} with a date, {o} with an owner, {c} with a cost. Total cost {t}{last}.",
    "uses": [
-    "app.js:5349"
+    "app.js:5351"
    ]
   },
   {
    "key": "، وآخر تاريخ فيها ",
    "en": null,
    "uses": [
-    "app.js:5352"
+    "app.js:5354"
    ]
   },
   {
    "key": "أول 15 مهمة من {n}.",
    "en": "The first 15 of {n} tasks.",
    "uses": [
-    "app.js:5354"
+    "app.js:5356"
    ]
   },
   {
    "key": "الصرف على شهور الخطة",
    "en": "Spend across the plan months",
    "uses": [
-    "app.js:5358"
+    "app.js:5360"
    ]
   },
   {
    "key": "مهام",
    "en": "Tasks",
    "uses": [
-    "app.js:5360",
-    "app.js:5366"
+    "app.js:5362",
+    "app.js:5368"
    ]
   },
   {
    "key": "الحالة زي ما هي مكتوبة",
    "en": "Status as written",
    "uses": [
-    "app.js:5365"
+    "app.js:5367"
    ]
   },
   {
    "key": "الخطة دي مش جاهزة للتنفيذ بأرقامها: {r}.",
    "en": "This plan is not ready to run on its own numbers: {r}.",
    "uses": [
-    "app.js:5371"
+    "app.js:5373"
    ]
   },
   {
    "key": "مهمة واحدة فايتة",
    "en": "1 overdue task",
    "uses": [
-    "app.js:5372"
+    "app.js:5374"
    ]
   },
   {
    "key": "{n} مهام فايتة",
    "en": "{n} overdue tasks",
    "uses": [
-    "app.js:5372"
+    "app.js:5374"
    ]
   },
   {
    "key": "مهمة واحدة بترتيب مقلوب",
    "en": "1 task in reversed order",
    "uses": [
-    "app.js:5373"
+    "app.js:5375"
    ]
   },
   {
    "key": "{n} مهام بترتيب مقلوب",
    "en": "{n} tasks in reversed order",
    "uses": [
-    "app.js:5373"
+    "app.js:5375"
    ]
   },
   {
    "key": "إيراد أقل من التكلفة",
    "en": "revenue below cost",
    "uses": [
-    "app.js:5374"
+    "app.js:5376"
    ]
   },
   {
    "key": "الخطة متسقة داخلياً: كل مهمة ليها تاريخ ومسؤول، ومفيش ترتيب مقلوب، والإيراد مش أقل من التكلفة.",
    "en": "The plan is internally consistent: every task has a date and an owner, no reversed order, and revenue is not below cost.",
    "uses": [
-    "app.js:5376"
+    "app.js:5378"
    ]
   },
   {
    "key": "اللي بتطلعه بأرقامها: {t} تكلفة على {n} مهمة{rev}.",
    "en": "What it produces on its numbers: {t} of cost across {n} tasks{rev}.",
    "uses": [
-    "app.js:5378"
+    "app.js:5380"
    ]
   },
   {
    "key": "، مقابل إيراد {r}، أي فرق {d}",
    "en": ", against {r} of revenue, a difference of {d}",
    "uses": [
-    "app.js:5378"
+    "app.js:5380"
    ]
   },
   {
    "key": "جدول بيانات عام",
    "en": "a general data table",
    "uses": [
-    "app.js:5405",
-    "app.js:5441"
+    "app.js:5407",
+    "app.js:5443"
    ]
   },
   {
    "key": "الملف فيه فواتير",
    "en": "the file holds invoices",
    "uses": [
-    "app.js:5437"
+    "app.js:5439"
    ]
   },
   {
    "key": "الملف فيه جرد وعجز وموازنة",
    "en": "the file holds a stock count and a budget",
    "uses": [
-    "app.js:5438"
+    "app.js:5440"
    ]
   },
   {
    "key": "تحليل شركة",
    "en": "Company analysis",
    "uses": [
-    "app.js:5447"
+    "app.js:5449"
    ]
   },
   {
    "key": "متطلباتك",
    "en": "Your requirements",
    "uses": [
-    "app.js:5449"
+    "app.js:5451"
    ]
   },
   {
    "key": "تحليل عام",
    "en": "General analysis",
    "uses": [
-    "app.js:5450"
+    "app.js:5452"
    ]
   },
   {
    "key": "عرفته: {m} — {w}.",
    "en": "Picked: {m} — {w}.",
    "uses": [
-    "app.js:5463"
+    "app.js:5465"
    ]
   },
   {
    "key": "مش ده؟ غيّر الوضع",
    "en": "Not this? Change the mode",
    "uses": [
-    "app.js:5465"
+    "app.js:5467"
    ]
   },
   {
    "key": "مفيش ملف جدول مفهوم جوه الملف المضغوط.",
    "en": "No readable spreadsheet inside the archive.",
    "uses": [
-    "app.js:5598"
+    "app.js:5600"
    ]
   },
   {
    "key": "جداول بيانات",
    "en": "data tables",
    "uses": [
-    "app.js:5601"
+    "app.js:5603"
    ]
   },
   {
    "key": "مفيش جدول مفهوم في الملفات دي.",
    "en": "No readable table in these files.",
    "uses": [
-    "app.js:5654"
+    "app.js:5656"
    ]
   },
   {
    "key": "مش قادر أفتح الملف المضغوط ده. جرّب zip عادي (مش rar ولا 7z).",
    "en": "I cannot open this archive. Try a plain zip (not rar or 7z).",
    "uses": [
-    "app.js:5674"
+    "app.js:5676"
    ]
   },
   {
    "key": "الملف المضغوط مافيهوش أي xlsx أو xls أو csv جواه.",
    "en": "The archive holds no xlsx, xls or csv files.",
    "uses": [
-    "app.js:5678"
+    "app.js:5680"
    ]
   },
   {
    "key": "الملف مافيهوش عمود كود أصناف واضح، ففحوص الأكواد (التكرار والطول ورقم التحقق) اتخطت. لو عندك عمود كود، غيّر الأعمدة من زرار «غيّر الأعمدة» اللي تحت الحكم.",
    "en": "The file has no clear item-code column, so the code checks (duplicates, length, check digit) were skipped. If you do have a code column, change the columns with the \"Change columns\" button under the verdict.",
    "uses": [
-    "app.js:5857"
+    "app.js:5859"
    ]
   },
   {
    "key": "الوصف",
    "en": "Description",
    "uses": [
-    "app.js:6039",
+    "app.js:6068",
     "madq-invoices.js:368"
    ]
   },
@@ -6579,100 +6579,107 @@
    "key": "الحكم",
    "en": "The verdict",
    "uses": [
-    "app.js:6044",
-    "app.js:6106"
+    "app.js:6073",
+    "app.js:6138"
    ]
   },
   {
    "key": "عرفت الأعمدة لوحدي: ",
    "en": "Columns I worked out myself: ",
    "uses": [
-    "app.js:6049"
+    "app.js:6078"
    ]
   },
   {
    "key": "غيّر الأعمدة",
    "en": "Change columns",
    "uses": [
-    "app.js:6050"
+    "app.js:6079"
+   ]
+  },
+  {
+   "key": "تنزيل الملاحظات (CSV)",
+   "en": "Download the notes (CSV)",
+   "uses": [
+    "app.js:6080"
    ]
   },
   {
    "key": "الخطوة اللي بعده: ورقة المراجعة تطلع للمحاسب.",
    "en": "Next: the review sheet goes to the accountant.",
    "uses": [
-    "app.js:6052"
+    "app.js:6082"
    ]
   },
   {
    "key": "مجموعة واحدة",
    "en": "1 group",
    "uses": [
-    "app.js:6180"
+    "app.js:6212"
    ]
   },
   {
    "key": "مجموعتين",
    "en": "2 groups",
    "uses": [
-    "app.js:6181"
+    "app.js:6213"
    ]
   },
   {
    "key": "(فاضي)",
    "en": "(blank)",
    "uses": [
-    "app.js:6194"
+    "app.js:6226"
    ]
   },
   {
    "key": "لخّص الملف من غير Pivot",
    "en": "Summarise the file without a pivot table",
    "uses": [
-    "app.js:6244"
+    "app.js:6276"
    ]
   },
   {
    "key": "جمّع بالعمود",
    "en": "Group by",
    "uses": [
-    "app.js:6246"
+    "app.js:6278"
    ]
   },
   {
    "key": "اجمع",
    "en": "Total",
    "uses": [
-    "app.js:6248"
+    "app.js:6280"
    ]
   },
   {
    "key": "{g} اتقسّم على ",
    "en": null,
    "uses": [
-    "app.js:6252",
-    "app.js:6255"
+    "app.js:6284",
+    "app.js:6287"
    ]
   },
   {
    "key": "عدد",
    "en": "Count",
    "uses": [
-    "app.js:6258"
+    "app.js:6290"
    ]
   },
   {
    "key": "نسبته",
    "en": "Share",
    "uses": [
-    "app.js:6258"
+    "app.js:6290"
    ]
   },
   {
    "key": "باقي ",
    "en": null,
    "uses": [
-    "app.js:6259",
+    "app.js:6291",
     "madq-invoices.js:222"
    ]
   },
@@ -6680,35 +6687,35 @@
    "key": "سطر ",
    "en": null,
    "uses": [
-    "app.js:6279"
+    "app.js:6311"
    ]
   },
   {
    "key": "نضّف الملف من غير معادلات",
    "en": "Clean the file without formulas",
    "uses": [
-    "app.js:6298"
+    "app.js:6330"
    ]
   },
   {
    "key": "مفيش تكرار ولا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف زي ما هو.",
    "en": "No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.",
    "uses": [
-    "app.js:6300"
+    "app.js:6332"
    ]
   },
   {
    "key": "نزّل نسخة منضّفة (CSV)",
    "en": "Download the cleaned copy (CSV)",
    "uses": [
-    "app.js:6303"
+    "app.js:6335"
    ]
   },
   {
    "key": "من غير سطور مكررة، ومن غير مسافات زيادة. بيتعمل في المتصفح، الملف ما بيطلعش من جهازك.",
    "en": "No duplicate rows, no stray spaces. It is made in the browser; the file never leaves your device.",
    "uses": [
-    "app.js:6304"
+    "app.js:6336"
    ]
   },
   {
@@ -6716,7 +6723,7 @@
    "en": "file",
    "uses": [
     "app.js:813",
-    "app.js:5087"
+    "app.js:5089"
    ]
   },
   {
@@ -6781,8 +6788,8 @@
    "en": "Skipped: ",
    "uses": [
     "app.js:960",
-    "app.js:5117",
-    "app.js:5683"
+    "app.js:5119",
+    "app.js:5685"
    ]
   },
   {

@@ -5947,6 +5947,33 @@ function verdictInvData(){
   };
 }
 
+/* تصدير الملاحظات CSV: المحاسب يبعته للي بيجهّز الملف بدل ما يقرا الشاشة */
+function findingsCsv(){
+  const rows = [['invoice', 'file', 'sheet', 'scope', 'row', 'severity', 'note', 'reason', 'action']];
+  (S.invoices || []).forEach(inv => {
+    (inv.findings || []).forEach(f => {
+      rows.push([
+        inv.hdr && inv.hdr.invoiceNo ? inv.hdr.invoiceNo : '',
+        inv.fileName || '',
+        inv.sheetName || '',
+        f.scope === 'header' ? 'invoice' : 'line',
+        f.row == null ? '' : f.row,
+        f.sev === 'bad' ? 'error' : 'warn',
+        f.type || '', f.why || '', f.fix || ''
+      ]);
+    });
+  });
+  return rows.map(r => r.map(c => {
+    const v = String(c == null ? '' : c);
+    return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }).join(',')).join('\r\n');
+}
+function exportFindings(){
+  const csv = '\uFEFF' + findingsCsv();
+  const n = (S.invoices || []).reduce((a, i) => a + (i.findings ? i.findings.length : 0), 0);
+  saveBlob(new Blob([csv], {type:'text/csv;charset=utf-8'}), 'mudaqqiq-notes-' + String(n) + '.csv');
+}
+
 /* تعبئة متغيّرات في نص جاهز (للعربي والإنجليزي اللي بيتكتبوا هنا مباشرة) */
 function fmt(tpl, vars){
   let s = tpl;
@@ -6050,12 +6077,15 @@ function renderVerdictInv(){
     + '<div class="vfoot">'
     + (cols.length ? '<span class="vcols">' + esc(T('عرفت الأعمدة لوحدي: ', 'Columns I worked out myself: ')) + esc(cols.join(' · ')) + '</span>' : '')
     + (cols.length ? '<button class="btn ghost sm" id="btnFixCols" type="button">' + esc(T('غيّر الأعمدة', 'Change columns')) + '</button>' : '')
+    + '<button class="btn ghost sm" id="btnExpNotes" type="button">' + esc(T('تنزيل الملاحظات (CSV)', 'Download the notes (CSV)')) + '</button>'
     + '<div style="flex:1"></div>'
     + '<span class="vnext">' + esc(T('الخطوة اللي بعده: ورقة المراجعة تطلع للمحاسب.', 'Next: the review sheet goes to the accountant.')) + '</span>'
     + '</div></div>';
 
   const b = $('btnFixCols');
   if (b) b.onclick = () => { S.cur = S.invoices.indexOf(inv0) >= 0 ? S.invoices.indexOf(inv0) : 0; go('map'); };
+  const eb = $('btnExpNotes');
+  if (eb) eb.onclick = () => { try { exportFindings(); } catch (e) {} };
 }
 
 const _renderIssues = renderIssues;

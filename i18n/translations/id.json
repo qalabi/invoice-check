@@ -20,5 +20,6 @@
  "المرجع: ": "Referensi: ",
  "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Ini pemeriksaan hitung pada faktur, bukan perkiraan keputusan instansi mana pun.",
  "إجمالي السطر مش مطابق": "Total baris tidak cocok",
- "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total baris = jumlah × harga satuan − diskon."
+ "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total baris = jumlah × harga satuan − diskon.",
+ "تنزيل الملاحظات (CSV)": "Unduh catatan (CSV)"
 }

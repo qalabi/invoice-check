@@ -20,5 +20,6 @@
  "المرجع: ": "Référence : ",
  "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "C'est un contrôle arithmétique de la facture, pas une prévision de la décision d'une autorité.",
  "إجمالي السطر مش مطابق": "Total de ligne non concordant",
- "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total de ligne = quantité × prix unitaire − remise."
+ "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total de ligne = quantité × prix unitaire − remise.",
+ "تنزيل الملاحظات (CSV)": "Télécharger les remarques (CSV)"
 }

@@ -256,6 +256,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "C'est un contrôle arithmétique de la facture, pas une prévision de la décision d'une autorité.",
     "إجمالي السطر مش مطابق": "Total de ligne non concordant",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total de ligne = quantité × prix unitaire − remise.",
+    "تنزيل الملاحظات (CSV)": "Télécharger les remarques (CSV)",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -512,6 +513,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Es una revisión aritmética de la factura, no una predicción de la decisión de ninguna autoridad.",
     "إجمالي السطر مش مطابق": "Total de línea no coincide",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total de línea = cantidad × precio unitario − descuento.",
+    "تنزيل الملاحظات (CSV)": "Descargar las observaciones (CSV)",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -768,6 +770,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Das ist eine rechnerische Prüfung der Rechnung, keine Vorhersage einer Behördenentscheidung.",
     "إجمالي السطر مش مطابق": "Zeilensumme stimmt nicht",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Zeilensumme = Menge × Einzelpreis − Rabatt.",
+    "تنزيل الملاحظات (CSV)": "Hinweise herunterladen (CSV)",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -1024,6 +1027,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "É uma verificação aritmética da fatura, não uma previsão da decisão de qualquer autoridade.",
     "إجمالي السطر مش مطابق": "Total da linha não confere",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total da linha = quantidade × preço unitário − desconto.",
+    "تنزيل الملاحظات (CSV)": "Descarregar as observações (CSV)",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -1280,6 +1284,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Это арифметическая проверка счёта, а не предсказание решения органа.",
     "إجمالي السطر مش مطابق": "Сумма строки не совпадает",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Сумма строки = количество × цена за единицу − скидка.",
+    "تنزيل الملاحظات (CSV)": "Скачать замечания (CSV)",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -1536,6 +1541,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "这是对发票的算术检查，不是对任何机构决定的预测。",
     "إجمالي السطر مش مطابق": "行小计不符",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "行小计 = 数量 × 单价 − 折扣。",
+    "تنزيل الملاحظات (CSV)": "下载备注（CSV）",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -1792,6 +1798,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "यह इनवॉइस की हिसाबी जाँच है, किसी विभाग के फ़ैसले का अनुमान नहीं।",
     "إجمالي السطر مش مطابق": "पंक्ति का टोटल मेल नहीं",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "पंक्ति का टोटल = मात्रा × इकाई कीमत − छूट।",
+    "تنزيل الملاحظات (CSV)": "टिप्पणियाँ डाउनलोड करें (CSV)",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -2048,6 +2055,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Ini pemeriksaan hitung pada faktur, bukan perkiraan keputusan instansi mana pun.",
     "إجمالي السطر مش مطابق": "Total baris tidak cocok",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Total baris = jumlah × harga satuan − diskon.",
+    "تنزيل الملاحظات (CSV)": "Unduh catatan (CSV)",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -2304,6 +2312,7 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Bu, faturanın hesap kontrolüdür; herhangi bir kurumun kararının tahmini değildir.",
     "إجمالي السطر مش مطابق": "Satır toplamı tutmuyor",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Satır toplamı = miktar × birim fiyat − indirim.",
+    "تنزيل الملاحظات (CSV)": "Notları indir (CSV)",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -2560,5 +2569,6 @@ window.MQ_I18N_CATALOG = {
     "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "یہ انوائس کی حسابی جانچ ہے، کسی ادارے کے فیصلے کا اندازہ نہیں۔",
     "إجمالي السطر مش مطابق": "سطر کا ٹوٹل میل نہیں",
     "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "سطر کا ٹوٹل = مقدار × فی اکائی قیمت − رعایت۔",
+    "تنزيل الملاحظات (CSV)": "نوٹ ڈاؤن لوڈ کریں (CSV)",
   },
 };

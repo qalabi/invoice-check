@@ -20,5 +20,6 @@
  "المرجع: ": "Referans: ",
  "ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.": "Bu, faturanın hesap kontrolüdür; herhangi bir kurumun kararının tahmini değildir.",
  "إجمالي السطر مش مطابق": "Satır toplamı tutmuyor",
- "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Satır toplamı = miktar × birim fiyat − indirim."
+ "إجمالي السطر = الكمية × سعر الوحدة − الخصم.": "Satır toplamı = miktar × birim fiyat − indirim.",
+ "تنزيل الملاحظات (CSV)": "Notları indir (CSV)"
 }
