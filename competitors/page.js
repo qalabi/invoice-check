@@ -1,4 +1,4 @@
-/* مدقّق — ذكاء الشركات: العرض واللغة. */
+/* مدقّق، ذكاء الشركات: العرض واللغة. */
 (function () {
   'use strict';
   var M = window.MQ_META || { groups: [], strengths: [], weaknesses: [], gaps: [] };
@@ -10,7 +10,7 @@
       statCo: 'شركة في القايمة', statGrp: 'مجموعات', statStr: 'ميزة بتتكرر عندهم', statGap: 'فرصة لسه ناقصة',
       strengths: 'اللي بيتكرر عندهم', strengthsSub: 'المميزات اللي لقيناها في أكتر من شركة، والشركات اللي عندها.',
       weak: 'الفراغات المتكررة', weakSub: 'العيوب اللي بتتكرر في السوق، ودي اللي بتفتح لنا الباب.',
-      gaps: 'اللي هم فايتنا — ومدقّق عمل إيه فيه', gapsSub: 'مرتبة بالأولوية. الحالة دي مقروءة من الموقع نفسه، مش من كلام.',
+      gaps: 'اللي هم فايتنا، ومدقّق عمل إيه فيه', gapsSub: 'مرتبة بالأولوية. الحالة دي مقروءة من الموقع نفسه، مش من كلام.',
       excels: 'متفوقة في', pros: 'مميزاتها', cons: 'عيوبها', take: 'اللي مدقّق ياخده منها',
       have: 'عندنا في مدقّق', quick: 'شغل سريع', big: 'يحتاج شغل كبير',
       hot: 'الشركة اللي بدأنا منها', src: 'المصدر', comp: 'شركة', jump: 'المجموعات'
@@ -18,8 +18,8 @@
     en: {
       statCo: 'companies listed', statGrp: 'groups', statStr: 'recurring strengths', statGap: 'open opportunities',
       strengths: 'What repeats across them', strengthsSub: 'Strengths found in more than one company, and who has them.',
-      weak: 'What repeats as a gap', weakSub: 'Weaknesses that recur across the market — these are the openings.',
-      gaps: 'What they have and we did not — and what Mudaqqiq built', gapsSub: 'In priority order. Status is read from the live site, not from a claim.',
+      weak: 'What repeats as a gap', weakSub: 'Weaknesses that recur across the market, these are the openings.',
+      gaps: 'What they have and we did not, and what Mudaqqiq built', gapsSub: 'In priority order. Status is read from the live site, not from a claim.',
       excels: 'Excels at', pros: 'Strengths', cons: 'Weaknesses', take: 'What Mudaqqiq takes from it',
       have: 'already in Mudaqqiq', quick: 'quick win', big: 'real work',
       hot: 'The company this started from', src: 'Source', comp: 'company', jump: 'Groups'
@@ -243,7 +243,7 @@
     renderGroups();
     renderSources();
     var t = document.querySelector('title');
-    if (t) t.textContent = lang === 'ar' ? 'ذكاء الشركات — ٢٢ شركة نافسناها | مدقّق' : 'Company intelligence — 22 competitors | Mudaqqiq';
+    if (t) t.textContent = lang === 'ar' ? 'ذكاء الشركات، ٢٢ شركة نافسناها | مدقّق' : 'Company intelligence، 22 competitors | Mudaqqiq';
   }
 
   document.addEventListener('click', function (e) {

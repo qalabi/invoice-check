@@ -1,4 +1,4 @@
-/* مدقّق — ذكاء الشركات: البيانات. الجزء ١: التعريفات والتجميع + أول ٥ شركات.
+/* مدقّق، ذكاء الشركات: البيانات. الجزء ١: التعريفات والتجميع + أول ٥ شركات.
    كل رقم جنبه رابطه. مفيش رقم من غير مصدر. */
 window.MQ_META = {
   updated: '2026-12-20',
@@ -60,7 +60,7 @@ window.MQ_META = {
     { ar:'تنبؤ بسيط من تاريخ المبيعات بالموسمية.', en:'A simple forecast from sales history with seasonality.', st:'have' },
     { ar:'تقرير شهري تنفيذي بالفلوس والاتجاه، يتقرأ في دقيقة.', en:'A monthly executive report with money and trend, readable in a minute.', st:'quick' },
     { ar:'فحص دليل الأصناف المرجعي.', en:'Checking items against a reference master.', st:'big' },
-    { ar:'سجل تدقيق واعتماد: مين راجع، إمتى، وافق ولا رفض — ويبان لكل الفريق.', en:'An audit and approval log: who reviewed, when, approved or rejected, visible to the whole team.', st:'quick' },
+    { ar:'سجل تدقيق واعتماد: مين راجع، إمتى، وافق ولا رفض، ويبان لكل الفريق.', en:'An audit and approval log: who reviewed, when, approved or rejected, visible to the whole team.', st:'quick' },
     { ar:'الشات يبني التحليل بالكلام، مش بس يجيب على سؤال.', en:'A chat that builds the analysis in words, not only answers a question.', st:'have' },
     { ar:'API وتكامل مع أنظمة العملاء.', en:'An API and integration with customers\u2019 systems.', st:'big' }
   ]
@@ -70,17 +70,17 @@ window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
   id:'makkook', g:'g1', hot:true, name:'Makkook.AI (DIOS)', country_ar:'مصر', country_en:'Egypt',
-  ar:'مكوك — Makkook.AI (DIOS)', en:'Makkook.AI (DIOS)',
+  ar:'مكوك، Makkook.AI (DIOS)', en:'Makkook.AI (DIOS)',
   exc_ar:'إن فريق التشغيل نفسه هو اللي يبني القرار الرياضي ويعدّله، من غير ما يستنى محلل بيانات، والنظام يقعد فوق أنظمة المصنع الموجودة (ERP / MES / SCADA) كطبقة قرار، مش بديل عنها.',
   exc_en:'The operations team itself builds and edits the mathematical decision without waiting for a data analyst, and the system sits on top of the plant\u2019s existing systems (ERP / MES / SCADA) as a decision layer, not a replacement.',
   facts:[
     { ar:'طلبت ٣٥ مليون جنيه مقابل ٥٪ (تقييم ٧٠٠ مليون)، والعرض النهائي ٣٥ مليون مقابل ٧٪ (تقييم ٥٠٠ مليون) زائد ١٣٪ أسهم استشارية بتنزل لـ٨٪ عند تقييم ٢٠ مليون دولار.', en:'Asked 35M EGP for 5% (a 700M EGP valuation); the final offer was 35M for 7% (a 500M valuation) plus 13% advisory shares falling to 8% at a $20M valuation.',
       mark:'ok', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'Shark Tank Egypt Directory' },
-    { ar:'٦ تنفيذات ناجحة مع ٦ عملاء كبار و١٤ مليون جنيه قيمة عقود في ٧ شهور — رقم من الشركة نفسها.', en:'Six successful implementations with six large clients and 14M EGP of contract value in seven months — the company\u2019s own figure.',
+    { ar:'٦ تنفيذات ناجحة مع ٦ عملاء كبار و١٤ مليون جنيه قيمة عقود في ٧ شهور، رقم من الشركة نفسها.', en:'Six successful implementations with six large clients and 14M EGP of contract value in seven months، the company\u2019s own figure.',
       mark:'wn', src:'https://makkook.ai/resources/is-it-just-another-ai-tool-what-we-told-the-sharks-on-shark-tank-egypt', lbl:'Makkook' },
     { ar:'مكتب في القاهرة ومكتب في المنامة، البحرين.', en:'An office in Cairo and one in Manama, Bahrain.',
       mark:'ok', src:'https://makkook.ai/resources/is-it-just-another-ai-tool-what-we-told-the-sharks-on-shark-tank-egypt', lbl:'Makkook' },
-    { ar:'داتا العميل بتفضل على سيرفراته — كلام الشركة.', en:'Client data stays on the client\u2019s own servers — the company\u2019s claim.',
+    { ar:'داتا العميل بتفضل على سيرفراته، كلام الشركة.', en:'Client data stays on the client\u2019s own servers، the company\u2019s claim.',
       mark:'wn', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'Shark Tank Egypt Directory' }
   ],
   pros_ar:['جوهر رياضي بيدي أفضل حل تحت القيود، مش اقتراح يتناقش فيه','أهداف متعددة في نموذج واحد: إنتاج وتأخير وتكلفة','بتحسّن الشركة كلها مش المصنع بس','بتقيس جودة الحل وبتشرح البدائل والمقايضات','بتنشر على سيرفر العميل، فالداتا ما بتخرجش','تكلفتها لمصنع مصري أقل بكتير من منصة عالمية'],
@@ -95,7 +95,7 @@ MQ_C.push({
 
 MQ_C.push({
   id:'kinaxis', g:'g1', name:'Kinaxis (Maestro)', country_ar:'كندا', country_en:'Canada',
-  ar:'Kinaxis — Maestro', en:'Kinaxis (Maestro)',
+  ar:'Kinaxis, Maestro', en:'Kinaxis (Maestro)',
   exc_ar:'التخطيط المتزامن على توأم رقمي كامل لسلسلة التوريد، بمحرك بيحسب السيناريو في ثواني، ومعاه أكبر مرجعية مؤسسية في السوق.',
   exc_en:'Concurrent planning on a full digital twin of the supply chain, with an engine that computes a scenario in seconds, and the largest enterprise reference base in the market.',
   facts:[
@@ -109,7 +109,7 @@ MQ_C.push({
   cons_ar:['السعر مؤسسي، مفيش أي مدخل للمصنع المتوسط','مفيش مشتريات ولا إدارة موردين، لازم نظام تاني معاها','التركيب مشروع كامل مش تنصيب، وأغلب التكلفة في تغيير إجراءات الناس','النتيجة بالوحدات مش بالفلوس، ومش بتقول أثر القرار على هامش الربح أو الكاش','منحنى تعلم حاد، ومحتاجة مركز خبرة داخلي','تسعير مبهم تمامًا، كل رقم تفاوض'],
   cons_en:['Enterprise pricing with no entry point for a mid-sized factory','No purchasing or supplier management; you need another system alongside','Installation is a full project, and most of the cost is changing how people work','Results in units, not money; it does not say what the decision does to margin or cash','A steep learning curve and an internal centre of expertise','Completely opaque pricing; every number is a negotiation'],
   take:[
-    { ar:'مقارنة السيناريوهات بالأرقام جنب بعض — مدقّق بقى عنده بدائل للمقارنة.', en:'Side-by-side scenario comparison in numbers — Mudaqqiq now has alternatives to compare.', st:'have' },
+    { ar:'مقارنة السيناريوهات بالأرقام جنب بعض، مدقّق بقى عنده بدائل للمقارنة.', en:'Side-by-side scenario comparison in numbers، Mudaqqiq now has alternatives to compare.', st:'have' },
     { ar:'تنبؤ بسيط من تاريخ المبيعات بالموسمية.', en:'A simple forecast from sales history with seasonality.', st:'have' }
   ]
 });
@@ -130,14 +130,14 @@ MQ_C.push({
   cons_ar:['تقيلة ومكلفة، تنفيذ شهور ومحتاج شركاء تنفيذ','محتاجة داتا نظيفة ومعمارية بيانات كاملة قبل ما تبدأ','مفيش منتج للمصنع الصغير أو المتوسط','التسعير مش معلن، والحجم الفعلي للصفقة بيتحدد بالتفاوض'],
   cons_en:['Heavy and expensive; implementation takes months and needs delivery partners','Needs clean data and a complete data architecture before it starts','No product for a small or mid-sized factory','Pricing is not published and the real deal size is negotiated'],
   take:[
-    { ar:'تقرير إداري يتقرأ في دقيقة — التقرير الشهري في مدقّق.', en:'An executive report readable in a minute — the monthly report in Mudaqqiq.', st:'have' },
+    { ar:'تقرير إداري يتقرأ في دقيقة، التقرير الشهري في مدقّق.', en:'An executive report readable in a minute، the monthly report in Mudaqqiq.', st:'have' },
     { ar:'لوحة واحدة تربط الطلب بالعرض بالفلوس.', en:'One board linking demand, supply and money.', st:'big' }
   ]
 });
 
 MQ_C.push({
   id:'toolsgroup', g:'g1', name:'ToolsGroup / Decion', country_ar:'إيطاليا وأمريكا', country_en:'Italy and US',
-  ar:'ToolsGroup — Decion', en:'ToolsGroup / Decion',
+  ar:'ToolsGroup, Decion', en:'ToolsGroup / Decion',
   exc_ar:'تحسين المخزون متعدد المستويات والتنبؤ الاحتمالي: ٣٠ سنة نماذج مخزون، وبتقيس المخزون في كل مستوى من شبكة التوزيع.',
   exc_en:'Multi-echelon inventory optimisation and probabilistic forecasting: 30 years of inventory models, measuring stock at every level of the network.',
   facts:[
@@ -160,7 +160,7 @@ MQ_C.push({
   exc_ar:'ربط قرار سلسلة التوريد بالقوائم المالية: بتقولك القرار ده هيعمل إيه في الأرباح والميزانية والكاش.',
   exc_en:'Tying the supply-chain decision to the financial statements: what the decision does to profit, the balance sheet and cash.',
   facts:[
-    { ar:'أعلنت تحالف استراتيجي مع AlixPartners في ٩ يوليو ٢٠٢٥ لتحسين بصمة التصنيع وسلسلة القيمة، يعني بتبيع عبر الاستشاريين.', en:'Announced a strategic alliance with AlixPartners on 9 July 2025 for manufacturing-footprint and value-chain optimisation — it sells through consultants.',
+    { ar:'أعلنت تحالف استراتيجي مع AlixPartners في ٩ يوليو ٢٠٢٥ لتحسين بصمة التصنيع وسلسلة القيمة، يعني بتبيع عبر الاستشاريين.', en:'Announced a strategic alliance with AlixPartners on 9 July 2025 for manufacturing-footprint and value-chain optimisation، it sells through consultants.',
       mark:'ok', src:'https://www.prnewswire.com/news-releases/alixpartners-announces-strategic-alliance-with-river-logic-for-next-generation-manufacturing-footprint-and-value-chain-optimization-302501310.html', lbl:'PR Newswire' }
   ],
   pros_ar:['اللغة اللي بيفهمها المدير المالي: قوائم مالية، مش وحدات','سيناريوهات تصميم شبكة التوريد والمصانع','فريق صغير متخصص، قرارات سريعة','تحالف مع شركة استشارات كبيرة بيفتح لها صفقات'],

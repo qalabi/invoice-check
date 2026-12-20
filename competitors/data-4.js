@@ -1,4 +1,4 @@
-/* مدقّق — ذكاء الشركات: الجزء ٤. */
+/* مدقّق، ذكاء الشركات: الجزء ٤. */
 window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
@@ -21,7 +21,7 @@ MQ_C.push({
 
 MQ_C.push({
   id:'erpnext', g:'g3', name:'ERPNext / Frappe', country_ar:'الهند', country_en:'India',
-  ar:'ERPNext — Frappe', en:'ERPNext / Frappe',
+  ar:'ERPNext, Frappe', en:'ERPNext / Frappe',
   exc_ar:'مفتوح المصدر بالكامل: تدفع على حجم الموقع اللي بتشغله، مش على عدد المستخدمين.',
   exc_en:'Fully open source: you pay for the size of the site you run, not for the number of users.',
   facts:[
@@ -91,6 +91,6 @@ MQ_C.push({
   cons_ar:['توزيع وتوصيل بس، مفيش تصنيع ولا مخزون','سقفها صغير، بتبدأ تخنق عند الأحجام الكبيرة','مفيش تخطيط متعدد الأيام ولا قيود مصنع'],
   cons_en:['Delivery and routing only, with no manufacturing or inventory','Its ceiling is low; it starts to strain at large volumes','No multi-day planning and no plant constraints'],
   take:[
-    { ar:'تحسين مسار أو توزيع كمية بأقل تكلفة — نفس فكرة محرك التحسين الصغير.', en:'Optimising a route or an allocation at least cost — the same idea as the small optimisation engine.', st:'big' }
+    { ar:'تحسين مسار أو توزيع كمية بأقل تكلفة، نفس فكرة محرك التحسين الصغير.', en:'Optimising a route or an allocation at least cost، the same idea as the small optimisation engine.', st:'big' }
   ]
 });
