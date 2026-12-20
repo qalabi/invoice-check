@@ -146,7 +146,11 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
   Array.prototype.forEach.call(document.querySelectorAll('#langSw button'),function(b){
     b.onclick=function(){try{localStorage.setItem('mudaqqiq.lang',b.getAttribute('data-lang'));}catch(e){}paint();};
   });
-  try{var s=localStorage.getItem('mudaqqiq.lang');if(s)document.documentElement.lang=s.indexOf('ar')===0?'ar':'en';}catch(e){}
+  try{
+    var q=new URLSearchParams(location.search).get('lang');
+    if(q){document.documentElement.lang=q.indexOf('ar')===0?'ar':'en';}
+    else{var s=localStorage.getItem('mudaqqiq.lang');if(s)document.documentElement.lang=s.indexOf('ar')===0?'ar':'en';}
+  }catch(e){}
   paint();
   document.getElementById('tryBtn').onclick=function(){
     var out=document.getElementById('tryOut');
