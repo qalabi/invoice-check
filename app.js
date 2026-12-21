@@ -437,7 +437,7 @@ const EN = {
   'ذكاء الشركات، ٢٢ شركة نافسناها': 'Company intelligence: 22 competitors we studied',
   'حاسبة عائد الادخار': 'Savings yield calculator',
   'من مجموعة مسار — حسابك في كل المواقع': 'From the Masar group — your account across all sites',
-  'جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.': 'All rights reserved. Copying, redesigning, or republishing this site or its data without written permission is not allowed.',
+  '© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.': '© 2026 Mudaqqiq — All rights reserved. Copying, redesigning, or republishing this site or its data without written permission is not allowed.',
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
   'مقارنة بالسعر المتفق عليه': 'Compared with the agreed rate',
