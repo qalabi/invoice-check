@@ -25,10 +25,9 @@
       'html:not([lang="ar"]) .i18n-ar,html:not([lang="ar"]) .t-ar{display:none !important}' +
       'html[lang="ar"] .i18n-en,html[lang="ar"] .t-en{display:none !important}' +
       '.brand{flex:0 0 auto;flex-shrink:0;margin-inline-end:16px}.bname{white-space:nowrap}' +
-      '.navright{min-width:0;flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;gap:8px;' +
-      'scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}' +
-      '.navright::-webkit-scrollbar{display:none;height:0}' +
-      '.navright .btn{white-space:nowrap;flex:0 0 auto;font-size:13px;padding-inline:6px}';
+      '.navright{min-width:0;flex:1 1 auto;flex-wrap:wrap;justify-content:flex-end;gap:6px 10px;overflow:visible}' +
+      '.navright .btn{white-space:nowrap;flex:0 0 auto;font-size:12.5px;padding-inline:5px}' +
+      '.navright .langsw{flex:0 0 auto}';
     document.head.appendChild(st);
   }
 
