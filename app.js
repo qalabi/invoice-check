@@ -5409,8 +5409,10 @@ const AUTO_BUD_W  = ['موازنة','budget','الفعلي','actual'];
 function autoHas(hs, list){ return list.some(k => hs.indexOf(normTxt(k)) >= 0); }
 
 function autoPickMode(wb, fname){
-  let best = {mode: 'any', score: 0, why: T('جدول بيانات عام', 'a general data table')};
-  const take = (mode, score, why) => { if (score > best.score) best = {mode: mode, score: score, why: why}; };
+  let best = {mode: 'any', score: 0, why: T('جدول بيانات عام', 'a general data table'), whyAr: 'جدول بيانات عام', whyEn: 'a general data table'};
+  const take = (mode, score, whyAr, whyEn) => {
+    if (score > best.score) best = {mode: mode, score: score, why: T(whyAr, whyEn), whyAr: whyAr, whyEn: whyEn};
+  };
 
   (wb.sheets || []).forEach(sh => {
     let a = null;
@@ -5441,12 +5443,12 @@ function autoPickMode(wb, fname){
     if (qtyCols >= 2) co += 2;
     if (hasDate && hasCust) co -= 1;
 
-    take('invoice', inv, T('الملف فيه فواتير', 'the file holds invoices'));
-    take('co', co, T('الملف فيه جرد وعجز وموازنة', 'the file holds a stock count and a budget'));
+    take('invoice', inv, 'الملف فيه فواتير', 'the file holds invoices');
+    take('co', co, 'الملف فيه جرد وعجز وموازنة', 'the file holds a stock count and a budget');
   });
 
-  if (best.score < 4) return {mode: 'any', score: best.score, why: T('جدول بيانات عام', 'a general data table')};
-  return {mode: best.mode, score: best.score, why: best.why};
+  if (best.score < 4) return {mode: 'any', score: best.score, why: T('جدول بيانات عام', 'a general data table'), whyAr: 'جدول بيانات عام', whyEn: 'a general data table'};
+  return {mode: best.mode, score: best.score, why: best.why, whyAr: best.whyAr, whyEn: best.whyEn};
 }
 
 function autoLabel(m){
@@ -5466,8 +5468,9 @@ function showAutoNotice(pick, name){
     return;
   }
   el.classList.remove('hidden');
+  const whyTxt = pick.whyAr ? T(pick.whyAr, pick.whyEn || pick.why) : pick.why;
   el.innerHTML = '<span class="chip info">' + esc(T('تلقائي', 'Automatic')) + '</span>'
-    + '<span class="anowhy">' + esc(T('عرفته: {m} — {w}.', 'Picked: {m} — {w}.', {m: autoLabel(pick.mode), w: pick.why})) + '</span>'
+    + '<span class="anowhy">' + esc(T('عرفته: {m} — {w}.', 'Picked: {m} — {w}.', {m: autoLabel(pick.mode), w: whyTxt})) + '</span>'
     + '<div style="flex:1"></div>'
     + '<button class="btn ghost sm" id="btnAutoChange" type="button">' + esc(T('مش ده؟ غيّر الوضع', 'Not this? Change the mode')) + '</button>';
   const b = $('btnAutoChange');
@@ -5482,6 +5485,7 @@ function openModePanel(){
 }
 
 async function autoRun(pick, files){
+  S.autoPick = pick;
   S.mode = (pick.mode === 'invoice' || pick.mode === 'co' || pick.mode === 'any') ? pick.mode : 'any';
   try { setModeCopy(); setSteps(); } catch (e) {}
   showAutoNotice(pick);
