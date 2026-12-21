@@ -138,7 +138,7 @@
         + '</div>'
         + '<div class="mi-cnum num">' + fmt(r.v.notes) + '</div>'
         + '<div class="mi-cx num">' + esc(r.k) + '</div>'
-        + '<div class="mi-cy num">' + fmt(r.v.n) + ' ' + esc(T('فحص', 'checks')) + '</div>'
+        + '<div class="mi-cy num">' + esc(checkCount(r.v.n)) + '</div>'
         + '</div>';
     }).join('');
     return '<div class="mi-cols">' + cols + '</div>'
@@ -155,8 +155,8 @@
       var w = v ? Math.round(v / max * 1000) / 10 : 0;
       var lbl = r.k === '\u0000' ? T('(من غير اسم في الملف)', '(no name in the file)') : r.k;
       var sub = kind === 'type'
-        ? (fmt(r.v.bad) + ' ' + T('خطأ', 'error') + ' · ' + fmt(r.v.warn) + ' ' + T('مراجعة', 'review'))
-        : (fmt(r.v.n) + ' ' + T('فحص', 'checks') + ' · ' + fmt(r.v.notes) + ' ' + T('ملاحظة', 'notes'));
+        ? (errorCount(r.v.bad) + ' · ' + reviewCount(r.v.warn))
+        : (checkCount(r.v.n) + ' · ' + noteCount(r.v.notes));
       var cls = '';
       if (kind === 'type') cls = r.v.bad >= r.v.warn ? ' bad' : ' warn';
       return '<div class="mi-row">'
@@ -227,15 +227,15 @@
     var kpis = '<div class="mi-kpis">'
       + kpi(T('فحوصات مسجلة', 'Checks recorded'), fmt(st.n), T('من ', 'from ') + (st.first || '—').slice(0, 10) + T(' إلى ', ' to ') + (st.last || '—').slice(0, 10))
       + kpi(T('فواتير فيها ملاحظات', 'Invoices with notes'), fmt(st.withNotes), pct(st.withNotes, st.n) + '% ' + T('من الفحوصات', 'of checks'))
-      + kpi(T('إجمالي الملاحظات', 'Total notes'), fmt(st.notes), st.split ? (fmt(st.bad) + ' ' + T('خطأ', 'error') + ' · ' + fmt(st.warn) + ' ' + T('مراجعة', 'review')) : '')
+      + kpi(T('إجمالي الملاحظات', 'Total notes'), fmt(st.notes), st.split ? (errorCount(st.bad) + ' · ' + reviewCount(st.warn)) : '')
       + kpi(T('ملاحظات لكل فحص', 'Notes per check'), st.n ? String(Math.round(st.notes / st.n * 10) / 10) : '0', T('متوسط', 'average'))
       + kpi(T('سطور مفحوصة', 'Rows checked'), fmt(st.lines), T('في كل الفحوصات', 'across all checks'))
       + '</div>';
 
     var monthCard = '<div class="mi-card"><div class="mi-h">' + esc(T('الملاحظات بالشهر', 'Notes by month'))
       + '<span class="mi-hs">' + esc(shown.length < months.length
-        ? T('آخر 12 شهر من {n}', 'last 12 of {n} months', {n: months.length})
-        : T('{n} شهر', '{n} months', {n: months.length})) + '</span></div>'
+        ? T('آخر 12 من {n}', 'last 12 of {n}', {n: monthCount(months.length)})
+        : monthCount(months.length)) + '</span></div>'
       + monthChart(shown)
       + '<div class="mi-cap">' + esc(T('العمود = عدد الملاحظات في الشهر، والرقم تحته = الملاحظات، وتحته عدد الفحوصات.',
         'A bar is the notes in that month; the numbers under it are the notes, then the checks.')) + '</div>'

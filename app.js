@@ -416,6 +416,10 @@ function invCount(n){ return counted('invoice', n, plCount(n, 'فاتورة وا
 function rowCount(n){ return counted('row', n, plCount(n, 'سطر واحد', 'سطرين', 'سطور', 'سطر'), pl(n, 'one row', 'rows')); }
 function colCount(n){ return counted('row', n, plCount(n, 'عمود واحد', 'عمودين', 'أعمدة', 'عمود'), pl(n, 'one column', 'columns')); }
 function sheetCount(n){ return counted('row', n, plCount(n, 'شيت واحد', 'شيتين', 'شيتات', 'شيت'), pl(n, 'one sheet', 'sheets')); }
+function monthCount(n){ return counted('month', n, plCount(n, 'شهر واحد', 'شهرين', 'شهور', 'شهر'), pl(n, 'one month', 'months')); }
+function checkCount(n){ return counted('check', n, plCount(n, 'فحص واحد', 'فحصين', 'فحوصات', 'فحص'), pl(n, 'one check', 'checks')); }
+function errorCount(n){ return counted('error', n, plCount(n, 'خطأ واحد', 'خطأين', 'أخطاء', 'خطأ'), pl(n, 'one error', 'errors')); }
+function reviewCount(n){ return counted('review', n, plCount(n, 'مراجعة واحدة', 'مراجعتين', 'مراجعات', 'مراجعة'), pl(n, 'one review', 'reviews')); }
 
 /* أسماء حقول التعيين بالعربي والإنجليزي */
 const FLD_EN = {code:'Item code', desc:'Item description', unit:'Unit', qty:'Quantity', price:'Unit price', discount:'Discount', lineTotal:'Line total', lineVat:'Line VAT', taxNo:'Tax number (if there is a column)'};

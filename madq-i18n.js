@@ -80,6 +80,22 @@
   /* أسماء معدودة: كل لغة بصيغ الجمع اللي Intl.PluralRules بيحددها */
   var NOUNS = {
   "en": {
+    "month": {
+      "one": "{n} month",
+      "other": "{n} months"
+    },
+    "check": {
+      "one": "{n} check",
+      "other": "{n} checks"
+    },
+    "error": {
+      "one": "{n} error",
+      "other": "{n} errors"
+    },
+    "review": {
+      "one": "{n} review",
+      "other": "{n} reviews"
+    },
     "row": {
       "one": "{n} row",
       "other": "{n} rows"
@@ -98,6 +114,22 @@
     }
   },
   "fr": {
+    "month": {
+      "one": "{n} mois",
+      "other": "{n} mois"
+    },
+    "check": {
+      "one": "{n} vérification",
+      "other": "{n} vérifications"
+    },
+    "error": {
+      "one": "{n} erreur",
+      "other": "{n} erreurs"
+    },
+    "review": {
+      "one": "{n} relecture",
+      "other": "{n} relectures"
+    },
     "row": {
       "one": "{n} ligne",
       "other": "{n} lignes"
@@ -116,6 +148,22 @@
     }
   },
   "es": {
+    "month": {
+      "one": "{n} mes",
+      "other": "{n} meses"
+    },
+    "check": {
+      "one": "{n} comprobación",
+      "other": "{n} comprobaciones"
+    },
+    "error": {
+      "one": "{n} error",
+      "other": "{n} errores"
+    },
+    "review": {
+      "one": "{n} revisión",
+      "other": "{n} revisiones"
+    },
     "row": {
       "one": "{n} línea",
       "other": "{n} líneas"
@@ -134,6 +182,22 @@
     }
   },
   "de": {
+    "month": {
+      "one": "{n} Monat",
+      "other": "{n} Monate"
+    },
+    "check": {
+      "one": "{n} Prüfung",
+      "other": "{n} Prüfungen"
+    },
+    "error": {
+      "one": "{n} Fehler",
+      "other": "{n} Fehler"
+    },
+    "review": {
+      "one": "{n} Prüfung",
+      "other": "{n} Prüfungen"
+    },
     "row": {
       "one": "{n} Zeile",
       "other": "{n} Zeilen"
@@ -152,6 +216,22 @@
     }
   },
   "pt": {
+    "month": {
+      "one": "{n} mês",
+      "other": "{n} meses"
+    },
+    "check": {
+      "one": "{n} verificação",
+      "other": "{n} verificações"
+    },
+    "error": {
+      "one": "{n} erro",
+      "other": "{n} erros"
+    },
+    "review": {
+      "one": "{n} revisão",
+      "other": "{n} revisões"
+    },
     "row": {
       "one": "{n} linha",
       "other": "{n} linhas"
@@ -170,6 +250,26 @@
     }
   },
   "ru": {
+    "month": {
+      "one": "{n} месяц",
+      "few": "{n} месяца",
+      "many": "{n} месяцев"
+    },
+    "check": {
+      "one": "{n} проверка",
+      "few": "{n} проверки",
+      "many": "{n} проверок"
+    },
+    "error": {
+      "one": "{n} ошибка",
+      "few": "{n} ошибки",
+      "many": "{n} ошибок"
+    },
+    "review": {
+      "one": "{n} проверка",
+      "few": "{n} проверки",
+      "many": "{n} проверок"
+    },
     "row": {
       "one": "{n} строка",
       "few": "{n} строки",
@@ -196,6 +296,18 @@
     }
   },
   "zh": {
+    "month": {
+      "other": "{n} 个月"
+    },
+    "check": {
+      "other": "{n} 次检查"
+    },
+    "error": {
+      "other": "{n} 个错误"
+    },
+    "review": {
+      "other": "{n} 项复核"
+    },
     "row": {
       "other": "{n} 行"
     },
@@ -210,6 +322,22 @@
     }
   },
   "hi": {
+    "month": {
+      "one": "{n} महीना",
+      "other": "{n} महीने"
+    },
+    "check": {
+      "one": "{n} जाँच",
+      "other": "{n} जाँचें"
+    },
+    "error": {
+      "one": "{n} त्रुटि",
+      "other": "{n} त्रुटियाँ"
+    },
+    "review": {
+      "one": "{n} समीक्षा",
+      "other": "{n} समीक्षाएँ"
+    },
     "row": {
       "one": "{n} पंक्ति",
       "other": "{n} पंक्तियाँ"
@@ -228,6 +356,18 @@
     }
   },
   "id": {
+    "month": {
+      "other": "{n} bulan"
+    },
+    "check": {
+      "other": "{n} pemeriksaan"
+    },
+    "error": {
+      "other": "{n} kesalahan"
+    },
+    "review": {
+      "other": "{n} tinjauan"
+    },
     "row": {
       "other": "{n} baris"
     },
@@ -242,6 +382,18 @@
     }
   },
   "tr": {
+    "month": {
+      "other": "{n} ay"
+    },
+    "check": {
+      "other": "{n} kontrol"
+    },
+    "error": {
+      "other": "{n} hata"
+    },
+    "review": {
+      "other": "{n} inceleme"
+    },
     "row": {
       "other": "{n} satır"
     },
@@ -256,6 +408,22 @@
     }
   },
   "ur": {
+    "month": {
+      "one": "{n} مہینہ",
+      "other": "{n} مہینے"
+    },
+    "check": {
+      "one": "{n} جانچ",
+      "other": "{n} جانچیں"
+    },
+    "error": {
+      "one": "{n} خرابی",
+      "other": "{n} خرابیاں"
+    },
+    "review": {
+      "one": "{n} جائزہ",
+      "other": "{n} جائزے"
+    },
     "row": {
       "one": "{n} سطر",
       "other": "{n} سطریں"
