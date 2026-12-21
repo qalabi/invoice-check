@@ -286,6 +286,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "fichiers envoyés à un serveur",
     "ملفات بلد جاهزة": "profils pays",
     "ورقة مراجعة للطباعة": "feuille de revue imprimable",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · lu dans le navigateur uniquement",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · lu dans le navigateur uniquement",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -572,6 +574,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "archivos enviados a un servidor",
     "ملفات بلد جاهزة": "perfiles de país",
     "ورقة مراجعة للطباعة": "hoja de revisión imprimible",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · se lee en el navegador",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · se lee en el navegador",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -858,6 +862,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "an einen Server gesendete Dateien",
     "ملفات بلد جاهزة": "Länderprofile",
     "ورقة مراجعة للطباعة": "druckbares Prüfblatt",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · wird nur im Browser gelesen",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · wird nur im Browser gelesen",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -1144,6 +1150,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "arquivos enviados a um servidor",
     "ملفات بلد جاهزة": "perfis de país",
     "ورقة مراجعة للطباعة": "folha de revisão para imprimir",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · lido no navegador",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · lido no navegador",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -1430,6 +1438,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "файлы, отправленные на сервер",
     "ملفات بلد جاهزة": "профили стран",
     "ورقة مراجعة للطباعة": "печатный лист проверки",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · читается только в браузере",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · читается только в браузере",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -1716,6 +1726,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "发送到服务器的文件",
     "ملفات بلد جاهزة": "国家配置",
     "ورقة مراجعة للطباعة": "可打印的复核单",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · 仅在浏览器中读取",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · 仅在浏览器中读取",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -2002,6 +2014,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "सर्वर पर भेजी गई फ़ाइलें",
     "ملفات بلد جاهزة": "देश प्रोफ़ाइल",
     "ورقة مراجعة للطباعة": "प्रिंट करने योग्य समीक्षा शीट",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · सिर्फ़ ब्राउज़र में पढ़ा जाता है",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · सिर्फ़ ब्राउज़र में पढ़ा जाता है",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -2288,6 +2302,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "file dikirim ke server",
     "ملفات بلد جاهزة": "profil negara",
     "ورقة مراجعة للطباعة": "lembar tinjauan cetak",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · dibaca di browser saja",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · dibaca di browser saja",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -2574,6 +2590,8 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "sunucuya gönderilen dosyalar",
     "ملفات بلد جاهزة": "ülke profilleri",
     "ورقة مراجعة للطباعة": "yazdırılabilir inceleme sayfası",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · yalnızca tarayıcıda okunur",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · yalnızca tarayıcıda okunur",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -2860,5 +2878,7 @@ window.MQ_I18N_CATALOG = {
     "ملف بيطلع من جهازك": "سرور کو بھیجی گئی فائلیں",
     "ملفات بلد جاهزة": "ملکی پروفائل",
     "ورقة مراجعة للطباعة": "قابلِ طباعت جائزہ شیٹ",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · صرف براؤزر میں پڑھا جاتا ہے",
+    "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · صرف براؤزر میں پڑھا جاتا ہے",
   },
 };

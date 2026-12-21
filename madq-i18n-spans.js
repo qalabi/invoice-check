@@ -7,11 +7,12 @@
   'use strict';
 
   function currentLang() {
-    try {
-      var l = localStorage.getItem('mudaqqiq.lang');
-      if (l) return String(l).toLowerCase();
-    } catch (e) {}
-    return String(document.documentElement.lang || 'ar').toLowerCase();
+    /* الأسبقية: اللغة اللي في الرابط (?lang=) لأنها بتغلب المحفوظة، وبعدها لغة الصفحة نفسها، وبعدها المحفوظة */
+    var l = null;
+    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    if (!l) l = document.documentElement.getAttribute('lang');
+    if (!l) { try { l = localStorage.getItem('mudaqqiq.lang'); } catch (e) {} }
+    return String(l || 'ar').toLowerCase();
   }
 
   function apply() {
