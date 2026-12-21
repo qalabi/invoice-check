@@ -66,7 +66,16 @@
     var lang = currentLang();
     var cat = window.MQ_I18N_CATALOG || {};
     var dict = cat[lang];
-    if (!dict) return; /* عربي أو لغة لسه مفيهاش كتالوج: سيب النص الإنجليزي زي ما هو */
+    if (!dict) {
+      /* عربي أو إنجليزي: نرجّع النص الإنجليزي الأصلي لو كان اتغيّر بلغة تانية قبل كده */
+      var els = document.querySelectorAll('span.t-en, span.i18n-en');
+      for (var j = 0; j < els.length; j++) {
+        var orig = els[j].getAttribute('data-i18n-orig');
+        if (orig != null && els[j].textContent !== orig) els[j].textContent = orig;
+        els[j].removeAttribute('data-i18n-src');
+      }
+      return;
+    }
     var spans = document.querySelectorAll('span.t-en, span.i18n-en');
     for (var i = 0; i < spans.length; i++) {
       var el = spans[i];
