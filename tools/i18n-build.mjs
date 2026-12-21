@@ -20,7 +20,7 @@ for (const c of CODES) {
   const j = cat.indexOf('\n  },', i);
   const block = cat.slice(i, j);
   const add = [];
-  for (const k of keys) {
+  for (const k of keys.concat(Object.keys(tr[c]))) {
     const v = tr[c][k];
     if (typeof v !== 'string' || !v) continue;
     if (block.includes(JSON.stringify(k) + ':')) continue;

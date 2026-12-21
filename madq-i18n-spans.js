@@ -1,0 +1,49 @@
+/* مدقّق — ترجمة النصوص المزدوجة في HTML.
+   فيه نصوص في الصفحة مكتوبة كنصّين جانب بعض: <span class="t-ar">عربي</span><span class="t-en">English</span>،
+   والـCSS بيظهر واحد منهم حسب اللغة. النص الإنجليزي ده كان بيفضل إنجليزي في كل اللغات.
+   السكربت ده بياخد النص العربي (المفتاح) ويجيب ترجمته من كتالوج اللغات، فيبقى النص المزدوج
+   مترجم زي أي نص تاني — ومن غير ما نلمس الـHTML نفسه. */
+(function () {
+  'use strict';
+
+  function currentLang() {
+    try {
+      var l = localStorage.getItem('mudaqqiq.lang');
+      if (l) return String(l).toLowerCase();
+    } catch (e) {}
+    return String(document.documentElement.lang || 'ar').toLowerCase();
+  }
+
+  function apply() {
+    var lang = currentLang();
+    var cat = window.MQ_I18N_CATALOG || {};
+    var dict = cat[lang];
+    if (!dict) return; /* عربي أو لغة لسه مفيهاش كتالوج: سيب النص الإنجليزي زي ما هو */
+    var spans = document.querySelectorAll('span.t-en');
+    for (var i = 0; i < spans.length; i++) {
+      var el = spans[i];
+      var ar = el.previousElementSibling;
+      if (!ar || !/(^|\s)t-ar(\s|$)/.test(ar.className || '')) continue;
+      var key = String(ar.textContent || '').trim();
+      var v = dict[key];
+      if (typeof v === 'string' && v && el.getAttribute('data-i18n-src') !== v) {
+        if (!el.getAttribute('data-i18n-orig')) el.setAttribute('data-i18n-orig', el.textContent || '');
+        el.textContent = v;
+        el.setAttribute('data-i18n-src', v);
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+  else apply();
+  window.addEventListener('load', apply);
+
+  /* لما الزائر يغيّر اللغة من القائمة */
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'SELECT' || t.tagName === 'BUTTON') && (t.id || '').toLowerCase().indexOf('lang') > -1) {
+      setTimeout(apply, 80);
+      setTimeout(apply, 400);
+    }
+  }, true);
+})();
