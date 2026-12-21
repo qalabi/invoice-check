@@ -56,6 +56,21 @@
   else apply();
   window.addEventListener('load', apply);
 
+  /* بعض أجزاء الهيدر (الروابط والصفحات الفرعية) بتتبني أو بتترسم من الجافاسكربت بعد التحميل،
+     فالنص المزدوج اللي جواها كان بيرجع إنجليزي. نعيد الترجمة كل مرة الصفحة تتغيّر. */
+  if (window.MutationObserver) {
+    var pend = 0;
+    var mo = new MutationObserver(function () {
+      if (pend) return;
+      pend = setTimeout(function () { pend = 0; apply(); }, 120);
+    });
+    var start = function () {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+    };
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start);
+  }
+
   /* لما الزائر يغيّر اللغة من القائمة */
   document.addEventListener('change', function (e) {
     var t = e.target;
