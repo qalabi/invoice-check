@@ -33,6 +33,35 @@
     document.head.appendChild(st);
   }
 
+  /* فهرس عكسي: النص المترجم ← المفتاح العربي. الصفحة ساعات بتترجم النص العربي نفسه،
+     فبنستخدم الفهرس ده عشان نعرف المفتاح تاني بدل ما نفقد الترجمة. */
+  var rev = null;
+  function reverseIndex(cat) {
+    if (rev) return rev;
+    rev = {};
+    for (var code in cat) {
+      if (!Object.prototype.hasOwnProperty.call(cat, code)) continue;
+      var d = cat[code] || {};
+      for (var k in d) {
+        if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+        var v = d[k];
+        if (typeof v === 'string' && v && !rev[v]) rev[v] = k;
+      }
+    }
+    return rev;
+  }
+
+  function keyFor(ar, dict, cat) {
+    /* المفتاح العربي محفوظ على العنصر من أول مرة، وبعده بنجرّب نص الشقيق زي ما هو، وبعده الفهرس العكسي */
+    var saved = ar.getAttribute('data-i18n-key');
+    if (saved) return saved;
+    var t = String(ar.textContent || '').trim();
+    if (t && (dict[t] || !t)) { ar.setAttribute('data-i18n-key', t); return t; }
+    var r = reverseIndex(cat)[t];
+    if (r) { ar.setAttribute('data-i18n-key', r); return r; }
+    return t;
+  }
+
   function apply() {
     var lang = currentLang();
     var cat = window.MQ_I18N_CATALOG || {};
@@ -43,7 +72,7 @@
       var el = spans[i];
       var ar = el.previousElementSibling;
       if (!ar || !/(^|\s)(t-ar|i18n-ar)(\s|$)/.test(ar.className || '')) continue;
-      var key = String(ar.textContent || '').trim();
+      var key = keyFor(ar, dict, cat);
       var v = dict[key];
       if (typeof v === 'string' && v && el.getAttribute('data-i18n-src') !== v) {
         if (!el.getAttribute('data-i18n-orig')) el.setAttribute('data-i18n-orig', el.textContent || '');
