@@ -234,8 +234,8 @@
 
     var monthCard = '<div class="mi-card"><div class="mi-h">' + esc(T('الملاحظات بالشهر', 'Notes by month'))
       + '<span class="mi-hs">' + esc(shown.length < months.length
-        ? T('آخر 12 شهر من ' + months.length, 'last 12 of ' + months.length + ' months')
-        : T(months.length + ' شهر', months.length + ' months')) + '</span></div>'
+        ? T('آخر 12 شهر من {n}', 'last 12 of {n} months', {n: months.length})
+        : T('{n} شهر', '{n} months', {n: months.length})) + '</span></div>'
       + monthChart(shown)
       + '<div class="mi-cap">' + esc(T('العمود = عدد الملاحظات في الشهر، والرقم تحته = الملاحظات، وتحته عدد الفحوصات.',
         'A bar is the notes in that month; the numbers under it are the notes, then the checks.')) + '</div>'
