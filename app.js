@@ -432,6 +432,11 @@ function hLabel(f){ return T(f.label, HDR_EN[f.k] || f.label); }
 
 /* قاموس النصوص الثابتة في الصفحة (مفتاحه النص العربي زي ما هو) */
 const EN = {
+  /* فوتر: لينكات المجموعة */
+  'أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد': 'Decision tools: seasonality, monthly report, sign-off log',
+  'ذكاء الشركات، ٢٢ شركة نافسناها': 'Company intelligence: 22 competitors we studied',
+  'حاسبة عائد الادخار': 'Savings yield calculator',
+  'من مجموعة مسار — حسابك في كل المواقع': 'From the Masar group — your account across all sites',
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
   'مقارنة بالسعر المتفق عليه': 'Compared with the agreed rate',
