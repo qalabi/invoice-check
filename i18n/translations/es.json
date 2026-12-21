@@ -1,5 +1,7 @@
 {
+ "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel o CSV — xlsx / xls / csv · varios archivos a la vez",
  "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس": "xlsx / xls / csv / xml / json · se lee en el navegador",
+ "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · se lee en el navegador",
  "{n} ملاحظات محتاجة تصحيح قبل الإرسال": "{n} observaciones que corregir antes de enviar",
  "أوضاع فحص": "modos de comprobación",
  "أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.": "Cualquier archivo Excel o CSV: la herramienta detecta qué es y te da el resultado al momento.",
