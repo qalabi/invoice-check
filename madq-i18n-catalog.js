@@ -292,6 +292,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel ou CSV — xlsx / xls / csv · plusieurs fichiers à la fois",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel ou CSV — xlsx / xls / csv · plusieurs fichiers à la fois",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · lu dans le navigateur uniquement",
+    "أدوات القرار": "Outils de décision",
+    "الفحص الضريبي": "Contrôle fiscal",
+    "المنافسون": "Concurrents",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -584,6 +587,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel o CSV — xlsx / xls / csv · varios archivos a la vez",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel o CSV — xlsx / xls / csv · varios archivos a la vez",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · se lee en el navegador",
+    "أدوات القرار": "Herramientas de decisión",
+    "الفحص الضريبي": "Comprobación fiscal",
+    "المنافسون": "Competidores",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -876,6 +882,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel oder CSV — xlsx / xls / csv · mehrere Dateien auf einmal",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel oder CSV — xlsx / xls / csv · mehrere Dateien auf einmal",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · nur im Browser gelesen",
+    "أدوات القرار": "Entscheidungstools",
+    "الفحص الضريبي": "Steuerprüfung",
+    "المنافسون": "Wettbewerber",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -1168,6 +1177,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel ou CSV — xlsx / xls / csv · vários arquivos de uma vez",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel ou CSV — xlsx / xls / csv · vários arquivos de uma vez",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · lido no navegador",
+    "أدوات القرار": "Ferramentas de decisão",
+    "الفحص الضريبي": "Verificação fiscal",
+    "المنافسون": "Concorrentes",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -1460,6 +1472,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel или CSV — xlsx / xls / csv · несколько файлов сразу",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel или CSV — xlsx / xls / csv · несколько файлов сразу",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · читается только в браузере",
+    "أدوات القرار": "Инструменты решений",
+    "الفحص الضريبي": "Налоговая проверка",
+    "المنافسون": "Конкуренты",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -1752,6 +1767,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel 或 CSV — xlsx / xls / csv · 可一次多个文件",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel 或 CSV — xlsx / xls / csv · 可一次多个文件",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · 仅在浏览器中读取",
+    "أدوات القرار": "决策工具",
+    "الفحص الضريبي": "税务检查",
+    "المنافسون": "竞争对手",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -2044,6 +2062,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel या CSV — xlsx / xls / csv · एक साथ कई फ़ाइलें",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel या CSV — xlsx / xls / csv · एक साथ कई फ़ाइलें",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · सिर्फ़ ब्राउज़र में पढ़ा जाता है",
+    "أدوات القرار": "निर्णय टूल",
+    "الفحص الضريبي": "कर जाँच",
+    "المنافسون": "प्रतिस्पर्धी",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -2336,6 +2357,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel atau CSV — xlsx / xls / csv · beberapa file sekaligus",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel atau CSV — xlsx / xls / csv · beberapa file sekaligus",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · dibaca di browser saja",
+    "أدوات القرار": "Alat keputusan",
+    "الفحص الضريبي": "Pemeriksaan pajak",
+    "المنافسون": "Pesaing",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -2628,6 +2652,9 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel veya CSV — xlsx / xls / csv · birden çok dosya",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel veya CSV — xlsx / xls / csv · birden çok dosya",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · yalnızca tarayıcıda okunur",
+    "أدوات القرار": "Karar araçları",
+    "الفحص الضريبي": "Vergi kontrolü",
+    "المنافسون": "Rakipler",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -2920,5 +2947,8 @@ window.MQ_I18N_CATALOG = {
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel یا CSV — xlsx / xls / csv · ایک ساتھ کئی فائلیں",
     "Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة": "Excel یا CSV — xlsx / xls / csv · ایک ساتھ کئی فائلیں",
     "xlsx / xls / csv · بيتقرا في المتصفح بس": "xlsx / xls / csv · صرف براؤزر میں پڑھا جاتا ہے",
+    "أدوات القرار": "فیصلہ ٹولز",
+    "الفحص الضريبي": "ٹیکس جانچ",
+    "المنافسون": "حریف",
   },
 };

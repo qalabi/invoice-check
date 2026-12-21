@@ -20,11 +20,11 @@
     var cat = window.MQ_I18N_CATALOG || {};
     var dict = cat[lang];
     if (!dict) return; /* عربي أو لغة لسه مفيهاش كتالوج: سيب النص الإنجليزي زي ما هو */
-    var spans = document.querySelectorAll('span.t-en');
+    var spans = document.querySelectorAll('span.t-en, span.i18n-en');
     for (var i = 0; i < spans.length; i++) {
       var el = spans[i];
       var ar = el.previousElementSibling;
-      if (!ar || !/(^|\s)t-ar(\s|$)/.test(ar.className || '')) continue;
+      if (!ar || !/(^|\s)(t-ar|i18n-ar)(\s|$)/.test(ar.className || '')) continue;
       var key = String(ar.textContent || '').trim();
       var v = dict[key];
       if (typeof v === 'string' && v && el.getAttribute('data-i18n-src') !== v) {
