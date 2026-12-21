@@ -441,6 +441,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "Le prix unitaire est zéro. Si c'est un cadeau ou un échantillon, laissez-le ; si c'est une erreur, corrigez-la.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "Le prix unitaire n'est pas un nombre ou il est vide, donc je ne peux pas calculer le total de la ligne.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Aucune colonne ni cellule du fichier n'est proche de « {f} ». Vérifiez le nom ou écrivez-le exactement comme dans le fichier.",
+    "عرفته: {m} — {w}.": "Reconnu : {m} — {w}.",
+    "عرفته: {m} — {w}.": "Reconnu : {m} — {w}.",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -882,6 +884,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "El precio unitario es cero. Si es un regalo o una muestra, déjalo; si es un error, corrígelo.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "El precio unitario no es un número o está vacío, así que no puedo calcular el total de la línea.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Ninguna columna ni celda del archivo se parece a «{f}». Revisa el nombre o escríbelo tal como aparece en el archivo.",
+    "عرفته: {m} — {w}.": "Detectado: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Detectado: {m} — {w}.",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -1323,6 +1327,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "Der Einzelpreis ist null. Ist es ein Geschenk oder Muster, lassen Sie es; ist es ein Fehler, korrigieren Sie ihn.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "Der Einzelpreis ist keine Zahl oder leer, deshalb kann ich die Zeilensumme nicht berechnen.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Keine Spalte und keine Zelle in der Datei heißt annähernd „{f}“. Prüfen Sie den Namen oder schreiben Sie ihn genau wie in der Datei.",
+    "عرفته: {m} — {w}.": "Erkannt: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Erkannt: {m} — {w}.",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -1764,6 +1770,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "O preço unitário é zero. Se for oferta ou amostra, deixe; se for engano, corrija.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "O preço unitário não é um número ou está vazio, por isso não consigo calcular o total da linha.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Nenhuma coluna nem célula do ficheiro se parece com «{f}». Verifique o nome ou escreva-o tal como está no ficheiro.",
+    "عرفته: {m} — {w}.": "Reconhecido: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Reconhecido: {m} — {w}.",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -2205,6 +2213,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "Цена за единицу ноль. Если это подарок или образец, оставьте; если ошибка, исправьте.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "Цена за единицу не число или пустая, поэтому итог строки не посчитать.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Ни один столбец и ни одна ячейка в файле не похожи на «{f}». Проверьте название или напишите его точно как в файле.",
+    "عرفته: {m} — {w}.": "Определено: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Определено: {m} — {w}.",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -2646,6 +2656,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "单价是零。如果是赠品或样品就留着；如果是弄错了就改。",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "单价不是数字或者是空的，算不出这一行的合计。",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "文件里没有名字接近「{f}」的列或单元格。核对名称，或者照文件里的写法原样写。",
+    "عرفته: {m} — {w}.": "识别为：{m} — {w}。",
+    "عرفته: {m} — {w}.": "识别为：{m} — {w}。",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -3087,6 +3099,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "इकाई कीमत शून्य है। अगर यह तोहफ़ा या नमूना है तो रहने दें; ग़लती है तो ठीक करें।",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "इकाई कीमत अंक नहीं है या खाली है, इसलिए पंक्ति का कुल नहीं निकाल सकता।",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "फ़ाइल में «{f}» जैसा नाम वाला कोई कॉलम या खाना नहीं है। नाम जाँचें या फ़ाइल जैसा हूबहू लिखें।",
+    "عرفته: {m} — {w}.": "पहचाना: {m} — {w}।",
+    "عرفته: {m} — {w}.": "पहचाना: {m} — {w}।",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -3528,6 +3542,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "Harga satuannya nol. Kalau ini hadiah atau sampel, biarkan; kalau salah, perbaiki.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "Harga satuan bukan angka atau kosong, jadi total baris tidak bisa dihitung.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Tidak ada kolom atau sel di berkas yang namanya mirip «{f}». Periksa namanya atau tulis persis seperti di berkas.",
+    "عرفته: {m} — {w}.": "Terdeteksi: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Terdeteksi: {m} — {w}.",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -3969,6 +3985,8 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "Birim fiyat sıfır. Hediye veya numune ise bırakın; yanlışsa düzeltin.",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "Birim fiyat sayı değil ya da boş, bu yüzden satır toplamını hesaplayamıyorum.",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "Dosyada «{f}» adına yakın bir sütun veya hücre yok. Adı kontrol edin ya da dosyadaki gibi aynen yazın.",
+    "عرفته: {m} — {w}.": "Algılanan: {m} — {w}.",
+    "عرفته: {m} — {w}.": "Algılanan: {m} — {w}.",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -4410,5 +4428,7 @@ window.MQ_I18N_CATALOG = {
     "سعر الوحدة صفر. لو ده هدية أو عينة، سيبها؛ لو غلط، صحّحها.": "فی یونٹ قیمت صفر ہے۔ اگر تحفہ یا نمونہ ہے تو رہنے دیں؛ غلطی ہے تو درست کریں۔",
     "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.": "فی یونٹ قیمت ہندسہ نہیں یا خالی ہے، اس لیے سطر کا کل نہیں نکال سکتا۔",
     "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.": "فائل میں «{f}» جیسے نام والا کوئی کالم یا خانہ نہیں۔ نام دیکھیں یا فائل جیسا ہو بہو لکھیں۔",
+    "عرفته: {m} — {w}.": "پہچانا: {m} — {w}۔",
+    "عرفته: {m} — {w}.": "پہچانا: {m} — {w}۔",
   },
 };
