@@ -750,6 +750,9 @@ function refreshLang(){
     if (S.mode === 'any' && S.any && S.lastView === 'any') renderAny();
     if (S.mode === 'file' && S.file) renderFileScreen();
     if (S.mode === 'invoice' && S.invoices.length){
+      /* الملاحظات بتتحسب بالنص المترجم وقت الفحص، فلما اللغة تتغيّر لازم نعيد الفحص
+         عشان نص الملاحظة يتبع اللغة الجديدة بدل ما يفضل بلغة قديمة */
+      try { S.invoices.forEach(function (v) { if (v && v.checked) runChecks(v); }); } catch (e) {}
       if (S.lastView === 'batch') renderBatch();
       if (S.lastView === 'map'){ renderMap(); renderHdrForm(); }
       if (S.lastView === 'sheet') renderSheet();
