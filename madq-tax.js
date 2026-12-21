@@ -635,7 +635,7 @@
       var bad = findCount(i, 'bad'), warn = findCount(i, 'warn');
       var total = (i.findings || []).length;
       if (!total) return { a: t('مفيش ملاحظات على الفاتورة دي.', 'There are no notes on this invoice.'), w: t('من نتيجة آخر فحص.', 'From the last check result.') };
-      return { a: t('فيه {n} ملاحظة: {b} خطأ و{w} محتاجة مراجعة.', 'There are {n} notes: {b} errors and {w} to review.', { n: total, b: bad, w: warn }), w: t('من نتيجة آخر فحص في تبويب النتائج.', 'From the last check result.') };
+      return { a: t('فيه {n}: {b}، و{w}.', 'There are {n}: {b}, and {w}.', { n: (window.noteCount ? noteCount(total) : total), b: (window.errorCount ? errorCount(bad) : bad), w: (window.reviewCount ? reviewCount(warn) : warn) }), w: t('من نتيجة آخر فحص في تبويب النتائج.', 'From the last check result.') };
     }
     if (has('مكرر', 'تكرار', 'duplicate')) {
       var codes = {};
@@ -1067,7 +1067,7 @@
       + kpi(t('المصروف الضريبي', 'Tax expense'), fmt2(m.vat), t('مجموع الضريبة على الفواتير', 'VAT across the invoices'))
       + kpi(t('قبل الضريبة', 'Before VAT'), fmt2(m.net), t('من {n} فحص', 'from {n} checks', { n: m.withMoney }))
       + kpi(t('الإجمالي', 'Total'), fmt2(m.gross), t('صافي + ضريبة', 'subtotal + VAT'))
-      + kpi(t('ملاحظات الشهر', 'Notes this month'), String(m.bad + m.warn), t('{b} خطأ · {w} مراجعة', '{b} errors · {w} to review', { b: m.bad, w: m.warn }))
+      + kpi(t('ملاحظات الشهر', 'Notes this month'), String(m.bad + m.warn), (window.errorCount ? errorCount(m.bad) : t('{b} خطأ', '{b} errors', { b: m.bad })) + ' · ' + (window.reviewCount ? reviewCount(m.warn) : t('{w} مراجعة', '{w} to review', { w: m.warn })))
       + '</div>'
       + '<div class="mi-card"><div class="mi-h">' + E(t('اتجاه 6 شهور', 'Six-month trend')) + '<span class="mi-hs">' + E(t('المصروف الضريبي بالشهر', 'tax expense per month')) + '</span></div>'
       + '<div class="mi-cols">' + bars + '</div>'

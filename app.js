@@ -388,8 +388,11 @@ if (window.MQ_I18N) MQ_I18N.set(LANG);
 const isEN = () => LANG !== 'ar';
 
 /* نص ديناميكي: T('عربي {n}', 'English {n}', {n: ...}) */
-function T(ar, en, vars){
-  let s = window.MQ_I18N ? MQ_I18N.tr(ar, en, LANG) : (isEN() ? (en == null ? ar : en) : ar);
+function T(ar, en, vars, enOne){
+  /* vars.n === 1 معناها صيغة المفرد: بنجرّب مفتاح «…·one» في الكتالوج، وللإنجليزي بناخد enOne لو اتبعت */
+  const one = !!(vars && Number(vars.n) === 1);
+  let s = window.MQ_I18N ? MQ_I18N.tr(ar, en, LANG, one) : (isEN() ? (en == null ? ar : en) : ar);
+  if (one && enOne && LANG === 'en') s = enOne;
   if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(String(vars[k])); });
   return s;
 }
@@ -1644,7 +1647,7 @@ function renderBatch(){
     + '<div class="box"><div class="k">' + esc(T('إجمالي قبل الضريبة (للفواتير المفحوصة)', 'Subtotal (for the checked invoices)')) + '</div><div class="v num">' + money(sumNet) + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الضريبة', 'VAT')) + '</div><div class="v num">' + money(sumVat) + '</div></div>'
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الدفعة', 'Batch status')) + '</div><div class="v">'
-    + (checked === 0 ? T('لسه ما اتفحصتش', 'Not checked yet') : (withIssues ? '<span style="color:var(--red)">' + T('{n} فاتورة فيها ملاحظات', '{n} invoices with notes', {n: withIssues}) + '</span>' : '<span style="color:var(--green)">' + T('كله سليم', 'All clean') + '</span>'))
+    + (checked === 0 ? T('لسه ما اتفحصتش', 'Not checked yet') : (withIssues ? '<span style="color:var(--red)">' + T('{n} فاتورة فيها ملاحظات', '{n} invoices with notes', {n: withIssues}, '{n} invoice with notes') + '</span>' : '<span style="color:var(--green)">' + T('كله سليم', 'All clean') + '</span>'))
     + '</div></div>';
   cmpFill();
   $('btnCheckAll').textContent = checked ? T('افحص الكل تاني', 'Check all again') : T('افحص الكل ({n})', 'Check all ({n})', {n: n});
@@ -1807,7 +1810,7 @@ function renderSheet(){
     + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة مش محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
-    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}) + '</span>' : '<span style="color:var(--green)">' + T('مفيش مشاكل', 'No problems') + '</span>') : T('لسه ما اتفحصتش', 'Not checked yet'))
+    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('مفيش مشاكل', 'No problems') + '</span>') : T('لسه ما اتفحصتش', 'Not checked yet'))
     + '</div></div>';
 }
 
@@ -2455,7 +2458,7 @@ function checkAll(){
   S.checkedAt = ts;
   addArchive(ready);
   const skipped = S.invoices.length - ready.length;
-  if (skipped) $('batchCount').textContent = T('{n} فاتورة ({s} محتاجة تعيين أعمدة)', '{n} invoices ({s} need column mapping)', {n: S.invoices.length, s: skipped});
+  if (skipped) $('batchCount').textContent = T('{n} فاتورة ({s} محتاجة تعيين أعمدة)', '{n} invoices ({s} need column mapping)', {n: S.invoices.length, s: skipped}, '{n} invoice ({s} need column mapping)');
   go('issues');
 }
 function renderProfileInit(){

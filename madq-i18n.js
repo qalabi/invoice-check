@@ -52,11 +52,13 @@
     return all[c] || {};
   }
   /* نص ديناميكي: العربي هو المفتاح */
-  function tr(ar, en, lang) {
+  function tr(ar, en, lang, one) {
     var L = lang || current;
     if (L === 'ar') return ar == null ? en : ar;
     if (L === 'en') return en == null ? ar : en;
     var c = catalog(L);
+    /* صيغة المفرد: مفتاح منفصل اسمه «المفتاح·one» بدل ما الرقم ١ ياخد صيغة الجمع */
+    if (one && ar != null && Object.prototype.hasOwnProperty.call(c, ar + '·one')) return c[ar + '·one'];
     if (ar != null && Object.prototype.hasOwnProperty.call(c, ar)) return c[ar];
     return en == null ? ar : en;
   }
