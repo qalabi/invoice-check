@@ -24,7 +24,8 @@
     st.textContent =
       'html:not([lang="ar"]) .i18n-ar,html:not([lang="ar"]) .t-ar{display:none !important}' +
       'html[lang="ar"] .i18n-en,html[lang="ar"] .t-en{display:none !important}' +
-      '.brand{flex:0 0 auto}.bname{white-space:nowrap}.navright{min-width:0;overflow:visible}';
+      '.brand{flex:0 0 auto}.bname{white-space:nowrap}' +
+      '.navright{min-width:0;flex-wrap:wrap}.navright .btn{white-space:nowrap}';
     document.head.appendChild(st);
   }
 
