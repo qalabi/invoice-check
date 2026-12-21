@@ -767,9 +767,10 @@ function refreshLang(){
     if (S.lastView === 'sav' && typeof renderSavings === 'function') renderSavings();
     if (S.lastView === 'score' && typeof renderScore === 'function') renderScore();
     if (typeof profSyncUI === 'function') profSyncUI(true);
-    /* شريط «عرفته: …» بيتكتب مرة واحدة وقت التعرّف على الملف، فكان يفضل بلغة قديمة بعد تغيير اللغة */
-    if (S.autoPick && typeof showAutoNotice === 'function') showAutoNotice(S.autoPick);
   } catch(e){}
+  /* شريط «عرفته: …» بيتكتب مرة واحدة وقت التعرّف على الملف، فكان يفضل بلغة قديمة بعد تغيير اللغة.
+     بره الـtry عشان لو حاجة فوق وقعت، الشريط يفضل بيتحدّث. */
+  try { if (S.autoPick && typeof showAutoNotice === 'function') showAutoNotice(S.autoPick); } catch(e){}
 }
 
 function setLang(l){
