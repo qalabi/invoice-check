@@ -1232,29 +1232,50 @@
     document.head.appendChild(st);
   }
 
-  function addNav() {
-    var nav = document.querySelector('.navright');
-    if (!nav || document.getElementById('mvNav-mv-scen')) return;
-    var items = [
+  function navItems() {
+    return [
       ['mv-scen', T('البدائل', 'Options')],
       ['mv-fc', T('التوقع', 'Forecast')],
       ['mv-opt', T('التحسين', 'Optimise')],
       ['mv-audit', T('السجل', 'Log')]
     ];
+  }
+
+  /* الأزرار دي بتترسم مرة واحدة، فلما الزائر يغيّر اللغة من القائمة كانت تفضل بلغة قديمة
+     لحد ما يعمل تحديث للصفحة. دلوقتي بنعيد كتابة نصها كل مرة اللغة تتغيّر. */
+  function addNav() {
+    var nav = document.querySelector('.navright');
+    if (!nav) return;
+    var items = navItems();
     var before = nav.querySelector('.langsw');
     items.forEach(function (it) {
-      var b = document.createElement('button');
+      var id = 'mvNav-' + it[0];
+      var b = document.getElementById(id);
+      if (b) { if (b.textContent !== it[1]) b.textContent = it[1]; return; }
+      b = document.createElement('button');
       b.className = 'btn link';
       b.type = 'button';
-      b.id = 'mvNav-' + it[0];
+      b.id = id;
       b.textContent = it[1];
       b.onclick = function () { goExt(it[0]); };
       if (before) nav.insertBefore(b, before); else nav.appendChild(b);
     });
   }
 
+  function watchLang() {
+    var last = document.documentElement.getAttribute('lang');
+    var sel = document.getElementById('mqLang');
+    if (sel) sel.addEventListener('change', function () { setTimeout(addNav, 60); });
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        var now = document.documentElement.getAttribute('lang');
+        if (now !== last) { last = now; addNav(); }
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+  }
+
   function init() {
-    try { injectCSS(); extraCSS(); addNav(); } catch (e) {}
+    try { injectCSS(); extraCSS(); addNav(); watchLang(); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
