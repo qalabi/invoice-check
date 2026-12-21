@@ -15,6 +15,18 @@
     return String(l || 'ar').toLowerCase();
   }
 
+  /* القاعدة اللي بتخفي النص العربي كانت مربوطة بـ[lang="ar"]/[lang="en"]، فلما اللغة تبقى fr
+     كان النصّين بيظهروا مع بعض. هنا نضبطها لأي لغة. */
+  function css() {
+    if (document.getElementById('mq-spans-css')) return;
+    var st = document.createElement('style');
+    st.id = 'mq-spans-css';
+    st.textContent =
+      'html:not([lang="ar"]) .i18n-ar,html:not([lang="ar"]) .t-ar{display:none !important}' +
+      'html[lang="ar"] .i18n-en,html[lang="ar"] .t-en{display:none !important}';
+    document.head.appendChild(st);
+  }
+
   function apply() {
     var lang = currentLang();
     var cat = window.MQ_I18N_CATALOG || {};
@@ -35,6 +47,7 @@
     }
   }
 
+  css();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();
   window.addEventListener('load', apply);
