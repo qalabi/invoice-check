@@ -24,8 +24,10 @@
     st.textContent =
       'html:not([lang="ar"]) .i18n-ar,html:not([lang="ar"]) .t-ar{display:none !important}' +
       'html[lang="ar"] .i18n-en,html[lang="ar"] .t-en{display:none !important}' +
-      '.brand{flex:0 0 auto}.bname{white-space:nowrap}' +
-      '.navright{min-width:0;flex-wrap:wrap}.navright .btn{white-space:nowrap}';
+      '.brand{flex:0 0 auto;flex-shrink:0;margin-inline-end:16px}.bname{white-space:nowrap}' +
+      '.navright{min-width:0;flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;gap:10px;' +
+      'scrollbar-width:thin;-webkit-overflow-scrolling:touch}' +
+      '.navright .btn{white-space:nowrap;flex:0 0 auto}';
     document.head.appendChild(st);
   }
 
