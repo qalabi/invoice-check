@@ -7,10 +7,12 @@
   'use strict';
 
   function currentLang() {
-    /* الأسبقية: اللغة اللي في الرابط (?lang=) لأنها بتغلب المحفوظة، وبعدها لغة الصفحة نفسها، وبعدها المحفوظة */
-    var l = null;
-    try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-    if (!l) l = document.documentElement.getAttribute('lang');
+    /* الأسبقية: لغة الصفحة نفسها (بتتغيّر من قائمة اللغات فورًا)، وبعدها اللي في الرابط (?lang=)،
+       وبعدها المحفوظة. لو قدّمنا الرابط، القائمة كانت بتغيّر النصوص العادية بس والنصوص المزدوجة
+       تفضل بلغة الرابط القديمة. */
+    var l = document.documentElement.getAttribute('lang');
+    if (!l) { var s = document.getElementById('mqLang'); if (s && s.value) l = s.value; }
+    if (!l) { try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {} }
     if (!l) { try { l = localStorage.getItem('mudaqqiq.lang'); } catch (e) {} }
     return String(l || 'ar').toLowerCase();
   }
