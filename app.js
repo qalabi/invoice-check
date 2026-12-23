@@ -6875,3 +6875,80 @@ function renderAging(){
   window.MQ_bankMatch = match;
   window.MQ_bankRender = render;
 })();
+
+(function(){
+  'use strict';
+  function rowsOf(R){
+    if (R.rows && R.rows.length) return R.rows;
+    return (R.shortRows || []).concat(R.surRows || []);
+  }
+  function abc(){
+    var co = S.co, R = co && co.res;
+    if (!R) return null;
+    var byItem = {};
+    rowsOf(R).forEach(function(r){
+      if (r.rec == null) return;
+      var k = r.item || r.code || ('row' + r.rowNo);
+      var g = byItem[k] || (byItem[k] = { label: r.label || r.item || k, code: r.code || '', qty: 0, price: (r.unit == null ? null : r.unit) });
+      g.qty += (r.rec || 0);
+      if (r.unit != null) g.price = r.unit;
+      if (r.dateT && (!g.t || r.dateT > g.t)) g.t = r.dateT;
+    });
+    var list = Object.keys(byItem).map(function(k){
+      var g = byItem[k];
+      return { label: g.label, code: g.code, qty: g.qty, price: g.price, value: (g.price == null ? 0 : g.qty * g.price) };
+    }).filter(function(x){ return x.value > 0; }).sort(function(a, b){ return b.value - a.value; });
+    if (!list.length) return null;
+    var total = list.reduce(function(a, x){ return a + x.value; }, 0);
+    var run = 0;
+    list.forEach(function(x){
+      run += x.value;
+      var p = run / total;
+      x.share = x.value / total;
+      x.cls = p <= 0.8 ? 'A' : (p <= 0.95 ? 'B' : 'C');
+    });
+    var counts = { A: 0, B: 0, C: 0 }, vals = { A: 0, B: 0, C: 0 };
+    list.forEach(function(x){ counts[x.cls]++; vals[x.cls] += x.value; });
+    return { list: list, total: total, counts: counts, vals: vals };
+  }
+  function render(){
+    var host = document.getElementById('coPaper');
+    if (!host) return;
+    var old = host.querySelector('.abc-sec');
+    if (old) old.parentNode.removeChild(old);
+    var a = abc();
+    if (!a) return;
+    var f = function(v){ return (typeof coMF === 'function' ? coMF(v) : String(Math.round(v))); };
+    var sec = document.createElement('div');
+    sec.className = 'abc-sec';
+    var h = '<h3 class="pt">' + esc(T('تصنيف الأصناف بقيمة المخزون (A / B / C)', 'Items ranked by stock value (A / B / C)')) + '</h3>';
+    h += '<p class="cosum">' + esc(T('الطريقة: قيمة كل صنف = الكمية المسجلة × سعره، مرتّبة من الأعلى. أول ٨٠٪ من قيمة المخزون = A، اللي بعده لحد ٩٥٪ = B، والباقي = C. التصنيف بيقولك فين فلوسك واقفة عشان تراقبها الأول.', 'Method: each item value = recorded quantity × its price, sorted high to low. The first 80% of stock value is A, the next up to 95% is B, the rest is C. The class tells you where your money sits, so you watch it first.')) + '</p>';
+    h += '<div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0">'
+      + ['A', 'B', 'C'].map(function(k){
+          return '<div class="box" style="padding:10px 14px;border:1px solid #e4e4e4;border-radius:12px"><div style="font-size:12px;opacity:.7">' + esc(T('فئة ', 'Class ') + k) + '</div><div style="font-weight:700;font-size:18px">' + a.counts[k] + '</div><div style="font-size:12px">' + esc(f(a.vals[k])) + '</div></div>';
+        }).join('') + '</div>';
+    h += '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'
+      + [T('الصنف', 'Item'), T('الكمية', 'Qty'), T('القيمة', 'Value'), T('النسبة', 'Share'), T('الفئة', 'Class')]
+          .map(function(x){ return '<th style="text-align:right;padding:6px;border-bottom:1px solid #ddd">' + esc(x) + '</th>'; }).join('')
+      + '</tr></thead><tbody>';
+    a.list.slice(0, 12).forEach(function(x){
+      h += '<tr>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(x.label) + (x.code ? ' <span class="muted">' + esc(x.code) + '</span>' : '') + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(String(x.qty)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(f(x.value)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc((x.share * 100).toFixed(1) + '%') + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0"><b>' + esc(x.cls) + '</b></td>'
+        + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    if (a.list.length > 12) h += '<p class="cosum">' + esc(T('بيتعرض أعلى ١٢ صنف بالقيمة من إجمالي ' + a.list.length + '.', 'Showing the top 12 by value out of ' + a.list.length + '.')) + '</p>';
+    sec.innerHTML = h;
+    host.appendChild(sec);
+  }
+  window.MQ_abc = abc;
+  window.MQ_abcRender = render;
+  if (typeof renderCo === 'function'){
+    var _rc = renderCo;
+    renderCo = function(){ _rc.apply(null, arguments); try { render(); } catch(e){} };
+  }
+})();
