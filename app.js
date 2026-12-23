@@ -6651,3 +6651,80 @@ function renderAging(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(render, 400); });
   else setTimeout(render, 400);
 })();
+
+(function(){
+  'use strict';
+  var BTN_ID = 'mqMicBtn';
+  function lang(){
+    try {
+      if (typeof LANG !== 'undefined' && LANG) return LANG === 'ar' ? 'ar' : LANG;
+    } catch(e){}
+    return 'ar';
+  }
+  function supported(){
+    return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  }
+  function inject(){
+    var q = document.getElementById('mtQ');
+    if (!q || document.getElementById(BTN_ID)) return;
+    var btn = document.createElement('button');
+    btn.id = BTN_ID;
+    btn.type = 'button';
+    btn.className = 'btn';
+    btn.title = T('اسأل بصوتك', 'Ask by voice');
+    btn.setAttribute('aria-label', T('اسأل بصوتك', 'Ask by voice'));
+    btn.textContent = '\uD83C\uDFA4';
+    btn.style.cssText = 'min-width:44px;font-size:16px;line-height:1';
+    if (!supported()){
+      btn.style.opacity = '0.45';
+      btn.title = T('المتصفح ده مش بيدعم الإدخال الصوتي — اكتب سؤالك عادي', 'This browser does not support voice input — type your question instead');
+    }
+    btn.onclick = function(){
+      if (!supported()){
+        alert(T('المتصفح ده مش بيدعم الإدخال الصوتي. اكتب سؤالك في الخانة زي العادي.', 'This browser does not support voice input. Type your question in the box as usual.'));
+        return;
+      }
+      var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var rec = new Rec();
+      rec.lang = lang();
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      btn.textContent = '\u25CF';
+      btn.style.color = '#c0392b';
+      var done = function(){
+        btn.textContent = '\uD83C\uDFA4';
+        btn.style.color = '';
+      };
+      rec.onresult = function(ev){
+        var text = '';
+        try { text = ev.results[0][0].transcript || ''; } catch(e){}
+        if (text){
+          q.value = text;
+          q.dispatchEvent(new Event('input', { bubbles: true }));
+          var ask = document.getElementById('mtAskBtn');
+          if (ask) ask.click();
+        }
+        done();
+      };
+      rec.onerror = function(){
+        done();
+        alert(T('مقدرتش أسمع الصوت. اتأكد إن الميكروفون مسموح للموقع، أو اكتب سؤالك.', 'I could not hear the microphone. Check that the site is allowed to use it, or type your question.'));
+      };
+      rec.onend = done;
+      try { rec.start(); } catch(e){ done(); }
+    };
+    q.insertAdjacentElement('afterend', btn);
+  }
+  function watch(){
+    inject();
+    if (window.MutationObserver){
+      var mo = new MutationObserver(function(){ inject(); });
+      mo.observe(document.body, { childList: true, subtree: true });
+    } else {
+      setInterval(inject, 1200);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+  window.MQ_voiceInject = inject;
+})();
