@@ -6623,8 +6623,10 @@ function renderAging(){
     var s = scan();
     if (!s.total) return;
     var lines = [];
-    if (s.overdue) lines.push(T('عندك {n} فاتورة فاتت ٣٠ يوم من تاريخها — بإجمالي {v}.', 'You have {n} invoices past 30 days from their date — worth {v}.', { n: s.overdue, v: money(s.overdueV) }));
-    if (s.dups) lines.push(T('و{n} فاتورة شكلها مكرر في أرشيفك.', 'And {n} invoices look duplicated in your archive.', { n: s.dups }));
+    if (s.overdue === 1) lines.push(T('عندك فاتورة واحدة فاتت ٣٠ يوم من تاريخها — بقيمة {v}.', 'You have 1 invoice past 30 days from its date — worth {v}.', { v: money(s.overdueV) }));
+    else if (s.overdue > 1) lines.push(T('عندك {n} فواتير فاتت ٣٠ يوم من تاريخها — بإجمالي {v}.', 'You have {n} invoices past 30 days from their date — worth {v}.', { n: s.overdue, v: money(s.overdueV) }));
+    if (s.dups === 1) lines.push(T('وفاتورة واحدة شكلها مكرر في أرشيفك.', 'And 1 invoice looks duplicated in your archive.'));
+    else if (s.dups > 1) lines.push(T('و{n} فواتير شكلها مكرر في أرشيفك.', 'And {n} invoices look duplicated in your archive.', { n: s.dups }));
     if (!lines.length) return;
     var card = document.createElement('div');
     card.className = 'mq-today';
