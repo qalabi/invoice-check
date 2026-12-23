@@ -1632,6 +1632,7 @@ function renderBatch(){
     + '<div class="stat amber"><div class="k">' + esc(T('إجمالي الملاحظات', 'Total notes')) + '</div><div class="v num">' + totalFindings + '</div></div>'
     + '<div class="stat green"><div class="k">' + esc(T('سليمة', 'Clean')) + '</div><div class="v num">' + (checked - withIssues) + '</div></div>';
   $('batchCount').textContent = invCount(n);
+  renderAging();
 
   const dups = dupPairs();
   if (dups.length){
@@ -6437,3 +6438,45 @@ loadAnyFile = async function(){
   return r;
 };
 
+
+/* ============================================================
+   أعمار الدفعة — من تاريخ الفاتورة نفسه، بلا أي مصدر خارجي
+   ============================================================ */
+function invDateOf(inv){
+  const d = String((inv.hdr || {}).date == null ? "" : inv.hdr.date).trim();
+  if (!d) return null;
+  let t = Date.parse(d);
+  if (isNaN(t)){
+    const m2 = d.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+    if (m2){ const dd = +m2[1], mm = +m2[2], y = +m2[3] < 100 ? 2000 + (+m2[3]) : +m2[3]; t = new Date(y, mm - 1, dd).getTime(); }
+  }
+  return isNaN(t) ? null : t;
+}
+function agingBuckets(){
+  const now = Date.now();
+  const b = [{ n: 0, v: 0 }, { n: 0, v: 0 }, { n: 0, v: 0 }];
+  let undated = 0;
+  S.invoices.forEach(function(inv){
+    const t = invDateOf(inv);
+    const s = inv.sums || {};
+    const amt = s.gross != null ? s.gross : (s.net != null ? s.net : 0);
+    if (t == null){ undated++; return; }
+    const days = Math.floor((now - t) / 86400000);
+    if (days <= 30){ b[0].n++; b[0].v += amt; }
+    else if (days <= 60){ b[1].n++; b[1].v += amt; }
+    else { b[2].n++; b[2].v += amt; }
+  });
+  return { b: b, undated: undated };
+}
+function renderAging(){
+  if (!S.invoices.length) return;
+  var el = document.getElementById("batchTotals");
+  if (!el) return;
+  const a = agingBuckets();
+  const f = function(v){ return round2(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
+  const cell = function(label, o){ return "<div class=\"box\"><div class=\"k\">" + esc(label) + "</div><div class=\"v num\">" + o.n + "</div><div class=\"muted\" style=\"font-size:12px\">" + esc(f(o.v)) + "</div></div>"; };
+  el.insertAdjacentHTML("afterbegin",
+    cell(T("أعمار: 0–30 يوم", "Aging: 0–30 days"), a.b[0]) +
+    cell(T("أعمار: 31–60 يوم", "Aging: 31–60 days"), a.b[1]) +
+    cell(T("أعمار: 61+ يوم", "Aging: 61+ days"), a.b[2]));
+}
