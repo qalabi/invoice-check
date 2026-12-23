@@ -1599,6 +1599,27 @@ function addArchive(invs){
 /* ============================================================
    الدفعة
    ============================================================ */
+/* ============================================================
+   تكرار الفاتورة في الدفعة — بصمة من رقم الفاتورة والعميل والإجمالي
+   ============================================================ */
+function dupKeyOf(inv){
+  const h = inv.hdr || {};
+  const no = String(h.invoiceNo == null ? "" : h.invoiceNo).trim().toLowerCase();
+  const cu = String(h.customer == null ? "" : h.customer).trim().toLowerCase();
+  const gr = String(h.statedGross == null ? "" : h.statedGross).trim();
+  if (!no && !gr) return "";
+  return no + "|" + cu + "|" + gr;
+}
+function dupPairs(){
+  const seen = {}; const out = [];
+  S.invoices.forEach(function(inv, i){
+    const k = dupKeyOf(inv);
+    if (!k) return;
+    if (seen[k] === undefined) seen[k] = i;
+    else out.push({ first: seen[k], dup: i });
+  });
+  return out;
+}
 function renderBatch(){
   const n = S.invoices.length;
   const checked = S.invoices.filter(i => i.checked).length;
@@ -1611,6 +1632,12 @@ function renderBatch(){
     + '<div class="stat amber"><div class="k">' + esc(T('إجمالي الملاحظات', 'Total notes')) + '</div><div class="v num">' + totalFindings + '</div></div>'
     + '<div class="stat green"><div class="k">' + esc(T('سليمة', 'Clean')) + '</div><div class="v num">' + (checked - withIssues) + '</div></div>';
   $('batchCount').textContent = invCount(n);
+
+  const dups = dupPairs();
+  if (dups.length){
+    const list = dups.map(function(d){ return "#" + (d.dup + 1) + " " + T("مكرر من", "duplicate of") + " #" + (d.first + 1); }).join(" · ");
+    $('batchStats').innerHTML += '<div class="stat red" style="grid-column:1/-1"><div class="k">' + esc(T("تكرار محتمل في الدفعة", "Possible duplicate in the batch")) + '</div><div class="v num">' + dups.length + '</div><div class="muted" style="font-size:12px">' + esc(list) + '</div></div>';
+  }
 
   $('batchRows').innerHTML = S.invoices.map((inv, i) => {
     let chip = '<span class="chip info">' + esc(T('لسه ما اتفحصتش', 'Not checked yet')) + '</span>';
