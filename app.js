@@ -1583,6 +1583,7 @@ function addArchive(invs){
     const rec = {
       ts, fileName: inv.fileName, sheetName: inv.sheetName,
       invoiceNo: String(inv.hdr.invoiceNo || '').trim(), customer: String(inv.hdr.customer || '').trim(),
+      date: String(inv.hdr.date == null ? '' : inv.hdr.date).trim(), gross: (inv.sums && inv.sums.gross != null ? inv.sums.gross : null),
       profile: (inv.profile && inv.profile.name) || '',
       lines: inv.lines.length, findings: inv.findings.length,
       bad: inv.findings.filter(f => f.sev === 'bad').length,
@@ -6578,4 +6579,73 @@ function renderAging(){
     renderCo = function(){ _rc.apply(null, arguments); try { renderReorder(); } catch(e){} };
   }
   window.MQ_reorderRows = reorderRows; window.MQ_renderReorder = renderReorder;
+})();
+
+(function(){
+  'use strict';
+  function money(v){
+    if (v == null) return '—';
+    return (typeof round2 === 'function' ? round2(v) : Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function dateOf(s){
+    var d = String(s == null ? '' : s).trim();
+    if (!d) return null;
+    var t = Date.parse(d);
+    if (isNaN(t)){
+      var m = d.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+      if (m){ var dd = +m[1], mm = +m[2], y = +m[3] < 100 ? 2000 + (+m[3]) : +m[3]; t = new Date(y, mm - 1, dd).getTime(); }
+    }
+    return isNaN(t) ? null : t;
+  }
+  function scan(){
+    var a = (typeof loadArchive === 'function') ? loadArchive() : [];
+    var now = Date.now(), overdue = 0, overdueV = 0, dups = 0, seen = {}, undated = 0;
+    a.forEach(function(r){
+      var t = dateOf(r.date);
+      var g = (typeof r.gross === 'number') ? r.gross : null;
+      if (t == null){ undated++; }
+      else {
+        var due = t + 30 * 86400000;
+        if (due < now){ overdue++; if (g != null) overdueV += g; }
+      }
+      var k = String(r.invoiceNo || '').trim().toLowerCase() + '|' + String(r.customer || '').trim().toLowerCase() + '|' + (r.gross == null ? '' : r.gross);
+      if (k !== '||'){
+        if (seen[k]) dups++; else seen[k] = 1;
+      }
+    });
+    return { overdue: overdue, overdueV: overdueV, dups: dups, total: a.length, undated: undated };
+  }
+  function render(){
+    var host = document.getElementById('s-upload');
+    if (!host) return;
+    var old = host.querySelector('.mq-today');
+    if (old) old.parentNode.removeChild(old);
+    var s = scan();
+    if (!s.total) return;
+    var lines = [];
+    if (s.overdue) lines.push(T('عندك {n} فاتورة فاتت ٣٠ يوم من تاريخها — بإجمالي {v}.', 'You have {n} invoices past 30 days from their date — worth {v}.', { n: s.overdue, v: money(s.overdueV) }));
+    if (s.dups) lines.push(T('و{n} فاتورة شكلها مكرر في أرشيفك.', 'And {n} invoices look duplicated in your archive.', { n: s.dups }));
+    if (!lines.length) return;
+    var card = document.createElement('div');
+    card.className = 'mq-today';
+    card.style.cssText = 'margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#fff8e6;border:1px solid #f0d9a8;font-size:14px';
+    card.innerHTML = '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">'
+      + '<div><div style="font-weight:700;margin-bottom:6px">' + esc(T('النهاردة — محتاج انتباهك', 'Today — needs your attention')) + '</div>'
+      + '<ul style="margin:0;padding-inline-start:18px">' + lines.map(function(l){ return '<li style="margin:4px 0">' + esc(l) + '</li>'; }).join('') + '</ul>'
+      + '<div style="margin-top:8px"><a href="#" id="mqTodayGo" style="font-weight:600">' + esc(T('افتح الأرشيف', 'Open the archive')) + '</a></div></div>'
+      + '<button type="button" id="mqTodayX" aria-label="close" style="border:0;background:transparent;font-size:18px;cursor:pointer;line-height:1">&times;</button>'
+      + '</div>';
+    host.insertBefore(card, host.firstChild);
+    var x = document.getElementById('mqTodayX');
+    if (x) x.onclick = function(e){ e.preventDefault(); card.parentNode.removeChild(card); };
+    var go2 = document.getElementById('mqTodayGo');
+    if (go2) go2.onclick = function(e){
+      e.preventDefault();
+      var b = document.getElementById('btnArchive');
+      if (b) b.click();
+    };
+  }
+  window.MQ_today = render;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(render, 400); });
+  else setTimeout(render, 400);
 })();
