@@ -6481,3 +6481,101 @@ function renderAging(){
     cell(T("أعمار: 61+ يوم", "Aging: 61+ days"), a.b[2]);
   setTimeout(function(){ const host = document.getElementById("batchTotals"); if (host){ var old = host.querySelectorAll(".aging-cell"); for (var i2 = 0; i2 < old.length; i2++) old[i2].parentNode.removeChild(old[i2]); host.insertAdjacentHTML("afterbegin", html); } }, 0);
 }
+
+(function(){
+  'use strict';
+  function rp(){
+    var lead = 30, safety = 7;
+    try {
+      var l = parseInt(localStorage.getItem('mq_lead_days'), 10); if (!isNaN(l) && l > 0) lead = l;
+      var s = parseInt(localStorage.getItem('mq_safety_days'), 10); if (!isNaN(s) && s >= 0) safety = s;
+    } catch(e){}
+    return { lead: lead, safety: safety };
+  }
+  function rowsOf(R){
+    if (R.rows && R.rows.length) return R.rows;
+    return (R.shortRows || []).concat(R.surRows || []);
+  }
+  function reorderRows(){
+    var co = S.co, R = co && co.res;
+    if (!R) return [];
+    var p = rp(), byItem = {};
+    rowsOf(R).forEach(function(r){
+      if (r.rec == null) return;
+      var k = r.item || r.code || ('row' + r.rowNo);
+      if (!byItem[k]) byItem[k] = { label: r.label || r.item || k, code: r.code || '', unit: (r.unit == null ? null : r.unit), pts: [] };
+      byItem[k].pts.push({ t: r.dateT || 0, qty: r.rec, price: r.unit });
+    });
+    var out = [];
+    Object.keys(byItem).forEach(function(k){
+      var g = byItem[k];
+      if (g.pts.length < 2) return;
+      g.pts.sort(function(a, b){ return a.t - b.t; });
+      var a = g.pts[0], b = g.pts[g.pts.length - 1];
+      if (!a.t || !b.t || b.t <= a.t) return;
+      var days = (b.t - a.t) / 86400000;
+      if (days < 7) return;
+      var used = a.qty - b.qty;
+      if (!(used > 0)) return;
+      var rate = used / days;
+      var point = rate * (p.lead + p.safety);
+      var qty = Math.max(0, Math.ceil(point - b.qty));
+      if (qty <= 0) return;
+      out.push({ label: g.label, code: g.code, last: b.qty, rate: rate, point: point, qty: qty, value: (b.price == null ? null : qty * b.price), days: Math.round(days) });
+    });
+    out.sort(function(x, y){ return (y.value || 0) - (x.value || 0) || y.qty - x.qty; });
+    return out;
+  }
+  function renderReorder(){
+    var host = document.getElementById('coPaper');
+    if (!host) return;
+    var old = host.querySelector('.reorder-sec');
+    if (old) old.parentNode.removeChild(old);
+    var p = rp(), rows = reorderRows();
+    var sec = document.createElement('div');
+    sec.className = 'reorder-sec';
+    var h = '<h3 class="pt">' + esc(T('حد إعادة الطلب — من معدل الصرف في ملفك', 'Reorder point — from the usage rate in your file')) + '</h3>';
+    h += '<p class="cosum">' + esc(T(
+      'الطريقة: (المسجل في أول جرد − المسجل في آخر جرد) ÷ الأيام بينهم = معدل الصرف اليومي. نقطة إعادة الطلب = المعدل × (مدة التوريد + الأمان). الكمية المقترحة = النقطة − آخر مسجل. مدة التوريد ' + p.lead + ' يوم والأمان ' + p.safety + ' يوم.',
+      'Method: (recorded at the first count − recorded at the last count) ÷ days between them = daily usage. Reorder point = rate × (lead time + safety). Suggested qty = point − last recorded. Lead time ' + p.lead + ' days, safety ' + p.safety + ' days.')) + '</p>';
+    h += '<div style="display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:13px">'
+      + '<label>' + esc(T('مدة التوريد (يوم)', 'Lead time (days)')) + ' <input id="mqLead" type="number" min="1" step="1" value="' + p.lead + '" style="width:84px"></label>'
+      + '<label>' + esc(T('أمان (يوم)', 'Safety (days)')) + ' <input id="mqSafety" type="number" min="0" step="1" value="' + p.safety + '" style="width:84px"></label>'
+      + '</div>';
+    if (!rows.length){
+      h += '<div class="coproblem">' + esc(T('مفيش صنف عنده جردين بتاريخين مختلفين ومعدل صرف موجب، فالبيانات مش كافية لحساب حد إعادة الطلب. لازم نفس الأصناف تظهر في جردين بتواريخ مختلفة.', 'No item appears in two counts with different dates and a positive usage rate, so the data is not enough for a reorder point. The same items need to appear in two counts with different dates.')) + '</div>';
+    } else {
+      h += '<div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'
+        + [T('الصنف', 'Item'), T('آخر مسجل', 'Last recorded'), T('معدل الصرف/يوم', 'Usage / day'), T('نقطة إعادة الطلب', 'Reorder point'), T('الكمية المقترحة', 'Suggested qty'), T('القيمة', 'Value')]
+            .map(function(x){ return '<th style="text-align:right;padding:6px;border-bottom:1px solid #ddd">' + esc(x) + '</th>'; }).join('')
+        + '</tr></thead><tbody>';
+      rows.slice(0, 12).forEach(function(r){
+        var money = (r.value == null) ? '—' : (typeof coMF === 'function' ? coMF(r.value) : String(Math.round(r.value)));
+        h += '<tr>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(r.label) + (r.code ? ' <span class="muted">' + esc(r.code) + '</span>' : '') + '</td>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(String(r.last)) + '</td>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(r.rate.toFixed(2)) + '</td>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(r.point.toFixed(1)) + '</td>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0"><b>' + esc(String(r.qty)) + '</b></td>'
+          + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(money) + '</td>'
+          + '</tr>';
+      });
+      h += '</tbody></table></div>';
+      if (rows.length > 12) h += '<p class="cosum">' + esc(T('بيتعرض أعلى ١٢ صنف بالقيمة. الإجمالي: ' + rows.length + ' صنف محتاج شراء.', 'Showing the top 12 by value. Total: ' + rows.length + ' items need buying.')) + '</p>';
+    }
+    sec.innerHTML = h;
+    host.appendChild(sec);
+    var li = document.getElementById('mqLead'), si = document.getElementById('mqSafety');
+    function apply(){
+      try { localStorage.setItem('mq_lead_days', String(parseInt(li.value, 10) || 30)); localStorage.setItem('mq_safety_days', String(parseInt(si.value, 10) || 0)); } catch(e){}
+      renderReorder();
+    }
+    if (li) li.onchange = apply;
+    if (si) si.onchange = apply;
+  }
+  if (typeof renderCo === 'function'){
+    var _rc = renderCo;
+    renderCo = function(){ _rc.apply(null, arguments); try { renderReorder(); } catch(e){} };
+  }
+  window.MQ_reorderRows = reorderRows;
+})();
