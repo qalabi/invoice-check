@@ -6728,3 +6728,150 @@ function renderAging(){
   else watch();
   window.MQ_voiceInject = inject;
 })();
+
+(function(){
+  'use strict';
+  function num(s){
+    var t = String(s == null ? '' : s).replace(/[^\d.,\-]/g, '').replace(/,/g, '');
+    var v = parseFloat(t);
+    return isNaN(v) ? null : v;
+  }
+  function dateOf(s){
+    var d = String(s == null ? '' : s).trim();
+    if (!d) return null;
+    var t = Date.parse(d);
+    if (isNaN(t)){
+      var m = d.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+      if (m){ var dd = +m[1], mm = +m[2], y = +m[3] < 100 ? 2000 + (+m[3]) : +m[3]; t = new Date(y, mm - 1, dd).getTime(); }
+    }
+    return isNaN(t) ? null : t;
+  }
+  function splitLine(line){
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++){
+      var ch = line[i];
+      if (ch === '"'){ if (q && line[i+1] === '"'){ cur += '"'; i++; } else q = !q; }
+      else if ((ch === ',' || ch === ';' || ch === '\t') && !q){ out.push(cur); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map(function(x){ return x.trim().replace(/^"|"$/g, ''); });
+  }
+  function parse(text){
+    var lines = String(text || '').split(/\r?\n/).filter(function(l){ return l.trim(); });
+    if (!lines.length) return [];
+    var rows = lines.map(splitLine);
+    var header = rows[0];
+    var iDate = -1, iAmt = -1, iDesc = -1;
+    header.forEach(function(h, i){
+      var k = h.toLowerCase();
+      if (iDate < 0 && /date|تاريخ/.test(k)) iDate = i;
+      if (iAmt < 0 && /amount|total|value|مبلغ|قيمة/.test(k)) iAmt = i;
+      if (iDesc < 0 && /desc|narrat|reference|details|بيان|وصف|مرجع/.test(k)) iDesc = i;
+    });
+    var start = 1;
+    if (iDate < 0 || iAmt < 0){
+      iDate = 0; iAmt = -1; iDesc = 2;
+      for (var c = 1; c < header.length; c++){ if (num(header[c]) != null && iAmt < 0) { iAmt = c; break; } }
+      if (iAmt < 0) iAmt = 1;
+      start = 0;
+    }
+    var out = [];
+    for (var r = start; r < rows.length; r++){
+      var row = rows[r];
+      var t = dateOf(row[iDate]);
+      var a = num(row[iAmt]);
+      if (a == null) continue;
+      out.push({ t: t, amount: Math.abs(a), desc: iDesc >= 0 ? String(row[iDesc] || '') : '', raw: row.join(' ') });
+    }
+    return out;
+  }
+  function invAmount(inv){
+    var s = inv.sums || {};
+    if (s.gross != null) return s.gross;
+    if (s.net != null) return s.net;
+    return null;
+  }
+  function invDate(inv){
+    var d = String((inv.hdr || {}).date == null ? '' : (inv.hdr || {}).date).trim();
+    return dateOf(d);
+  }
+  function match(bankRows){
+    var invs = (S.invoices || []).map(function(inv, i){
+      return { i: i, inv: inv, amount: invAmount(inv), t: invDate(inv), no: String((inv.hdr || {}).invoiceNo || '').trim() };
+    });
+    var usedInv = {}, usedBank = {}, matched = [];
+    bankRows.forEach(function(b, bi){
+      for (var k = 0; k < invs.length; k++){
+        var v = invs[k];
+        if (usedInv[k] || v.amount == null) continue;
+        var amtOk = Math.abs(Math.abs(v.amount) - b.amount) <= Math.max(0.02, Math.abs(v.amount) * 0.005);
+        if (!amtOk) continue;
+        var dayOk = true;
+        if (v.t && b.t) dayOk = Math.abs(v.t - b.t) <= 5 * 86400000;
+        var refOk = v.no && b.desc && b.desc.toLowerCase().indexOf(v.no.toLowerCase()) >= 0;
+        if (dayOk || refOk){
+          usedInv[k] = 1; usedBank[bi] = 1;
+          matched.push({ invoice: k, bank: bi, byRef: !!refOk });
+          break;
+        }
+      }
+    });
+    var bankOnly = bankRows.filter(function(_, i){ return !usedBank[i]; });
+    var invOnly = invs.filter(function(_, k){ return !usedInv[k]; });
+    return { matched: matched, bankOnly: bankOnly, invOnly: invOnly, nBank: bankRows.length, nInv: invs.length };
+  }
+  function money(v){
+    if (v == null) return '—';
+    return (typeof round2 === 'function' ? round2(v) : Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+  function render(res){
+    var host = document.getElementById('mqBankOut');
+    if (!host) return;
+    var h = '<div style="margin-top:10px;font-size:14px">';
+    h += '<div style="font-weight:700;margin-bottom:6px">' + esc(T('نتيجة المطابقة', 'Match result')) + '</div>';
+    h += '<div>' + esc(T('كشف البنك: {a} حركة · الفواتير: {b}', 'Bank rows: {a} · invoices: {b}', { a: res.nBank, b: res.nInv })) + '</div>';
+    h += '<div>' + esc(T('متطابق: {n}', 'Matched: {n}', { n: res.matched.length })) + ' · ' + esc(T('في البنك بس: {n}', 'In the bank only: {n}', { n: res.bankOnly.length })) + ' · ' + esc(T('في الفواتير بس: {n}', 'In the invoices only: {n}', { n: res.invOnly.length })) + '</div>';
+    if (res.bankOnly.length){
+      h += '<div style="margin-top:8px"><b>' + esc(T('حركات في البنك من غير فاتورة', 'Bank rows with no invoice')) + '</b><ul style="margin:4px 0;padding-inline-start:18px">'
+        + res.bankOnly.slice(0, 8).map(function(b){ return '<li>' + esc((b.desc || '—').slice(0, 50)) + ' — ' + esc(money(b.amount)) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (res.invOnly.length){
+      h += '<div style="margin-top:8px"><b>' + esc(T('فواتير من غير حركة في البنك', 'Invoices with no bank row')) + '</b><ul style="margin:4px 0;padding-inline-start:18px">'
+        + res.invOnly.slice(0, 8).map(function(v){ return '<li>' + esc(v.no || ('#' + (v.i + 1))) + ' — ' + esc(money(v.amount)) + '</li>'; }).join('') + '</ul></div>';
+    }
+    h += '</div>';
+    host.innerHTML = h;
+  }
+  function panel(){
+    var host = document.getElementById('s-batch');
+    if (!host || document.getElementById('mqBankCard')) return;
+    var card = document.createElement('div');
+    card.id = 'mqBankCard';
+    card.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
+    card.innerHTML = '<div style="font-weight:700">' + esc(T('طابِق كشف البنك', 'Match a bank statement')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('ارفع كشف CSV (تاريخ، مبلغ، بيان). المطابقة بتتم على جهازك: مبلغ قريب وتاريخ ±٥ أيام أو رقم الفاتورة جوه البيان.', 'Upload a CSV statement (date, amount, description). Matching runs on your device: close amount and a date within ±5 days, or the invoice number inside the description.')) + '</div>'
+      + '<input id="mqBankFile" type="file" accept=".csv,.txt" style="font:inherit">'
+      + '<div id="mqBankOut"></div>';
+    host.insertBefore(card, host.firstChild);
+    var inp = document.getElementById('mqBankFile');
+    inp.onchange = function(){
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function(){
+        try { render(match(parse(String(fr.result || '')))); }
+        catch(e){ var o = document.getElementById('mqBankOut'); if (o) o.textContent = String(e); }
+      };
+      fr.readAsText(f);
+    };
+  }
+  function watch(){
+    panel();
+    if (window.MutationObserver){ new MutationObserver(panel).observe(document.body, { childList: true, subtree: true }); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.MQ_bankParse = parse;
+  window.MQ_bankMatch = match;
+  window.MQ_bankRender = render;
+})();
