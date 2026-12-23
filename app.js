@@ -6577,5 +6577,5 @@ function renderAging(){
     var _rc = renderCo;
     renderCo = function(){ _rc.apply(null, arguments); try { renderReorder(); } catch(e){} };
   }
-  window.MQ_reorderRows = reorderRows;
+  window.MQ_reorderRows = reorderRows; window.MQ_renderReorder = renderReorder;
 })();
