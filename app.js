@@ -6474,10 +6474,10 @@ function renderAging(){
   if (!el) return;
   const a = agingBuckets();
   const f = function(v){ return round2(v).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 }); };
-  const cell = function(label, o){ return "<div class=\"box\"><div class=\"k\">" + esc(label) + "</div><div class=\"v num\">" + o.n + "</div><div class=\"muted\" style=\"font-size:12px\">" + esc(f(o.v)) + "</div></div>"; };
+  const cell = function(label, o){ return "<div class=\"box aging-cell\"><div class=\"k\">" + esc(label) + "</div><div class=\"v num\">" + o.n + "</div><div class=\"muted\" style=\"font-size:12px\">" + esc(f(o.v)) + "</div></div>"; };
   const html =
     cell(T("أعمار: 0–30 يوم", "Aging: 0–30 days"), a.b[0]) +
     cell(T("أعمار: 31–60 يوم", "Aging: 31–60 days"), a.b[1]) +
     cell(T("أعمار: 61+ يوم", "Aging: 61+ days"), a.b[2]);
-  setTimeout(function(){ const host = document.getElementById("batchTotals"); if (host) host.insertAdjacentHTML("afterbegin", html); }, 0);
+  setTimeout(function(){ const host = document.getElementById("batchTotals"); if (host){ var old = host.querySelectorAll(".aging-cell"); for (var i2 = 0; i2 < old.length; i2++) old[i2].parentNode.removeChild(old[i2]); host.insertAdjacentHTML("afterbegin", html); } }, 0);
 }
