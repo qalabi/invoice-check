@@ -6974,7 +6974,15 @@ function renderAging(){
     var host = document.getElementById('mqLandedOut');
     if (!host) return;
     var sel = document.getElementById('mqLandedInv');
+    var invs = S.invoices || [];
+    if (sel && sel.options.length !== invs.length){
+      sel.innerHTML = invs.map(function(inv, i){
+        return '<option value="' + i + '">' + esc((inv.hdr && inv.hdr.invoiceNo) || inv.fileName || ('#' + (i + 1))) + '</option>';
+      }).join('');
+      sel.value = '0';
+    }
     var idx = sel ? parseInt(sel.value, 10) : 0;
+    if (isNaN(idx) || idx < 0) idx = 0;
     var inv = (S.invoices || [])[idx];
     if (!inv){ host.innerHTML = ''; return; }
     var cost = num((document.getElementById('mqFreight') || {}).value) + num((document.getElementById('mqCustoms') || {}).value);
