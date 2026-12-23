@@ -7041,3 +7041,75 @@ function renderAging(){
   window.MQ_landedCalc = calc;
   window.MQ_landedRender = render;
 })();
+
+(function(){
+  'use strict';
+  var FIELDS = [
+    { key: 'invoiceNo', ar: 'رقم الفاتورة', en: 'Invoice number', label: 'invoice', impact_ar: 'من غيره مش بنعرف نربط الملف بأي فاتورة.', impact_en: 'Without it the file cannot be tied to any invoice.' },
+    { key: 'date', ar: 'التاريخ', en: 'Date', label: 'date', impact_ar: 'من غيره مفيش استحقاق ولا أعمار ديون.', impact_en: 'Without it there is no due date and no aging.' },
+    { key: 'customer', ar: 'العميل', en: 'Customer', label: 'customer', impact_ar: 'من غيره مفيش مطابقة مع كشف البنك.', impact_en: 'Without it there is no matching against a bank statement.' },
+    { key: 'total', ar: 'الإجمالي', en: 'Total', label: 'total', impact_ar: 'من غيره مفيش فحص حسابات ولا أعمار.', impact_en: 'Without it there are no arithmetic checks and no aging.' },
+    { key: 'taxNo', ar: 'الرقم الضريبي', en: 'Tax number', label: 'tax', impact_ar: 'من غيره الفاتورة مش مكتملة للفحص الضريبي.', impact_en: 'Without it the invoice is not complete for a tax check.' }
+  ];
+  function lang(){ try { if (typeof LANG !== 'undefined' && LANG) return LANG; } catch(e){} return 'ar'; }
+  function T(a,b){ return lang() === 'en' ? b : a; }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function card(){
+    var host = document.getElementById('s-upload');
+    if (!host || document.getElementById('mqReaderCard')) return;
+    var el = document.createElement('div');
+    el.id = 'mqReaderCard';
+    el.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
+    el.innerHTML = '<div style="font-weight:700">' + esc(T('ملف مش شيت؟ اقرأه هنا', 'Not a spreadsheet? Read it here')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('PDF أو نص أو CSV — بنقراه في المتصفح، ونعرض اللي فيه، ونقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.', 'PDF, text or CSV — read in the browser. We show what is inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
+      + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
+      + '<div id="mqReaderOut"></div>';
+    host.appendChild(el);
+    document.getElementById('mqReaderFile').onchange = function(){
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var out = document.getElementById('mqReaderOut');
+      out.innerHTML = '<div class="muted" style="margin-top:10px">' + esc(T('بقرا…', 'Reading…')) + '</div>';
+      if (!window.MQReader){ out.innerHTML = '<div class="muted">' + esc(T('القارئ مش محمّل على الصفحة دي.', 'The reader is not loaded on this page.')) + '</div>'; return; }
+      window.MQReader.read(f).then(function(r){
+        var h = '';
+        if (!r.ok){
+          h += '<div style="margin-top:10px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">'
+            + esc(r.note || r.reason) + '</div>';
+          if (r.kind === 'spreadsheet'){
+            h += '<div class="muted" style="margin-top:6px;font-size:13px">' + esc(T('الشيتات ليها قارئها على الصفحة الرئيسية — ارفعه من «ارفع الملف» فوق.', 'Spreadsheets have their own reader on the main screen — upload it with the button above.')) + '</div>';
+          }
+          out.innerHTML = h;
+          return;
+        }
+        var miss = window.MQReader.missing(r.text, FIELDS);
+        h += '<div style="margin-top:10px;font-size:14px">'
+          + esc(T('النوع: ', 'Type: ')) + esc(r.kind) + ' · '
+          + esc(T('الحجم: ', 'Size: ')) + esc(String(r.bytes)) + ' '
+          + esc(T('بايت', 'bytes')) + (r.pages ? ' · ' + esc(T('صفحات: ', 'pages: ')) + esc(String(r.pages)) : '')
+          + '</div>';
+        h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
+          + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';
+        if (miss.missing.length){
+          h += '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
+            + '<div style="font-weight:700;margin-bottom:6px">' + esc(T('ناقص للتحليل', 'Missing for the analysis')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13.5px">';
+          miss.missing.forEach(function(k){
+            var f = FIELDS.filter(function(x){ return x.key === k; })[0];
+            if (!f) return;
+            h += '<li style="margin:4px 0"><b>' + esc(T(f.ar, f.en)) + '</b> — ' + esc(T(f.impact_ar, f.impact_en)) + '</li>';
+          });
+          h += '</ul></div>';
+        } else {
+          h += '<div style="margin-top:12px;color:#1e7b4f;font-weight:600">' + esc(T('كل الحقول الأساسية ظاهرة في الملف — جاهز للتحليل.', 'All the core fields are there — ready for analysis.')) + '</div>';
+        }
+        out.innerHTML = h;
+      });
+    };
+  }
+  function watch(){
+    card();
+    if (window.MutationObserver) new MutationObserver(card).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.MQ_readerCard = card;
+})();
