@@ -6952,3 +6952,84 @@ function renderAging(){
     renderCo = function(){ _rc.apply(null, arguments); try { render(); } catch(e){} };
   }
 })();
+
+(function(){
+  'use strict';
+  function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; }
+  function money(v){ return (typeof round2 === 'function' ? round2(v) : Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function calc(inv, cost, basis){
+    var lines = (inv && inv.lines) || [];
+    var totVal = 0, totQty = 0;
+    lines.forEach(function(l){ totVal += num(l.lineTotal); totQty += num(l.qty); });
+    var out = lines.map(function(l){
+      var v = num(l.lineTotal), q = num(l.qty);
+      var share = basis === 'qty' ? (totQty ? q / totQty : 0) : (totVal ? v / totVal : 0);
+      var alloc = cost * share;
+      var landedUnit = q ? (v + alloc) / q : null;
+      return { desc: l.desc || l.code || '', qty: q, unit: (q ? v / q : null), alloc: alloc, landedUnit: landedUnit, share: share };
+    });
+    return { lines: out, totVal: totVal, totQty: totQty, cost: cost };
+  }
+  function render(){
+    var host = document.getElementById('mqLandedOut');
+    if (!host) return;
+    var sel = document.getElementById('mqLandedInv');
+    var idx = sel ? parseInt(sel.value, 10) : 0;
+    var inv = (S.invoices || [])[idx];
+    if (!inv){ host.innerHTML = ''; return; }
+    var cost = num((document.getElementById('mqFreight') || {}).value) + num((document.getElementById('mqCustoms') || {}).value);
+    var basis = (document.getElementById('mqBasis') || {}).value || 'value';
+    var r = calc(inv, cost, basis);
+    var h = '<div style="font-size:14px;margin-top:10px">';
+    h += '<div>' + esc(T('إجمالي تكلفة الوصول: {c} موزّعة على {n} سطر', 'Total landed cost: {c} across {n} lines', { c: money(cost), n: r.lines.length })) + '</div>';
+    if (!r.lines.length){ h += '<div class="muted">' + esc(T('الفاتورة دي مفيهاش سطور محسوبة.', 'This invoice has no computed lines.')) + '</div></div>'; host.innerHTML = h; return; }
+    h += '<div style="overflow:auto;margin-top:8px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'
+      + [T('السطر', 'Line'), T('الكمية', 'Qty'), T('سعر الوحدة', 'Unit price'), T('نصيبه من التكلفة', 'Allocated cost'), T('تكلفة الوحدة بعد الوصول', 'Landed unit cost')]
+          .map(function(x){ return '<th style="text-align:right;padding:6px;border-bottom:1px solid #ddd">' + esc(x) + '</th>'; }).join('')
+      + '</tr></thead><tbody>';
+    r.lines.slice(0, 10).forEach(function(l){
+      h += '<tr>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(String(l.desc).slice(0, 40)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(String(l.qty)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(l.unit == null ? '—' : money(l.unit)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0">' + esc(money(l.alloc)) + '</td>'
+        + '<td style="padding:6px;border-bottom:1px solid #f0f0f0"><b>' + esc(l.landedUnit == null ? '—' : money(l.landedUnit)) + '</b></td>'
+        + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    if (r.lines.length > 10) h += '<div class="muted" style="font-size:12px">' + esc(T('أول ١٠ سطور من ' + r.lines.length + '.', 'First 10 of ' + r.lines.length + ' lines.')) + '</div>';
+    h += '</div>';
+    host.innerHTML = h;
+  }
+  function panel(){
+    var host = document.getElementById('s-batch');
+    if (!host || document.getElementById('mqLandedCard')) return;
+    var card = document.createElement('div');
+    card.id = 'mqLandedCard';
+    card.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
+    var opts = (S.invoices || []).map(function(inv, i){
+      return '<option value="' + i + '">' + esc((inv.hdr && inv.hdr.invoiceNo) || inv.fileName || ('#' + (i + 1))) + '</option>';
+    }).join('');
+    card.innerHTML = '<div style="font-weight:700">' + esc(T('توزيع تكلفة الوصول', 'Landed cost split')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('اكتب الشحن والجمارك، واختر التوزيع بالقيمة أو بالكمية. الأداة تحسب نصيب كل سطر وتكلفة الوحدة بعد الوصول — كلها من أرقام فاتورتك.', 'Enter freight and customs, then split by value or by quantity. Each line gets its share and its landed unit cost — all from your invoice numbers.')) + '</div>'
+      + '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;align-items:flex-end">'
+      + '<label>' + esc(T('الفاتورة', 'Invoice')) + '<br><select id="mqLandedInv" style="font:inherit;padding:6px">' + opts + '</select></label>'
+      + '<label>' + esc(T('الشحن', 'Freight')) + '<br><input id="mqFreight" type="number" step="any" value="0" style="width:110px;padding:6px"></label>'
+      + '<label>' + esc(T('الجمارك', 'Customs')) + '<br><input id="mqCustoms" type="number" step="any" value="0" style="width:110px;padding:6px"></label>'
+      + '<label>' + esc(T('التوزيع', 'Split by')) + '<br><select id="mqBasis" style="font:inherit;padding:6px"><option value="value">' + esc(T('بالقيمة', 'By value')) + '</option><option value="qty">' + esc(T('بالكمية', 'By quantity')) + '</option></select></label>'
+      + '</div><div id="mqLandedOut"></div>';
+    host.insertBefore(card, host.firstChild);
+    ['mqLandedInv', 'mqFreight', 'mqCustoms', 'mqBasis'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.onchange = render;
+    });
+    render();
+  }
+  function watch(){
+    panel();
+    if (window.MutationObserver) new MutationObserver(panel).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+  window.MQ_landedCalc = calc;
+  window.MQ_landedRender = render;
+})();
