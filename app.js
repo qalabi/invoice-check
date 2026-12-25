@@ -831,7 +831,17 @@ function loadMapping(sig){
 async function readWorkbook(file){
   const name = file.name || T('ملف', 'file');
   const ext = (name.split('.').pop() || '').toLowerCase();
-  if (['xlsx','xls','csv','xml','json'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv أو xml أو json', 'The file must be xlsx, xls, csv, xml or json'), sheets:[]};
+  if (ext === 'pdf'){
+    if (!window.MADQ_PDF) return {name, error:T('قارئ الـPDF مش محمّل على الصفحة دي.', 'The PDF reader is not loaded on this page.'), sheets:[]};
+    try {
+      const r = await window.MADQ_PDF.rows(file);
+      if (!r.chars) return {name, error:T('الـPDF ده مفيهوش نص قابل للتحديد — شكله مسح ضوئي (صورة). المسح محتاج قارئ صور، وده مش في النسخة دي لسه.', 'This PDF has no selectable text — it looks like a scan. Scans need the image reader, which this version does not have yet.'), sheets:[]};
+      return {name, sheets:[{name:'PDF', rows:r.rows, offset:0}]};
+    } catch(e){
+      return {name, error:T('مش قادر أقرا الـPDF ده. جرّب تصدّره Excel، أو اتأكد إنه مش محمي بكلمة سر.', 'I cannot read this PDF. Try exporting it to Excel, or check that it is not password protected.'), sheets:[]};
+    }
+  }
+  if (['xlsx','xls','csv','xml','json'].indexOf(ext) < 0) return {name, error:T('الملف لازم يكون xlsx أو xls أو csv أو pdf أو xml أو json', 'The file must be xlsx, xls, csv, pdf, xml or json'), sheets:[]};
   if ((ext === 'xml' || ext === 'json') && window.MDQ_XML){
     try {
       const sheets = window.MDQ_XML.toSheets(await file.text(), ext);

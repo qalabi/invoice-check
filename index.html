@@ -163,7 +163,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
         <p id="dropSub">Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكتر من ملف مرة واحدة</p>
         <button class="btn primary pick" id="pick" type="button">اختار ملفات من جهازك</button>
-        <input type="file" id="file" accept=".xlsx,.xls,.csv,.xml,.json,text/csv,text/xml,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.pdf,.xml,.json,text/csv,text/xml,application/json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
       </div>
       <div class="samples" id="samplesRow">
         <span class="muted" style="font-size:12.5px">نزّل قالب فاضي واملا فيه، أو جرّب نموذج جاهز:</span>
@@ -795,8 +795,9 @@ window.loadXLSX = function(){
 <script src="madq-i18n-catalog.js?v=22"></script>
 <script src="madq-i18n-spans.js?v=14"></script>
 <script src="madq-i18n-verdict.js?v=1"></script>
+<script src="madq-pdf.js?v=1" defer></script>
 <script src="reader.js?v=1"></script>
-<script src="app.js?v=60"></script>
+<script src="app.js?v=61"></script>
 
 <script src="app2.js?v=21"></script>
 
