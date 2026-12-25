@@ -5487,7 +5487,10 @@ function autoPickMode(wb, fname){
     if (autoHas(hs, AUTO_TAX_W)) inv += 3;
     if (hasCust && hasQty && hasMoney) inv += 2;
     if (hasCode && hasQty && hasMoney) inv += 1;
-    if (inv && !(hasQty && hasMoney)) inv = 0;
+    // اقتراح الفواتير من غير رقم فاتورة: عمودين على الأقل من (سعر/كمية/إجمالي/ضريبة)
+    const moneySignals = (hasQty ? 1 : 0) + (hasMoney ? 1 : 0) + (autoHas(hs, AUTO_TAX_W) ? 1 : 0);
+    if (moneySignals >= 2) inv += 3;
+    if (inv && !(hasQty && hasMoney) && moneySignals < 2) inv = 0;
 
 
     let co = 0;
