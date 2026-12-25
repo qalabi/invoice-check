@@ -33,6 +33,17 @@
   }
 
   function readPdf(file) {
+    // pdf.js مستضاف مع الموقع (vendor/) — مفيش طلب لسيرفر خارجي ولا رفع لأي ملف.
+    if (global.MADQ_PDF) {
+      return global.MADQ_PDF.rows(file).then(function (r) {
+        var text = r.rows.map(function (row) { return (row || []).join('\t'); }).join('\n');
+        return { text: text, pages: r.pages };
+      });
+    }
+    return readPdfCdn(file);
+  }
+
+  function readPdfCdn(file) {
     return readAsArrayBuffer(file).then(function (buf) {
       return import(PDF_CDN).then(function (pdfjs) {
         try { pdfjs.GlobalWorkerOptions.workerSrc = PDF_WORKER; } catch (e) {}
@@ -135,7 +146,7 @@
     });
   }
 
-  var API = { read: read, missing: missing, version: 1 };
+  var API = { read: read, missing: missing, version: 2 };
   global.MQReader = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
