@@ -5,7 +5,7 @@
    ========================================================================== */
 (function (g) {
   'use strict';
-  var PAY = [];
+  var PAY = [], FORCED = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function T(ar, en) { return (g.T ? g.T(ar, en) : ar); }
@@ -93,7 +93,8 @@
     return out;
   }
 
-  function reconcile(invoices, payments) {
+  function reconcile(invoices, payments, forced) {
+    forced = forced || {};
     var invs = (invoices || []).map(function (inv) {
       return { inv: inv, no: invNo(inv), cust: invCust(inv), total: invTotal(inv), paid: 0, matches: [] };
     });
@@ -104,24 +105,39 @@
       var t = String(x.total);
       (byTotal[t] = byTotal[t] || []).push(x);
     });
-    var unmatched = [];
-    payments.forEach(function (p) {
+    var unmatched = [], candidates = [];
+    payments.forEach(function (p, pi) {
       var k = normId(p.id);
       var hit = null, how = '';
-      if (k && byId[k] && byId[k].length === 1) { hit = byId[k][0]; how = 'id'; }
+      if (forced[pi] != null && invs[forced[pi]]) { hit = invs[forced[pi]]; how = 'user'; }
+      else if (k && byId[k] && byId[k].length === 1) { hit = byId[k][0]; how = 'id'; }
       else if (!k || !byId[k]) {
         var cands = (byTotal[String(p.amount)] || []).filter(function (x) { return r2(x.total - x.paid) >= p.amount - 0.005; });
         if (cands.length === 1) { hit = cands[0]; how = 'amount'; }
       }
       if (hit) { hit.paid = r2(hit.paid + p.amount); hit.matches.push({ p: p, how: how }); }
-      else unmatched.push(p);
+      else { unmatched.push({ p: p, i: pi }); }
+    });
+    // مرشّحات: مش تخمين — اقتراح للمستخدم يقرر
+    unmatched.forEach(function (u) {
+      var p = u.p, sugg = [];
+      invs.forEach(function (x, xi) {
+        var rem = r2(x.total - x.paid);
+        if (rem <= 0.004) return;
+        var sameCust = p.payer && x.cust && normId(p.payer).indexOf(normId(x.cust)) >= 0;
+        var fitsPart = p.amount <= rem + 0.005;
+        if (!fitsPart) return;
+        var why = sameCust ? 'name' : (Math.abs(rem - p.amount) < 0.005 ? 'exact' : 'partial');
+        if (sameCust || why === 'exact' || invs.length === 1) sugg.push({ idx: xi, inv: x, why: why, rem: rem });
+      });
+      if (sugg.length) candidates.push({ p: p, i: u.i, suggestions: sugg });
     });
     invs.forEach(function (x) {
       x.remaining = r2(Math.max(0, x.total - x.paid));
       x.status = x.paid <= 0.004 ? 'unpaid' : (x.remaining <= 0.004 ? 'paid' : 'partial');
     });
     var tot = invs.reduce(function (a, x) { return { invoiced: r2(a.invoiced + x.total), paid: r2(a.paid + x.paid), remaining: r2(a.remaining + x.remaining) }; }, { invoiced: 0, paid: 0, remaining: 0 });
-    return { rows: invs, unmatched: unmatched, totals: tot };
+    return { rows: invs, unmatched: unmatched, candidates: candidates, totals: tot };
   }
 
   function statusLabel(s) {
@@ -135,7 +151,7 @@
     res.rows.forEach(function (x) {
       lines.push([x.no, '"' + String(x.cust).replace(/"/g, '""') + '"', x.total, x.paid, x.remaining, x.status].join(','));
     });
-    res.unmatched.forEach(function (p) {
+    res.unmatched.forEach(function (u) { var p = u.p || u;
       lines.push(['"' + p.id + '"', '"' + p.payer + '"', '', p.amount, '', 'unmatched'].join(','));
     });
     return lines.join('\n');
@@ -163,9 +179,11 @@
     host.innerHTML = h;
 
     var out = document.getElementById('payOut');
-    function run(payments) {
+    function run(payments, keepForced) {
       if (!payments.length) { out.innerHTML = '<div class="muted">' + esc(T('مفيش دفعات مقروءة في اللي دخلته.', 'No readable payments in what you entered.')) + '</div>'; return; }
-      var res = reconcile(invs, payments);
+      PAY = payments;
+      if (!keepForced) FORCED = {};
+      var res = reconcile(invs, payments, FORCED);
       var t = res.totals;
       var html = '<div class="card" style="padding:12px 14px;margin-bottom:12px"><b>' + esc(T('الملخص', 'Summary')) + '</b> · '
         + esc(T('إجمالي الفواتير', 'Invoiced')) + ': <b>' + money(t.invoiced) + '</b> · '
@@ -187,12 +205,40 @@
           + '</tr>';
       });
       html += '</tbody></table></div>';
+      if (res.candidates && res.candidates.length) {
+        html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #2b6cb0"><b>'
+          + esc(T('مرشّحات — إنت اللي تقرر', 'Candidates — you decide')) + '</b>'
+          + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات مش متطابقة بالرقم، وفي فاتورة ممكن تكون بتاعتها. إحنا مش بنحطها لوحدنا — اضغط «طبّق» لو صح.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
+        res.candidates.forEach(function (c) {
+          html += '<div style="margin:10px 0;padding:10px;border:1px solid #e6e2da;border-radius:10px">'
+            + '<div dir="auto"><b>' + esc((c.p.id || T('بدون رقم', 'no number')) + ' — ' + money(c.p.amount)) + '</b>'
+            + (c.p.payer ? ' · ' + esc(c.p.payer) : '') + '</div>';
+          c.suggestions.forEach(function (sg) {
+            var why = sg.why === 'name' ? T('اسم العميل مطابق', 'the customer name matches')
+              : (sg.why === 'exact' ? T('المبلغ يساوي المتبقي بالظبط', 'the amount equals the remaining balance exactly')
+              : T('المبلغ أقل من المتبقي — دفعة جزئية محتملة', 'the amount is less than the remaining balance — a possible part payment'));
+            html += '<div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+              + '<span dir="auto">' + esc((sg.inv.no || T('فاتورة بدون رقم', 'invoice without a number')) + (sg.inv.cust ? ' · ' + sg.inv.cust : '') + ' · ' + T('متبقي', 'remaining') + ' ' + money(sg.rem)) + '</span>'
+              + '<span class="muted">' + esc(why) + '</span>'
+              + '<button class="btn ghost sm" type="button" data-pi="' + c.i + '" data-ii="' + sg.idx + '">' + esc(T('طبّق', 'Apply')) + '</button>'
+              + '</div>';
+          });
+          html += '</div>';
+        });
+        html += '</div>';
+      }
       if (res.unmatched.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #b45309"><b>' + esc(T('دفعات ما اتطابقتش', 'Payments that did not match')) + ' (' + res.unmatched.length + ')</b><ul style="margin:8px 0 0;padding-inline-start:20px">'
-          + res.unmatched.map(function (p) { return '<li dir="auto">' + esc((p.id || T('بدون رقم', 'no number')) + ' — ' + money(p.amount)) + '</li>'; }).join('')
+          + res.unmatched.map(function (u) { return '<li dir="auto">' + esc(((u.p && u.p.id) || T('بدون رقم', 'no number')) + ' — ' + money(u.p ? u.p.amount : 0)) + '</li>'; }).join('')
           + '</ul><div class="muted" style="margin-top:6px">' + esc(T('مش بنخمّن: الدفعة اللي مش متأكدين منها بتظهر هنا ومش بتتحسب على أي فاتورة.', 'We do not guess: a payment we are not sure about shows here and is not counted against any invoice.')) + '</div></div>';
       }
       out.innerHTML = html;
+      Array.prototype.forEach.call(out.querySelectorAll('button[data-pi]'), function (b) {
+        b.onclick = function () {
+          FORCED[Number(b.getAttribute('data-pi'))] = Number(b.getAttribute('data-ii'));
+          run(PAY, true);
+        };
+      });
       var btn = document.getElementById('payCsv');
       if (btn) btn.onclick = function () {
         var blob = new Blob(['\uFEFF' + csvOf(res)], { type: 'text/csv;charset=utf-8' });
