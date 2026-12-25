@@ -63,14 +63,14 @@ h2.sec{font-size:17px;margin:0 0 2px;font-weight:600;letter-spacing:-.2px}
 .chip.warn{background:var(--amber-bg);color:var(--amber)}
 .chip.info{background:var(--brand-soft);color:#0A5FD0}
 .btn{border:0;background:#E9E9EB;color:var(--brand);padding:10px 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:opacity .12s ease,background .12s ease}
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:opacity .12s ease,background .12s ease;min-height:44px}
 .btn:hover{background:#DEDEE1}
 .btn:active{opacity:.72}
 .btn.primary{background:var(--brand);color:#fff}
 .btn.primary:hover{background:var(--brand2)}
 .btn.ghost{background:transparent;color:var(--brand)}
 .btn.ghost:hover{background:rgba(0,122,255,.07)}
-.btn.link{background:transparent;color:var(--brand);padding:8px 2px;font-weight:500;font-size:16px}
+.btn.link{background:transparent;color:var(--brand);padding:8px 2px;font-weight:500;font-size:16px;min-height:44px}
 .btn.link:hover{background:transparent;opacity:.65}
 .btn.sm{padding:7px 12px;font-size:13.5px;border-radius:9px}
 .btn.danger{background:transparent;color:var(--red)}
