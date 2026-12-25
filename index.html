@@ -111,6 +111,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
         <button class="btn link" id="btnInsights" type="button">التحليل</button>
         <button class="btn link" id="btnInvoices" type="button">الفواتير</button>
+        <button class="btn link" id="btnPay" type="button"><span class="i18n-ar">الدفعات</span><span class="i18n-en">Payments</span></button>
         <div class="langsw" id="langSw" role="group" aria-label="Language"></div>
       </div>
     </div>
@@ -631,6 +632,10 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     <div class="card sheet"><div id="mvBody"></div></div>
   </section>
 
+  <section id="s-pay" class="screen">
+    <div class="card sheet"><div id="payBody"></div></div>
+  </section>
+
   <!-- ================= من غير ملف ================= -->
   <section id="s-bud" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -796,8 +801,9 @@ window.loadXLSX = function(){
 <script src="madq-i18n-spans.js?v=14"></script>
 <script src="madq-i18n-verdict.js?v=1"></script>
 <script src="madq-pdf.js?v=1" defer></script>
+<script src="madq-pay.js?v=1" defer></script>
 <script src="reader.js?v=2"></script>
-<script src="app.js?v=63"></script>
+<script src="app.js?v=64"></script>
 
 <script src="app2.js?v=21"></script>
 

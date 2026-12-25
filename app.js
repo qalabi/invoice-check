@@ -1147,7 +1147,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -1157,6 +1157,7 @@ function go(name){
   S.lastView = name;
   if (name === 'insights' && window.madqModules && window.madqModules.insights) window.madqModules.insights();
   if (name === 'invoices' && window.madqModules && window.madqModules.invoices) window.madqModules.invoices();
+  if (name === 'pay' && window.MADQ_PAY) window.MADQ_PAY.render();
   setSteps();
   if (name === 'map'){ renderMap(); renderHdrForm(); }
   if (name === 'batch') renderBatch();
@@ -2686,6 +2687,7 @@ function init(){
   $('btnCheck2').onclick = runCheck;
   $('btnCheckAll').onclick = checkAll;
   $('btnArchive').onclick = () => go('archive');
+  if ($('btnPay')) $('btnPay').onclick = () => go('pay');
   $('btnBatchArchive').onclick = () => go('archive');
   $('btnArchiveClear').onclick = () => {
     if (window.confirm(T('تمسح أرشيف الفحص كله من المتصفح ده؟ مش هينفع نرجّعه.', 'Delete the whole check archive from this browser? It cannot be undone.'))){
