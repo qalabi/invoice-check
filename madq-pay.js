@@ -147,14 +147,14 @@
     var invs = [];
     try { if (typeof S !== 'undefined' && S && S.invoices) invs = S.invoices; } catch (e) { invs = []; }
     var h = '';
-    h += '<h2 style="margin:0 0 6px">' + esc(T('الدفعات والمستحقات', 'Payments and what is owed')) + '</h2>';
+    h += '<h2 style="margin:0 0 6px;font-size:22px;line-height:1.3">' + esc(T('الدفعات والمستحقات', 'Payments and what is owed')) + '</h2>';
     h += '<p class="muted" style="margin:0 0 14px">' + esc(T('ارفع كشف دفعات (csv أو xlsx أو PDF)، أو الصق سطر لكل دفعة: رقم الفاتورة والمبلغ. كل حاجة بتتحسب في المتصفح، مفيش ملف بيطلع من جهازك.', 'Load a payments file (csv, xlsx or PDF), or paste one line per payment: invoice number and amount. Everything runs in the browser; no file leaves your device.')) + '</p>';
     if (!invs.length) {
       h += '<div class="card" style="padding:14px 16px;border-left:3px solid #b45309"><b>' + esc(T('مفيش فواتير محمّلة', 'No invoices loaded')) + '</b> — ' + esc(T('ارفع فاتورة الأول من «ارفع الملف»، وبعدين ارجع هنا.', 'Load an invoice first with “Upload the file”, then come back.')) + '</div>';
       host.innerHTML = h; return;
     }
     h += '<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">';
-    h += '<input id="payFile" type="file" accept=".csv,.xlsx,.xls,.pdf,text/csv" style="font:inherit">';
+    h += '<input id="payFile" type="file" accept=".csv,.xlsx,.xls,.pdf,text/csv" style="font:inherit;padding:7px 9px;border:1px solid #d6d3cc;border-radius:10px;background:#fff">';
     h += '<button class="btn" id="payMatch" type="button">' + esc(T('طابق الدفعات', 'Match the payments')) + '</button>';
     h += '<button class="btn ghost" id="payCsv" type="button">' + esc(T('نزّل المطابقة CSV', 'Download the reconciliation (CSV)')) + '</button>';
     h += '</div>';
