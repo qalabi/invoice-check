@@ -144,7 +144,8 @@
   function render() {
     var host = document.getElementById('payBody');
     if (!host) return;
-    var invs = (typeof g.S !== 'undefined' && g.S && g.S.invoices) ? g.S.invoices : [];
+    var invs = [];
+    try { if (typeof S !== 'undefined' && S && S.invoices) invs = S.invoices; } catch (e) { invs = []; }
     var h = '';
     h += '<h2 style="margin:0 0 6px">' + esc(T('الدفعات والمستحقات', 'Payments and what is owed')) + '</h2>';
     h += '<p class="muted" style="margin:0 0 14px">' + esc(T('ارفع كشف دفعات (csv أو xlsx أو PDF)، أو الصق سطر لكل دفعة: رقم الفاتورة والمبلغ. كل حاجة بتتحسب في المتصفح، مفيش ملف بيطلع من جهازك.', 'Load a payments file (csv, xlsx or PDF), or paste one line per payment: invoice number and amount. Everything runs in the browser; no file leaves your device.')) + '</p>';
