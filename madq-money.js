@@ -10,7 +10,7 @@ window.MQMONEY = (function () {
     try { if (typeof LANG !== 'undefined' && LANG) return LANG; } catch (e) {}
     return document.documentElement.getAttribute('lang') || 'ar';
   }
-  function T(a, b) { return lang() === 'ar' ? a : b; }
+  function T(a, b) { return (window.MQ_I18N && window.MQ_I18N.tr) ? MQ_I18N.tr(a, b) : (lang() === 'ar' ? a : b); }
   function last() { try { return String(localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
   function save(c) { c = String(c == null ? '' : c).trim(); if (c) { try { localStorage.setItem(KEY, c.toUpperCase()); } catch (e) {} } }
   /* العملة الأساسية: العربي EGP وغيره USD — دي اللي بتتفسر بيها الصفوف القديمة اللي ملهاش عملة،

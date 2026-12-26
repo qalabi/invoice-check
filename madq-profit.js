@@ -30,7 +30,20 @@
   };
 
   function lang() { return (document.documentElement.lang === 'ar') ? 'ar' : 'en'; }
-  function d() { return TXT[lang()] || TXT.ar; }
+  function d() {
+    var a = TXT.ar, e = TXT.en || TXT.ar, L = lang();
+    if (L === 'ar') return a;
+    var tr = function (x, y) { return (window.MQ_I18N && window.MQ_I18N.tr) ? MQ_I18N.tr(x, y == null ? x : y) : (y == null ? x : y); };
+    var o = {};
+    Object.keys(a).forEach(function (k) {
+      var v = a[k], ev = e[k];
+      if (typeof v === 'string') o[k] = tr(v, ev);
+      else if (Object.prototype.toString.call(v) === '[object Array]') o[k] = v.map(function (x, i) { return typeof x === 'string' ? tr(x, ev && ev[i]) : x; });
+      else if (typeof v === 'function') o[k] = (function (fa, fe) { return function () { return tr(fa.apply(null, arguments), (fe || fa).apply(null, arguments)); }; })(v, ev);
+      else o[k] = v;
+    });
+    return o;
+  }
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } }
   function save(rows) { try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }

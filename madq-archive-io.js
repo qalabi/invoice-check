@@ -45,7 +45,7 @@
       cur.forEach(function (r) { seen[sig(r)] = 1; });
       items.forEach(function (r) { r = clean(r); if (r && r.ts && !seen[sig(r)]) { seen[sig(r)] = 1; cur.push(r); added++; } });
       cur.sort(function (a, b) { return a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0; });
-      try { localStorage.setItem(KEY, JSON.stringify(cur.slice(-MAX))); } catch (e) { alert(T('مساحة المتصفح ممتلية.', 'Browser storage is full.')); return; }
+      try { localStorage.setItem(KEY, JSON.stringify(cur.slice(-MAX))); } catch (e) { alert(T('مساحة المتصفح ممتلئة.', 'Browser storage is full.')); return; }
       alert(T('اتضاف ' + added + ' سجل جديد.', added + ' new record(s) added.'));
       location.reload();
     };
