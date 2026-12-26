@@ -13,8 +13,11 @@ window.MQMONEY = (function () {
   function T(a, b) { return lang() === 'ar' ? a : b; }
   function last() { try { return String(localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
   function save(c) { c = String(c == null ? '' : c).trim(); if (c) { try { localStorage.setItem(KEY, c.toUpperCase()); } catch (e) {} } }
-  function def() { return last() || (lang() === 'ar' ? 'EGP' : 'USD'); }
-  function cur(v) { var c = String(v == null ? '' : v).trim(); return c ? c.toUpperCase() : def(); }
+  /* العملة الأساسية: العربي EGP وغيره USD — دي اللي بتتفسر بيها الصفوف القديمة اللي ملهاش عملة،
+     ومبتتغيّرش لما المستخدم يختار عملة تانية، عشان أرقامه القديمة ما تتغيّرش معناها لوحدها. */
+  function base() { return lang() === 'ar' ? 'EGP' : 'USD'; }
+  function def() { return last() || base(); }
+  function cur(v) { var c = String(v == null ? '' : v).trim(); return c ? c.toUpperCase() : base(); }
   function num(n) {
     if (n == null || n === '' || isNaN(n)) return '0';
     return Number(n).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 })
@@ -55,5 +58,5 @@ window.MQMONEY = (function () {
   window.addEventListener('load', fillAll);
   document.addEventListener('reset', function () { setTimeout(fillAll, 0); }, true);
 
-  return { lang: lang, def: def, cur: cur, save: save, num: num, fmt: fmt, label: label, sumRows: sumRows, mixed: mixed, fillInput: fillInput, fillAll: fillAll };
+  return { lang: lang, base: base, def: def, cur: cur, save: save, num: num, fmt: fmt, label: label, sumRows: sumRows, mixed: mixed, fillInput: fillInput, fillAll: fillAll };
 })();
