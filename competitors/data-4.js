@@ -91,6 +91,6 @@ MQ_C.push({
   cons_ar:['توزيع وتوصيل بس، مفيش تصنيع ولا مخزون','سقفها صغير، بتبدأ تخنق عند الأحجام الكبيرة','مفيش تخطيط متعدد الأيام ولا قيود مصنع'],
   cons_en:['Delivery and routing only, with no manufacturing or inventory','Its ceiling is low; it starts to strain at large volumes','No multi-day planning and no plant constraints'],
   take:[
-    { ar:'تحسين مسار أو توزيع كمية بأقل تكلفة، نفس فكرة محرك التحسين الصغير.', en:'Optimising a route or an allocation at least cost,  the same idea as the small optimisation engine.', st:'big' }
+    { ar:'تحسين مسار أو توزيع كمية بأقل تكلفة، نفس فكرة محرك التحسين الصغير.', en:'Optimising a route or an allocation at least cost, the same idea as the small optimisation engine.', st:'big' }
   ]
 });

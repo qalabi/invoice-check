@@ -9,9 +9,9 @@ MQ_C.push({
   facts:[
     { ar:'جولة ٤٠ مليون دولار في يونيو ٢٠٢٥ بقيادة General Catalyst، وإجمالي تمويلها ٧٢ مليون، والشركة من ٢٠١٩.', en:'A $40M round in June 2025 led by General Catalyst, taking total funding to $72M; the company was founded in 2019.',
       mark:'ok', src:'https://www.pelico.ai/resources/our-articles/pelico-announces-40m-strategic-financing-round-manufacturing-orchestration-platform', lbl:'Pelico' },
-    { ar:'Airbus وSafran وEaton وDaikin نشّروها في ١٢ أسبوع، رقم من الشركة.', en:'Airbus, Safran, Eaton and Daikin deployed it in 12 weeks,  the company\u2019s figure.',
+    { ar:'Airbus وSafran وEaton وDaikin نشّروها في ١٢ أسبوع، رقم من الشركة.', en:'Airbus, Safran, Eaton and Daikin deployed it in 12 weeks, the company\u2019s figure.',
       mark:'wn', src:'https://www.pelico.ai/resources/our-articles/pelico-announces-40m-strategic-financing-round-manufacturing-orchestration-platform', lbl:'Pelico' },
-    { ar:'بتقول إنها بتخدم ٥٠٪ من أكبر ١٠ شركات إيروسبيس ودفاع في العالم، ونتايج عملائها: نقص قطع أقل ٤٠٪، تسليم في الموعد أعلى ١٥٪، زمن صيانة أقل ٤٠٪، كلها كلامها.', en:'It says it serves 50% of the world\u2019s top 10 aerospace and defence companies, with customer results of 40% fewer shortages, 15% better on-time delivery and 40% shorter MRO cycles,  all its own claims.',
+    { ar:'بتقول إنها بتخدم ٥٠٪ من أكبر ١٠ شركات إيروسبيس ودفاع في العالم، ونتايج عملائها: نقص قطع أقل ٤٠٪، تسليم في الموعد أعلى ١٥٪، زمن صيانة أقل ٤٠٪، كلها كلامها.', en:'It says it serves 50% of the world\u2019s top 10 aerospace and defence companies, with customer results of 40% fewer shortages, 15% better on-time delivery and 40% shorter MRO cycles, all its own claims.',
       mark:'wn', src:'https://www.pelico.ai/resources/our-articles/pelico-announces-40m-strategic-financing-round-manufacturing-orchestration-platform', lbl:'Pelico' }
   ],
   pros_ar:['أسرع تنفيذ في القايمة كلها: ١٢ أسبوع','بتشتغل على مشكلة يومية حقيقية: قطعة واحدة متأخرة بتوقف خط','مرجعية عملاء من الصف الأول في الإيروسبيس','نمو إيرادات ٣٠٠٪ سنويًا (كلامها)، وده بيثبت إن الطلب موجود'],
@@ -50,7 +50,7 @@ MQ_C.push({
   facts:[
     { ar:'جولة ٢٠ مليون دولار Series A في يوليو ٢٠٢٤، ومكاتب في الرياض ولندن وبوسطن، و١٠ عملاء مؤسسيين وقت الجولة.', en:'A $20M Series A in July 2024, offices in Riyadh, London and Boston, and 10 enterprise customers at the time of the round.',
       mark:'ok', src:'https://techcrunch.com/2024/07/30/intelmatix-raises-20m-series-a-to-enable-mena-businesses-to-tap-ai-for-decision-making/', lbl:'TechCrunch' },
-    { ar:'في تجربة سنة في قطاع الأغذية: دقة توقع الطلب زادت ١٥٪، تكلفة الهدر نزلت ٧٥٪، والأوفرتايم قل ٢٥٪، كلام الشركة.', en:'In a one-year food-and-beverage pilot: demand-forecast accuracy up 15%, wastage cost down 75%, overtime down 25%,  the company\u2019s claims.',
+    { ar:'في تجربة سنة في قطاع الأغذية: دقة توقع الطلب زادت ١٥٪، تكلفة الهدر نزلت ٧٥٪، والأوفرتايم قل ٢٥٪، كلام الشركة.', en:'In a one-year food-and-beverage pilot: demand-forecast accuracy up 15%, wastage cost down 75%, overtime down 25%, the company\u2019s claims.',
       mark:'wn', src:'https://techcrunch.com/2024/07/30/intelmatix-raises-20m-series-a-to-enable-mena-businesses-to-tap-ai-for-decision-making/', lbl:'TechCrunch' }
   ],
   pros_ar:['بيانات وسياق المنطقة، وده اللي الكبار مش بيعملوه','بتشتغل من غير فريق داتا عند العميل','تغطي تجزئة ولوجستيات وموارد بشرية في منصة واحدة','تمويل قوي وظهر إقليمي، والدعم بالعربي'],
@@ -105,7 +105,7 @@ MQ_C.push({
   exc_ar:'نظام تنفيذ تصنيع محلي للورش والمصنّعين، بيربط الرسم الهندسي بالتنفيذ وبالجودة والشحن في مكان واحد، بدعم قريب من العميل.',
   exc_en:'A local manufacturing-execution system for workshops and fabricators, linking engineering drawings to production, quality and shipping in one place, with close local support.',
   facts:[
-    { ar:'بتغطي من أمر البيع للرسم الهندسي للتخطيط للتشغيل للجودة للشحن في نظام واحد، وده جوهر منتجها المعلن.', en:'It covers sales order to engineering drawing to planning to production to quality to shipping in one system,  the core of its published product.',
+    { ar:'بتغطي من أمر البيع للرسم الهندسي للتخطيط للتشغيل للجودة للشحن في نظام واحد، وده جوهر منتجها المعلن.', en:'It covers sales order to engineering drawing to planning to production to quality to shipping in one system, the core of its published product.',
       mark:'ok', src:'https://www.fabritec-eg.com/company/about', lbl:'Fabritec' }
   ],
   pros_ar:['قريبة من العميل، دعم محلي وبتتكلم لغته','بتغطي دورة كاملة من أمر البيع للرسم للتشغيل للشحن','تحكم في نسخ الرسومات، وده وجع حقيقي في الورش','سعرها في متناول المصنع المتوسط، عكس المنصات العالمية'],
@@ -133,7 +133,7 @@ MQ_C.push({
   cons_ar:['مؤسسية، والتسعير مش معلن','بتحتاج ربط بأنظمة المشتريات والدفع','مش بتفهم قواعد الفاتورة الإلكترونية في كل بلد لوحدها','اندماجها في Coupa ممكن يخلي المنتج المستقل يختفي'],
   cons_en:['Enterprise, with unpublished pricing','Needs integration with purchasing and payment systems','Does not by itself know each country\u2019s e-invoicing rules','Its absorption into Coupa may make the standalone product disappear'],
   take:[
-    { ar:'قراءة أي صيغة فاتورة من غير قالب، مدقّق بيقرا Excel وCSV وXML وJSON دلوقتي.', en:'Reading any invoice format with no template,  Mudaqqiq reads Excel, CSV, XML and JSON today.', st:'quick' },
+    { ar:'قراءة أي صيغة فاتورة من غير قالب، مدقّق بيقرا Excel وCSV وXML وJSON دلوقتي.', en:'Reading any invoice format with no template, Mudaqqiq reads Excel, CSV, XML and JSON today.', st:'quick' },
     { ar:'مطابقة الفاتورة بأمر الشراء والاستلام (three-way match).', en:'Three-way match of invoice, purchase order and receipt.', st:'have' }
   ]
 });
