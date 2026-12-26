@@ -726,23 +726,23 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
   <section id="s-ship" class="screen">
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec">سجل الشحنات</h2>
-        <span class="chip info">في متصفحك بس</span>
+        <h2 class="sec" id="shipTitle">سجل الشحنات</h2>
+        <span class="chip info" id="shipChip">في متصفحك بس</span>
       </div>
-      <div class="muted" style="font-size:12.5px;margin:6px 0 12px">سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.</div>
+      <div class="muted" id="shipIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.</div>
       <form id="shipForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-        <div class="frfield"><label for="shipMode">النوع</label><select id="shipMode"><option value="sea">بحري</option><option value="air">جوي</option><option value="land">بري</option></select></div>
-        <div class="frfield"><label for="shipBL">رقم البوليصة</label><input id="shipBL" placeholder="MAEU-123456"></div>
-        <div class="frfield"><label for="shipCarrier">الناقل</label><input id="shipCarrier" placeholder="Maersk"></div>
-        <div class="frfield"><label for="shipFrom">من</label><input id="shipFrom" placeholder="Shanghai"></div>
-        <div class="frfield"><label for="shipTo">إلى</label><input id="shipTo" placeholder="Alexandria"></div>
-        <div class="frfield"><label for="shipETD">ETD</label><input id="shipETD" type="date"></div>
-        <div class="frfield"><label for="shipETA">ETA</label><input id="shipETA" type="date"></div>
-        <div class="frfield"><label for="shipCost">تكلفة</label><input id="shipCost" inputmode="decimal" placeholder="1850"></div>
-        <div class="frfield"><label for="shipCur">العملة</label><input id="shipCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="shipMode" id="lblMode">النوع</label><select id="shipMode"><option value="sea">بحري</option><option value="air">جوي</option><option value="land">بري</option></select></div>
+        <div class="frfield"><label for="shipBL" id="lblBL">رقم البوليصة</label><input id="shipBL" placeholder="MAEU-123456"></div>
+        <div class="frfield"><label for="shipCarrier" id="lblCarrier">الناقل</label><input id="shipCarrier" placeholder="Maersk"></div>
+        <div class="frfield"><label for="shipFrom" id="lblFrom">من</label><input id="shipFrom" placeholder="Shanghai"></div>
+        <div class="frfield"><label for="shipTo" id="lblTo">إلى</label><input id="shipTo" placeholder="Alexandria"></div>
+        <div class="frfield"><label for="shipETD" id="lblETD">ETD</label><input id="shipETD" type="date"></div>
+        <div class="frfield"><label for="shipETA" id="lblETA">ETA</label><input id="shipETA" type="date"></div>
+        <div class="frfield"><label for="shipCost" id="lblCost">تكلفة</label><input id="shipCost" inputmode="decimal" placeholder="1850"></div>
+        <div class="frfield"><label for="shipCur" id="lblCur">العملة</label><input id="shipCur" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn primary" id="shipAdd" type="button" onclick="document.getElementById('shipForm').requestSubmit()">أضف الشحنة</button>
+        <button class="btn primary" id="shipAdd" type="button">أضف الشحنة</button>
         <button class="btn ghost" id="shipCsv" type="button">نزّل CSV</button>
       </div>
       <div class="muted" id="shipMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
@@ -840,7 +840,7 @@ window.loadXLSX = function(){
 <script src="madq-invoices.js"></script>
 <script src="madq-tax.js?v=22"></script>
 <script src="madq-freight.js?v=1"></script>
-<script src="madq-ship.js?v=1"></script>
+<script src="madq-ship.js?v=2"></script>
 <script src="madq-month-core.js"></script>
 <script src="madq-month.js?v=21"></script>
 <script src="madq-archive-io.js"></script>

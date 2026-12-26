@@ -17,6 +17,32 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function money(n) { return (Math.round(n * 100) / 100).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-US'); }
 
+
+  var TXT = {
+    ar: { title: 'سجل الشحنات', chip: 'في متصفحك بس',
+      intro: 'سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.',
+      mode: 'النوع', bl: 'رقم البوليصة', carrier: 'الناقل', from: 'من', to: 'إلى', etd: 'ETD', eta: 'ETA', cost: 'تكلفة', cur: 'العملة',
+      add: 'أضف الشحنة', csv: 'نزّل CSV', sea: 'بحري', air: 'جوي', land: 'بري',
+      saved: 'اتسجلت. الحالة الابتدائية: محجوز.' },
+    en: { title: 'Shipment register', chip: 'Stays in your browser',
+      intro: 'Log a shipment once: mode, bill of lading, carrier, and where it goes. Advance the status with Next until it is delivered. Everything stays on your device and nothing goes to a server.',
+      mode: 'Mode', bl: 'B/L number', carrier: 'Carrier', from: 'From', to: 'To', etd: 'ETD', eta: 'ETA', cost: 'Cost', cur: 'Currency',
+      add: 'Add shipment', csv: 'Download CSV', sea: 'Sea', air: 'Air', land: 'Land',
+      saved: 'Saved. Starting status: Booked.' }
+  };
+  function setText(id, v) { var el = document.getElementById(id); if (el && v != null) el.textContent = v; }
+  function paint() {
+    var L = lang(), d = TXT[L] || TXT.ar;
+    setText('shipTitle', d.title); setText('shipChip', d.chip); setText('shipIntro', d.intro);
+    setText('lblMode', d.mode); setText('lblBL', d.bl); setText('lblCarrier', d.carrier);
+    setText('lblFrom', d.from); setText('lblTo', d.to); setText('lblETD', d.etd); setText('lblETA', d.eta);
+    setText('lblCost', d.cost); setText('lblCur', d.cur);
+    var add = document.getElementById('shipAdd'); if (add) add.textContent = d.add;
+    var csv = document.getElementById('shipCsv'); if (csv) csv.textContent = d.csv;
+    var sel = document.getElementById('shipMode');
+    if (sel) { [].forEach.call(sel.options, function (o) { o.textContent = d[o.value] || o.value; }); }
+  }
+
   function render() {
     var host = document.getElementById('shipOut');
     if (!host) return;
@@ -88,7 +114,7 @@
       form.reset();
       render();
       var msg = document.getElementById('shipMsg');
-      if (msg) msg.textContent = T('اتسجلت. الحالة الابتدائية: محجوز.', 'Saved. Starting status: Booked.');
+      if (msg) msg.textContent = (TXT[lang()] || TXT.ar).saved;
     });
     var exp = document.getElementById('shipCsv');
     if (exp && exp.dataset.wired !== '1') {
@@ -108,11 +134,17 @@
         document.body.appendChild(a); a.click(); a.remove();
       });
     }
+    paint();
     render();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
   else wire();
   window.addEventListener('load', wire);
-  window.MADQ_SHIP = { render: render, load: load };
+  try {
+    new MutationObserver(function () { paint(); render(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  } catch (e) {}
+  document.addEventListener('madq:lang', function () { paint(); render(); });
+  window.MADQ_SHIP = { render: render, load: load, paint: paint };
 })();
