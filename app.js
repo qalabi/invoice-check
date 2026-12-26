@@ -2643,7 +2643,7 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع اللي جاي من الرابط بيفضل ثابت، مش بيتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs','ship','parties','expenses','profit','purchases'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
