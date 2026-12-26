@@ -1147,7 +1147,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties', expenses:'s-expenses'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
