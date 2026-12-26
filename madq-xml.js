@@ -3,6 +3,18 @@
 (function () {
   'use strict';
   var H = { code: 'كود الصنف', desc: 'وصف الصنف', unit: 'الوحدة', qty: 'الكمية', price: 'سعر الوحدة', disc: 'الخصم', lineTotal: 'إجمالي السطر', lineVat: 'ضريبة السطر' };
+  /* أسماء الأعمدة دي بتظهر للزائر في جدول المعاينة، فلازم تتنقل زي أي نص تاني */
+  var EN = {
+    'كود الصنف': 'Item code', 'وصف الصنف': 'Item description', 'الوحدة': 'Unit', 'الكمية': 'Quantity',
+    'سعر الوحدة': 'Unit price', 'الخصم': 'Discount', 'إجمالي السطر': 'Line total', 'ضريبة السطر': 'Line VAT',
+    'رقم الفاتورة': 'Invoice number', 'تاريخ الفاتورة': 'Invoice date', 'اسم العميل': 'Customer name',
+    'الرقم الضريبي للعميل': 'Customer tax number', 'الإجمالي قبل الضريبة': 'Total before tax',
+    'ضريبة القيمة المضافة': 'VAT', 'الإجمالي المستحق': 'Total due'
+  };
+  var tr = function (ar) {
+    var en = EN[ar] == null ? ar : EN[ar];
+    return (window.MQ_I18N && window.MQ_I18N.tr) ? window.MQ_I18N.tr(ar, en) : ar;
+  };
   var ORDER = ['code', 'desc', 'unit', 'qty', 'price', 'disc', 'lineTotal', 'lineVat'];
   var HDR = { no: 'رقم الفاتورة', date: 'تاريخ الفاتورة', cust: 'اسم العميل', tax: 'الرقم الضريبي للعميل', net: 'الإجمالي قبل الضريبة', vat: 'ضريبة القيمة المضافة', gross: 'الإجمالي المستحق' };
   /* أنماط تصنيف أسماء الحقول (بالترتيب: الأولوية الأعلى الأول) */
@@ -32,10 +44,10 @@
     });
     var cols = ORDER.filter(function (f) { return map[f]; });
     if (!map.qty || !(map.price || map.lineTotal)) return null;
-    var rows = [['#'].concat(cols.map(function (f) { return H[f]; }))];
+    var rows = [['#'].concat(cols.map(function (f) { return tr(H[f]); }))];
     lines.forEach(function (l, i) { rows.push([i + 1].concat(cols.map(function (f) { var v = l[map[f]]; return v == null ? '' : String(v).trim(); }))); });
     var top = [[headBlock.title || '']];
-    [['no', HDR.no], ['date', HDR.date], ['cust', HDR.cust], ['tax', HDR.tax], ['net', HDR.net], ['vat', HDR.vat], ['gross', HDR.gross]].forEach(function (p) { top.push([p[1], headBlock[p[0]] == null ? '' : String(headBlock[p[0]]).trim()]); });
+    [['no', HDR.no], ['date', HDR.date], ['cust', HDR.cust], ['tax', HDR.tax], ['net', HDR.net], ['vat', HDR.vat], ['gross', HDR.gross]].forEach(function (p) { top.push([tr(p[1]), headBlock[p[0]] == null ? '' : String(headBlock[p[0]]).trim()]); });
     top.push([]);
     return top.concat(rows);
   }

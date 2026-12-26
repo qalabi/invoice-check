@@ -3,7 +3,10 @@
 (function () {
   'use strict';
   function en() { return document.documentElement.getAttribute('lang') === 'en'; }
-  function T(ar, e) { return en() ? e : ar; }
+  function T(ar, e) {
+    if (window.MQ_I18N && window.MQ_I18N.tr) return window.MQ_I18N.tr(ar, e == null ? ar : e);
+    return en() ? e : ar;
+  }
   function state() { try { return (typeof S !== 'undefined') ? S : null; } catch (e) { return null; } }
 
   var CTRL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFD]/g;
