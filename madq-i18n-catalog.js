@@ -2564,6 +2564,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Ligne {n} : montant {amount}, mais {qty} à {rate} font {calc}",
     "اقتراح {n}": "Suggestion {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Aucun résultat clair pour « {q} ». Essayez des mots de matière en anglais (matériau + usage).",
+    "سطر في الفاتورة": "lignes sur la facture",
+    "للمراجعة (مش مسترد)": "à réviser (pas un remboursement)",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -5128,6 +5130,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Línea {n}: importe {amount}, pero {qty} a {rate} son {calc}",
     "اقتراح {n}": "Sugerencia {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Sin resultados claros para «{q}». Pruebe palabras de material en inglés (material + uso).",
+    "سطر في الفاتورة": "líneas en la factura",
+    "للمراجعة (مش مسترد)": "a revisar (no es reembolso)",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -7693,6 +7697,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Zeile {n}: Betrag {amount}, aber {qty} zu {rate} ergibt {calc}",
     "اقتراح {n}": "Vorschlag {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Keine klaren Ergebnisse für „{q}“. Versuchen Sie Materialwörter auf Englisch (Material + Verwendung).",
+    "سطر في الفاتورة": "Zeilen auf der Rechnung",
+    "للمراجعة (مش مسترد)": "zu prüfen (keine Erstattung)",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -10257,6 +10263,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Linha {n}: valor {amount}, mas {qty} a {rate} dá {calc}",
     "اقتراح {n}": "Sugestão {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Sem resultados claros para «{q}». Tente palavras de material em inglês (material + uso).",
+    "سطر في الفاتورة": "linhas na fatura",
+    "للمراجعة (مش مسترد)": "a rever (não é reembolso)",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -12821,6 +12829,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Строка {n}: сумма {amount}, но {qty} по {rate} дают {calc}",
     "اقتراح {n}": "Вариант {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Нет ясных результатов по «{q}». Попробуйте слова о материале по-английски (материал + применение).",
+    "سطر في الفاتورة": "строк в счёте",
+    "للمراجعة (مش مسترد)": "на проверку (не возврат)",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -15385,6 +15395,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "第 {n} 行：金额 {amount}，但 {qty} 按 {rate} 是 {calc}",
     "اقتراح {n}": "建议 {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "“{q}”没有明确结果。试试用英文写材料词（材料 + 用途）。",
+    "سطر في الفاتورة": "发票行数",
+    "للمراجعة (مش مسترد)": "待复核（不是退款）",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -17949,6 +17961,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "पंक्ति {n}: रकम {amount}, पर {qty} {rate} पर {calc} है",
     "اقتراح {n}": "सुझाव {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "«{q}» के लिए साफ़ नतीजे नहीं। अंग्रेज़ी में सामग्री के शब्द आज़माएँ (सामग्री + इस्तेमाल)।",
+    "سطر في الفاتورة": "इनवॉइस में पंक्तियाँ",
+    "للمراجعة (مش مسترد)": "समीक्षा के लिए (वापसी नहीं)",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -20513,6 +20527,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Baris {n}: nilai {amount}, tetapi {qty} dengan {rate} jadi {calc}",
     "اقتراح {n}": "Saran {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "Tidak ada hasil jelas untuk «{q}». Coba kata bahan dalam bahasa Inggris (bahan + penggunaan).",
+    "سطر في الفاتورة": "baris di faktur",
+    "للمراجعة (مش مسترد)": "untuk ditinjau (bukan pengembalian)",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -23077,6 +23093,8 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "Satır {n}: tutar {amount}, ama {qty} × {rate} = {calc}",
     "اقتراح {n}": "Öneri {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "«{q}» için net sonuç yok. Malzeme kelimelerini İngilizce deneyin (malzeme + kullanım).",
+    "سطر في الفاتورة": "faturadaki satırlar",
+    "للمراجعة (مش مسترد)": "incelenecek (iade değil)",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -25641,5 +25659,7 @@ window.MQ_I18N_CATALOG = {
     "سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}": "سطر {n}: رقم {amount}، مگر {qty} {rate} پر {calc} ہے",
     "اقتراح {n}": "تجویز {n}",
     "مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).": "«{q}» کے لیے واضح نتائج نہیں۔ انگریزی میں مواد کے الفاظ آزمائیں (مواد + استعمال)۔",
+    "سطر في الفاتورة": "انوائس میں سطریں",
+    "للمراجعة (مش مسترد)": "جائزے کے لیے (واپسی نہیں)",
   },
 };
