@@ -62,6 +62,25 @@
     return t;
   }
 
+
+  /* عناصر معلّمة بـdata-i18n: النص العربي جوه العنصر نفسه (مش span مزدوج).
+     بنحفظ النص الأصلي عشان العربي والإنجليزي يرجعوا زي ما كانوا. */
+  function applyPlain() {
+    var cat = window.MQ_I18N_CATALOG || {};
+    var dict = cat[currentLang()];
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var key = el.getAttribute('data-i18n') || '';
+      var orig = el.getAttribute('data-i18n-orig');
+      if (orig == null) { orig = el.textContent; el.setAttribute('data-i18n-orig', orig); }
+      if (!dict) { if (el.textContent !== orig) el.textContent = orig; continue; }
+      var v = dict[key];
+      if (typeof v === 'string' && v) el.textContent = v;
+      else if (el.textContent !== orig) el.textContent = orig;
+    }
+  }
+
   function apply() {
     var lang = currentLang();
     var cat = window.MQ_I18N_CATALOG || {};
@@ -74,6 +93,7 @@
         if (orig != null && els[j].textContent !== orig) els[j].textContent = orig;
         els[j].removeAttribute('data-i18n-src');
       }
+      applyPlain();
       return;
     }
     var spans = document.querySelectorAll('span.t-en, span.i18n-en');
@@ -89,6 +109,7 @@
         el.setAttribute('data-i18n-src', v);
       }
     }
+    applyPlain();
   }
 
   css();
