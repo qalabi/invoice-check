@@ -2545,6 +2545,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "D’autres sites de notre groupe :",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — tous droits réservés. Copier, imiter ou réutiliser le site ou ses données, ou le republier, n’est pas autorisé sans accord écrit.",
     "تخطّي للمحتوى": "Aller au contenu",
+    "الحساب": "Calcul",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -5090,6 +5091,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Otros sitios nuestros:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — todos los derechos reservados. Copiar, imitar o reutilizar el sitio o sus datos, o republicarlo, no está permitido sin permiso escrito.",
     "تخطّي للمحتوى": "Ir al contenido",
+    "الحساب": "Cálculo",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -7636,6 +7638,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Weitere Seiten von uns:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — alle Rechte vorbehalten. Das Kopieren, Nachbauen oder Wiederverwenden der Seite oder ihrer Daten und das erneute Veröffentlichen sind ohne schriftliche Erlaubnis nicht gestattet.",
     "تخطّي للمحتوى": "Zum Inhalt springen",
+    "الحساب": "Berechnung",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -10181,6 +10184,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Outros sites nossos:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — todos os direitos reservados. Copiar, imitar ou reutilizar o site ou os seus dados, ou republicá-lo, não é permitido sem autorização escrita.",
     "تخطّي للمحتوى": "Ir para o conteúdo",
+    "الحساب": "Cálculo",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -12726,6 +12730,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Другие наши сайты:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — все права защищены. Копировать, воспроизводить или повторно использовать сайт или его данные и публиковать их заново без письменного разрешения нельзя.",
     "تخطّي للمحتوى": "Перейти к содержимому",
+    "الحساب": "Расчёт",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -15271,6 +15276,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "我们的其他站点：",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — 保留所有权利。未经书面许可，不得复制、仿制或再使用本网站或其数据，也不得转载。",
     "تخطّي للمحتوى": "跳到内容",
+    "الحساب": "计算",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -17816,6 +17822,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "हमारी दूसरी साइटें:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — सर्वाधिकार सुरक्षित। लिखित अनुमति के बिना साइट या उसका डेटा कॉपी करना, नकल बनाना या दोबारा इस्तेमाल करना, या फिर से प्रकाशित करना मना है।",
     "تخطّي للمحتوى": "सामग्री पर जाएँ",
+    "الحساب": "गणना",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -20361,6 +20368,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Situs kami yang lain:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — semua hak dilindungi. Menyalin, meniru atau memakai ulang situs atau datanya, atau menerbitkannya lagi, tidak diizinkan tanpa izin tertulis.",
     "تخطّي للمحتوى": "Lewati ke konten",
+    "الحساب": "Perhitungan",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -22906,6 +22914,7 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "Diğer sitelerimiz:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — tüm hakları saklıdır. Siteyi veya verilerini kopyalamak, taklit etmek ya da yeniden kullanmak, yeniden yayımlamak yazılı izin olmadan yasaktır.",
     "تخطّي للمحتوى": "İçeriğe geç",
+    "الحساب": "Hesap",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -25451,5 +25460,6 @@ window.MQ_I18N_CATALOG = {
     "مواقع تانية مننا:": "ہماری دیگر سائٹیں:",
     "© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.": "© 2026 Mudakkik · Mudaqqiq — جملہ حقوق محفوظ ہیں۔ تحریری اجازت کے بغیر سائٹ یا اس کا ڈیٹا نقل کرنا، نقل بنانا یا دوبارہ استعمال کرنا، یا دوبارہ شائع کرنا منع ہے۔",
     "تخطّي للمحتوى": "مواد پر جائیں",
+    "الحساب": "حساب",
   },
 };
