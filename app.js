@@ -7068,7 +7068,11 @@ function renderAging(){
     { key: 'taxNo', ar: 'الرقم الضريبي', en: 'Tax number', label: 'tax', impact_ar: 'من غيره الفاتورة مش مكتملة للفحص الضريبي.', impact_en: 'Without it the invoice is not complete for a tax check.' }
   ];
   function lang(){ try { if (typeof LANG !== 'undefined' && LANG) return LANG; } catch(e){} return 'ar'; }
-  function T(a,b){ return lang() === 'en' ? b : a; }
+  function T(a,b){
+    var l = lang();
+    if (window.MQ_I18N && MQ_I18N.tr) return MQ_I18N.tr(a, b, l);
+    return l === 'en' ? b : a;
+  }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function card(){
     var host = document.getElementById('s-upload');
