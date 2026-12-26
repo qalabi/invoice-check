@@ -3,7 +3,10 @@
   'use strict';
   var KEY = 'invoiceCheck.archive.v1', MAX = 800;
   function en() { return document.documentElement.getAttribute('lang') === 'en'; }
-  function T(ar, e) { return en() ? e : ar; }
+  function T(ar, e) {
+    if (window.MQ_I18N && window.MQ_I18N.tr) return window.MQ_I18N.tr(ar, e == null ? ar : e);
+    return en() ? e : ar;
+  }
   function load() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function dl(name, text, type) {
     var b = new Blob([text], { type: type }), a = document.createElement('a');
