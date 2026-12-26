@@ -52,7 +52,7 @@
     if (txt != null) e.textContent = txt;
     return e;
   }
-  function field(o, base) { return o[base + '_' + lang] != null ? o[base + '_' + lang] : o[base + '_en']; }
+  function field(o, base) { return o[base + '_' + lang] != null ? o[base + '_' + lang] : (o[base + '_en'] != null ? o[base + '_en'] : o[base]); }
 
   function chip(st) {
     var c = el('span', 'chip ' + st, L[st] || st);
@@ -87,7 +87,7 @@
     items.forEach(function (it) {
       var li = el('li');
       li.appendChild(el('b', null, lang === 'ar' ? it.ar : it.en));
-      if (withWho && it.who) li.appendChild(el('span', 'who', it.who));
+      if (withWho) { var wv = field(it, 'who'); if (wv) li.appendChild(el('span', 'who', wv)); }
       ol.appendChild(li);
     });
     panel.appendChild(ol);
