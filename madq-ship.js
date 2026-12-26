@@ -70,7 +70,7 @@
         '<td><span class="chip info" data-st="' + esc(r.status) + '">' + esc((LBL[L] || LBL.ar)[r.status] || r.status) + '</span></td>' +
         '<td dir="ltr">' + esc(r.etd) + '</td>' +
         '<td dir="ltr">' + esc(r.eta) + '</td>' +
-        '<td dir="ltr">' + (r.cost ? money(Number(r.cost)) + ' ' + esc(r.cur || '') : '') + '</td>' +
+        '<td dir="ltr">' + (r.cost ? money(Number(r.cost)) + ' ' + esc(MQMONEY.cur(r.cur)) : '') + '</td>' +
         '<td><button class="btn ghost" type="button" data-next="' + i + '">' + T('التالي', 'Next') + '</button> ' +
         '<button class="btn ghost" type="button" data-del="' + i + '">' + T('حذف', 'Delete') + '</button></td>' +
         '</tr>';
@@ -78,7 +78,8 @@
     h += '</tbody></table></div>';
     h += '<div class="muted" style="font-size:12px;margin-top:8px">' +
       T('الإجمالي: ' + rows.length + ' شحنة · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' لسه في الطريق',
-        rows.length + ' shipments · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' still moving') + '</div>';
+        rows.length + ' shipments · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' still moving') +
+      (rows.some(function (r) { return r.cost; }) ? ' · ' + T('تكلفة الشحنات: ', 'Shipment cost: ') + MQMONEY.sumRows(rows.filter(function (r) { return r.cost; }), function (r) { return Number(r.cost || 0); }) : '') + '</div>';
     host.innerHTML = h;
 
     host.querySelectorAll('[data-next]').forEach(function (b) {
@@ -107,7 +108,7 @@
       var row = {
         mode: g('shipMode') || 'sea', bl: g('shipBL'), carrier: g('shipCarrier'),
         from: g('shipFrom'), to: g('shipTo'), status: 'booked',
-        etd: g('shipETD'), eta: g('shipETA'), cost: g('shipCost'), cur: g('shipCur')
+        etd: g('shipETD'), eta: g('shipETA'), cost: g('shipCost'), cur: (MQMONEY.save(g('shipCur')), MQMONEY.cur(g('shipCur')))
       };
       if (!row.bl && !row.carrier) { return; }
       var all = load(); all.push(row); save(all);

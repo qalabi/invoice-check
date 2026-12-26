@@ -69,7 +69,7 @@
         '<td><span class="chip ' + (r.kind === 'supplier' ? 'warn' : 'info') + '">' + esc(t[r.kind] || r.kind) + '</span></td>' +
         '<td>' + esc(r.name) + '</td>' +
         '<td dir="ltr">' + esc(r.phone) + '</td>' +
-        '<td dir="ltr">' + (bal ? num(bal) + ' ' + esc(r.cur || '') : '—') + '</td>' +
+        '<td dir="ltr">' + (bal ? num(bal) + ' ' + esc(MQMONEY.cur(r.cur)) : '—') + '</td>' +
         '<td><button class="btn ghost" type="button" data-edit="' + i + '">' + esc(t.next) + '</button> ' +
         '<button class="btn ghost" type="button" data-del="' + i + '">' + esc(t.del) + '</button></td>' +
         '</tr>';
@@ -111,7 +111,7 @@
       var all = load();
       all.push({
         kind: g('ptKind') || 'customer', name: name, phone: g('ptPhone'),
-        email: g('ptEmail'), open: parseFloat(g('ptOpen').replace(/[^\d.\-]/g, '')) || 0, cur: g('ptCur')
+        email: g('ptEmail'), open: parseFloat(g('ptOpen').replace(/[^\d.\-]/g, '')) || 0, cur: (MQMONEY.save(g('ptCur')), MQMONEY.cur(g('ptCur')))
       });
       save(all); form.reset();
       var k = document.getElementById('ptKind'); if (k) k.value = 'customer';

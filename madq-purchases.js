@@ -55,11 +55,9 @@
     if (!rows.length) { host.innerHTML = '<p class="muted" style="font-size:13px;margin:10px 0">' + esc(t.empty) + '</p>'; return; }
     var h = '<div class="table-scroll"><table class="mini"><thead><tr>' +
       t.th.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    var totE = 0, totI = 0;
+    var gross = function (r) { var a = Number(r.amount || 0); return a + a * Number(r.vat || 0) / 100; };
     rows.forEach(function (r, i) {
       var amt = Number(r.amount || 0);
-      var t2 = amt + (amt * Number(r.vat || 0) / 100);
-      if (r.kind === 'income') totI += t2; else totE += t2;
       var vp = Number(r.vat || 0), vAmt = amt * vp / 100, tot = amt + vAmt;
       h += '<tr>' +
         '<td>' + (i + 1) + '</td>' +
@@ -67,14 +65,16 @@
         '<td><span class="chip ' + (r.kind === 'income' ? 'info' : 'warn') + '">' + esc(t[r.kind] || r.kind) + '</span></td>' +
         '<td dir="ltr">' + esc(r.cat) + '</td>' +
         '<td>' + esc(r.desc) + '</td>' +
-        '<td dir="ltr">' + num(amt) + ' ' + esc(r.cur || '') + '</td>' +
+        '<td dir="ltr">' + num(amt) + ' ' + esc(MQMONEY.cur(r.cur)) + '</td>' +
         '<td dir="ltr">' + num(vAmt) + (vp ? ' (' + num(vp) + '%)' : '') + '</td>' +
-        '<td dir="ltr"><b>' + num(tot) + '</b></td>' +
+        '<td dir="ltr"><b>' + num(tot) + ' ' + esc(MQMONEY.cur(r.cur)) + '</b></td>' +
         '<td><button class="btn ghost" type="button" data-del="' + i + '">' + esc(t.del) + '</button></td>' +
         '</tr>';
     });
     h += '</tbody></table></div>';
-    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(num(totE), num(totI), num(totE + totI))) + '</div>';
+    var unpaid = rows.filter(function (r) { return r.kind !== 'income'; });
+    var paid = rows.filter(function (r) { return r.kind === 'income'; });
+    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(MQMONEY.sumRows(unpaid, gross), MQMONEY.sumRows(paid, gross), MQMONEY.sumRows(rows, gross))) + '</div>';
     host.innerHTML = h;
     host.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -96,7 +96,7 @@
       if (!desc || isNaN(amt) || amt === 0) { if (msg) msg.textContent = d().need; return; }
       var all = load();
       var vat = parseFloat(g('puVat').replace(/[^\d.\-]/g, ''));
-      all.push({ date: g('puDate') || new Date().toISOString().slice(0, 10), kind: g('puKind') || 'expense', cat: g('puCat'), desc: desc, amount: amt, cur: g('puCur'), vat: isNaN(vat) ? 0 : vat });
+      all.push({ date: g('puDate') || new Date().toISOString().slice(0, 10), kind: g('puKind') || 'expense', cat: g('puCat'), desc: desc, amount: amt, cur: (MQMONEY.save(g('puCur')), MQMONEY.cur(g('puCur'))), vat: isNaN(vat) ? 0 : vat });
       save(all); form.reset();
       var k = document.getElementById('puKind'); if (k) k.value = 'expense';
       var dt = document.getElementById('puDate'); if (dt) dt.value = new Date().toISOString().slice(0, 10);

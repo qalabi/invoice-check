@@ -53,27 +53,28 @@
     if (!rows.length) { host.innerHTML = '<p class="muted" style="font-size:13px;margin:10px 0">' + esc(t.empty) + '</p>'; return; }
     var h = '<div class="table-scroll"><table class="mini"><thead><tr>' +
       t.th.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    var rev = 0, cost = 0, prof = 0;
+    var revOf = function (r) { return Number(r.price || 0) * Number(r.qty || 0); };
+    var costOf = function (r) { return Number(r.cost || 0) * Number(r.qty || 0); };
+    var profOf = function (r) { return (Number(r.price || 0) - Number(r.cost || 0)) * Number(r.qty || 0); };
     rows.forEach(function (r, i) {
       var c = Number(r.cost || 0), p = Number(r.price || 0), q = Number(r.qty || 0);
       var pu = p - c, tot = pu * q;
       var margin = p > 0 ? (pu / p) * 100 : 0;
-      rev += p * q; cost += c * q; prof += tot;
       var warn = pu < 0 ? ' <span class="chip warn">' + esc(t.loss) + '</span>' : '';
       h += '<tr>' +
         '<td>' + (i + 1) + '</td>' +
         '<td>' + esc(r.name) + warn + '</td>' +
-        '<td dir="ltr">' + num(c) + ' ' + esc(r.cur || '') + '</td>' +
-        '<td dir="ltr">' + num(p) + ' ' + esc(r.cur || '') + '</td>' +
+        '<td dir="ltr">' + num(c) + ' ' + esc(MQMONEY.cur(r.cur)) + '</td>' +
+        '<td dir="ltr">' + num(p) + ' ' + esc(MQMONEY.cur(r.cur)) + '</td>' +
         '<td dir="ltr">' + num(q) + '</td>' +
-        '<td dir="ltr">' + num(pu) + '</td>' +
-        '<td dir="ltr"><b>' + num(tot) + '</b></td>' +
+        '<td dir="ltr">' + num(pu) + ' ' + esc(MQMONEY.cur(r.cur)) + '</td>' +
+        '<td dir="ltr"><b>' + num(tot) + ' ' + esc(MQMONEY.cur(r.cur)) + '</b></td>' +
         '<td dir="ltr">' + num(margin) + '%</td>' +
         '<td><button class="btn ghost" type="button" data-del="' + i + '">' + esc(t.del) + '</button></td>' +
         '</tr>';
     });
     h += '</tbody></table></div>';
-    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(num(rev), num(cost), num(prof))) + '</div>';
+    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(MQMONEY.sumRows(rows, revOf), MQMONEY.sumRows(rows, costOf), MQMONEY.sumRows(rows, profOf))) + '</div>';
     host.innerHTML = h;
     host.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -96,7 +97,7 @@
       var msg = document.getElementById('pfMsg');
       if (!name || isNaN(c) || isNaN(p)) { if (msg) msg.textContent = d().need; return; }
       var all = load();
-      all.push({ name: name, cost: c, price: p, qty: isNaN(q) ? 1 : q, cur: g('pfCur') });
+      all.push({ name: name, cost: c, price: p, qty: isNaN(q) ? 1 : q, cur: (MQMONEY.save(g('pfCur')), MQMONEY.cur(g('pfCur'))) });
       save(all); form.reset();
       if (msg) msg.textContent = d().saved;
       paint(); render();

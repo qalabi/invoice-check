@@ -55,22 +55,34 @@
     if (!rows.length) { host.innerHTML = '<p class="muted" style="font-size:13px;margin:10px 0">' + esc(t.empty) + '</p>'; return; }
     var h = '<div class="table-scroll"><table class="mini"><thead><tr>' +
       t.th.map(function (x) { return '<th>' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    var totE = 0, totI = 0;
+    var amtOf = function (r) { return Number(r.amount || 0); };
     rows.forEach(function (r, i) {
       var amt = Number(r.amount || 0);
-      if (r.kind === 'income') totI += amt; else totE += amt;
       h += '<tr>' +
         '<td>' + (i + 1) + '</td>' +
         '<td dir="ltr">' + esc(r.date) + '</td>' +
         '<td><span class="chip ' + (r.kind === 'income' ? 'info' : 'warn') + '">' + esc(t[r.kind] || r.kind) + '</span></td>' +
         '<td>' + esc(r.cat) + '</td>' +
         '<td>' + esc(r.desc) + '</td>' +
-        '<td dir="ltr">' + num(amt) + ' ' + esc(r.cur || '') + '</td>' +
+        '<td dir="ltr">' + num(amt) + ' ' + esc(MQMONEY.cur(r.cur)) + '</td>' +
         '<td><button class="btn ghost" type="button" data-del="' + i + '">' + esc(t.del) + '</button></td>' +
         '</tr>';
     });
     h += '</tbody></table></div>';
-    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(num(totE), num(totI), num(totI - totE))) + '</div>';
+    var exp = rows.filter(function (r) { return r.kind !== 'income'; });
+    var inc = rows.filter(function (r) { return r.kind === 'income'; });
+    var netText = (function () {
+      var m = {}, order = [];
+      rows.forEach(function (r) {
+        var c = MQMONEY.cur(r.cur), v = Number(r.amount || 0);
+        if (order.indexOf(c) < 0) { m[c] = 0; order.push(c); }
+        m[c] += (r.kind === 'income' ? v : -v);
+      });
+      if (!order.length) return MQMONEY.num(0) + ' ' + MQMONEY.def();
+      if (order.length === 1) return MQMONEY.num(m[order[0]]) + ' ' + order[0];
+      return MQMONEY.label() + ': ' + order.map(function (c) { return MQMONEY.num(m[c]) + ' ' + c; }).join(' + ');
+    })();
+    h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(MQMONEY.sumRows(exp, amtOf), MQMONEY.sumRows(inc, amtOf), netText)) + '</div>';
     host.innerHTML = h;
     host.querySelectorAll('[data-del]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -91,7 +103,7 @@
       var msg = document.getElementById('exMsg');
       if (!desc || isNaN(amt) || amt === 0) { if (msg) msg.textContent = d().need; return; }
       var all = load();
-      all.push({ date: g('exDate') || new Date().toISOString().slice(0, 10), kind: g('exKind') || 'expense', cat: g('exCat'), desc: desc, amount: amt, cur: g('exCur') });
+      all.push({ date: g('exDate') || new Date().toISOString().slice(0, 10), kind: g('exKind') || 'expense', cat: g('exCat'), desc: desc, amount: amt, cur: (MQMONEY.save(g('exCur')), MQMONEY.cur(g('exCur'))) });
       save(all); form.reset();
       var k = document.getElementById('exKind'); if (k) k.value = 'expense';
       var dt = document.getElementById('exDate'); if (dt) dt.value = new Date().toISOString().slice(0, 10);

@@ -224,7 +224,7 @@
         ? '<div class="mv-rd">' + esc(T('لسه مسودة: علّمها مرسلة بعد ما تبعتها.', 'Still a draft: mark it sent once you send it.')) + '</div>' : '';
       return '<div class="mv-rrow">'
         + '<div class="mv-rmain"><div class="mv-rno">' + esc(inv.no || T('(من غير رقم)', '(no number)')) + ' · ' + esc(inv.customer || T('(من غير اسم)', '(no name)')) + '</div>'
-        + '<div class="mv-rsub num">' + esc(money(t.gross)) + ' ' + esc(inv.currency || '') + ' · ' + esc(inv.due || '') + ' · ' + esc(when) + '</div>'
+        + '<div class="mv-rsub num">' + esc(money(t.gross)) + ' ' + esc(MQMONEY.cur(inv.currency)) + ' · ' + esc(inv.due || '') + ' · ' + esc(when) + '</div>'
         + draftNote + '</div>'
         + '<div class="mv-racts">'
         + '<a class="btn sm" href="' + esc(mailto(inv)) + '">' + esc(T('جهّز التذكير', 'Prepare reminder')) + '</a>'
@@ -274,7 +274,7 @@
         + '<td>' + esc(inv.customer || '—') + '</td>'
         + '<td class="num">' + esc(inv.issue || '—') + '</td>'
         + '<td class="num">' + esc(inv.due || '—') + '</td>'
-        + '<td class="num">' + esc(money(t.gross)) + ' <span class="mv-cur">' + esc(inv.currency || '') + '</span></td>'
+        + '<td class="num">' + esc(money(t.gross)) + ' <span class="mv-cur">' + esc(MQMONEY.cur(inv.currency)) + '</span></td>'
         + '<td>' + chip(st) + '</td>'
         + '<td class="mv-acts">'
         + '<button class="btn sm ghost" type="button" data-act="edit" data-id="' + esc(inv.id) + '">' + esc(T('افتح', 'Open')) + '</button>'
@@ -314,7 +314,7 @@
     return {
       id: 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
       no: '', customer: '', email: '', tax: '',
-      issue: todayISO(), due: '', currency: cur, vatRate: rate,
+      issue: todayISO(), due: '', currency: MQMONEY.cur(cur), vatRate: rate,
       items: [{ code: '', desc: '', unit: '', qty: '', price: '', disc: '' }],
       note: '', status: 'draft',
       createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), paidAt: ''
@@ -358,7 +358,7 @@
       + field(T('رقم الفاتورة', 'Invoice number'), 'no', inv.no, 'dir="ltr"')
       + field(T('تاريخ الفاتورة', 'Invoice date'), 'issue', inv.issue, 'type="date" dir="ltr"')
       + field(T('تاريخ الاستحقاق', 'Due date'), 'due', inv.due, 'type="date" dir="ltr"')
-      + field(T('العملة', 'Currency'), 'currency', inv.currency, 'dir="ltr" maxlength="3"')
+      + field(T('العملة', 'Currency'), 'currency', MQMONEY.cur(inv.currency), 'dir="ltr" maxlength="3"')
       + field(T('نسبة الضريبة %', 'VAT rate %'), 'vatRate', inv.vatRate, 'type="number" step="any" min="0" max="100" dir="ltr"')
       + '</div><div class="mv-hint">' + esc(T('لو نسبة الضريبة فاضية، الفاتورة بتتحسب من غير ضريبة.',
         'If the VAT rate is empty, the invoice is calculated with no VAT.')) + '</div></div>';
@@ -379,7 +379,7 @@
       + '<div class="mv-s"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num" id="mvNet">' + esc(money(t.net)) + '</div></div>'
       + '<div class="mv-s"><div class="k">' + esc(T('الضريبة', 'VAT')) + ' <span class="num" id="mvRate">' + esc(t.rate) + '</span>%</div><div class="v num" id="mvVat">' + esc(money(t.vat)) + '</div></div>'
       + '<div class="mv-s"><div class="k">' + esc(T('الإجمالي', 'Total')) + '</div><div class="v num" id="mvGross">' + esc(money(t.gross)) + '</div></div>'
-      + '<div class="mv-s"><div class="k">' + esc(T('العملة', 'Currency')) + '</div><div class="v num" id="mvCur">' + esc(inv.currency || '—') + '</div></div>'
+      + '<div class="mv-s"><div class="k">' + esc(T('العملة', 'Currency')) + '</div><div class="v num" id="mvCur">' + esc(MQMONEY.cur(inv.currency)) + '</div></div>'
       + '</div>';
 
     var acts = '<div class="mv-actsbar">'
@@ -435,7 +435,7 @@
     set('mvVat', money(t.vat));
     set('mvGross', money(t.gross));
     set('mvRate', String(t.rate));
-    set('mvCur', editing.currency || '—');
+    set('mvCur', MQMONEY.cur(editing.currency));
   }
 
   /* ---------- الملفات ---------- */
