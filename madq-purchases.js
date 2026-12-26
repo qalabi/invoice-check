@@ -39,17 +39,17 @@
   function paint() {
     var t = d(), g = function (id) { return document.getElementById(id); };
     var set = function (id, v) { var el = g(id); if (el && v != null) el.textContent = v; };
-    set('exTitle', t.title); set('exChip', t.chip); set('exIntro', t.intro);
-    set('exLblDate', t.date); set('exLblKind', t.kind); set('exLblCat', t.cat);
-    set('exLblDesc', t.desc); set('exLblAmount', t.amount); set('exLblCur', t.cur); set('exLblVat', t.vat);
-    var add = g('exAdd'); if (add) add.textContent = t.add;
-    var csv = g('exCsv'); if (csv) csv.textContent = t.csv;
-    var sel = g('exKind');
+    set('puTitle', t.title); set('puChip', t.chip); set('puIntro', t.intro);
+    set('puLblDate', t.date); set('puLblKind', t.kind); set('puLblCat', t.cat);
+    set('puLblDesc', t.desc); set('puLblAmount', t.amount); set('puLblCur', t.cur); set('puLblVat', t.vat);
+    var add = g('puAdd'); if (add) add.textContent = t.add;
+    var csv = g('puCsv'); if (csv) csv.textContent = t.csv;
+    var sel = g('puKind');
     if (sel) { [].forEach.call(sel.options, function (o) { o.textContent = t[o.value] || o.value; }); }
   }
 
   function render() {
-    var host = document.getElementById('exOut');
+    var host = document.getElementById('puOut');
     if (!host) return;
     var t = d(), rows = load();
     if (!rows.length) { host.innerHTML = '<p class="muted" style="font-size:13px;margin:10px 0">' + esc(t.empty) + '</p>'; return; }
@@ -84,26 +84,26 @@
   }
 
   function wire() {
-    var form = document.getElementById('exForm');
+    var form = document.getElementById('puForm');
     if (!form || form.dataset.wired === '1') { paint(); render(); return; }
     form.dataset.wired = '1';
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var amt = parseFloat(g('exAmount').replace(/[^\d.\-]/g, ''));
-      var desc = g('exDesc');
-      var msg = document.getElementById('exMsg');
+      var amt = parseFloat(g('puAmount').replace(/[^\d.\-]/g, ''));
+      var desc = g('puDesc');
+      var msg = document.getElementById('puMsg');
       if (!desc || isNaN(amt) || amt === 0) { if (msg) msg.textContent = d().need; return; }
       var all = load();
-      var vat = parseFloat(g('exVat').replace(/[^\d.\-]/g, ''));
-      all.push({ date: g('exDate') || new Date().toISOString().slice(0, 10), kind: g('exKind') || 'expense', cat: g('exCat'), desc: desc, amount: amt, cur: g('exCur'), vat: isNaN(vat) ? 0 : vat });
+      var vat = parseFloat(g('puVat').replace(/[^\d.\-]/g, ''));
+      all.push({ date: g('puDate') || new Date().toISOString().slice(0, 10), kind: g('puKind') || 'expense', cat: g('puCat'), desc: desc, amount: amt, cur: g('puCur'), vat: isNaN(vat) ? 0 : vat });
       save(all); form.reset();
-      var k = document.getElementById('exKind'); if (k) k.value = 'expense';
-      var dt = document.getElementById('exDate'); if (dt) dt.value = new Date().toISOString().slice(0, 10);
+      var k = document.getElementById('puKind'); if (k) k.value = 'expense';
+      var dt = document.getElementById('puDate'); if (dt) dt.value = new Date().toISOString().slice(0, 10);
       if (msg) msg.textContent = d().saved;
       paint(); render();
     });
-    var csv = document.getElementById('exCsv');
+    var csv = document.getElementById('puCsv');
     if (csv && csv.dataset.wired !== '1') {
       csv.dataset.wired = '1';
       csv.addEventListener('click', function () {
@@ -121,7 +121,7 @@
         document.body.appendChild(a); a.click(); a.remove();
       });
     }
-    var dt0 = document.getElementById('exDate');
+    var dt0 = document.getElementById('puDate');
     if (dt0 && !dt0.value) dt0.value = new Date().toISOString().slice(0, 10);
     paint(); render();
   }
