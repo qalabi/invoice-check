@@ -369,7 +369,11 @@
       + '<th>' + esc(T('الوحدة', 'Unit')) + '</th><th>' + esc(T('الكمية', 'Qty')) + '</th><th>' + esc(T('السعر', 'Price')) + '</th>'
       + '<th>' + esc(T('خصم %', 'Disc %')) + '</th><th>' + esc(T('إجمالي السطر', 'Line total')) + '</th><th></th></tr></thead>'
       + '<tbody id="mvLines">' + inv.items.map(lineRow).join('') + '</tbody></table></div>'
-      + '<div class="mv-addline"><button class="btn sm ghost" type="button" data-act="addline">' + esc(T('+ سطر', '+ Line')) + '</button></div></div>';
+      + '<div class="mv-addline"><button class="btn sm ghost" type="button" data-act="addline">' + esc(T('+ سطر', '+ Line')) + '</button> '
+      + '<button class="btn sm ghost" type="button" data-act="addline" data-preset="transport">' + esc(T('+ نقل', '+ Transport')) + '</button> '
+      + '<button class="btn sm ghost" type="button" data-act="addline" data-preset="install">' + esc(T('+ تركيب', '+ Installation')) + '</button></div>'
+      + '<div class="mv-hint">' + esc(T('النقل والتركيب سطور عادية: بيتحسب عليهم الضريبة زي أي بند، والإجمالي بيشملهم.',
+        'Transport and installation are ordinary lines: the VAT applies to them like any other, and the total includes them.')) + '</div></div>';
 
     var sum = '<div class="mv-card mv-sum">'
       + '<div class="mv-s"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num" id="mvNet">' + esc(money(t.net)) + '</div></div>'
@@ -576,11 +580,15 @@
     else if (act === 'addline') {
       captureForm();
       editing.items = editing.items || [];
-      editing.items.push({ code: '', desc: '', unit: '', qty: '', price: '', disc: '' });
+      var preset = b.getAttribute('data-preset');
+      var seed = { code: '', desc: '', unit: '', qty: '', price: '', disc: '' };
+      if (preset === 'transport') { seed.desc = T('النقل', 'Transport'); seed.unit = T('خدمة', 'Service'); seed.qty = '1'; }
+      if (preset === 'install') { seed.desc = T('التركيب', 'Installation'); seed.unit = T('خدمة', 'Service'); seed.qty = '1'; }
+      editing.items.push(seed);
       var tb = document.getElementById('mvLines');
       if (tb) {
         var tr = document.createElement('tbody');
-        tr.innerHTML = lineRow({}, editing.items.length - 1);
+        tr.innerHTML = lineRow(editing.items[editing.items.length - 1], editing.items.length - 1);
         tb.appendChild(tr.firstChild);
       }
       refreshTotals();
