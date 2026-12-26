@@ -80,7 +80,7 @@
       });
       if (!order.length) return MQMONEY.num(0) + ' ' + MQMONEY.def();
       if (order.length === 1) return MQMONEY.num(m[order[0]]) + ' ' + order[0];
-      return MQMONEY.label() + ': ' + order.map(function (c) { return MQMONEY.num(m[c]) + ' ' + c; }).join(' + ');
+      return MQMONEY.label() + ': ' + order.map(function (c) { return MQMONEY.num(m[c]) + ' ' + c; }).join(' · ');
     })();
     h += '<div class="muted" style="font-size:12px;margin-top:8px">' + esc(t.totals(MQMONEY.sumRows(exp, amtOf), MQMONEY.sumRows(inc, amtOf), netText)) + '</div>';
     host.innerHTML = h;

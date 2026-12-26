@@ -38,7 +38,7 @@ window.MQMONEY = (function () {
     });
     if (!order.length) return num(0) + ' ' + def();
     if (order.length === 1) return num(m[order[0]]) + ' ' + order[0];
-    return label() + ': ' + order.map(function (c) { return num(m[c]) + ' ' + c; }).join(' + ');
+    return label() + ': ' + order.map(function (c) { return num(m[c]) + ' ' + c; }).join(' · ');
   }
   function mixed(rows) {
     var seen = {};
