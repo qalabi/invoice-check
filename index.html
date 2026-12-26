@@ -198,6 +198,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="month"><b>تقرير مالي شهري</b><i>ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</i></button>
         <button type="button" class="psegbtn" data-m="sav"><b>حصيلة — عائد الادخار</b><i>المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</i></button>
         <button type="button" class="psegbtn" data-m="freight"><b>فواتير الشحن</b><i>فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</i></button>
+        <button type="button" class="psegbtn" data-m="parties"><b>العملاء والموردون</b><i>سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</i></button>
         <button type="button" class="psegbtn" data-m="ship"><b>سجل الشحنات</b><i>بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</i></button>
         <button type="button" class="psegbtn" data-m="hs"><b>اقتراح كود HS</b><i>اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</i></button>
         <button type="button" class="psegbtn sep" data-m="score"><b>تقدير — حاسبة نسبة</b><i>حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</i></button>
@@ -722,6 +723,31 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
   </section>
 
+  <!-- ================= وضع العملاء والموردين ================= -->
+  <section id="s-parties" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="ptTitle">العملاء والموردون</h2>
+        <span class="chip info" id="ptChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="ptIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل عميل ومورد مرة واحدة: النوع، الاسم، التليفون، والرصيد الافتتاحي.</div>
+      <form id="ptForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="ptKind" id="ptLblKind">النوع</label><select id="ptKind"><option value="customer">عميل</option><option value="supplier">مورد</option></select></div>
+        <div class="frfield"><label for="ptName" id="ptLblName">الاسم</label><input id="ptName" placeholder="شركة النيل للتجارة"></div>
+        <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+20 100 000 0000"></div>
+        <div class="frfield"><label for="ptEmail" id="ptLblEmail">البريد (اختياري)</label><input id="ptEmail" dir="ltr" placeholder="name@company.com"></div>
+        <div class="frfield"><label for="ptOpen" id="ptLblOpen">الرصيد الافتتاحي</label><input id="ptOpen" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="ptCur" id="ptLblCur">العملة</label><input id="ptCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="ptAdd" type="button" onclick="document.getElementById('ptForm').requestSubmit()">أضف الطرف</button>
+        <button class="btn ghost" id="ptCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="ptMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="ptOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع سجل الشحنات ================= -->
   <section id="s-ship" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -832,7 +858,7 @@ window.loadXLSX = function(){
 <script src="madq-pdf.js?v=1" defer></script>
 <script src="madq-pay.js?v=4" defer></script>
 <script src="reader.js?v=2"></script>
-<script src="app.js?v=66"></script>
+<script src="app.js?v=67"></script>
 
 <script src="app2.js?v=21"></script>
 
@@ -841,6 +867,7 @@ window.loadXLSX = function(){
 <script src="madq-tax.js?v=22"></script>
 <script src="madq-freight.js?v=1"></script>
 <script src="madq-ship.js?v=2"></script>
+<script src="madq-parties.js?v=1"></script>
 <script src="madq-month-core.js"></script>
 <script src="madq-month.js?v=21"></script>
 <script src="madq-archive-io.js"></script>
