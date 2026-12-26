@@ -1147,7 +1147,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties', expenses:'s-expenses'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties', expenses:'s-expenses', profit:'s-profit'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -3191,10 +3191,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses' || m === 'profit') ? m : 'auto';
   setModeCopy();
   setSteps();
-  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses' };
+  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses', profit: 'profit' };
   go(_screenFor[S.mode] || 'upload');
 }
 
