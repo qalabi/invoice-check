@@ -1,5 +1,5 @@
 /* مدقّق — service worker: يشتغل أوفلاين بعد أول زيارة. لا يلمس أي طلب خارج نفس الموقع. */
-const VER = 'madq-v104';
+const VER = 'madq-v105';
 const SHELL = ['./', 'index.html', 'app.css', 'restyle.css', 'madq-modules.css', 'brand/identity.css',
   'app.js', 'app2.js', 'madq-insights.js', 'madq-invoices.js', 'madq-tax.js', 'madq-month-core.js',
   'madq-month.js', 'madq-archive-io.js', 'madq-autofix.js', 'madq-a11y.js', 'madq-value.js', 'madq-xml.js', 'madq-freight.js', 'madq-detect.js', 'madq-i18n.js', 'madq-i18n-catalog.js', 'madq-i18n-verdict.js', 'madq-theme.css', 'xlsx.full.min.js', 'madq-pdf.js', 'madq-pay.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'manifest.webmanifest', 'icon-192.png'];
