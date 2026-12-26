@@ -2567,6 +2567,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "lignes sur la facture",
     "للمراجعة (مش مسترد)": "à réviser (pas un remboursement)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "Vous êtes à la fois gérant, comptable et magasinier ? Importez votre fichier : factures, stock et sommes dues sur un seul écran. Tous les calculs se font sur votre appareil, et rien ne quitte le navigateur sauf si vous vous connectez vous-même.",
+    "الدفعات": "Paiements",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -5134,6 +5135,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "líneas en la factura",
     "للمراجعة (مش مسترد)": "a revisar (no es reembolso)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "¿Es a la vez gerente, contable y almacenista? Suba su archivo: facturas, existencias y saldos en una sola pantalla. Todos los cálculos se hacen en su dispositivo, y nada sale del navegador salvo que inicie sesión usted mismo.",
+    "الدفعات": "Pagos",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -7702,6 +7704,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "Zeilen auf der Rechnung",
     "للمراجعة (مش مسترد)": "zu prüfen (keine Erstattung)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "Sie sind gleichzeitig Geschäftsführer, Buchhalter und Lagerist? Laden Sie Ihre Datei hoch: Rechnungen, Bestand und offene Beträge auf einem Bildschirm. Alle Berechnungen laufen auf Ihrem Gerät, und nichts verlässt den Browser, außer Sie melden sich selbst an.",
+    "الدفعات": "Zahlungen",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -10269,6 +10272,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "linhas na fatura",
     "للمراجعة (مش مسترد)": "a rever (não é reembolso)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "É gestor, contabilista e armazém ao mesmo tempo? Carregue o seu ficheiro: faturas, stock e valores em dívida num só ecrã. Todos os cálculos são feitos no seu dispositivo, e nada sai do navegador a não ser que inicie sessão.",
+    "الدفعات": "Pagamentos",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -12836,6 +12840,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "строк в счёте",
     "للمراجعة (مش مسترد)": "на проверку (не возврат)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "Вы сразу руководитель, бухгалтер и кладовщик? Загрузите файл: счета, склад и задолженности на одном экране. Все расчёты идут на вашем устройстве, и ничего не покидает браузер, если вы сами не войдёте.",
+    "الدفعات": "Платежи",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -15403,6 +15408,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "发票行数",
     "للمراجعة (مش مسترد)": "待复核（不是退款）",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "您同时是管理者、会计和仓管？上传文件：发票、库存和欠款一屏看完。所有计算都在您的设备上运行，除非您自己登录，否则什么都不离开浏览器。",
+    "الدفعات": "付款",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -17970,6 +17976,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "इनवॉइस में पंक्तियाँ",
     "للمراجعة (مش مسترد)": "समीक्षा के लिए (वापसी नहीं)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "आप एक साथ मैनेजर, लेखाकार और स्टोरकीपर हैं? अपनी फ़ाइल अपलोड करें: इनवॉइस, स्टॉक और बकाया एक ही स्क्रीन पर। सारा हिसाब आपके डिवाइस पर चलता है, और जब तक आप खुद साइन इन न करें, कुछ भी ब्राउज़र से बाहर नहीं जाता।",
+    "الدفعات": "भुगतान",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -20537,6 +20544,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "baris di faktur",
     "للمراجعة (مش مسترد)": "untuk ditinjau (bukan pengembalian)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "Anda manajer, akuntan dan petugas gudang sekaligus? Unggah berkas Anda: faktur, stok dan utang pada satu layar. Semua perhitungan berjalan di perangkat Anda, dan tidak ada yang keluar dari peramban kecuali Anda sendiri yang masuk.",
+    "الدفعات": "Pembayaran",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -23104,6 +23112,7 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "faturadaki satırlar",
     "للمراجعة (مش مسترد)": "incelenecek (iade değil)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "Aynı anda yönetici, muhasebeci ve depocusunuz? Dosyanızı yükleyin: faturalar, stok ve borçlar tek ekranda. Tüm hesaplar cihazınızda çalışır ve siz kendiniz giriş yapmadıkça hiçbir şey tarayıcıdan çıkmaz.",
+    "الدفعات": "Ödemeler",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -25671,5 +25680,6 @@ window.MQ_I18N_CATALOG = {
     "سطر في الفاتورة": "انوائس میں سطریں",
     "للمراجعة (مش مسترد)": "جائزے کے لیے (واپسی نہیں)",
     "إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.": "آپ ایک ساتھ مینیجر، اکاؤنٹنٹ اور اسٹور کیپر ہیں؟ اپنی فائل اپلوڈ کریں: انوائس، اسٹاک اور واجبات ایک ہی اسکرین پر۔ سارا حساب آپ کے ڈیوائس پر چلتا ہے، اور جب تک آپ خود سائن اِن نہ کریں، کچھ بھی براؤزر سے باہر نہیں جاتا۔",
+    "الدفعات": "ادائیگیاں",
   },
 };
