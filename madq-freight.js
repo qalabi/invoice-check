@@ -47,7 +47,11 @@
   var isEN = function () {
     try { return document.documentElement.getAttribute('lang') === 'en'; } catch (e) { return false; }
   };
-  var L = function (ar, en) { return isEN() ? en : ar; };
+  var L = function (ar, en, vars) {
+    var s = (window.MQ_I18N && window.MQ_I18N.tr) ? window.MQ_I18N.tr(ar, en == null ? ar : en) : (isEN() ? (en == null ? ar : en) : ar);
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(String(vars[k])); });
+    return s;
+  };
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -132,7 +136,7 @@
 
       if (!charge || qty <= 0) {
         findings.push({ line: line, name: desc, kind: 'data', cur: cur, amount: amount,
-          detail: L('سطر ' + line + ': بيانات ناقصة (بند أو كمية)', 'Line ' + line + ': missing data (charge or quantity)') });
+          detail: L('سطر {n}: بيانات ناقصة (بند أو كمية)', 'Line {n}: missing data (charge or quantity)', { n: line }) });
         return;
       }
 
@@ -143,26 +147,28 @@
       var agreed = rates[key];
       if (!agreed) {
         findings.push({ line: line, name: desc, kind: 'unagreed', cur: cur, amount: amount,
-          detail: L('سطر ' + line + ': مفيش له سعر في ورقة الاتفاق', 'Line ' + line + ': no agreed rate for this charge') });
+          detail: L('سطر {n}: مفيش له سعر في ورقة الاتفاق', 'Line {n}: no agreed rate for this charge', { n: line }) });
         return;
       }
       if (isDup) {
         findings.push({ line: line, name: desc, kind: 'duplicate', cur: cur, amount: amount,
-          detail: L('سطر ' + line + ': نفس الوصف والكمية والمبلغ زي سطر سابق', 'Line ' + line + ': same description, quantity and amount as an earlier line') });
+          detail: L('سطر {n}: نفس الوصف والكمية والمبلغ زي سطر سابق', 'Line {n}: same description, quantity and amount as an earlier line', { n: line }) });
         return;
       }
       expected[cur] += agreed.rate * qty;
 
       if (Math.abs(rate - agreed.rate) > 0.005) {
         findings.push({ line: line, name: desc, kind: 'rate', cur: cur, amount: (rate - agreed.rate) * qty,
-          detail: L('سطر ' + line + ': المحسوب ' + money(rate) + ' والمتفق ' + money(agreed.rate) + '، الكمية ' + qty,
-                    'Line ' + line + ': billed ' + money(rate) + ', agreed ' + money(agreed.rate) + ', quantity ' + qty) });
+          detail: L('سطر {n}: المحسوب {billed} والمتفق {agreed}، الكمية {qty}',
+                    'Line {n}: billed {billed}, agreed {agreed}, quantity {qty}',
+                    { n: line, billed: money(rate), agreed: money(agreed.rate), qty: qty }) });
       }
       var calc = qty * rate;
       if (Math.abs(amount - calc) > 0.01) {
         findings.push({ line: line, name: desc, kind: 'arith', cur: cur, amount: amount - calc,
-          detail: L('سطر ' + line + ': المبلغ ' + money(amount) + '، والكمية ' + qty + ' بسعر ' + money(rate) + ' يعني ' + money(calc),
-                    'Line ' + line + ': amount ' + money(amount) + ', but ' + qty + ' at ' + money(rate) + ' is ' + money(calc)) });
+          detail: L('سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}',
+                    'Line {n}: amount {amount}, but {qty} at {rate} is {calc}',
+                    { n: line, amount: money(amount), qty: qty, rate: money(rate), calc: money(calc) }) });
       }
     });
 
@@ -182,11 +188,10 @@
       return '<bdi dir="ltr">' + esc(parts.join(' · ')) + '</bdi>';
     };
     var nFind = function (n) {
-      if (isEN()) return n === 1 ? 'finding' : 'findings';
-      if (n === 1) return 'ملاحظة واحدة';
-      if (n === 2) return 'ملاحظتان';
-      if (n >= 3 && n <= 10) return 'ملاحظات';
-      return 'ملاحظة';
+      if (n === 1) return L('ملاحظة واحدة', 'finding');
+      if (n === 2) return L('ملاحظتان', 'findings');
+      if (n >= 3 && n <= 10) return L('ملاحظات', 'findings');
+      return L('ملاحظة', 'findings');
     };
     var review = {};
     cur.forEach(function (c) { review[c] = (res.billed[c] || 0) - (res.expected[c] || 0); });
@@ -288,8 +293,9 @@
   function hsRender(host, items, q) {
     if (!items.length) {
       host.innerHTML = '<div class="frnote warn">' + L(
-        'مفيش نتايج واضحة لكلمة «' + esc(q) + '». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).',
-        'No clear results for “' + esc(q) + '”. Try material words in English.'
+        'مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).',
+        'No clear results for “{q}”. Try material words in English.',
+        { q: q }
       ) + '</div>';
       return;
     }
@@ -300,7 +306,7 @@
     html += '<div class="frcands">';
     items.forEach(function (it, i) {
       html += '<div class="frcand">'
-        + '<div class="frrow"><bdi class="frcode">' + esc(it.code) + '</bdi><span class="frpill">' + L('اقتراح ', 'Suggestion ') + (i + 1) + '</span></div>'
+        + '<div class="frrow"><bdi class="frcode">' + esc(it.code) + '</bdi><span class="frpill">' + L('اقتراح {n}', 'Suggestion {n}', { n: i + 1 }) + '</span></div>'
         + '<div class="frdesc">' + esc(it.desc) + '</div>'
         + (it.path ? '<div class="frmuted">' + esc(it.path) + '</div>' : '')
         + '<a class="frlink" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(L('افتح في الجدول الرسمي', 'Open in the official tariff')) + '</a>'
