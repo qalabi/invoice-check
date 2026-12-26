@@ -3191,10 +3191,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses') ? m : 'auto';
   setModeCopy();
   setSteps();
-  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties' };
+  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses' };
   go(_screenFor[S.mode] || 'upload');
 }
 

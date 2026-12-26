@@ -198,6 +198,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="month"><b>تقرير مالي شهري</b><i>ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</i></button>
         <button type="button" class="psegbtn" data-m="sav"><b>حصيلة — عائد الادخار</b><i>المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</i></button>
         <button type="button" class="psegbtn" data-m="freight"><b>فواتير الشحن</b><i>فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</i></button>
+        <button type="button" class="psegbtn" data-m="expenses"><b>المصروفات والإيرادات الأخرى</b><i>إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</i></button>
         <button type="button" class="psegbtn" data-m="parties"><b>العملاء والموردون</b><i>سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</i></button>
         <button type="button" class="psegbtn" data-m="ship"><b>سجل الشحنات</b><i>بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</i></button>
         <button type="button" class="psegbtn" data-m="hs"><b>اقتراح كود HS</b><i>اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</i></button>
@@ -723,6 +724,31 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
   </section>
 
+  <!-- ================= وضع المصروفات والإيرادات الأخرى ================= -->
+  <section id="s-expenses" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="exTitle">المصروفات والإيرادات الأخرى</h2>
+        <span class="chip info" id="exChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="exIntro" style="font-size:12.5px;margin:6px 0 12px">كل حركة مش فاتورة: إيجار، كهربا، شحن، مرتب، أو إيراد متنوع.</div>
+      <form id="exForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="exDate" id="exLblDate">التاريخ</label><input id="exDate" type="date"></div>
+        <div class="frfield"><label for="exKind" id="exLblKind">النوع</label><select id="exKind"><option value="expense">مصروف</option><option value="income">إيراد آخر</option></select></div>
+        <div class="frfield"><label for="exCat" id="exLblCat">التصنيف</label><input id="exCat" placeholder="إيجار / كهربا / شحن"></div>
+        <div class="frfield"><label for="exDesc" id="exLblDesc">الوصف</label><input id="exDesc" placeholder="إيجار المخزن — ديسمبر"></div>
+        <div class="frfield"><label for="exAmount" id="exLblAmount">المبلغ</label><input id="exAmount" inputmode="decimal" placeholder="3500"></div>
+        <div class="frfield"><label for="exCur" id="exLblCur">العملة</label><input id="exCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="exAdd" type="button" onclick="document.getElementById('exForm').requestSubmit()">أضف الحركة</button>
+        <button class="btn ghost" id="exCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="exMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="exOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع العملاء والموردين ================= -->
   <section id="s-parties" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -858,7 +884,7 @@ window.loadXLSX = function(){
 <script src="madq-pdf.js?v=1" defer></script>
 <script src="madq-pay.js?v=4" defer></script>
 <script src="reader.js?v=2"></script>
-<script src="app.js?v=67"></script>
+<script src="app.js?v=68"></script>
 
 <script src="app2.js?v=21"></script>
 
@@ -868,6 +894,7 @@ window.loadXLSX = function(){
 <script src="madq-freight.js?v=1"></script>
 <script src="madq-ship.js?v=2"></script>
 <script src="madq-parties.js?v=1"></script>
+<script src="madq-expenses.js?v=1"></script>
 <script src="madq-month-core.js"></script>
 <script src="madq-month.js?v=21"></script>
 <script src="madq-archive-io.js"></script>
