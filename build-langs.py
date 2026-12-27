@@ -45,8 +45,8 @@ def build_page(src, lang):
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', h)
     h = absolutize(h)
     h = h.replace('</head>', head_block(lang) + '</head>', 1)
-    if lang not in ('ar', 'en'):
-        h = h.replace('</head>', '<script>window.MADQ_FIXED_LANG="%s";</script>' % lang + '</head>', 1)
+    # كل صفحة لغتها مثبتة من المسار — حتى العربي، عشان <html lang> ما يتغيّرش من التخزين
+    h = h.replace('</head>', '<script>window.MADQ_FIXED_LANG="%s";</script>' % lang + '</head>', 1)
     # ?lang=xx يتحوّل للمسار الصح من أي صفحة (حتى العربي)
     redirect = ('<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);'
                 "if(!m||m[1]==='%s')return;"
