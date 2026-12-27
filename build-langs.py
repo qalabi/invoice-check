@@ -46,10 +46,13 @@ def build_page(src, lang):
     h = absolutize(h)
     h = h.replace('</head>', head_block(lang) + '</head>', 1)
     if lang not in ('ar', 'en'):
-        boot = '<script>window.MADQ_FIXED_LANG="%s";</script>' % lang
-        redirect = ('<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);'
-                    "if(m&&m[1]!=='%s'){location.replace('%s/'+m[1]+'/'+location.hash);}})();</script>") % (lang, BASE)
-        h = h.replace('</head>', boot + redirect + '</head>', 1)
+        h = h.replace('</head>', '<script>window.MADQ_FIXED_LANG="%s";</script>' % lang + '</head>', 1)
+    # ?lang=xx يتحوّل للمسار الصح من أي صفحة (حتى العربي)
+    redirect = ('<script>(function(){var m=/[?&]lang=([a-z]{2})(?:&|$)/.exec(location.search);'
+                "if(!m||m[1]==='%s')return;"
+                "if(m[1]==='ar'){location.replace('%s/'+location.hash);return;}"
+                "location.replace('%s/'+m[1]+'/'+location.hash);})();</script>") % (lang, BASE, BASE)
+    h = h.replace('</head>', redirect + '</head>', 1)
     return h
 
 
