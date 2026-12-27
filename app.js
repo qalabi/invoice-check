@@ -787,6 +787,8 @@ function refreshLang(){
 }
 
 function setLang(l){
+  const fixed = window.MQ_I18N && window.MQ_I18N.norm(window.MADQ_FIXED_LANG);
+  if (fixed) { location.href = window.MQ_I18N.langHref ? MQ_I18N.langHref(l) : ('/invoice-check/' + (l === 'ar' ? '' : l + '/')); return; }
   const ok = window.MQ_I18N ? MQ_I18N.norm(l) : (l === 'en' ? 'en' : 'ar');
   LANG = ok || 'ar';
   if (window.MQ_I18N) MQ_I18N.set(LANG);

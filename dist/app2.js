@@ -1,0 +1,240 @@
+/* ==========================================================================
+   مدقق — قواعد الحساب
+   لوحة عامة بتتحقق من حساب الفاتورة نفسها: إجمالي كل سطر، ضريبته، مجموع
+   السطور، الضريبة، والإجمالي المستحق. مفيش أي قواعد بلد، ومفيش أي جهة:
+   المرجع معايير مفتوحة عالمية (Peppol BIS 3.0 و UBL 2.1).
+   أي فحص محتاج قيمة مش موجودة (زي نسبة الضريبة) بيتكتب «اتخطى» وليه،
+   ومش بيتحول لخطأ.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var SRC_PEPPOL = 'https://docs.peppol.eu/poacc/billing/3.0/';
+  var SRC_UBL = 'https://docs.oasis-open.org/ubl/UBL-2.1.html';
+  var TOL = 0.05;
+
+  function T(ar, en, vars) {
+    if (typeof window.T === 'function') return window.T(ar, en, vars);
+    var s = ar;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split('{' + k + '}').join(vars[k]); });
+    return s;
+  }
+  function num(v) {
+    if (v === null || v === undefined || v === '') return null;
+    var n = parseFloat(String(v).replace(/,/g, ''));
+    return isFinite(n) ? n : null;
+  }
+  function r2(v) { return Math.round((v + Number.EPSILON) * 100) / 100; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function fmt(n) {
+    if (n == null || !isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function curOf(inv) {
+    var declared = String((inv.hdr || {}).currency || '').trim().toUpperCase();
+    if (declared) return declared;
+    var p = String((inv.profile || {}).currency || '').trim().toUpperCase();
+    return p;
+  }
+  function money(n, cur) { return fmt(n) + (cur ? ' ' + cur : ''); }
+
+  function rateOf(inv) {
+    var h = num((inv.hdr || {}).vatRate);
+    if (h != null && h > 0) return h;
+    var p = num((inv.profile || {}).vatRate);
+    return (p != null && p > 0) ? p : null;
+  }
+
+  function compute(inv) {
+    var cur = curOf(inv);
+    var rate = rateOf(inv);
+    var findings = [], skipped = [];
+    var lines = inv.lines || [];
+    var sumLines = 0, anyLine = false, sumVat = 0, anyVat = false, hasVatCol = false;
+
+    lines.forEach(function (l, i) {
+      var row = l.rowNo || (i + 1);
+      var q = num(l.qty), p = num(l.price), d = num(l.disc) || 0;
+      var lt = num(l.lt), lv = num(l.lv);
+      var calc = (q != null && p != null) ? r2(q * p - d) : null;
+      if (lv != null) { hasVatCol = true; anyVat = true; sumVat += lv; }
+      if (lt != null) { sumLines += lt; anyLine = true; }
+      else if (calc != null) { sumLines += calc; anyLine = true; }
+
+      if (calc == null) {
+        skipped.push({
+          rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
+          what: T('الكمية أو السعر ناقص، فمفيش إجمالي محسوب أقارن بيه.', 'Quantity or price is missing, so there is no computed total to compare.')
+        });
+      } else if (lt == null) {
+        skipped.push({
+          rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
+          what: T('الملف مفيهوش إجمالي للسطر ده، فمفيش حاجة أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
+        });
+      } else if (Math.abs(lt - calc) > TOL) {
+        findings.push({
+          level: 'error',
+          where: T('السطر {r}', 'line {r}', { r: row }),
+          title: T('إجمالي السطر مش مطابق', 'Line total does not match'),
+          expected: money(calc, cur),
+          actual: money(lt, cur),
+          rule: T('إجمالي السطر = الكمية × سعر الوحدة − الخصم.', 'Line total = quantity × unit price − discount.')
+        });
+      }
+
+      if (rate == null) {
+        /* اتخطى مرة واحدة تحت، مش لكل سطر */
+      } else if (lv == null) {
+        skipped.push({
+          rule: T('ضريبة السطر {r}', 'Line {r} VAT', { r: row }),
+          what: T('مفيش عمود ضريبة على السطر في الملف.', 'The file has no per-line VAT column.')
+        });
+      } else if (calc != null) {
+        var expVat = r2(calc * rate / 100);
+        if (Math.abs(lv - expVat) > TOL) {
+          findings.push({
+            level: 'error',
+            where: T('السطر {r}', 'line {r}', { r: row }),
+            title: T('ضريبة السطر مش مطابقة', 'Line VAT does not match'),
+            expected: money(expVat, cur),
+            actual: money(lv, cur),
+            rule: T('ضريبة السطر = صافي السطر × {p}%.', 'Line VAT = net line × {p}%.', { p: rate })
+          });
+        }
+      }
+    });
+
+    if (rate == null) {
+      skipped.push({
+        rule: T('ضريبة السطور', 'Line VAT'),
+        what: T('مفيش نسبة ضريبة في الفاتورة ولا في معايير الفحص، فمفيش نسبة أحسب بيها.', 'There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.')
+      });
+    }
+
+    var hdr = inv.hdr || {};
+    var statedNet = num(hdr.statedNet), statedVat = num(hdr.statedVat), statedGross = num(hdr.statedGross);
+
+    if (statedNet != null && anyLine) {
+      if (Math.abs(statedNet - sumLines) > TOL) {
+        findings.push({
+          level: 'error',
+          where: T('إجمالي الفاتورة', 'invoice total'),
+          title: T('الصافي المكتوب مش مطابق لمجموع السطور', 'Written subtotal does not match the line sum'),
+          expected: money(r2(sumLines), cur),
+          actual: money(statedNet, cur),
+          rule: T('الصافي قبل الضريبة = مجموع إجماليات السطور.', 'Subtotal before VAT = the sum of the line totals.')
+        });
+      }
+    } else if (statedNet == null) {
+      skipped.push({
+        rule: T('مقارنة الصافي', 'subtotal comparison'),
+        what: T('الملف مفيهوش صافي مكتوب، فمقارنة الإجمالي بمجموع السطور مااتعملتش.', 'The file has no written subtotal, so the comparison with the line sum did not run.')
+      });
+    }
+
+    var expVatTotal = (rate != null && anyLine) ? r2(sumLines * rate / 100) : null;
+    if (statedVat != null) {
+      var vatFromLines = hasVatCol ? r2(sumVat) : expVatTotal;
+      if (vatFromLines != null && Math.abs(statedVat - vatFromLines) > TOL) {
+        findings.push({
+          level: 'error',
+          where: T('الضريبة', 'VAT'),
+          title: T('الضريبة المكتوبة مش مطابقة', 'Written VAT does not match'),
+          expected: money(vatFromLines, cur),
+          actual: money(statedVat, cur),
+          rule: hasVatCol
+            ? T('الضريبة = مجموع ضريبة السطور.', 'VAT = the sum of the line VAT.')
+            : T('الضريبة = الصافي × {p}%.', 'VAT = subtotal × {p}%.', { p: rate })
+        });
+      }
+    } else {
+      skipped.push({
+        rule: T('مقارنة الضريبة', 'VAT comparison'),
+        what: T('الملف مفيهوش ضريبة إجمالية مكتوبة، فالمقارنة مااتعملتش.', 'The file has no written total VAT, so the comparison did not run.')
+      });
+    }
+
+    if (statedGross != null) {
+      var netBase = statedNet != null ? statedNet : (anyLine ? r2(sumLines) : null);
+      var vatBase = statedVat != null ? statedVat : expVatTotal;
+      if (netBase != null) {
+        var expGross = r2(netBase + (vatBase == null ? 0 : vatBase));
+        if (Math.abs(statedGross - expGross) > TOL) {
+          findings.push({
+            level: 'error',
+            where: T('الإجمالي المستحق', 'amount due'),
+            title: T('الإجمالي المستحق مش مطابق', 'Amount due does not match'),
+            expected: money(expGross, cur),
+            actual: money(statedGross, cur),
+            rule: T('الإجمالي المستحق = الصافي + الضريبة.', 'Amount due = subtotal + VAT.')
+          });
+        }
+      }
+    } else {
+      skipped.push({
+        rule: T('مقارنة الإجمالي المستحق', 'amount-due comparison'),
+        what: T('الملف مفيهوش إجمالي مستحق مكتوب، فالمقارنة مااتعملتش.', 'The file has no written amount due, so the comparison did not run.')
+      });
+    }
+
+    var affected = {};
+    findings.forEach(function (f) { affected[f.where] = 1; });
+    return { findings: findings, skipped: skipped, lines: lines.length, checkedLines: lines.length };
+  }
+
+  function panel(inv) {
+    var r = compute(inv);
+    var nErr = r.findings.length;
+    var box = document.createElement('div');
+    box.className = 'vcard warn';
+    box.style.marginTop = '14px';
+    var head = nErr
+      ? (nErr === 1 ? T('سطر واحد أو خانة واحدة محتاجة تصحيح قبل الإرسال', 'One line or field needs fixing before sending')
+        : T('{n} ملاحظات محتاجة تصحيح قبل الإرسال', '{n} notes need fixing before sending', { n: nErr }))
+      : T('حساب الفاتورة مطابق', 'The invoice arithmetic matches');
+    var rows = r.findings.map(function (f) {
+      return '<li style="margin:0 0 12px"><span style="display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:#fdecec;color:#a11b1b">'
+        + esc(T('خطأ في البيانات', 'Data error')) + '</span> <b>' + esc(f.where) + ' · ' + esc(f.title) + '</b>'
+        + '<br>' + esc(T('المتوقع: ', 'Expected: ')) + esc(f.expected) + ' · ' + esc(T('الملف فيه: ', 'In the file: ')) + esc(f.actual)
+        + '<br><span style="font-size:12.5px;opacity:.75">' + esc(f.rule) + '</span></li>';
+    }).join('');
+    var sk = r.skipped.map(function (x) {
+      return '<li style="margin:0 0 7px">' + esc(x.rule) + ': ' + esc(x.what) + '</li>';
+    }).join('');
+    box.innerHTML = '<div class="vk">' + esc(T('قواعد الحساب', 'Arithmetic rules')) + '</div>'
+      + '<div class="vh">' + esc(head) + '</div>'
+      + '<div style="margin-top:6px;font-size:13px;opacity:.85">' + esc(T(
+        'بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. مفيش قواعد بلد هنا.',
+        'We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.')) + '</div>'
+      + (rows ? '<ol style="margin:10px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '')
+      + '<div style="margin-top:12px;font-size:13px;opacity:.85">' + esc(T('النتائج: ', 'Findings: ')) + r.findings.length
+      + ' · ' + esc(T('فحوص مش مطبقة: ', 'Checks skipped: ')) + r.skipped.length + '</div>'
+      + (sk ? '<div style="margin-top:12px"><div style="font-size:13.5px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص مش مطبقة، وليه', 'Checks skipped, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
+      + '<div style="margin-top:10px;font-size:12.5px;opacity:.75">' + esc(T('المرجع: ', 'Reference: '))
+      + '<a href="' + SRC_PEPPOL + '" target="_blank" rel="noopener">Peppol BIS 3.0</a> · '
+      + '<a href="' + SRC_UBL + '" target="_blank" rel="noopener">UBL 2.1</a> · '
+      + esc(T('ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.', 'This is an arithmetic check of the invoice, not a prediction of any authority decision.')) + '</div>';
+    return box;
+  }
+
+  function attach() {
+    var STATE = null;
+    try { if (typeof S !== 'undefined' && S) STATE = S; } catch (e) {}
+    if (!STATE && typeof window !== 'undefined' && window.S) STATE = window.S;
+    var inv = (STATE && STATE.invoices && STATE.invoices[STATE.cur]) || null;
+    if (!inv || !inv.lines || !inv.lines.length) return;
+    var host = document.querySelector('.vcard');
+    if (!host || document.getElementById('calc-panel')) return;
+    var box = panel(inv);
+    box.id = 'calc-panel';
+    host.parentNode.insertBefore(box, host.nextSibling);
+  }
+  var mo = new MutationObserver(function () { try { attach(); } catch (e) {} });
+  mo.observe(document.body, { childList: true, subtree: true });
+  setTimeout(function () { try { attach(); } catch (e) {} }, 1500);
+  window.madqCalc = { compute: compute };
+})();

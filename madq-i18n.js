@@ -28,6 +28,16 @@
     var b = String(c == null ? '' : c).toLowerCase().replace('_', '-').split('-')[0];
     return CODES.indexOf(b) >= 0 ? b : null;
   }
+  /* مسار نفس الصفحة بلغة تانية: الجذر عربي، و/invoice-check/<lang>/ لغيرها */
+  function langHref(l) {
+    var base = '/invoice-check/';
+    var path = location.pathname.replace(/^\/invoice-check\//, '');
+    var m = /^(fr|es|de|pt|ru|zh|hi|id|tr|ur)\//.exec(path);
+    if (m) path = path.slice(m[0].length);
+    if (path === '' || path === 'index.html') path = '';
+    if (l === 'ar') return base + path + location.search.replace(/[?&]lang=[a-z]{2}/, '');
+    return base + l + '/' + path + location.search.replace(/[?&]lang=[a-z]{2}/, '');
+  }
   function dirOf(c) {
     for (var i = 0; i < LANGS.length; i++) if (LANGS[i].c === c) return LANGS[i].d || 'ltr';
     return 'ltr';
@@ -40,6 +50,9 @@
     try { return norm(new URLSearchParams(location.search).get('lang')); } catch (e) { return null; }
   }
   function detect() {
+    /* صفحات المسارات /fr/ /de/ …: اللغة مثبتة في الصفحة نفسها */
+    var fx = norm(window.MADQ_FIXED_LANG);
+    if (fx) return fx;
     var u = fromUrl();
     if (u) return u;
     try { var s = norm(localStorage.getItem(STORE)); if (s) return s; } catch (e) {}
@@ -475,7 +488,7 @@
   window.MQ_I18N = {
     LANGS: LANGS, CODES: CODES, STORE: STORE,
     norm: norm, dirOf: dirOf, nameOf: nameOf, detect: detect,
-    tr: tr, staticText: staticText, coverage: coverage, noun: noun, tpl: tpl,
+    tr: tr, staticText: staticText, coverage: coverage, noun: noun, tpl: tpl, langHref: langHref,
     get: function () { return current; },
     set: function (c) { current = norm(c) || 'ar'; return current; }
   };
@@ -498,6 +511,8 @@
       sel.appendChild(o);
     }
     sel.addEventListener('change', function () {
+      var fx = norm(window.MADQ_FIXED_LANG);
+      if (fx) { location.href = langHref(sel.value); return; }
       if (typeof window.setLang === 'function') window.setLang(sel.value);
     });
     host.appendChild(sel);

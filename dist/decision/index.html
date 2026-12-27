@@ -1,0 +1,250 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد | مدقّق</title>
+<meta name="description" content="ثلاث أدوات شغالة جوه مدقّق على ملفك: تنبيه الموسمية من تاريخ المبيعات، تقرير شهري تنفيذي بالفلوس والاتجاه، وسجل تدقيق واعتماد بيطلع معاك. كل الحساب في المتصفح.">
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/decision/">
+<link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/decision/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/decision/?lang=en">
+<meta property="og:title" content="أدوات القرار | مدقّق">
+<meta property="og:description" content="تنبيه الموسمية، تقرير شهري تنفيذي، وسجل تدقيق واعتماد، كلها على ملفك وجوه المتصفح.">
+<meta property="og:url" content="https://qalabi.github.io/invoice-check/decision/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="مدقق">
+<meta name="theme-color" content="#0A5C43">
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../brand/identity.css?v=26">
+<link rel="stylesheet" href="tools.css?v=4">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="../">
+      <img class="logoimg" src="../brand/mark-on-dark.svg" alt="" width="32" height="32">
+      <span class="bname"><span class="t-ar">مدقق</span><span class="t-en">Mudaqqiq</span></span>
+    </a>
+    <div class="tools">
+      <div class="langsw" id="langSw" role="group" aria-label="Language">
+        <button type="button" data-lang="ar" class="on">العربية</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+      <a class="back" href="../"><span class="t-ar">رجوع للأداة</span><span class="t-en">Back to the tool</span></a>
+    </div>
+  </header>
+
+  <main>
+    <h1><span class="t-ar">أدوات القرار</span><span class="t-en">Decision tools</span></h1>
+    <p class="lead">
+      <span class="t-ar">أربع أدوات بتشتغل على ملفك جوه المتصفح: تنبيه الموسمية، تقرير شهري تنفيذي، سجل تدقيق واعتماد، وأداة قرار للتخصيص. مفيش ملف بيطلع من جهازك، وكل رقم محسوب من بياناتك.</span>
+      <span class="t-en">Four tools that run on your file in the browser: a seasonality alert, an executive monthly report, an audit and approval log, and a decision tool for allocation. No file leaves your device, and every number is computed from your own data.</span>
+    </p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="season"><span class="t-ar">تنبيه الموسمية</span><span class="t-en">Seasonality alert</span></button>
+      <button type="button" class="tab" data-tab="report"><span class="t-ar">تقرير شهري تنفيذي</span><span class="t-en">Executive monthly report</span></button>
+      <button type="button" class="tab" data-tab="master"><span class="t-ar">دليل الأصناف</span><span class="t-en">Item master</span></button>
+      <button type="button" class="tab" data-tab="opt"><span class="t-ar">أداة قرار: التخصيص والمزيج والشيفتات</span><span class="t-en">Decision tool: allocation, mix, shifts</span></button>
+      <button type="button" class="tab" data-tab="log"><span class="t-ar">سجل التدقيق والاعتماد</span><span class="t-en">Audit and approval log</span></button>
+    </div>
+
+    <!-- ============ 1) الموسمية ============ -->
+    <section class="pane on" id="pane-season">
+      <div class="card">
+        <h2><span class="t-ar">١) تنبيه الموسمية من تاريخ المبيعات</span><span class="t-en">1) Seasonality alert from sales history</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع ملف مبيعات فيه شهر ومبلغ (Excel أو CSV)، أو الصق الأرقام سطر لكل شهر. الأداة تحسب موسمية كل شهر، وتقولك الشهور الجاية أعلى ولا أقل من المتوسط، وبكام.</span>
+          <span class="t-en">Upload a sales file with a month and an amount (Excel or CSV), or paste one line per month. The tool works out each month's seasonality and tells you whether the coming months run above or below average, and by how much.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn">
+            <span class="t-ar">اختار ملف</span><span class="t-en">Choose a file</span>
+            <input type="file" id="fSeason" accept=".xlsx,.xls,.csv,text/csv" hidden>
+          </label>
+          <span class="muted" id="seasonFileName"></span>
+        </div>
+        <div class="row" id="seasonMap" hidden>
+          <label><span class="t-ar">عمود الشهر</span><span class="t-en">Month column</span><select id="sMonthCol"></select></label>
+          <label><span class="t-ar">عمود المبلغ</span><span class="t-en">Amount column</span><select id="sAmtCol"></select></label>
+        </div>
+        <details class="paste">
+          <summary><span class="t-ar">أو الصق الأرقام</span><span class="t-en">Or paste the numbers</span></summary>
+          <textarea id="sPaste" rows="6" placeholder="2025-01, 12000&#10;2025-02, 9800&#10;2025-03, 15400"></textarea>
+          <button type="button" class="btn primary" id="sPasteGo"><span class="t-ar">احسب من الأرقام الملصوقة</span><span class="t-en">Compute from pasted numbers</span></button>
+        </details>
+        <div id="seasonOut" class="out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 2) التقرير الشهري ============ -->
+    <section class="pane" id="pane-report">
+      <div class="card">
+        <h2><span class="t-ar">٢) تقرير شهري تنفيذي بالفلوس والاتجاه</span><span class="t-en">2) Executive monthly report with money and trend</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع ملف حركة (تاريخ ومبلغ، ونوع دخل/مصروف لو موجود) وتطلع صفحة واحدة: دخل ومصروف وصافي كل شهر، والتغيّر عن الشهر اللي فات، والاتجاه، وأكبر بند. تطبعها PDF من المتصفح.</span>
+          <span class="t-en">Upload a transactions file (date and amount, plus an income/expense type if you have one) and get one page: income, expenses and net per month, the change on the previous month, the trend and the biggest item. Print it to PDF from the browser.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn">
+            <span class="t-ar">اختار ملف</span><span class="t-en">Choose a file</span>
+            <input type="file" id="fRep" accept=".xlsx,.xls,.csv,text/csv" hidden>
+          </label>
+          <span class="muted" id="repFileName"></span>
+          <label class="cur"><span class="t-ar">العملة (اختياري)</span><span class="t-en">Currency (optional)</span><input type="text" id="repCur" maxlength="6" placeholder="USD"></label>
+        </div>
+        <div class="row" id="repMap" hidden>
+          <label><span class="t-ar">عمود التاريخ</span><span class="t-en">Date column</span><select id="rDateCol"></select></label>
+          <label><span class="t-ar">عمود المبلغ</span><span class="t-en">Amount column</span><select id="rAmtCol"></select></label>
+          <label><span class="t-ar">عمود النوع (اختياري)</span><span class="t-en">Type column (optional)</span><select id="rTypeCol"></select></label>
+          <label><span class="t-ar">عمود البند (اختياري)</span><span class="t-en">Category column (optional)</span><select id="rCatCol"></select></label>
+          <button type="button" class="btn primary" id="rGo"><span class="t-ar">اعمل التقرير</span><span class="t-en">Build the report</span></button>
+        </div>
+        <div id="repOut" class="out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 2.2) دليل الأصناف ============ -->
+    <section class="pane" id="pane-master">
+      <div class="card">
+        <h2><span class="t-ar">دليل الأصناف: طابق فاتورتك على دليلك إنت</span><span class="t-en">Item master: match your invoice against your own catalogue</span></h2>
+        <p class="hint">
+          <span class="t-ar">ارفع دليل الأصناف بتاعك (كود، وصف، وحدة، سعر)، وبعده ملف الفاتورة (كود، وصف، كمية، سعر). الأداة تطابق كل سطر على الدليل وتطلع: كود مش موجود، وصف مختلف، سعر مختلف، وقيمة السطور اللي فيها مشكلة. المطابقة على دليلك إنت، مفيش دليل عالمي هنا.</span>
+          <span class="t-en">Upload your own item master (code, description, unit, price), then the invoice file (code, description, quantity, price). The tool matches every line against your catalogue and reports codes that do not exist, descriptions that differ, prices that differ, and the value of the lines with a problem. Matching is against your catalogue; there is no global catalogue here.</span>
+        </p>
+        <div class="row">
+          <label class="btn primary filebtn"><span class="t-ar">دليل الأصناف</span><span class="t-en">Item master</span><input type="file" id="fMaster" accept=".xlsx,.xls,.csv,text/csv" hidden></label>
+          <span class="muted" id="masterName"></span>
+        </div>
+        <div class="row" id="masterMap" hidden>
+          <label><span class="t-ar">عمود الكود</span><span class="t-en">Code column</span><select id="mcCode"></select></label>
+          <label><span class="t-ar">عمود الوصف</span><span class="t-en">Description</span><select id="mcDesc"></select></label>
+          <label><span class="t-ar">عمود الوحدة</span><span class="t-en">Unit</span><select id="mcUnit"></select></label>
+          <label><span class="t-ar">عمود السعر</span><span class="t-en">Price</span><select id="mcPrice"></select></label>
+        </div>
+        <div class="row">
+          <label class="btn primary filebtn"><span class="t-ar">ملف الفاتورة</span><span class="t-en">Invoice file</span><input type="file" id="fInv" accept=".xlsx,.xls,.csv,text/csv" hidden></label>
+          <span class="muted" id="invName"></span>
+        </div>
+        <div class="row" id="invMap" hidden>
+          <label><span class="t-ar">عمود الكود</span><span class="t-en">Code column</span><select id="icCode"></select></label>
+          <label><span class="t-ar">عمود الوصف</span><span class="t-en">Description</span><select id="icDesc"></select></label>
+          <label><span class="t-ar">عمود الكمية</span><span class="t-en">Quantity</span><select id="icQty"></select></label>
+          <label><span class="t-ar">عمود السعر</span><span class="t-en">Price</span><select id="icPrice"></select></label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="mtGo"><span class="t-ar">طابق الفاتورة على الدليل</span><span class="t-en">Match the invoice</span></button>
+          <button type="button" class="btn" id="mtTpl"><span class="t-ar">تنزيل قالب الدليل CSV</span><span class="t-en">Download master template CSV</span></button>
+        </div>
+        <div id="mtOut" class="out"></div>
+      </div>
+    </section>
+
+    <!-- ============ 2.5) أداة القرار ============ -->
+    <section class="pane" id="pane-opt">
+      <div class="card">
+        <h2><span class="t-ar">أداة قرار: توزيع الكمية، مزيج الشراء، توزيع الشيفتات</span><span class="t-en">Decision tool: quantity allocation, purchase mix, shift allocation</span></h2>
+        <p class="hint">
+          <span class="t-ar">دي أداة قرار، مش محرك تحسين كامل. بتحل تلات مسائل بقيود بسيطة اللي إنت بتكتبها، والنتيجة خطة قابلة للتنفيذ، مش نموذج رياضي للمصنع كله. الأرقام كلها من اللي بتدخله.</span>
+          <span class="t-en">This is a decision tool, not a full optimisation engine. It solves three problems with the simple constraints you enter, and the result is an executable plan, not a mathematical model of the whole plant. Every number comes from what you enter.</span>
+        </p>
+        <details class="limits">
+          <summary><span class="t-ar">حدود الأداة (اقراها قبل ما تعتمد على النتيجة)</span><span class="t-en">Limits of this tool (read before relying on the result)</span></summary>
+          <ul class="limlist">
+            <li><span class="t-ar">تكلفة خطية لكل وحدة، مفيش تكاليف ثابتة ولا خصومات كمية.</span><span class="t-en">Linear cost per unit; no fixed costs and no volume discounts.</span></li>
+            <li><span class="t-ar">قيود واحدة في المرة: سعة، أو ميزانية، أو توفر شخص في يوم. مفيش قيود مركبة زي زمن الخط وتوازن المواد مع بعض.</span><span class="t-en">One kind of constraint at a time: capacity, budget, or a person's availability. No combined constraints such as line time together with material balance.</span></li>
+            <li><span class="t-ar">مفيش ربط بأنظمة المخزون أو الإنتاج، ومفيش تحديث تلقائي للأسعار.</span><span class="t-en">No connection to inventory or production systems, and no automatic price updates.</span></li>
+            <li><span class="t-ar">القرار النهائي مسؤوليتك: الأداة بتقترح، وإنت اللي تعتمد.</span><span class="t-en">The final decision is yours: the tool proposes, you approve.</span></li>
+          </ul>
+        </details>
+
+        <div class="subtabs" role="tablist">
+          <button type="button" class="subtab on" data-sub="alloc"><span class="t-ar">توزيع كمية على مخازن</span><span class="t-en">Allocate a quantity across warehouses</span></button>
+          <button type="button" class="subtab" data-sub="mix"><span class="t-ar">أفضل مزيج شراء بميزانية</span><span class="t-en">Best purchase mix within a budget</span></button>
+          <button type="button" class="subtab" data-sub="shift"><span class="t-ar">توزيع الشيفتات</span><span class="t-en">Shift allocation</span></button>
+        </div>
+
+        <div class="subpane on" id="sub-alloc">
+          <p class="hint"><span class="t-ar">اكتب المخازن وسعة كل واحد وتكلفة الوحدة فيه، والكمية اللي محتاج توزعها. الأداة تملأ الأرخص الأول وتقولك التكلفة الكلية، ولو السعة مش كفاية تقولك النقص.</span><span class="t-en">Enter each warehouse, its capacity and its unit cost, plus the quantity you need to place. The tool fills the cheapest first, gives the total cost, and tells you the shortfall if capacity is not enough.</span></p>
+          <div class="row">
+            <label><span class="t-ar">الكمية المطلوبة</span><span class="t-en">Quantity needed</span><input type="text" id="aQty" inputmode="decimal" placeholder="10000"></label>
+            <button type="button" class="btn primary" id="aGo"><span class="t-ar">وزّع</span><span class="t-en">Allocate</span></button>
+            <button type="button" class="btn" id="aTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <textarea id="aIn" rows="6" placeholder="warehouse,capacity,cost&#10;Warehouse A,6000,12&#10;Warehouse B,5000,9&#10;Warehouse C,4000,15"></textarea>
+          <div id="aOut" class="out"></div>
+        </div>
+
+        <div class="subpane" id="sub-mix">
+          <p class="hint"><span class="t-ar">اكتب الأصناف: تكلفة الوحدة، ربح الوحدة، وأقصى كمية تقدر تشتريها، والميزانية. الأداة تشتري بالأولوية للأعلى ربح لكل وحدة تكلفة، وتقولك الربح المتوقع والميزانية اللي فضلت.</span><span class="t-en">Enter each item: unit cost, unit profit, the maximum quantity you can buy, and the budget. The tool buys in order of profit per unit of cost, and reports the expected profit and the budget left.</span></p>
+          <div class="row">
+            <label><span class="t-ar">الميزانية</span><span class="t-en">Budget</span><input type="text" id="mBudget" inputmode="decimal" placeholder="50000"></label>
+            <button type="button" class="btn primary" id="mGo"><span class="t-ar">احسب المزيج</span><span class="t-en">Compute the mix</span></button>
+            <button type="button" class="btn" id="mTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <textarea id="mIn" rows="6" placeholder="item,cost,profit,max&#10;Item A,100,25,400&#10;Item B,60,18,600&#10;Item C,250,40,200"></textarea>
+          <div id="mOut" class="out"></div>
+        </div>
+
+        <div class="subpane" id="sub-shift">
+          <p class="hint"><span class="t-ar">اكتب الشيفتات المطلوبة لكل يوم، والأشخاص والحد الأقصى لشيفتات كل واحد، والأيام اللي كل واحد يقدر يشتغل فيها. الأداة توزّع لتغطية أكبر عدد شيفت، وتقولك الشيفتات اللي ما اتغطتش.</span><span class="t-en">Enter the shifts needed per day, each person's maximum shifts, and the days each person can work. The tool assigns to cover the most shifts and tells you which shifts stayed uncovered.</span></p>
+          <div class="row">
+            <button type="button" class="btn primary" id="sGo"><span class="t-ar">وزّع الشيفتات</span><span class="t-en">Allocate shifts</span></button>
+            <button type="button" class="btn" id="sTpl"><span class="t-ar">تنزيل قالب CSV</span><span class="t-en">Download CSV template</span></button>
+          </div>
+          <div class="form2">
+            <label><span class="t-ar">الأشخاص والحد الأقصى</span><span class="t-en">People and their maximum</span><textarea id="sPeople" rows="5" placeholder="person,max&#10;Sara,3&#10;Omar,2&#10;Lina,4"></textarea></label>
+            <label><span class="t-ar">الأيام المطلوبة</span><span class="t-en">Days needed</span><textarea id="sDays" rows="5" placeholder="day,needed&#10;Mon,2&#10;Tue,1&#10;Wed,2"></textarea></label>
+            <label class="wide"><span class="t-ar">مين يقدر يشتغل في أي يوم</span><span class="t-en">Who can work which day</span><textarea id="sAvail" rows="5" placeholder="person,day&#10;Sara,Mon&#10;Omar,Tue"></textarea></label>
+          </div>
+          <div id="sOut" class="out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3) السجل ============ -->
+    <section class="pane" id="pane-log">
+      <div class="card">
+        <h2><span class="t-ar">٣) سجل تدقيق واعتماد</span><span class="t-en">3) Audit and approval log</span></h2>
+        <p class="hint">
+          <span class="t-ar">كل مراجعة أو اعتماد أو رفض بيتسجل بوقته واسم اللي راجعه والمبلغ اللي كان على المحك. السجل على جهازك، وتقدر تطلّعه ملف وتدخّله على جهاز تاني.</span>
+          <span class="t-en">Every review, approval or rejection is recorded with its time, the reviewer's name and the money at stake. The log lives on your device, and you can export it as a file and import it on another one.</span>
+        </p>
+        <div class="form">
+          <label><span class="t-ar">الملف أو الفاتورة</span><span class="t-en">File or invoice</span><input type="text" id="lFile" placeholder="invoice-2026-03.xlsx"></label>
+          <label><span class="t-ar">المراجع</span><span class="t-en">Reviewer</span><input type="text" id="lWho" placeholder=""></label>
+          <label><span class="t-ar">القرار</span><span class="t-en">Decision</span>
+            <select id="lDec">
+              <option value="reviewed">مراجعة</option>
+              <option value="approved">اعتماد</option>
+              <option value="rejected">رفض</option>
+            </select>
+          </label>
+          <label><span class="t-ar">المبلغ على المحك (اختياري)</span><span class="t-en">Money at stake (optional)</span><input type="text" id="lAmt" inputmode="decimal" placeholder="0"></label>
+          <label class="wide"><span class="t-ar">ملاحظة (اختياري)</span><span class="t-en">Note (optional)</span><input type="text" id="lNote" placeholder=""></label>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="lAdd"><span class="t-ar">سجّل</span><span class="t-en">Record</span></button>
+          <button type="button" class="btn" id="lCsv"><span class="t-ar">نزّل CSV</span><span class="t-en">Download CSV</span></button>
+          <button type="button" class="btn" id="lJson"><span class="t-ar">نزّل نسخة JSON</span><span class="t-en">Download JSON copy</span></button>
+          <label class="btn filebtn"><span class="t-ar">ادخّل نسخة JSON</span><span class="t-en">Import a JSON copy</span><input type="file" id="lImp" accept=".json,application/json" hidden></label>
+        </div>
+        <div id="logOut" class="out"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div><span class="t-ar">مدقّق: أدوات القرار. كل الحساب في المتصفح، ومفيش ملف بيترفع على سيرفر.</span><span class="t-en">Mudaqqiq decision tools. Everything is computed in the browser; no file is uploaded to a server.</span></div>
+      <a href="../"><span class="t-ar">افحص ملفك</span><span class="t-en">Check your file</span></a>
+    </footer>
+  </main>
+</div>
+
+<script src="../xlsx.full.min.js"></script>
+<script src="tools.js?v=4"></script>
+<script src="opt.js?v=3"></script>
+<script src="master.js?v=1"></script>
+</body>
+</html>

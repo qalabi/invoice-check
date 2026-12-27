@@ -1,0 +1,71 @@
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-ext-38554983.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-49181cf9.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-ext-ff3fda2f.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-417b015b.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-ext-216b39f6.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-401906e1.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-ext-fd8ecbcd.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Sora';src:url('fonts/sora-latin-ca92e46e.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-arabic-f0a88925.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-ext-0c2bddf3.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-c1d76f5d.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-arabic-b20952a4.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-ext-00f71c08.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-96b44b52.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-arabic-83da8f37.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-ext-881573d6.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-f5d4b912.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-arabic-8e77ad7e.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-ext-76381263.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Alexandria';src:url('fonts/alexandria-latin-1ca44702.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+/* مدقّق — الهوية البصرية (حزمة الهوية ١، ١٥ ديسمبر ٢٠٢٦)
+   أخضر #0A5C43 هو الأساس، والذهبي #C6A15B لمسة، والورقي #F5F3EC خلفية.
+   الخطوط: Sora للاتيني + Alexandria للعربي. */
+:root{
+  --id-brand:#0A5C43;--id-brand2:#084C37;--id-gold:#C6A15B;--id-ink:#0E1512;--id-paper:#F5F3EC;--id-sage:#8FA69C;
+  --brand:#0A5C43;--brand2:#084C37;--brand-soft:#E8F1EC;
+  --bg:#F5F3EC;--card:#FFFFFF;
+  --ink:#0E1512;--ink2:#54615B;--ink3:#78857E;
+  --line:#DFDACD;--sep:#D2CCBE;--track:#EAE6DA;
+  --blue:#0A5C43;--green:#0A5C43;
+  --gold:#C6A15B;--sage:#8FA69C;
+  --sf:'Sora','Alexandria',system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[dir="ltr"]{--sf:'Sora','Alexandria',system-ui,-apple-system,"Segoe UI",sans-serif}
+.brand .logoimg{width:32px;height:32px;flex:0 0 32px;border-radius:8px}
+.brand .bname{font-family:'Sora','Alexandria',system-ui,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.01em}
+.btn.link{font-weight:600}
+/* الاسم بالإنجليزي ياخد الخط اللاتيني (Sora) */
+html[lang="en"] .brand .bname{font-family:'Sora',system-ui,sans-serif}
+
+/* ---- presentation layer: proof strip, mode cards, drop zone, cards ---- */
+#proofStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proof-i{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;box-shadow:0 1px 2px rgba(14,21,18,.05)}
+.proof-i b{display:block;font-size:26px;line-height:1.15;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.proof-i span{font-size:12.5px;color:var(--ink2);line-height:1.5}
+@media(max-width:700px){#proofStrip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+body #modeSeg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;background:transparent!important;border:0!important;padding:0!important;margin-top:0}
+body #modeSeg .psegbtn{display:block!important;text-align:start!important;white-space:normal!important;background:#fff;border:1px solid var(--line)!important;border-radius:14px!important;padding:14px 16px!important;min-width:0!important;box-shadow:0 1px 2px rgba(14,21,18,.04);transition:border-color .15s,box-shadow .15s,transform .15s}
+body #modeSeg .psegbtn b{display:block!important;font-size:16px!important;font-weight:700;color:var(--ink);margin-bottom:3px;letter-spacing:-.2px}
+body #modeSeg .psegbtn i{font-style:normal!important;font-size:13px!important;line-height:1.65!important;color:var(--ink2)}
+#modeSeg .psegbtn:hover{border-color:var(--brand);transform:translateY(-1px)}
+body #modeSeg .psegbtn.on{background:var(--brand-soft);border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,92,67,.12)}
+body #modeSeg .psegbtn.on b{color:var(--brand2)}
+@media(max-width:640px){body #modeSeg{grid-template-columns:1fr!important}}
+
+.drop{min-height:200px;border-width:2px;border-radius:18px;display:flex;flex-direction:column;justify-content:center}
+/* صندوق الرفع: أقصر بكتير (حوالي ثلث الارتفاع القديم) — نفس الوظيفة، والصفحة تبان مليانة والنتائج تقرب. */
+.drop{min-height:0!important;padding:9px 12px!important;border-width:1.5px;gap:0!important}
+.drop .ic{width:24px!important;height:24px!important;font-size:11px!important;border-radius:8px!important;margin-bottom:1px!important}
+.drop h3{font-size:14.5px!important;margin:0!important}
+.drop p{font-size:11.5px!important;margin:0 0 6px!important}
+.drop .btn{padding:6px 14px!important;font-size:12.5px!important;line-height:1.25!important;min-height:44px!important;max-width:320px;margin:0 auto!important}
+.hero .drop{padding:9px 12px!important;max-width:100%}
+@media (max-width:640px){.drop{min-height:96px;padding:12px 12px!important}.drop .ic{width:32px;height:32px;font-size:14px}.drop h3{font-size:15px}.drop p{font-size:12px}.hero .drop{padding:12px 12px!important}}
+.drop .ic{width:60px;height:60px;font-size:26px;border-radius:16px}
+.drop h3{font-size:20px}
+.drop p{font-size:13.5px}
+
+.card{border-radius:16px!important;box-shadow:0 1px 2px rgba(14,21,18,.05),0 10px 26px rgba(14,21,18,.045)!important}
+h2.sec,.cardtitle{font-size:19px}
