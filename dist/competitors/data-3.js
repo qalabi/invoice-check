@@ -36,7 +36,7 @@ MQ_C.push({
   cons_ar:['بتستخرج البيانات، مش بتحكم على صحتها بقواعد محاسبية','التسعير بالبلوك صعب توقعه لفريق كبير','جودة الاستخراج بتعتمد على وضوح الصورة','مفيش عربي في الواجهة'],
   cons_en:['It extracts data but does not judge it against accounting rules','Block pricing is hard to forecast for a large team','Extraction quality depends on how clear the scan is','No Arabic interface'],
   take:[
-    { ar:'تسعير على قد الشغل: العميل يدفع على الفواتير اللي فحصها، مش اشتراك.', en:'Usage pricing: the customer pays for the invoices checked, not a subscription.', srv:1, st:'quick' }
+    { ar:'تسعير على قد الشغل: العميل يدفع على الفواتير اللي فحصها، مش اشتراك.', en:'Usage pricing: the customer pays for the invoices checked, not a subscription.', st:'quick' }
   ]
 });
 
