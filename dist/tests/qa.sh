@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# مدقّق — بوّابة الجودة قبل أي دفع: تتشغّل على الموقع الحيّ وترجّع كود غير صفر لو فيه فشل.
+# الاستخدام: bash tests/qa.sh [base-url]
+BASE="${1:-https://qalabi.github.io/invoice-check}"
+LANGS=("" en/ de/ fr/ es/ pt/ ru/ tr/ hi/ id/ ur/ zh/)
+fail=0
+say(){ printf '%s\n' "$*"; }
+bad(){ say "FAIL  $*"; fail=$((fail+1)); }
+
+say "== ١. اللغات: canonical + ١٣ hreflang + عنوان"
+for p in "${LANGS[@]}"; do
+  html="$(curl -s --max-time 20 "$BASE/$p")"
+  can="$(printf '%s' "$html" | grep -o 'rel="canonical" href="[^"]*"' | head -1 | sed 's/.*href="//;s/"//')"
+  n="$(printf '%s' "$html" | grep -o 'hreflang="[a-zA-Z-]*"' | wc -l | tr -d ' ')"
+  ttl="$(printf '%s' "$html" | grep -o '<title>[^<]\+' | head -1 | sed 's/<title>//')"
+  want="$BASE/$p"
+  [ "$can" = "$want" ] || bad "canonical في /$p = '$can' والمفروض '$want'"
+  [ "$n" -ge 13 ] || bad "hreflang في /$p = $n والمفروض ١٣"
+  [ -n "$ttl" ] || bad "عنوان فاضي في /$p"
+done
+
+say "== ٢. كل سكربت وستايل في الصفحة بيرجع ٢٠٠"
+for src in $(curl -s --max-time 20 "$BASE/" | grep -o 'src="[^"]*\.js?v=[0-9]*"\|href="[^"]*\.css?v=[0-9]*"' | sed 's/^[a-z]*="//;s/"$//' | sort -u); do
+  case "$src" in http*) url="$src";; *) url="$BASE/$src";; esac
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url")"
+  [ "$code" = "200" ] || bad "$src بيرجع $code"
+done
+
+say "== ٣. نسخة الـservice worker موجودة"
+curl -s --max-time 20 "$BASE/sw.js" | grep -q 'madq-v[0-9]\+' || bad "sw.js مفيهوش رقم نسخة"
+
+say "== ٤. الصفحات الأساسية بترجع ٢٠٠"
+for u in "" competitors/ en/ 404.html; do
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$BASE/$u")"
+  [ "$code" = "200" ] || bad "/$u بيرجع $code"
+done
+
+if [ "$fail" -eq 0 ]; then say "النتيجة: كل الفحوص عدّت"; else say "النتيجة: $fail فحص فشل"; fi
+exit $((fail > 0))

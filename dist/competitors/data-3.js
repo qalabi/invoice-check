@@ -54,7 +54,7 @@ MQ_C.push({
   cons_ar:['مؤسسية، ومحتاجة تاريخ مدفوعات كبير علشان تبقى مفيدة','بتحلل بعد الدفع، مش قبله','مفيش نسخة عربية ولا تسعير معلن','أرقامها التسويقية مش متحققة مستقلة'],
   cons_en:['Enterprise, and it needs a long payment history to be useful','Analyzes after payment, not before','No Arabic version and no published pricing','Its marketing figures are not independently verified'],
   take:[
-    { ar:'فحص التكرار والزيادة في الدفع مقابل أرشيف الفواتير، مش الفاتورة لوحدها.', en:'Duplicate and overpayment checks against the invoice archive, not a single invoice.', st:'quick' }
+    { ar:'فحص التكرار والزيادة في الدفع مقابل أرشيف الفواتير، مش الفاتورة لوحدها.', en:'Duplicate and overpayment checks against the invoice archive, not a single invoice.', st:'have' }
   ]
 });
 

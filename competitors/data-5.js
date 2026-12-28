@@ -108,7 +108,7 @@ MQ_C.push({ id:'medius', g:'g2', name:'Medius', country_ar:'السويد', count
   img_en:'The evaluation file: Mudaqqiq is ahead on supplier-risk and fraud analysis, not just checking that the arithmetic is right.',
   cons_ar:['مؤسسي، مفيش نسخة خفيفة','سعر غير معلن','محتاج بيانات موردين كاملة','مفيش عربي'],
   cons_en:['Enterprise only, no light edition','Unpublished pricing','Needs complete supplier data','No Arabic'],
-  take:[{ ar:'تنبيه إن نفس رقم الفاتورة أو نفس المبلغ اتسجل قبل كده لنفس المورد.', en:'A warning when the same invoice number or amount was already recorded for the same supplier.', st:'big' }] });
+  take:[{ ar:'تنبيه إن نفس رقم الفاتورة أو نفس المبلغ اتسجل قبل كده لنفس المورد.', en:'A warning when the same invoice number or amount was already recorded for the same supplier.', st:'have' }] });
 
 MQ_C.push({ id:'klearstack', g:'g2', name:'KlearStack', country_ar:'الهند', country_en:'India',
   ar:'KlearStack', en:'KlearStack',
@@ -287,7 +287,7 @@ MQ_C.push({ id:'precoro', g:'g6', name:'Precoro', country_ar:'أوكرانيا',
   pros_en:['Invoice-to-purchase-order matching','Approval routing','Clearer pricing than its peers','Fast implementation'],
   cons_ar:['حضور تسويقي أقل','تكامل محدود','مفيش عربي','مفيش فحص أصالة المستند'],
   cons_en:['Less marketing presence','Limited integration','No Arabic','No document-authenticity check'],
-  take:[{ ar:'مطابقة الفاتورة بأمر الشراء بضغطة، والفرق ظاهر.', en:'Match the invoice to the purchase order in one click, with the difference shown.', st:'big' }] });
+  take:[{ ar:'مطابقة الفاتورة بأمر الشراء بضغطة، والفرق ظاهر.', en:'Match the invoice to the purchase order in one click, with the difference shown.', st:'have' }] });
 
 MQ_C.push({ id:'airbase', g:'g6', name:'Airbase (Paylocity)', country_ar:'الولايات المتحدة', country_en:'United States',
   ar:'Airbase', en:'Airbase',
@@ -336,4 +336,4 @@ MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'', 
         { ar:'كشف الاحتيال: عند Medius وKlearStack.', en:'Fraud detection: Medius and KlearStack have it.', st:'big' },
         { ar:'قراءة PDF والصور: عند Concur وKlearStack — ومدقّق بدأها بـOCR.', en:'PDF and image reading: Concur and KlearStack have it — Mudaqqiq started with OCR.', st:'quick' },
         { ar:'التكامل مع ERP: عند NetSuite وDynamics.', en:'ERP integration: NetSuite and Dynamics have it.', srv:1, st:'big' },
-        { ar:'تعدد العملات والضرائب حسب البلد: عند Zoho Books.', en:'Multi-currency and per-country tax: Zoho Books has it.', st:'quick' }] });
+        { ar:'تعدد العملات والضرائب حسب البلد: عند Zoho Books.', en:'Multi-currency and per-country tax: Zoho Books has it.', st:'have' }] });
