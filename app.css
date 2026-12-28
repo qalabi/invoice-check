@@ -1029,3 +1029,9 @@ body.has-qnav{padding-bottom:62px}
 #mqDecide .dsec ul,#mqDecide .dsec ol{margin:6px 0;padding-inline-start:20px}
 #mqDecide .dsec li{margin:3px 0}
 #mqDecide .dfoot{margin-top:12px;padding:8px 10px;border-radius:10px;background:#EAF5EF;color:#1E6B4F;font-size:13px}
+/* كارت كشف الاحتيال */
+#mqFraud{margin:0 0 16px;padding:14px 16px;border:1px solid #cfd8e3;border-radius:14px;background:#fff}
+#mqFraud .flist{margin:8px 0 0;padding-inline-start:18px;font-size:13px}
+#mqFraud .flist>li{margin:6px 0}
+#mqFraud .flist ul{margin:4px 0;padding-inline-start:18px;color:#3d4a44}
+#mqFraud .dnote{margin:10px 0 0;font-size:12px;color:#5b6470}

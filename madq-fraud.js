@@ -1,0 +1,101 @@
+/* مدقّق — كشف الاحتيال: تكرار · تغيّر بيانات المورد · مبلغ غير معتاد · إعادة إصدار · لوحة خطر.
+   كل الحساب من الملفات اللي على الجهاز (الفحص الحالي + الأرشيف المحلي). مفيش تخمين:
+   كل بند بيقول الدليل اللي خلى الأداة تعلّمه، ولو الأداة مش قادرة تفحص حاجة بتقول كده. */
+(function () {
+  'use strict';
+  var LS_ARCHIVE = 'invoiceCheck.archive.v1';
+  function T(a, e, v) { try { return (typeof window.T === 'function') ? window.T(a, e, v) : a; } catch (x) { return a; } }
+  function E(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function nz(v) { var x = parseFloat(String(v == null ? '' : v).replace(/[^\d.\-]/g, '')); return isFinite(x) ? x : 0; }
+  function money(n, cur) { return (Math.round((+n || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (cur ? ' ' + cur : ''); }
+  function norm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[\s\-\/_.]/g, ''); }
+  function list() {
+    try { var MV = window.madqValue; if (MV && MV._dbg && MV._dbg.list) { var l = MV._dbg.list(); if (l && l.length) return l; } } catch (e) {}
+    return [];
+  }
+  function archive() { try { var a = JSON.parse(localStorage.getItem(LS_ARCHIVE) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function grossOf(inv) {
+    if (inv.sums && inv.sums.gross != null) return nz(inv.sums.gross);
+    if (inv.hdr && inv.hdr.statedGross) return nz(inv.hdr.statedGross);
+    var g = 0; (inv.lines || []).forEach(function (l) { g += nz(l.total != null ? l.total : (nz(l.qty) * nz(l.price))); });
+    return Math.round(g * 100) / 100;
+  }
+  function build() {
+    var host = document.getElementById('mqFraud');
+    if (!host) return;
+    var ls = list();
+    if (!ls.length) { host.hidden = true; host.innerHTML = ''; return; }
+    var arch = archive();
+    var rows = [];
+    ls.forEach(function (inv) {
+      var no = norm(inv.hdr && inv.hdr.invoiceNo);
+      var cust = norm(inv.hdr && inv.hdr.customer);
+      var tax = norm(inv.hdr && inv.hdr.taxNo);
+      var g = grossOf(inv);
+      var hits = [], score = 0;
+      /* ١) رقم فاتورة مكرر جوه نفس الدفعة */
+      if (no) {
+        var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
+        if (sameNo) { hits.push({ w: 40, t: T('نفس رقم الفاتورة متكرر في الدفعة ({n} مرة).', 'The same invoice number repeats in this batch ({n} times).', { n: sameNo }) }); score += 40; }
+        /* ٢) نفس الرقم اتفحص قبل كده */
+        var inArch = arch.filter(function (r) { return norm(r.invoiceNo) === no && (!cust || norm(r.customer) === cust); }).length;
+        if (inArch) { hits.push({ w: 35, t: T('الفاتورة دي اتفحصت قبل كده — نفس الرقم ونفس العميل في الأرشيف ({n} مرة).', 'This invoice was checked before — same number and customer in the archive ({n} times).', { n: inArch }) }); score += 35; }
+      }
+      /* ٣) إعادة إصدار: نفس العميل ونفس التاريخ ونفس المبلغ برقم مختلف */
+      if (cust && g) {
+        var twin = ls.filter(function (o) {
+          return o !== inv && norm(o.hdr && o.hdr.customer) === cust
+            && String(o.hdr && o.hdr.date) === String(inv.hdr && inv.hdr.date)
+            && Math.abs(grossOf(o) - g) < 0.01 && norm(o.hdr && o.hdr.invoiceNo) !== no;
+        }).length;
+        if (twin) { hits.push({ w: 30, t: T('نفس العميل ونفس التاريخ ونفس المبلغ برقم فاتورة تاني — ممكن إعادة إصدار.', 'Same customer, same date, same amount with a different invoice number — possibly a re-issue.') }); score += 30; }
+      }
+      /* ٤) تغيّر بيانات المورد: نفس الاسم برقم ضريبي مختلف */
+      if (cust && tax) {
+        var otherTax = {};
+        ls.forEach(function (o) {
+          if (o === inv) return;
+          if (norm(o.hdr && o.hdr.customer) !== cust) return;
+          var t2 = norm(o.hdr && o.hdr.taxNo);
+          if (t2 && t2 !== tax) otherTax[t2] = 1;
+        });
+        var k = Object.keys(otherTax).length;
+        if (k) { hits.push({ w: 25, t: T('نفس اسم المورد ظهر برقم ضريبي مختلف ({n} رقم).', 'The same supplier name appears with a different tax number ({n} variants).', { n: k }) }); score += 25; }
+      }
+      /* ٥) مبلغ غير معتاد مقارنة بتاريخ نفس العميل في الأرشيف */
+      if (cust && g) {
+        var past = arch.filter(function (r) { return norm(r.customer) === cust && r.gross != null; }).map(function (r) { return nz(r.gross); });
+        if (past.length >= 3) {
+          var mean = past.reduce(function (a, b) { return a + b; }, 0) / past.length;
+          var sd = Math.sqrt(past.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / past.length);
+          if (sd > 0 && g > mean + 2 * sd) { hits.push({ w: 20, t: T('المبلغ أعلى بكتير من تاريخ نفس العميل: متوسط {m} وأعلى مبلغ معتاد {h}، والفاتورة دي {g}.', 'Much higher than this customer\u2019s history: average {m}, usual ceiling {h}, this invoice {g}.', { m: money(mean, ''), h: money(mean + 2 * sd, ''), g: money(g, '') }) }); score += 20; }
+        }
+      }
+      if (hits.length) rows.push({ inv: inv, hits: hits, score: Math.min(100, score), g: g, cur: (inv.hdr && inv.hdr.currency) || '' });
+    });
+    rows.sort(function (a, b) { return b.score - a.score; });
+    var h = '';
+    h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة محتاجة مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('مفيش علامة خطر', 'No risk flag'))) + '</span></div>';
+    if (!rows.length) {
+      h += '<p class="dwhy">' + E(T('مفيش تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير اللي اتفحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
+    } else {
+      h += '<ul class="flist">';
+      rows.slice(0, 6).forEach(function (r) {
+        h += '<li><b>' + E((r.inv.hdr && r.inv.hdr.invoiceNo) || T('فاتورة من غير رقم', 'Invoice with no number')) + '</b> · ' + E(money(r.g, r.cur)) + ' · ' + E(T('خطر {s} من ١٠٠', 'risk {s} of 100', { s: r.score })) + '<ul>';
+        r.hits.forEach(function (x) { h += '<li>' + E(x.t) + '</li>'; });
+        h += '</ul></li>';
+      });
+      h += '</ul>';
+    }
+    h += '<p class="dnote">' + E(T('اللي الأداة مش قادرة تفحصه من غير بيانات أكتر: تغيّر حساب بنكي للمورد، وتحويلات دفع مشبوهة — محتاجة كشف حساب أو بيانات دفع.', 'What the tool cannot check without more data: a changed supplier bank account, and suspicious payment changes — those need a bank statement or payment data.')) + '</p>';
+    host.innerHTML = h;
+    host.hidden = false;
+  }
+  function start() {
+    var issues = document.getElementById('issues');
+    if (!issues) return;
+    build();
+    if (window.MutationObserver) new MutationObserver(build).observe(issues, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
