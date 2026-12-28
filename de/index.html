@@ -203,6 +203,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+<button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
 <button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
 <button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
         <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
@@ -805,6 +806,38 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 
 
 
+
+  <!-- ================= وضع المرتجعات ================= -->
+  <section id="s-returns" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="retTitle">مرتجعات البيع والشراء</h2>
+        <span class="chip info" id="retChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="retIntro" style="font-size:12.5px;margin:6px 0 12px">مرتجع من عميل بيرجّع الكمية للمخزون، ومرتجع لمورد بيطلّعها منه.</div>
+      <h3 class="sec" id="retFormHead" style="font-size:14px;margin:6px 0 8px">مرتجع جديد</h3>
+      <form id="retForm" class="frgrid">
+        <div class="frfield"><label for="retDate" id="retLblDate">التاريخ</label><input id="retDate" type="date"></div>
+        <div class="frfield"><label for="retKind" id="retLblKind">النوع</label><select id="retKind"><option value="sale_return">مرتجع من عميل</option><option value="purchase_return">مرتجع لمورد</option></select></div>
+        <div class="frfield"><label for="retParty" id="retLblParty">الطرف</label><input id="retParty" placeholder=""></div>
+        <div class="frfield"><label for="retItemCode" id="retLblItemCode">كود الصنف (اختياري)</label><select id="retItemCode"></select></div>
+        <div class="frfield"><label for="retDesc" id="retLblDesc">وصف الصنف</label><input id="retDesc" placeholder=""></div>
+        <div class="frfield"><label for="retQty" id="retLblQty">الكمية</label><input id="retQty" inputmode="decimal" placeholder="1"></div>
+        <div class="frfield"><label for="retPrice" id="retLblPrice">سعر الوحدة</label><input id="retPrice" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="retCur" id="retLblCur">العملة</label><input id="retCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="retReason" id="retLblReason">السبب</label><select id="retReason"><option value="faulty">عيب في الصنف</option><option value="wrong">طلب غلط</option><option value="late">تأخير</option><option value="agreed">اتفاق</option><option value="other">تاني</option></select></div>
+        <div class="frfield"><label for="retNote" id="retLblNote">ملاحظة</label><input id="retNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="retAdd" type="submit" form="retForm">أضف المرتجع</button>
+        <button class="btn ghost" id="retCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="retMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="retTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="retOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع دفتر الديون ================= -->
   <section id="s-debts" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -1013,7 +1046,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=76"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=77"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
@@ -1026,6 +1059,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-debts.js?v=4"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-returns.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
