@@ -225,6 +225,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
         <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
         <button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
+        <button type="button" class="psegbtn" data-m="match"><b><span class="i18n-ar">مطابقة أمر شراء واستلام وفاتورة</span><span class="i18n-en">Match PO, receipt and invoice</span></b><i><span class="i18n-ar">ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.</span><span class="i18n-en">Three documents; the quantity and price gaps are pinned down for you.</span></i></button>
         <button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
         <span class="msep"><b class="i18n-ar">أدوات</b><b class="i18n-en">Tools</b></span>
         <button type="button" class="psegbtn" data-m="sav"><b><span class="i18n-ar">حصيلة — عائد الادخار</span><span class="i18n-en">Hassila — savings return</span></b><i><span class="i18n-ar">المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</span><span class="i18n-en">Amount, rate and term, and you see the return monthly, quarterly and yearly.</span></i></button>
@@ -868,6 +869,30 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
   </section>
 
+  <!-- ================= وضع المطابقة: أمر شراء ↔ استلام ↔ فاتورة ================= -->
+  <section id="s-match" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="matTitle">مطابقة: أمر شراء ↔ استلام ↔ فاتورة</h2>
+        <span class="chip info" id="matChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="matIntro" style="font-size:12.5px;margin:6px 0 12px">الصق بنود كل مستند في خانته (من Excel مباشرة: كود، كمية، سعر). الأداة تطابق بالكود وتقولك الفرق في الكمية والسعر، والبند اللي في مستند ومش في التاني — من غير ما ترفع أي حاجة لأي سيرفر.</div>
+      <div class="frgrid" id="matGrid">
+        <div class="frfield"><label for="matPO" id="matLblPO">أمر الشراء (كود · كمية · سعر)</label><textarea id="matPO" rows="6" dir="ltr" placeholder="A-100&#9;10&#9;25.00&#10;B-200&#9;5&#9;40.00"></textarea></div>
+        <div class="frfield"><label for="matGRN" id="matLblGRN">إيصال الاستلام (كود · كمية)</label><textarea id="matGRN" rows="6" dir="ltr" placeholder="A-100&#9;10&#10;B-200&#9;3"></textarea></div>
+        <div class="frfield"><label for="matINV" id="matLblINV">فاتورة المورد (كود · كمية · سعر)</label><textarea id="matINV" rows="6" dir="ltr" placeholder="A-100&#9;10&#9;25.00&#10;B-200&#9;5&#9;44.00"></textarea></div>
+        <div class="frfield"><label for="matCur" id="matLblCur">العملة</label><input id="matCur" dir="ltr" maxlength="3" value="USD" placeholder="USD"></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="matRun" type="button">طابق المستندات</button>
+        <button class="btn ghost" id="matCsv" type="button">نزّل CSV</button>
+        <button class="btn ghost" id="matClear" type="button">امسح الخانات</button>
+      </div>
+      <div class="muted" id="matMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="matOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع التقارير المتقدمة ================= -->
   <section id="s-reports" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -1212,7 +1237,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=83"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=84"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
@@ -1229,6 +1254,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-cashier.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-reports.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-projects.js?v=2"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-match.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
