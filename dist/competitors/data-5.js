@@ -243,7 +243,7 @@ MQ_C.push({ id:'coupa', g:'g6', name:'Coupa', country_ar:'الولايات ال�
   pros_en:['Purchase orders and approval before the spend','A supplier catalogue','Spend control','Management reporting'],
   cons_ar:['مؤسسي ومكلف','تنفيذ طويل','مفيش نسخة خفيفة','مفيش عربي'],
   cons_en:['Enterprise and expensive','Long implementation','No light edition','No Arabic'],
-  take:[{ ar:'أمر شراء مرجعي تتقارن بيه كل فاتورة واردة.', en:'A reference purchase order every incoming invoice is matched against.', st:'big' }] });
+  take:[{ ar:'أمر شراء مرجعي تتقارن بيه كل فاتورة واردة.', en:'A reference purchase order every incoming invoice is matched against.', st:'have' }] });
 
 MQ_C.push({ id:'ramp', g:'g6', name:'Ramp', country_ar:'الولايات المتحدة', country_en:'United States',
   ar:'Ramp', en:'Ramp',
