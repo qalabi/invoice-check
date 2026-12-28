@@ -1053,6 +1053,7 @@ body.has-qnav{padding-bottom:62px}
 #modeSeg .psegbtn[data-m="inventory"],
 #modeSeg .psegbtn[data-m="debts"],
 #modeSeg .psegbtn[data-m="cashier"],
+#modeSeg .psegbtn[data-m="ship"],
 #modeSeg .psegbtn[data-m="returns"],
 #modeSeg .psegbtn[data-m="projects"],
 #modeSeg .psegbtn[data-m="reports"],
