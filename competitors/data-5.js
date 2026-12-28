@@ -216,7 +216,7 @@ MQ_C.push({ id:'xero', g:'g5', name:'Xero', country_ar:'نيوزيلندا', cou
   ar:'Xero', en:'Xero',
   exc_ar:'تجربة المحاسبين: تسوية الحسابات البنكية، وتعاون المحاسب مع العميل، وتطبيقات خارجية متعددة.',
   exc_en:'The accountant experience: bank reconciliation, accountant-client collaboration, and many outside apps.',
-  facts:[{ ar:'الموقع الرسمي للمنتج.', en:'The official product site.', mark:'ok', src:'https://www.xero.com/', lbl:'الموقع الرسمي' }],
+  facts:[{ ar:'الموقع الرسمي للمنتج.', en:'The official product site.', mark:'ok', src:'https://www.xero.com/' }],
   pros_ar:['تسوية الحسابات البنكية','إدارة الفواتير والمصروفات','تعاون المحاسب مع العميل','ربط تطبيقات خارجية متعددة'],
   pros_en:['Bank reconciliation','Invoices and expenses','Accountant-client collaboration','Connecting many outside apps'],
   img_ar:'ملف التقييم: مدقق بيسيقه في المحاسبة السحابية والتعاون والتكامل مع الأنظمة الأخرى.',
