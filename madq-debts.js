@@ -8,7 +8,7 @@
     ar: {
       title: 'دفتر الديون', chip: 'في متصفحك بس',
       intro: 'سجّل كل دين مرة واحدة، وكل سداد بيتخصم من الرصيد. الرصيد بيتحسب من الحركة، ومش هتحتاج تفتكر مين دفع إمتى.',
-      formHead: 'حركة جديدة',
+      formHead: 'حركة جديدة', movesHead: 'الحركات',
       date: 'التاريخ', party: 'الطرف', dir: 'الاتجاه', kind: 'النوع', amount: 'المبلغ', cur: 'العملة', due: 'تاريخ الاستحقاق', note: 'ملاحظة',
       owedToMe: 'ليه عندي', iOwe: 'عليّا',
       charge: 'دين', payment: 'سداد',
@@ -25,7 +25,7 @@
     en: {
       title: 'Debt ledger', chip: 'Stays in your browser',
       intro: 'Record each debt once, and every payment comes off the balance. The balance is computed from the entries, so you never have to remember who paid when.',
-      formHead: 'New entry',
+      formHead: 'New entry', movesHead: 'Entries',
       date: 'Date', party: 'Party', dir: 'Direction', kind: 'Type', amount: 'Amount', cur: 'Currency', due: 'Due date', note: 'Note',
       owedToMe: 'Owed to me', iOwe: 'I owe',
       charge: 'Charge', payment: 'Payment',
@@ -87,7 +87,7 @@
   function paint() {
     var t = d(), g = function (id) { return document.getElementById(id); };
     var set = function (id, v) { var el = g(id); if (el && v != null) el.textContent = v; };
-    set('dbtTitle', t.title); set('dbtChip', t.chip); set('dbtIntro', t.intro); set('dbtFormHead', t.formHead);
+    set('dbtTitle', t.title); set('dbtChip', t.chip); set('dbtIntro', t.intro); set('dbtFormHead', t.formHead); set('dbtMovesHead', t.movesHead);
     set('dbtLblDate', t.date); set('dbtLblParty', t.party); set('dbtLblDir', t.dir); set('dbtLblKind', t.kind);
     set('dbtLblAmount', t.amount); set('dbtLblCur', t.cur); set('dbtLblDue', t.due); set('dbtLblNote', t.note);
     set('dbtHint', t.partyHint);
@@ -137,7 +137,7 @@
       '<div style="overflow:auto;margin-top:14px"><table class="mini"><thead><tr>' +
       t.thBal.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
       '</tr></thead><tbody>' + balRows + '</tbody></table></div>' +
-      '<h3 class="sec" style="font-size:14px;margin:18px 0 8px">' + esc(t.formHead) + '</h3>' +
+      '<h3 class="sec" style="font-size:14px;margin:18px 0 8px">' + esc(t.movesHead) + '</h3>' +
       '<div style="overflow:auto"><table class="mini"><thead><tr>' +
       t.thMoves.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
       '</tr></thead><tbody>' + mv + '</tbody></table></div>';
