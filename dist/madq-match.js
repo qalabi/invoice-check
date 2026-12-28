@@ -59,9 +59,10 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
 
+  function stripBidi(x) { return String(x || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, ''); }
   function parseLines(txt) {
     var out = [];
-    String(txt || '').split(/\r?\n/).forEach(function (line) {
+    String(stripBidi(txt)).split(/\r?\n/).forEach(function (line) {
       if (!line.trim()) return;
       var cells = line.split('\t');
       if (cells.length < 2) cells = line.split(/\s*[,;]\s*/);

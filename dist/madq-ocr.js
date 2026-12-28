@@ -98,10 +98,19 @@
     return Promise.race([job, guard]);
   }
 
+  /* OCR بيرجّع علامات اتجاه مخفية حوالين الأكواد (LRM/RLM)، وأسطر عناوين فيها أرقام
+     زي «رقم الفاتورة: 1024». الاتنين بيفسدوا المطابقة، فبننضّفهم هنا. */
+  function clean(x) {
+    return String(x || '').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').trim();
+  }
+  function isItemLine(x) {
+    var t = clean(x);
+    if (!t || t.indexOf(':') > -1) return false;
+    if (!/\d/.test(t)) return false;
+    return /^[A-Za-z0-9][A-Za-z0-9._\/-]*[\s\t]+\d/.test(t) || /^[\u0600-\u06FF]+[\s\t]+\d/.test(t);
+  }
   function lines(text) {
-    return String(text || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(function (x) {
-      return x.length > 1 && /\d/.test(x);
-    }).join('\n');
+    return String(text || '').split(/\r?\n/).map(clean).filter(isItemLine).join('\n');
   }
 
   function wire() {
