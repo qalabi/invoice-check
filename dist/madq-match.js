@@ -13,6 +13,8 @@
       empty: 'مفيش بنود. الصق بنود المستندات فوق واضغط «طابق المستندات».',
       noLines: 'مفيش بنود مقروءة في الخانات. كل سطر لازم يبدأ بالكود وبعده الكمية (وسعر لو موجود).',
       th: ['الكود', 'أمر الشراء', 'استلام', 'فاتورة', 'سعر الأمر', 'سعر الفاتورة', 'فرق السعر', 'الحالة'],
+      poName: 'اسم أمر الشراء المحفوظ', poList: 'أوامر الشراء المحفوظة', poSave: 'احفظ أمر الشراء ده', poLoad: 'حمّل المحدد', poDel: 'امسح المحدد',
+      poSaved: 'اتحفظ. هتلاقيه في القايمة.', poEmpty: 'اكتب بنود أمر الشراء الأول، أو اختار اسم.', poLoaded: 'اتحمّل في خانة أمر الشراء.', poGone: 'اتمسح.', poNone: 'اختار أمر شراء من القايمة الأول.',
       sum: function (n, ok, bad, gap, cur) { return 'بنود: ' + n + ' · مطابق تمامًا: ' + ok + ' · فيه فرق: ' + bad + ' · إجمالي فرق السعر: ' + gap + ' ' + cur; },
       f: {
         ok: 'مطابق',
@@ -34,6 +36,8 @@
       empty: 'No lines yet. Paste the documents above and press “Match the documents”.',
       noLines: 'No readable lines in the boxes. Each line must start with the code, then the quantity (and a price if there is one).',
       th: ['Code', 'Purchase order', 'Receipt', 'Invoice', 'PO price', 'Invoice price', 'Price gap', 'Status'],
+      poName: 'Saved purchase order name', poList: 'Saved purchase orders', poSave: 'Save this purchase order', poLoad: 'Load selected', poDel: 'Delete selected',
+      poSaved: 'Saved. It is in the list.', poEmpty: 'Paste the purchase order lines first, or type a name.', poLoaded: 'Loaded into the purchase order box.', poGone: 'Deleted.', poNone: 'Pick a purchase order from the list first.',
       sum: function (n, ok, bad, gap, cur) { return 'Lines: ' + n + ' · exact match: ' + ok + ' · with a gap: ' + bad + ' · total price gap: ' + gap + ' ' + cur; },
       f: {
         ok: 'Match',
@@ -169,8 +173,23 @@
 
   function labels() {
     var T = t();
-    var map = { matTitle: T.title, matChip: T.chip, matIntro: T.intro, matLblPO: T.po, matLblGRN: T.grn, matLblINV: T.inv, matLblCur: T.cur, matRun: T.run, matCsv: T.csv, matClear: T.clear };
+    var map = { matTitle: T.title, matChip: T.chip, matIntro: T.intro, matLblPO: T.po, matLblGRN: T.grn, matLblINV: T.inv, matLblCur: T.cur, matRun: T.run, matCsv: T.csv, matClear: T.clear, matLblPoName: T.poName, matLblPoList: T.poList, poSave: T.poSave, poLoad: T.poLoad, poDel: T.poDel };
     Object.keys(map).forEach(function (id) { var e = $(id); if (e) e.textContent = map[id]; });
+  }
+
+
+  /* أوامر الشراء المحفوظة — على الجهاز بس */
+  var PKEY = 'madq:po:v1';
+  function loadPos() { try { return JSON.parse(localStorage.getItem(PKEY) || '[]') || []; } catch (e) { return []; } }
+  function savePos(a) { try { localStorage.setItem(PKEY, JSON.stringify(a)); } catch (e) {} }
+  function refreshPos(sel) {
+    var l = $('poList'); if (!l) return;
+    var arr = loadPos();
+    var cur = sel || l.value;
+    l.innerHTML = '<option value="">—</option>' + arr.map(function (p, i) {
+      return '<option value="' + i + '">' + esc(p.name) + ' · ' + (p.text ? String(p.text).split(/\r?\n/).filter(function (x) { return x.trim(); }).length : 0) + '</option>';
+    }).join('');
+    if (cur !== '' && arr[+cur]) l.value = cur;
   }
 
   function init() {
@@ -192,6 +211,34 @@
       render();
       if ($('matMsg')) $('matMsg').textContent = t().cleared;
     });
+    if ($('poSave')) $('poSave').addEventListener('click', function () {
+      var txt = ($('matPO') && $('matPO').value || '').trim();
+      var nm = ($('poName') && $('poName').value || '').trim();
+      if (!txt) { if ($('poMsg')) $('poMsg').textContent = t().poEmpty; return; }
+      if (!nm) nm = txt.split(/\r?\n/)[0].slice(0, 40).trim() || 'PO';
+      var arr = loadPos();
+      var at = -1;
+      arr.forEach(function (p, i) { if (p.name === nm) at = i; });
+      if (at >= 0) arr[at] = { name: nm, text: txt, at: new Date().toISOString() };
+      else arr.push({ name: nm, text: txt, at: new Date().toISOString() });
+      savePos(arr); refreshPos(); if ($('poMsg')) $('poMsg').textContent = t().poSaved;
+    });
+    if ($('poLoad')) $('poLoad').addEventListener('click', function () {
+      var i = $('poList') ? $('poList').value : '';
+      var arr = loadPos();
+      if (i === '' || !arr[+i]) { if ($('poMsg')) $('poMsg').textContent = t().poNone; return; }
+      if ($('matPO')) $('matPO').value = arr[+i].text;
+      if ($('poName')) $('poName').value = arr[+i].name;
+      var o = load(); o.matPO = arr[+i].text; save(o);
+      render(); if ($('poMsg')) $('poMsg').textContent = t().poLoaded;
+    });
+    if ($('poDel')) $('poDel').addEventListener('click', function () {
+      var i = $('poList') ? $('poList').value : '';
+      var arr = loadPos();
+      if (i === '' || !arr[+i]) { if ($('poMsg')) $('poMsg').textContent = t().poNone; return; }
+      arr.splice(+i, 1); savePos(arr); refreshPos(''); if ($('poMsg')) $('poMsg').textContent = t().poGone;
+    });
+    refreshPos('');
     render();
     if (window.MutationObserver) new MutationObserver(function () { labels(); render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
