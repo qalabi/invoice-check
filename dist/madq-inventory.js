@@ -102,6 +102,7 @@
       var labs = [t.rPurchase, t.rSale, t.rReturnIn, t.rReturnOut, t.rAdjust];
       vals.forEach(function (v, i) { if (r.options[i]) r.options[i].text = labs[i]; });
     }
+    fillItems();
     render();
   }
 
