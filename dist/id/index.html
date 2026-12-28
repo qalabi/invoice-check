@@ -203,6 +203,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+<button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
         <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
         <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
       </div>
@@ -801,6 +802,50 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
   </section>
 
+
+  <!-- ================= وضع المخزون ================= -->
+  <section id="s-inventory" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="invTitle">المخزون والأصناف</h2>
+        <span class="chip info" id="invChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="invIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل صنف مرة واحدة، وبعدها كل حركة داخلة أو خارجة.</div>
+
+      <h3 class="sec" id="invItemHead" style="font-size:14px;margin:6px 0 8px">صنف جديد</h3>
+      <form id="invItemForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+        <div class="frfield"><label for="invCode" id="invLblCode">الكود</label><input id="invCode" dir="ltr" placeholder="SKU-001"></div>
+        <div class="frfield"><label for="invName" id="invLblName">الاسم</label><input id="invName" placeholder="Pengisi daya 20 W"></div>
+        <div class="frfield"><label for="invUnit" id="invLblUnit">الوحدة</label><input id="invUnit" placeholder="قطعة"></div>
+        <div class="frfield"><label for="invOpen" id="invLblOpen">رصيد افتتاحي</label><input id="invOpen" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="invCost" id="invLblCost">سعر التكلفة</label><input id="invCost" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="invPrice" id="invLblPrice">سعر البيع</label><input id="invPrice" inputmode="decimal" placeholder="0"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="invAddItem" type="submit" form="invItemForm">أضف الصنف</button>
+        <button class="btn ghost" id="invCsv" type="button">نزّل CSV</button>
+      </div>
+
+      <h3 class="sec" id="invMoveHead" style="font-size:14px;margin:18px 0 8px">حركة مخزون</h3>
+      <form id="invMoveForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+        <div class="frfield"><label for="invDate" id="invLblDate">التاريخ</label><input id="invDate" type="date"></div>
+        <div class="frfield"><label for="invItem" id="invLblItem">الصنف</label><select id="invItem"></select></div>
+        <div class="frfield"><label for="invKind" id="invLblKind">الاتجاه</label><select id="invKind"><option value="in">داخل</option><option value="out">خارج</option></select></div>
+        <div class="frfield"><label for="invQty" id="invLblQty">الكمية</label><input id="invQty" inputmode="decimal" placeholder="10"></div>
+        <div class="frfield"><label for="invReason" id="invLblReason">السبب</label><select id="invReason"><option value="purchase">شراء</option><option value="sale">بيع</option><option value="return_in">مرتجع من عميل</option><option value="return_out">مرتجع لمورد</option><option value="adjust">تسوية جرد</option></select></div>
+        <div class="frfield"><label for="invNote" id="invLblNote">ملاحظة</label><input id="invNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="invAddMove" type="submit" form="invMoveForm">أضف الحركة</button>
+        <button class="btn ghost" id="invCsvMoves" type="button">نزّل CSV</button>
+      </div>
+
+      <div class="muted" id="invMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="invTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="invOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع العملاء والموردين ================= -->
   <section id="s-parties" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -937,7 +982,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=74"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=75"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
@@ -948,6 +993,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-ship.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-parties.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=5"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
