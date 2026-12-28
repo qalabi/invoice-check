@@ -209,6 +209,10 @@
     });
     var dt = document.getElementById('retDate'); if (dt && !dt.value) dt.value = today();
     paint();
+    var host = document.getElementById('s-returns');
+    if (host && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) paint(); }); }, { threshold: 0.01 }).observe(host);
+    }
     var mo = new MutationObserver(function () { if (document.documentElement.lang) paint(); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
