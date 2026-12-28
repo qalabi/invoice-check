@@ -998,3 +998,6 @@ body.has-qnav{padding-bottom:62px}
 #matOut tr.row-ok td{background:#fff}
 #matGrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 #matGrid textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+/* سطر «من ملف التقييم» جوه كارت المنافس */
+#groups .imgnote{margin:6px 0 0;font-size:12px;line-height:1.5;color:#5b6470;background:#f7f9fb;border:1px solid var(--line,#e3e8ee);border-radius:8px;padding:6px 9px}
+#groups .imgnote b{color:#0A5C43}

@@ -13,7 +13,8 @@
       gaps: 'اللي هم فايتنا، ومدقّق عمل إيه فيه', gapsSub: 'مرتبة بالأولوية. الحالة دي مقروءة من الموقع نفسه، مش من كلام.',
       excels: 'متفوقة في', pros: 'مميزاتها', cons: 'عيوبها', take: 'اللي مدقّق ياخده منها',
       have: 'عندنا في مدقّق', quick: 'شغل سريع', big: 'يحتاج شغل كبير',
-      hot: 'الشركة اللي بدأنا منها', src: 'المصدر', comp: 'شركة', jump: 'المجموعات'
+      hot: 'الشركة اللي بدأنا منها', src: 'المصدر', comp: 'شركة', jump: 'المجموعات',
+      fromFile: 'من ملف التقييم'
     },
     en: {
       statCo: 'companies listed', statGrp: 'groups', statStr: 'recurring strengths', statGap: 'open opportunities',
@@ -22,7 +23,8 @@
       gaps: 'What they have and we did not, and what Mudaqqiq built', gapsSub: 'In priority order. Status is read from the live site, not from a claim.',
       excels: 'Excels at', pros: 'Strengths', cons: 'Weaknesses', take: 'What Mudaqqiq takes from it',
       have: 'already in Mudaqqiq', quick: 'quick win', big: 'real work',
-      hot: 'The company this started from', src: 'Source', comp: 'company', jump: 'Groups'
+      hot: 'The company this started from', src: 'Source', comp: 'company', jump: 'Groups',
+      fromFile: 'From the evaluation file'
     }
   };
 
@@ -171,6 +173,14 @@
       facts.appendChild(li);
     });
     d.appendChild(facts);
+
+    var imgNote = lang === 'ar' ? c.img_ar : c.img_en;
+    if (imgNote) {
+      var im = el('p', 'imgnote');
+      im.appendChild(el('b', null, L.fromFile + ': '));
+      im.appendChild(document.createTextNode(imgNote.replace(/^ملف التقييم:\s*/, '').replace(/^The evaluation file:\s*/, '')));
+      d.appendChild(im);
+    }
 
     var pc = el('div', 'pc');
     var pro = el('div', 'pro');
