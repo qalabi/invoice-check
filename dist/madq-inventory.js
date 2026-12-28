@@ -261,6 +261,10 @@
     var dateEl = document.getElementById('invDate'); if (dateEl && !dateEl.value) dateEl.value = today();
     fillItems();
     paint();
+    var host = document.getElementById('s-inventory');
+    if (host && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) paint(); }); }, { threshold: 0.01 }).observe(host);
+    }
     var mo = new MutationObserver(function () { if (document.documentElement.lang) { fillItems(); paint(); } });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
