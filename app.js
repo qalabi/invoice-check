@@ -7192,11 +7192,12 @@ function renderAging(){
   var ITEMS = [
     ['dash', 'اللوحة', 'Dashboard'],
     ['invoice', 'فحص', 'Check'],
-    ['inventory', 'مخزون', 'Stock'],
-    ['debts', 'ديون', 'Debts'],
-    ['reports', 'تقارير', 'Reports']
+    ['more', 'أدوات إضافية', 'More tools'],
+    ['competitors', 'المنافسون', 'Competitors']
   ];
   function go(mode) {
+    if (mode === 'more') { var m = document.getElementById('s-more'); if (m) { go2('more'); } return; }
+    if (mode === 'competitors') { location.href = 'competitors/'; return; }
     if (mode === 'dash') {
       var d = document.getElementById('dash');
       if (d) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { d.scrollIntoView(); } }
@@ -7205,6 +7206,11 @@ function renderAging(){
     var btn = document.querySelector('#modeSeg .psegbtn[data-m="' + mode + '"]');
     if (btn) btn.click();
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); }
+  }
+  function go2(name) {
+    if (typeof window.go === 'function') return window.go(name);
+    var m = document.getElementById('s-more');
+    if (m) { document.querySelectorAll('.screen').forEach(function (x) { x.classList.remove('on'); }); m.classList.add('on'); }
   }
   function build() {
     if (document.getElementById('qnav')) return;
