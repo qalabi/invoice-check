@@ -835,11 +835,11 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       <h3 class="sec" id="prjMoveHead" style="font-size:14px;margin:18px 0 8px">حركة على المشروع</h3>
       <form id="prjMoveForm" class="frgrid">
         <div class="frfield"><label for="prjDate" id="prjLblDate">التاريخ</label><input id="prjDate" type="date"></div>
-        <div class="frfield"><label for="prjPick">المشروع</label><select id="prjPick"></select></div>
+        <div class="frfield"><label for="prjPick" id="prjLblPick">المشروع</label><select id="prjPick"></select></div>
         <div class="frfield"><label for="prjKind" id="prjLblKind">النوع</label><select id="prjKind"><option value="income">إيراد</option><option value="cost">مصروف</option></select></div>
         <div class="frfield"><label for="prjDesc" id="prjLblDesc">الوصف</label><input id="prjDesc" placeholder=""></div>
         <div class="frfield"><label for="prjAmount" id="prjLblAmount">المبلغ</label><input id="prjAmount" inputmode="decimal" placeholder="0"></div>
-        <div class="frfield"><label for="prjCur2">العملة</label><input id="prjCur2" placeholder="USD" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="prjCur2" id="prjLblCur2">العملة</label><input id="prjCur2" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
         <button class="btn primary" id="prjAddMove" type="submit" form="prjMoveForm">أضف الحركة</button>
@@ -1210,7 +1210,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-returns.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-cashier.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-reports.js?v=1"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-projects.js?v=1"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-projects.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>

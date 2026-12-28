@@ -8,7 +8,7 @@
     ar: {
       title: 'مشاريع وربحية', chip: 'في متصفحك بس',
       intro: 'سجّل المشروع مرة واحدة، وبعدها كل إيراد وكل مصروف بيتحسب عليه. الربح والهامش بيتحسبوا من الحركات نفسها.',
-      projHead: 'مشروع جديد', name: 'اسم المشروع', client: 'العميل', budget: 'الميزانية', cur: 'العملة',
+      projHead: 'مشروع جديد', movesHead: 'الحركات', project: 'المشروع', name: 'اسم المشروع', client: 'العميل', budget: 'الميزانية', cur: 'العملة',
       addProj: 'أضف المشروع', projSaved: 'المشروع اتسجل.', projNeed: 'اسم المشروع مطلوب.', projDup: 'الاسم ده موجود.',
       moveHead: 'حركة على المشروع', date: 'التاريخ', kind: 'النوع', desc: 'الوصف', amount: 'المبلغ',
       income: 'إيراد', cost: 'مصروف', addMove: 'أضف الحركة', moveSaved: 'الحركة اتسجلت.', moveNeed: 'اختار مشروع، واكتب وصف ومبلغ أكبر من صفر.',
@@ -22,7 +22,7 @@
     en: {
       title: 'Projects and profitability', chip: 'Stays in your browser',
       intro: 'Record the project once, then every income and cost entry counts against it. Profit and margin are computed from the entries themselves.',
-      projHead: 'New project', name: 'Project name', client: 'Client', budget: 'Budget', cur: 'Currency',
+      projHead: 'New project', movesHead: 'Entries', project: 'Project', name: 'Project name', client: 'Client', budget: 'Budget', cur: 'Currency',
       addProj: 'Add project', projSaved: 'Project saved.', projNeed: 'A project name is required.', projDup: 'That name already exists.',
       moveHead: 'Project entry', date: 'Date', kind: 'Type', desc: 'Description', amount: 'Amount',
       income: 'Income', cost: 'Cost', addMove: 'Add entry', moveSaved: 'Entry saved.', moveNeed: 'Pick a project, and enter a description and an amount above zero.',
@@ -72,6 +72,7 @@
     set('prjProjHead', t.projHead); set('prjMoveHead', t.moveHead);
     set('prjLblName', t.name); set('prjLblClient', t.client); set('prjLblBudget', t.budget); set('prjLblCur', t.cur);
     set('prjLblDate', t.date); set('prjLblKind', t.kind); set('prjLblDesc', t.desc); set('prjLblAmount', t.amount);
+    set('prjLblPick', t.project); set('prjLblCur2', t.cur);
     var b = document.getElementById('prjAddProj'); if (b) b.textContent = t.addProj;
     var b2 = document.getElementById('prjAddMove'); if (b2) b2.textContent = t.addMove;
     var c = document.getElementById('prjCsv'); if (c) c.textContent = t.csv;
@@ -120,7 +121,7 @@
     out.innerHTML = '<div style="overflow:auto;margin-top:14px"><table class="mini"><thead><tr>' +
       t.thProj.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
-      '<h3 class="sec" style="font-size:14px;margin:18px 0 8px">' + esc(t.moveHead) + '</h3>' +
+      '<h3 class="sec" style="font-size:14px;margin:18px 0 8px">' + esc(t.movesHead) + '</h3>' +
       (mv ? '<div style="overflow:auto"><table class="mini"><thead><tr>' +
         t.thMoves.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
         '</tr></thead><tbody>' + mv + '</tbody></table></div>'
