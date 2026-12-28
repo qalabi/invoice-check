@@ -4,8 +4,10 @@
 BASE="${1:-https://qalabi.github.io/invoice-check}"
 LANGS=("" en/ de/ fr/ es/ pt/ ru/ tr/ hi/ id/ ur/ zh/)
 fail=0
+run=0
 say(){ printf '%s\n' "$*"; }
 bad(){ say "FAIL  $*"; fail=$((fail+1)); }
+ok(){ run=$((run+1)); }
 
 say "== ١. اللغات: canonical + ١٣ hreflang + عنوان"
 for p in "${LANGS[@]}"; do
@@ -14,26 +16,26 @@ for p in "${LANGS[@]}"; do
   n="$(printf '%s' "$html" | grep -o 'hreflang="[a-zA-Z-]*"' | wc -l | tr -d ' ')"
   ttl="$(printf '%s' "$html" | grep -o '<title>[^<]\+' | head -1 | sed 's/<title>//')"
   want="$BASE/$p"
-  [ "$can" = "$want" ] || bad "canonical في /$p = '$can' والمفروض '$want'"
-  [ "$n" -ge 13 ] || bad "hreflang في /$p = $n والمفروض ١٣"
-  [ -n "$ttl" ] || bad "عنوان فاضي في /$p"
+  run=$((run+1)); [ "$can" = "$want" ] || bad "canonical في /$p = '$can' والمفروض '$want'"
+  run=$((run+1)); [ "$n" -ge 13 ] || bad "hreflang في /$p = $n والمفروض ١٣"
+  run=$((run+1)); [ -n "$ttl" ] || bad "عنوان فاضي في /$p"
 done
 
 say "== ٢. كل سكربت وستايل في الصفحة بيرجع ٢٠٠"
 for src in $(curl -s --max-time 20 "$BASE/" | grep -o 'src="[^"]*\.js?v=[0-9]*"\|href="[^"]*\.css?v=[0-9]*"' | sed 's/^[a-z]*="//;s/"$//' | sort -u); do
   case "$src" in http*) url="$src";; *) url="$BASE/$src";; esac
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url")"
-  [ "$code" = "200" ] || bad "$src بيرجع $code"
+  run=$((run+1)); [ "$code" = "200" ] || bad "$src بيرجع $code"
 done
 
 say "== ٣. نسخة الـservice worker موجودة"
-curl -s --max-time 20 "$BASE/sw.js" | grep -q 'madq-v[0-9]\+' || bad "sw.js مفيهوش رقم نسخة"
+run=$((run+1)); curl -s --max-time 20 "$BASE/sw.js" | grep -q 'madq-v[0-9]\+' || bad "sw.js مفيهوش رقم نسخة"
 
 say "== ٤. الصفحات الأساسية بترجع ٢٠٠"
 for u in "" competitors/ en/ 404.html; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$BASE/$u")"
-  [ "$code" = "200" ] || bad "/$u بيرجع $code"
+  run=$((run+1)); [ "$code" = "200" ] || bad "/$u بيرجع $code"
 done
 
-if [ "$fail" -eq 0 ]; then say "النتيجة: كل الفحوص عدّت"; else say "النتيجة: $fail فحص فشل"; fi
+if [ "$fail" -eq 0 ]; then say "النتيجة: $run فحص · ٠ فشل"; else say "النتيجة: $run فحص · $fail فشل"; fi
 exit $((fail > 0))

@@ -90,6 +90,6 @@ MQ_C.push({
   cons_ar:['الخطة المدفوعة عرض سعر، فالسعر مش معلن','مفيش تحسين ولا تخطيط متقدم','مش لمصنع كبير أو متعدد المواقع','مفيش عربي'],
   cons_en:['The paid plan is a custom quote, so the price is not published','No optimisation or advanced planning','Not for a large or multi-site manufacturer','No Arabic'],
   take:[
-    { ar:'خطة مجانية صغيرة يجربها العميل قبل ما يدفع.', en:'A small free plan the customer can try before paying.', st:'quick' }
+    { ar:'خطة مجانية صغيرة يجربها العميل قبل ما يدفع.', en:'A small free plan the customer can try before paying.', st:'have' }
   ]
 });

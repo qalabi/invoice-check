@@ -82,7 +82,7 @@ MQ_C.push({ id:'wave', g:'g5', name:'Wave', country_ar:'كندا', country_en:'C
   pros_en:['Free basic use','Simplified double-entry without the jargon','Invoices and bank connections','A fast start without an accountant'],
   cons_ar:['مفيش مخزون حقيقي','خدمات مدفوعة معروضة جوه الحساب','دعم محدود','مش للشركات متعددة الفروع'],
   cons_en:['No real inventory','Paid services advertised inside the account','Limited support','Not for multi-branch businesses'],
-  take:[{ ar:'أول فاتورة في دقيقة، من غير تسجيل طويل.', en:'A first invoice in a minute, without a long signup.', st:'quick' }] });
+  take:[{ ar:'أول فاتورة في دقيقة، من غير تسجيل طويل.', en:'A first invoice in a minute, without a long signup.', st:'have' }] });
 
 MQ_C.push({ id:'sap-concur', g:'g2', name:'SAP Concur', country_ar:'ألمانيا', country_en:'Germany',
   ar:'SAP Concur', en:'SAP Concur',
