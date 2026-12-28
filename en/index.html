@@ -203,6 +203,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+<button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
 <button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
         <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
         <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
@@ -803,6 +804,37 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
   </section>
 
 
+
+  <!-- ================= وضع دفتر الديون ================= -->
+  <section id="s-debts" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="dbtTitle">دفتر الديون</h2>
+        <span class="chip info" id="dbtChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="dbtIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل دين مرة واحدة، وكل سداد بيتخصم من الرصيد.</div>
+      <h3 class="sec" id="dbtFormHead" style="font-size:14px;margin:6px 0 8px">حركة جديدة</h3>
+      <form id="dbtForm" class="frgrid">
+        <div class="frfield"><label for="dbtDate" id="dbtLblDate">التاريخ</label><input id="dbtDate" type="date"></div>
+        <div class="frfield"><label for="dbtParty" id="dbtLblParty">الطرف</label><input id="dbtParty" placeholder=""></div>
+        <div class="frfield"><label for="dbtDir" id="dbtLblDir">الاتجاه</label><select id="dbtDir"><option value="owed_to_me">ليه عندي</option><option value="i_owe">عليّا</option></select></div>
+        <div class="frfield"><label for="dbtKind" id="dbtLblKind">النوع</label><select id="dbtKind"><option value="charge">دين</option><option value="payment">سداد</option></select></div>
+        <div class="frfield"><label for="dbtAmount" id="dbtLblAmount">المبلغ</label><input id="dbtAmount" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="dbtCur" id="dbtLblCur">العملة</label><input id="dbtCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="dbtDue" id="dbtLblDue">تاريخ الاستحقاق</label><input id="dbtDue" type="date"></div>
+        <div class="frfield"><label for="dbtNote" id="dbtLblNote">ملاحظة</label><input id="dbtNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="dbtAdd" type="submit" form="dbtForm">أضف الحركة</button>
+        <button class="btn ghost" id="dbtCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="dbtHint" style="font-size:11.5px;margin-top:6px"></div>
+      <div class="muted" id="dbtMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="dbtTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="dbtOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع المخزون ================= -->
   <section id="s-inventory" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -982,7 +1014,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=75"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=76"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
@@ -994,6 +1026,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-parties.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=4"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-debts.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
