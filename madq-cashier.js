@@ -137,6 +137,8 @@
         t.th.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
         '</tr></thead><tbody>' + rows + '</tbody></table></div>';
     }
+    var row = document.getElementById('cshTotalsRow');
+    if (row) row.style.display = st.cart.length ? '' : 'none';
     var set = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
     set('cshSubVal', n2(tt.sub));
     set('cshDiscVal', n2(tt.disc));
