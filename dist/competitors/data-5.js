@@ -322,7 +322,7 @@ MQ_META.groups.push({ id:'g7', ar:'منتجنا — بنفس المسطرة', en
   d_ar:'مدقّق في نفس الجدول معاهم، بالمميزات والعيوب الحقيقية، واللي ياخده من كل واحد.',
   d_en:'Mudaqqiq in the same table, with real strengths and real weaknesses, and what it takes from each of them.' });
 
-MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'منتجنا', country_en:'Our product',
+MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'', country_en:'',
   ar:'مدقّق', en:'Mudaqqiq',
   exc_ar:'عربي أصلي · شغل جوّه المتصفح من غير رفع لسيرفر · مفيش تسجيل دخول · مطابقة أمر شراء ↔ استلام ↔ فاتورة · قراءة صورة فاتورة · مفيش اشتراك شهري ولا تنفيذ بمستشار.',
   exc_en:'Native Arabic · runs inside the browser with no upload to a server · no sign-in · purchase order ↔ receipt ↔ invoice matching · reads an invoice image · no monthly subscription and no consultant to implement it.',
