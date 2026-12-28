@@ -203,6 +203,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+<button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
 <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
 <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
 <button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
@@ -809,6 +810,71 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 
 
 
+
+  <!-- ================= وضع التقارير المتقدمة ================= -->
+  <section id="s-reports" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="repTitle">تقارير متقدمة</h2>
+        <span class="chip info" id="repChip">من بياناتك إنت</span>
+      </div>
+      <div class="muted" id="repIntro" style="font-size:12.5px;margin:6px 0 12px">كل رقم محسوب من الحركات اللي سجلتها.</div>
+      <div class="frgrid">
+        <div class="frfield"><label for="repFrom" id="repLblFrom">من تاريخ</label><input id="repFrom" type="date"></div>
+        <div class="frfield"><label for="repTo" id="repLblTo">إلى تاريخ</label><input id="repTo" type="date"></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="repRefresh" type="button">حدّث</button>
+        <button class="btn ghost" id="repCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="repNote" style="font-size:11.5px;margin-top:6px"></div>
+
+      <h3 class="sec" id="repStockHead" style="font-size:14px;margin:16px 0 6px">المخزون</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblItems">أصناف</span></div><div><b id="repItems">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblStockValue">قيمة المخزون بالتكلفة</span></div><div><b id="repStockValue">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblNeg">أصناف برصيد سالب</span></div><div><b id="repNeg">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repDebtsHead" style="font-size:14px;margin:16px 0 6px">الديون</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblOwedMe">ليه عندي</span></div><div><b id="repOwedMe">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblIOwe">عليّا</span></div><div><b id="repIOwe">0</b></div></div>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:8px" id="repLblTop">أكبر ٥ أطراف</div>
+      <div id="repTop"></div>
+
+      <h3 class="sec" id="repRetHead" style="font-size:14px;margin:16px 0 6px">المرتجعات</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblSalesRet">مرتجعات بيع</span></div><div><b id="repRetS">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblPurchRet">مرتجعات شراء</span></div><div><b id="repRetP">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblRetNet">صافي المرتجعات</span></div><div><b id="repRetNet">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repCashHead" style="font-size:14px;margin:16px 0 6px">الكاشير</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblReceipts">إيصالات</span></div><div><b id="repCashN">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblSalesTotal">إجمالي المبيعات</span></div><div><b id="repCashTotal">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblAvg">متوسط الإيصال</span></div><div><b id="repCashAvg">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repExpHead" style="font-size:14px;margin:16px 0 6px">المصروفات والإيرادات الأخرى</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblExp">مصروفات</span></div><div><b id="repExp">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblInc">إيرادات أخرى</span></div><div><b id="repInc">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblExpNet">الصافي</span></div><div><b id="repExpNet">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repSumHead" style="font-size:14px;margin:16px 0 6px">الملخص</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblGross">المبيعات</span></div><div><b id="repGross">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblMinusRet">ناقص المرتجعات</span></div><div><b id="repMinusRet">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblMinusExp">ناقص المصروفات</span></div><div><b id="repMinusExp">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblResult">الناتج</span></div><div style="font-size:16px"><b id="repResult">0</b></div></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= وضع ورق الكاشير ================= -->
   <section id="s-cashier" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -1089,7 +1155,7 @@ window.loadXLSX = function(){
 <script src="madq-pdf.js?v=1" defer></script>
 <script src="madq-pay.js?v=4" defer></script>
 <script src="reader.js?v=2"></script>
-<script src="app.js?v=79"></script>
+<script src="app.js?v=80"></script>
 
 <script src="app2.js?v=21"></script>
 
@@ -1104,6 +1170,7 @@ window.loadXLSX = function(){
 <script src="madq-debts.js?v=5"></script>
 <script src="madq-returns.js?v=2"></script>
 <script src="madq-cashier.js?v=2"></script>
+<script src="madq-reports.js?v=1"></script>
 <script src="madq-profit.js?v=3"></script>
 <script src="madq-purchases.js?v=4"></script>
 <script src="madq-month-core.js"></script>
