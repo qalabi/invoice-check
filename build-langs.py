@@ -16,6 +16,32 @@ RTL = {'ar', 'ur'}
 KEEP = {'.git', 'dist', 'i18n', 'node_modules'}
 
 
+
+META = {
+ 'en': ('Mudaqqiq — check your files before you submit',
+        "Mudaqqiq — check your invoices and files before you approve them: item codes, line data, calculations, your requirements, or a full company file analysis. Files are read in the browser.", 'en_US'),
+ 'fr': ("Mudaqqiq — vérifiez vos fichiers avant l'envoi",
+        "Mudaqqiq — vérifiez vos factures et vos fichiers avant de les valider : codes d'articles, données des lignes, calculs, vos exigences ou l'analyse complète d'un dossier d'entreprise. Tout est lu dans le navigateur.", 'fr_FR'),
+ 'es': ('Mudaqqiq — revisa tus archivos antes de enviarlos',
+        'Mudaqqiq — revisa tus facturas y archivos antes de aprobarlos: códigos de artículo, datos de las líneas, cálculos, tus requisitos o el análisis completo de un archivo de empresa. Todo se lee en el navegador.', 'es_ES'),
+ 'de': ('Mudaqqiq — Dateien prüfen, bevor Sie sie einreichen',
+        'Mudaqqiq — prüfen Sie Ihre Rechnungen und Dateien, bevor Sie sie freigeben: Artikelcodes, Positionsdaten, Berechnungen, Ihre Anforderungen oder die vollständige Analyse einer Firmendatei. Alles läuft im Browser.', 'de_DE'),
+ 'pt': ('Mudaqqiq — verifique seus arquivos antes de enviar',
+        'Mudaqqiq — verifique suas faturas e arquivos antes de aprová-los: códigos de item, dados das linhas, cálculos, seus requisitos ou a análise completa de um arquivo da empresa. Tudo é lido no navegador.', 'pt_BR'),
+ 'ru': ('Mudaqqiq — проверьте файлы перед отправкой',
+        'Mudaqqiq — проверьте счета и файлы до утверждения: коды позиций, данные строк, расчёты, ваши требования или полный анализ файла компании. Всё обрабатывается в браузере.', 'ru_RU'),
+ 'zh': ('Mudaqqiq — 提交前检查你的文件',
+        'Mudaqqiq — 提交前检查你的发票和文件：物料编码、明细行数据、计算、你的要求，或完整的公司文件分析。所有内容都在浏览器中读取。', 'zh_CN'),
+ 'hi': ('Mudaqqiq — भेजने से पहले फ़ाइलें जाँचें',
+        'Mudaqqiq — जमा करने से पहले अपने इनवॉइस और फ़ाइलें जाँचें: आइटम कोड, पंक्ति डेटा, गणनाएँ, आपकी आवश्यकताएँ, या पूरी कंपनी फ़ाइल का विश्लेषण। सब कुछ ब्राउज़र में पढ़ा जाता है।', 'hi_IN'),
+ 'id': ('Mudaqqiq — periksa berkas sebelum dikirim',
+        'Mudaqqiq — periksa faktur dan berkas Anda sebelum disetujui: kode item, data baris, perhitungan, kebutuhan Anda, atau analisis berkas perusahaan secara penuh. Semua dibaca di browser.', 'id_ID'),
+ 'tr': ('Mudaqqiq — göndermeden önce dosyaları denetleyin',
+        'Mudaqqiq — faturalarınızı ve dosyalarınızı onaylamadan önce denetleyin: ürün kodları, satır verileri, hesaplar, gereksinimleriniz veya tam bir şirket dosyası analizi. Her şey tarayıcıda okunur.', 'tr_TR'),
+ 'ur': ('Mudaqqiq — بھیجنے سے پہلے فائلیں جانچیں',
+        'Mudaqqiq — جمع کرانے سے پہلے اپنے انوائس اور فائلیں جانچیں: آئٹم کوڈز، سطروں کا ڈیٹا، حساب، آپ کی ضروریات، یا کمپنی فائل کا مکمل تجزیہ۔ سب کچھ براؤزر میں پڑھا جاتا ہے۔', 'ur_PK'),
+}
+
 def url(lang):
     return BASE + '/' if lang == 'ar' else BASE + '/' + lang + '/'
 
@@ -41,6 +67,20 @@ def build_page(src, lang):
     h = src
     d = 'rtl' if lang in RTL else 'ltr'
     h = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), h, count=1)
+    if lang in META:
+        t, desc, loc = META[lang]
+        h = re.sub(r'<meta name="description" content="[^"]*">',
+                   '<meta name="description" content="%s">' % desc.replace('"', '&quot;'), h, count=1)
+        h = re.sub(r'<meta property="og:title" content="[^"]*">',
+                   '<meta property="og:title" content="%s">' % t.replace('"', '&quot;'), h, count=1)
+        h = re.sub(r'<meta property="og:description" content="[^"]*">',
+                   '<meta property="og:description" content="%s">' % desc.replace('"', '&quot;'), h, count=1)
+        h = re.sub(r'<meta property="og:locale" content="[^"]*">',
+                   '<meta property="og:locale" content="%s">' % loc, h, count=1)
+        h = re.sub(r'<meta property="og:site_name" content="[^"]*">',
+                   '<meta property="og:site_name" content="Mudaqqiq">', h, count=1)
+        h = h.replace('"name": "مدقق"', '"name": "Mudaqqiq"', 1)
+        h = re.sub(r'"description": "[^"]*"', '"description": "%s"' % desc.replace('"','\\"'), h, count=1)
     h = re.sub(r'<link rel="canonical"[^>]*>', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', h)
     h = absolutize(h)
