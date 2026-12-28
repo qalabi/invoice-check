@@ -316,3 +316,24 @@ MQ_META.weaknesses.push(
   { ar:'مفيش واجهة عربية ولا قراءة فواتير بالعربي', en:'No Arabic interface and no Arabic invoice reading' },
   { ar:'كلها سحابة: بياناتك بتخرج من عندك للسيرفر بتاعهم', en:'All cloud: your data leaves your machine for their server' }
 );
+
+/* مدقّق نفسه — بنفس المسطرة، وفي آخر القايمة */
+MQ_META.groups.push({ id:'g7', ar:'منتجنا — بنفس المسطرة', en:'Our product — by the same measure',
+  d_ar:'مدقّق في نفس الجدول معاهم، بالمميزات والعيوب الحقيقية، واللي ياخده من كل واحد.',
+  d_en:'Mudaqqiq in the same table, with real strengths and real weaknesses, and what it takes from each of them.' });
+
+MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'منتجنا', country_en:'Our product',
+  ar:'مدقّق', en:'Mudaqqiq',
+  exc_ar:'عربي أصلي · شغل جوّه المتصفح من غير رفع لسيرفر · مفيش تسجيل دخول · مطابقة أمر شراء ↔ استلام ↔ فاتورة · قراءة صورة فاتورة · مفيش اشتراك شهري ولا تنفيذ بمستشار.',
+  exc_en:'Native Arabic · runs inside the browser with no upload to a server · no sign-in · purchase order ↔ receipt ↔ invoice matching · reads an invoice image · no monthly subscription and no consultant to implement it.',
+  facts:[{ ar:'الموقع الحيّ للمنتج.', en:'The live product site.', mark:'ok', src:'https://qalabi.github.io/invoice-check/', lbl:'الموقع' }],
+  pros_ar:['فحص الفواتير: ٣٠+ قاعدة تحقق ودرجة صحة','مخزون وحركة صنف وتنبيهات حد أدنى','ديون وموردين وأعمار ديون','مرتجعات ومردودات','كاشير وورديات','تقارير ولوحة مؤشرات','مشاريع ومهام','تكلفة وشحن وHS','مطابقة أمر شراء ↔ استلام ↔ فاتورة','قراءة صورة فاتورة (OCR عربي/إنجليزي) عند الحاجة'],
+  pros_en:['Invoice audit: 30+ validation rules and a health score','Inventory, item movement and reorder alerts','Receivables, suppliers and ageing','Returns and refunds','Cashier and shifts','Reports and a dashboard','Projects and tasks','Costing, shipping and HS codes','Purchase order ↔ receipt ↔ invoice matching','Reading an invoice image (Arabic/English OCR) on demand'],
+  cons_ar:['مفيش ربط بنكي ولا تسوية بنكية','مفيش رواتب ولا حضور وانصراف','مفيش تعدد شركات أو فروع أو عملات محاسبية','مفيش تطبيق موبايل','مفيش تكامل مع ERP أو API','البيانات على جهازك: مش متزامنة بين جهازين','مفيش دعم مدفوع ولا SLA','مفيش كشف احتيال متقدم (تكرار/مورد/دفع)'],
+  cons_en:['No bank connection and no bank reconciliation','No payroll, attendance or timekeeping','No multi-company, multi-branch or accounting currencies','No mobile app','No ERP integration or API','Data lives on your device: not synced between two devices','No paid support and no SLA','No advanced fraud detection (duplicates, supplier, payment)'],
+  take:[{ ar:'الربط البنكي والتسوية: عند QuickBooks وXero.', en:'Bank connection and reconciliation: QuickBooks and Xero have it.', st:'big' },
+        { ar:'تعدد المستخدمين والصلاحيات: عند SAP Concur وCoupa.', en:'Users and permissions: SAP Concur and Coupa have it.', st:'big' },
+        { ar:'كشف الاحتيال: عند Medius وKlearStack.', en:'Fraud detection: Medius and KlearStack have it.', st:'big' },
+        { ar:'قراءة PDF والصور: عند Concur وKlearStack — ومدقّق بدأها بـOCR.', en:'PDF and image reading: Concur and KlearStack have it — Mudaqqiq started with OCR.', st:'quick' },
+        { ar:'التكامل مع ERP: عند NetSuite وDynamics.', en:'ERP integration: NetSuite and Dynamics have it.', st:'big' },
+        { ar:'تعدد العملات والضرائب حسب البلد: عند Zoho Books.', en:'Multi-currency and per-country tax: Zoho Books has it.', st:'quick' }] });

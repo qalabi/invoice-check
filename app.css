@@ -1001,3 +1001,6 @@ body.has-qnav{padding-bottom:62px}
 /* سطر «من ملف التقييم» جوه كارت المنافس */
 #groups .imgnote{margin:6px 0 0;font-size:12px;line-height:1.5;color:#5b6470;background:#f7f9fb;border:1px solid var(--line,#e3e8ee);border-radius:8px;padding:6px 9px}
 #groups .imgnote b{color:#0A5C43}
+/* كارت مدقّق نفسه */
+#groups .card.selfc{border:2px solid #0A5C43;background:#f4fbf7}
+#groups .badge.selfb{background:#0A5C43;color:#fff;border-color:#0A5C43}

@@ -3,6 +3,7 @@
   'use strict';
   var M = window.MQ_META || { groups: [], strengths: [], weaknesses: [], gaps: [] };
   var C = window.MQ_C || [];
+  var COMP = C.filter(function (c) { return !c.self; });
   var STORE = 'mudaqqiq.lang';
 
   var T = {
@@ -14,7 +15,7 @@
       excels: 'متفوقة في', pros: 'مميزاتها', cons: 'عيوبها', take: 'اللي مدقّق ياخده منها',
       have: 'عندنا في مدقّق', quick: 'شغل سريع', big: 'يحتاج شغل كبير',
       hot: 'الشركة اللي بدأنا منها', src: 'المصدر', comp: 'شركة', jump: 'المجموعات',
-      fromFile: 'من ملف التقييم'
+      fromFile: 'من ملف التقييم', ours: 'منتجنا'
     },
     en: {
       statCo: 'companies listed', statGrp: 'groups', statStr: 'recurring strengths', statGap: 'open opportunities',
@@ -24,7 +25,7 @@
       excels: 'Excels at', pros: 'Strengths', cons: 'Weaknesses', take: 'What Mudaqqiq takes from it',
       have: 'already in Mudaqqiq', quick: 'quick win', big: 'real work',
       hot: 'The company this started from', src: 'Source', comp: 'company', jump: 'Groups',
-      fromFile: 'From the evaluation file'
+      fromFile: 'From the evaluation file', ours: 'Our product'
     }
   };
 
@@ -65,7 +66,7 @@
     var box = document.getElementById('strip');
     box.textContent = '';
     var stats = [
-      [String(C.length), L.statCo],
+      [String(COMP.length), L.statCo],
       [String(M.groups.length), L.statGrp],
       [String(M.strengths.length), L.statStr],
       [String(M.gaps.filter(function (g) { return g.st !== 'have'; }).length), L.statGap]
@@ -145,12 +146,13 @@
   }
 
   function card(c) {
-    var d = el('article', 'card' + (c.hot ? ' hot' : ''));
+    var d = el('article', 'card' + (c.hot ? ' hot' : '') + (c.self ? ' selfc' : ''));
     d.id = 'c-' + c.id;
     var head = el('div', 'ch');
     head.appendChild(el('span', 'nm', lang === 'ar' ? c.ar : c.en));
     head.appendChild(el('span', 'cc', lang === 'ar' ? c.country_ar : c.country_en));
     if (c.hot) head.appendChild(el('span', 'badge', L.hot));
+    if (c.self) head.appendChild(el('span', 'badge selfb', L.ours));
     d.appendChild(head);
 
     var ex = el('p', 'exc');
@@ -254,9 +256,9 @@
     renderSources();
     var t = document.querySelector('title');
     if (t) {
-      var n = String(C.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+      var n = String(COMP.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
       t.textContent = lang === 'ar' ? 'ذكاء الشركات، ' + n + ' شركة نافسناها | مدقّق'
-        : 'Company intelligence: ' + C.length + ' competitors | Mudaqqiq';
+        : 'Company intelligence: ' + COMP.length + ' competitors | Mudaqqiq';
     }
   }
 
