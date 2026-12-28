@@ -890,6 +890,16 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button class="btn ghost" id="matOcrBtn" type="button">اقرا صورة الفاتورة</button>
         <span class="muted" id="matOcrMsg" style="font-size:12px" aria-live="polite">صورة JPG أو PNG. القراءة بتحصل على جهازك، والصورة ما بتطلعش لأي سيرفر.</span>
       </div>
+      <div class="frgrid" style="margin-top:10px">
+        <div class="frfield"><label for="poName" id="matLblPoName">اسم أمر الشراء المحفوظ</label><input id="poName" placeholder="PO-2026-014"></div>
+        <div class="frfield"><label for="poList" id="matLblPoList">أوامر الشراء المحفوظة</label><select id="poList"><option value="">—</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <button class="btn ghost" id="poSave" type="button">احفظ أمر الشراء ده</button>
+        <button class="btn ghost" id="poLoad" type="button">حمّل المحدد</button>
+        <button class="btn ghost" id="poDel" type="button">امسح المحدد</button>
+        <span class="muted" id="poMsg" style="font-size:12px" aria-live="polite">المحفوظ على جهازك بس، ومش بيطلع لأي سيرفر.</span>
+      </div>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
         <button class="btn primary" id="matRun" type="button">طابق المستندات</button>
         <button class="btn ghost" id="matCsv" type="button">نزّل CSV</button>
@@ -1261,7 +1271,7 @@ window.loadXLSX = function(){
 <script src="madq-cashier.js?v=2"></script>
 <script src="madq-reports.js?v=1"></script>
 <script src="madq-projects.js?v=2"></script>
-<script src="madq-match.js?v=2"></script>
+<script src="madq-match.js?v=3"></script>
 <script src="madq-ocr.js?v=4"></script>
 <script src="madq-profit.js?v=3"></script>
 <script src="madq-purchases.js?v=4"></script>
