@@ -12,6 +12,13 @@
     return s + (cur ? ' ' + cur : '');
   }
   function list() {
+    try {
+      var MV = window.madqValue;
+      if (MV && MV._dbg && typeof MV._dbg.list === 'function') {
+        var l = MV._dbg.list();
+        if (l && l.length) return l;
+      }
+    } catch (e) {}
     var S = window.S;
     if (!S || !S.invoices || !S.invoices.length) return [];
     if (S.invoices.length === 1) return [S.invoices[0]];
