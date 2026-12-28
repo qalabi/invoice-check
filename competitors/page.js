@@ -268,7 +268,7 @@
     host.appendChild(bar);
     var line = el('p', 'pline');
     line.appendChild(el('b', null, String(done)));
-    line.appendChild(document.createTextNode(' / ' + tot + '  ' + L.doneOf + '  ·  ' + rest + ' ' + L.restL + '  ·  ' + wip + ' ' + L.wipL + '  ·  ' + srv + ' ' + L.srvL + '  (' + pct + '%)'));
+    line.appendChild(document.createTextNode(' ' + L.doneOf + ' ' + tot + '  ·  ' + rest + ' ' + L.restL + '  ·  ' + wip + ' ' + L.wipL + '  ·  ' + srv + ' ' + L.srvL + '  (' + pct + '%)'));
     host.appendChild(line);
   }
 
