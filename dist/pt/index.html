@@ -813,10 +813,10 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       <div class="muted" id="invIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل صنف مرة واحدة، وبعدها كل حركة داخلة أو خارجة.</div>
 
       <h3 class="sec" id="invItemHead" style="font-size:14px;margin:6px 0 8px">صنف جديد</h3>
-      <form id="invItemForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <form id="invItemForm" class="frgrid">
         <div class="frfield"><label for="invCode" id="invLblCode">الكود</label><input id="invCode" dir="ltr" placeholder="SKU-001"></div>
         <div class="frfield"><label for="invName" id="invLblName">الاسم</label><input id="invName" placeholder="Carregador de 20 W"></div>
-        <div class="frfield"><label for="invUnit" id="invLblUnit">الوحدة</label><input id="invUnit" placeholder="قطعة"></div>
+        <div class="frfield"><label for="invUnit" id="invLblUnit">الوحدة</label><input id="invUnit" placeholder="un"></div>
         <div class="frfield"><label for="invOpen" id="invLblOpen">رصيد افتتاحي</label><input id="invOpen" inputmode="decimal" placeholder="0"></div>
         <div class="frfield"><label for="invCost" id="invLblCost">سعر التكلفة</label><input id="invCost" inputmode="decimal" placeholder="0"></div>
         <div class="frfield"><label for="invPrice" id="invLblPrice">سعر البيع</label><input id="invPrice" inputmode="decimal" placeholder="0"></div>
@@ -827,7 +827,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       </div>
 
       <h3 class="sec" id="invMoveHead" style="font-size:14px;margin:18px 0 8px">حركة مخزون</h3>
-      <form id="invMoveForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">
+      <form id="invMoveForm" class="frgrid">
         <div class="frfield"><label for="invDate" id="invLblDate">التاريخ</label><input id="invDate" type="date"></div>
         <div class="frfield"><label for="invItem" id="invLblItem">الصنف</label><select id="invItem"></select></div>
         <div class="frfield"><label for="invKind" id="invLblKind">الاتجاه</label><select id="invKind"><option value="in">داخل</option><option value="out">خارج</option></select></div>
@@ -993,7 +993,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-ship.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-parties.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=5"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=2"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>

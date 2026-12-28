@@ -141,11 +141,11 @@
     }).join('');
 
     out.innerHTML =
-      '<div style="overflow:auto;margin-top:14px"><table class="tbl"><thead><tr>' +
+      '<div style="overflow:auto;margin-top:14px"><table class="mini"><thead><tr>' +
       t.thItems.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
       '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<h3 class="sec" style="font-size:14px;margin:18px 0 8px">' + esc(t.moveHead) + '</h3>' +
-      (mv ? '<div style="overflow:auto"><table class="tbl"><thead><tr>' +
+      (mv ? '<div style="overflow:auto"><table class="mini"><thead><tr>' +
         t.thMoves.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
         '</tr></thead><tbody>' + mv + '</tbody></table></div>'
         : '<div class="muted" style="font-size:12.5px">' + esc(t.emptyMoves) + '</div>');
