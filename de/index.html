@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mudaqqiq — Dateien prüfen, bevor Sie sie einreichen</title>
 <meta name="description" content="Mudaqqiq — prüfen Sie Ihre Rechnungen und Dateien, bevor Sie sie freigeben: Artikelcodes, Positionsdaten, Berechnungen, Ihre Anforderungen oder die vollständige Analyse einer Firmendatei. Alles läuft im Browser.">
-<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=29">
+<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=31">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/restyle.css?v=21">
 
 
@@ -147,27 +147,17 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 
   <!-- ================= 1. الملف ================= -->
   <section id="s-upload" class="screen on">
-  <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
-  <div class="proof" id="proofStrip">
-    <div class="proof-i"><b id="proofModes">10</b><span class="t-ar">أوضاع فحص</span><span class="t-en">check modes</span></div>
-    <div class="proof-i"><b id="proofProfiles">7</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
-    <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
-    <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
-  </div>
-  <div class="dash" id="dash">
-    <div class="dash-h">
-      <b><span class="i18n-ar">لوحة الوحدات</span><span class="i18n-en">Modules dashboard</span></b>
-      <span class="dash-note"><span class="i18n-ar">أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.</span><span class="i18n-en">Numbers from your browser, refreshed when this screen opens. Tap a module to open it.</span></span>
+  <!-- ===== الهيرو: شغلة واحدة بس فوق ===== -->
+  <div class="hero-top" id="heroTop">
+    <h1 class="hero-h1" id="heroTitle"><span class="i18n-ar">افحص فاتورتك قبل ما البوابة ترفضها</span><span class="i18n-en">Check your invoice before the portal rejects it</span></h1>
+    <p class="hero-sub" id="heroSub"><span class="i18n-ar">ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.</span><span class="i18n-en">Upload the invoice and see the errors and the money at risk before you send it.</span></p>
+    <div class="hero-acts">
+      <button class="btn primary hero-btn" id="heroPick" type="button"><span class="i18n-ar">ارفع فاتورتك</span><span class="i18n-en">Upload your invoice</span></button>
+      <button class="btn ghost hero-btn" id="heroSample" type="button"><span class="i18n-ar">اجذب نموذج</span><span class="i18n-en">Get a sample</span></button>
     </div>
-    <div class="dash-grid">
-      <button type="button" class="dash-c" data-m="inventory"><span class="dash-n"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></span><b data-c="inv-items">0</b><i><span class="i18n-ar">صنف مسجّل</span><span class="i18n-en">items on file</span></i></button>
-      <button type="button" class="dash-c" data-m="debts"><span class="dash-n"><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></span><b data-c="debts-rows">0</b><i><span class="i18n-ar">حركة دين</span><span class="i18n-en">debt entries</span></i></button>
-      <button type="button" class="dash-c" data-m="returns"><span class="dash-n"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></span><b data-c="ret-rows">0</b><i><span class="i18n-ar">مرتجع مسجّل</span><span class="i18n-en">returns logged</span></i></button>
-      <button type="button" class="dash-c" data-m="cashier"><span class="dash-n"><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></span><b data-c="cash-receipts">0</b><i><span class="i18n-ar">إيصال محفوظ</span><span class="i18n-en">saved receipts</span></i></button>
-      <button type="button" class="dash-c" data-m="projects"><span class="dash-n"><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></span><b data-c="proj-count">0</b><i><span class="i18n-ar">مشروع مفتوح</span><span class="i18n-en">projects</span></i></button>
-      <button type="button" class="dash-c" data-m="reports"><span class="dash-n"><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></span><b data-c="rep-modules">0</b><i><span class="i18n-ar">وحدة فيها بيانات</span><span class="i18n-en">modules with data</span></i></button>
-    </div>
+    <p class="hero-note" id="heroNote"><span class="i18n-ar">ملف ما بيطلع من جهازك.</span><span class="i18n-en">Your file never leaves your device.</span></p>
   </div>
+
     <div class="card sheet hero" style="padding:26px 20px 22px">
       <div style="margin-bottom:14px">
         <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
@@ -195,6 +185,28 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       </div>
       <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
     </div>
+
+  <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
+  <div class="proof" id="proofStrip">
+    <div class="proof-i"><b id="proofModes">10</b><span class="t-ar">أوضاع فحص</span><span class="t-en">check modes</span></div>
+    <div class="proof-i"><b id="proofProfiles">7</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
+    <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
+    <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
+  </div>
+  <div class="dash" id="dash">
+    <div class="dash-h">
+      <b><span class="i18n-ar">لوحة الوحدات</span><span class="i18n-en">Modules dashboard</span></b>
+      <span class="dash-note"><span class="i18n-ar">أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.</span><span class="i18n-en">Numbers from your browser, refreshed when this screen opens. Tap a module to open it.</span></span>
+    </div>
+    <div class="dash-grid">
+      <button type="button" class="dash-c" data-m="inventory"><span class="dash-n"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></span><b data-c="inv-items">0</b><i><span class="i18n-ar">صنف مسجّل</span><span class="i18n-en">items on file</span></i></button>
+      <button type="button" class="dash-c" data-m="debts"><span class="dash-n"><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></span><b data-c="debts-rows">0</b><i><span class="i18n-ar">حركة دين</span><span class="i18n-en">debt entries</span></i></button>
+      <button type="button" class="dash-c" data-m="returns"><span class="dash-n"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></span><b data-c="ret-rows">0</b><i><span class="i18n-ar">مرتجع مسجّل</span><span class="i18n-en">returns logged</span></i></button>
+      <button type="button" class="dash-c" data-m="cashier"><span class="dash-n"><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></span><b data-c="cash-receipts">0</b><i><span class="i18n-ar">إيصال محفوظ</span><span class="i18n-en">saved receipts</span></i></button>
+      <button type="button" class="dash-c" data-m="projects"><span class="dash-n"><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></span><b data-c="proj-count">0</b><i><span class="i18n-ar">مشروع مفتوح</span><span class="i18n-en">projects</span></i></button>
+      <button type="button" class="dash-c" data-m="reports"><span class="dash-n"><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></span><b data-c="rep-modules">0</b><i><span class="i18n-ar">وحدة فيها بيانات</span><span class="i18n-en">modules with data</span></i></button>
+    </div>
+  </div>
 
     <div class="autorow" id="autoRow">
       <span class="chip info" id="autoChip">تلقائي</span>

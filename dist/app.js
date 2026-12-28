@@ -2604,6 +2604,10 @@ function init(){
   ['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', e => { const f = e.dataTransfer.files; if (f && f.length) loadFiles(f); });
   file.onchange = () => { if (file.files && file.files.length) loadFiles(file.files); file.value = ''; };
+  /* الهيرو: زر الرفع وزر النموذج */
+  const heroPick = $('heroPick'), heroSample = $('heroSample');
+  if (heroPick) heroPick.onclick = () => { const f = $('file'); if (f) f.click(); };
+  if (heroSample) heroSample.onclick = () => { const b = $('dlXlsx'); if (b) b.click(); };
 
   $('dlTpl').onclick = downloadTemplate;
   $('dlXlsx').onclick = () => downloadSample('xlsx');
