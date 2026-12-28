@@ -157,7 +157,7 @@ function profShort(p){
   if (p.checkScheme === 'gs1') parts.push(T('رقم تحقق GS1', 'GS1 check digit'));
   if (p.checkScheme === 'luhn') parts.push(T('رقم تحقق Luhn', 'Luhn check digit'));
   if (p.currency) parts.push(p.currency);
-  return parts.length ? parts.join(' · ') : T('كل الخانات فاضية — مفيش فحص بلد هيتطبق', 'All fields are empty — no country check will apply');
+  return parts.length ? parts.join(' · ') : T('قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».', 'General rules — the basic checks run; pick a country from “Change country or rules” if you need its rules.');
 }
 function profStrip(inv){
   const p = (inv && inv.profile) || PROFILES[0];
@@ -513,7 +513,7 @@ const EN = {
   'تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.': 'Enter the project numbers and see whether it works and what breaks it.',
   'التكلفة ودراسة الجدوى': 'Cost and feasibility',
   'أي ملف': 'Any file',
-  'ترفع أي جدول باي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.': 'Upload any table with whatever columns, and the tool tells you what is in it and gives you a plan from its numbers.',
+  'ترفع أي جدول بأي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.': 'Upload any table with any columns, and the tool tells you what is in it and gives you a plan from its numbers.',
   'تحليل أي ملف': 'Any file analysis',
   'ارفع أي ملف جدول': 'Upload any table file',
   'اسحب أي ملف هنا': 'Drop any file here',
@@ -2361,7 +2361,7 @@ function profSyncUI(rebuild){
   ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) { el.innerHTML = seg; const wr = el.closest('.subsec') || el.parentNode; if (!seg && wr) wr.style.display = 'none'; } });
   ['profSeg','profSeg2'].forEach(id => { const el = $(id); if (el) el.querySelectorAll('.psegbtn').forEach(btn => { btn.onclick = () => pickProfile(btn.dataset.p); }); });
   const chip = $('profChip');
-  if (chip){ chip.textContent = profLabel(p) + (profBlank(p) ? T(' · فاضي', ' · empty') : ''); chip.className = 'chip ' + (profBlank(p) ? 'warn' : 'info'); }
+  if (chip){ chip.textContent = profLabel(p) + (profBlank(p) ? T(' · قواعد عامة', ' · general rules') : ''); chip.className = 'chip ' + (profBlank(p) ? 'info' : 'info'); }
   const sum = $('profSum'); if (sum) sum.textContent = profShort(p);
   const nt = $('profNoteTxt'); if (nt) nt.textContent = profNote(p);
   const mn = $('profModalNote'); if (mn) mn.textContent = profNote(p) + (profSrc(p) ? ' ' + profSrc(p) : '');
