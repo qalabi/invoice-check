@@ -56,13 +56,43 @@
     });
   }
 
-  function read(file, onProgress) {
-    return getWorker(onProgress).then(function (w) {
-      return w.recognize(file).then(function (res) {
-        var d = res && res.data ? res.data : {};
-        return { text: String(d.text || '').trim(), confidence: Math.round(d.confidence || 0) };
+  /* صورة كبيرة = قراءة بطيئة جدًا على جهاز ضعيف. نصغّرها قبل القراءة. */
+  function shrink(file, maxSide) {
+    return new Promise(function (resolve) {
+      try {
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var scale = Math.min(1, (maxSide || 1600) / Math.max(w, h));
+          if (scale >= 1) { URL.revokeObjectURL(url); resolve(file); return; }
+          var c = document.createElement('canvas');
+          c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          URL.revokeObjectURL(url);
+          c.toBlob(function (b) { resolve(b || file); }, 'image/png');
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      } catch (e) { resolve(file); }
+    });
+  }
+
+  function read(file, onProgress, timeoutMs) {
+    var limit = timeoutMs || 150000;
+    var job = shrink(file, 1600).then(function (img) {
+      return getWorker(onProgress).then(function (w) {
+        return w.recognize(img).then(function (res) {
+          var d = res && res.data ? res.data : {};
+          return { text: String(d.text || '').trim(), confidence: Math.round(d.confidence || 0) };
+        });
       });
     });
+    var guard = new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error('timeout')); }, limit);
+    });
+    return Promise.race([job, guard]);
   }
 
   function lines(text) {
@@ -80,6 +110,7 @@
       if (!f) { if (msg) msg.textContent = t.need; return; }
       btn.disabled = true;
       if (msg) msg.textContent = t.working + '0%';
+      setTimeout(function () { if (msg && btn.disabled) msg.textContent = T().working + '…'; }, 4000);
       read(f, function (p) { if (msg && p && p.progress != null) msg.textContent = t.working + Math.round(p.progress * 100) + '%'; })
         .then(function (out) {
           var box = $('matINV');
