@@ -118,7 +118,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     <div class="lsub" id="leadLine2" style="font-weight:600"><span class="i18n-ar">إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.</span><span class="i18n-en">Manager, accountant and storekeeper all at once? Upload your file — invoices, stock and what is owed on one screen. Every calculation runs on your device, and nothing leaves the browser unless you sign in yourself.</span></div>
     <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.</div>
     <div class="segrow">
-      <nav class="steps" aria-label="خطوات الفحص">
+      <nav class="steps" aria-label="检查步骤">
         <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
         <div class="step locked" data-go="map" data-mode="invoice">الأعمدة</div>
         <div class="step locked" id="stepBatch" data-go="batch" data-mode="invoice">الدفعة</div>
@@ -159,7 +159,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
         <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
       </div>
-      <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختيار ملفات الفواتير">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="选择发票文件">
         <div class="ic">↑</div>
         <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
         <p id="dropSub">Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكتر من ملف مرة واحدة</p>
@@ -237,7 +237,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button class="btn sm" id="btnReqRun" type="button">افحص المتطلبات</button>
       </div>
       <div class="muted" style="font-size:12.5px;margin:6px 0 8px">اكتب اللي بتدور عليه بكلامك، سطر لكل حاجة: اسم عمود، خانة، إجمالي، تاريخ، أو شرط زي «الكمية أكبر من 0».</div>
-      <textarea id="reqBox" placeholder="كود الصنف&#10;وصف الصنف&#10;إجمالي السطر&#10;الرقم الضريبي للعميل&#10;الكمية أكبر من 0"></textarea>
+      <textarea id="reqBox" placeholder="物料编码&#10;物料描述&#10;行合计&#10;客户税号&#10;数量大于 0"></textarea>
     </div>
 
     <div class="card hidden" id="fileHelpCard" style="margin-bottom:14px;padding:16px 18px">

@@ -42,6 +42,18 @@ META = {
         'Mudaqqiq — جمع کرانے سے پہلے اپنے انوائس اور فائلیں جانچیں: آئٹم کوڈز، سطروں کا ڈیٹا، حساب، آپ کی ضروریات، یا کمپنی فائل کا مکمل تجزیہ۔ سب کچھ براؤزر میں پڑھا جاتا ہے۔', 'ur_PK'),
 }
 
+
+ATTR_TX = {"كود الصنف&#10;وصف الصنف&#10;إجمالي السطر&#10;الرقم الضريبي للعميل&#10;الكمية أكبر من 0": {"en": "Item code&#10;Item description&#10;Line total&#10;Customer tax number&#10;Quantity greater than 0", "fr": "Code article&#10;Description de l'article&#10;Total de la ligne&#10;Numéro fiscal du client&#10;Quantité supérieure à 0", "es": "Código de artículo&#10;Descripción del artículo&#10;Total de la línea&#10;NIF del cliente&#10;Cantidad mayor que 0", "de": "Artikelcode&#10;Artikelbeschreibung&#10;Zeilensumme&#10;Steuernummer des Kunden&#10;Menge größer als 0", "pt": "Código do item&#10;Descrição do item&#10;Total da linha&#10;Número fiscal do cliente&#10;Quantidade maior que 0", "ru": "Код позиции&#10;Описание позиции&#10;Итог строки&#10;Налоговый номер клиента&#10;Количество больше 0", "zh": "物料编码&#10;物料描述&#10;行合计&#10;客户税号&#10;数量大于 0", "hi": "आइटम कोड&#10;आइटम विवरण&#10;पंक्ति कुल&#10;ग्राहक कर संख्या&#10;मात्रा 0 से अधिक", "id": "Kode item&#10;Deskripsi item&#10;Total baris&#10;Nomor pajak pelanggan&#10;Jumlah lebih dari 0", "tr": "Ürün kodu&#10;Ürün açıklaması&#10;Satır toplamı&#10;Müşteri vergi numarası&#10;Miktar 0'dan büyük", "ur": "آئٹم کوڈ&#10;آئٹم کی تفصیل&#10;سطری کا مجموعہ&#10;گاہک کا ٹیکس نمبر&#10;مقدار 0 سے زیادہ"}, "خطوات الفحص": {"en": "Check steps", "fr": "Étapes de vérification", "es": "Pasos de la verificación", "de": "Prüfschritte", "pt": "Etapas da verificação", "ru": "Шаги проверки", "zh": "检查步骤", "hi": "जाँच के चरण", "id": "Langkah pemeriksaan", "tr": "Denetim adımları", "ur": "جانچ کے مراحل"}, "اختيار ملفات الفواتير": {"en": "Choose invoice files", "fr": "Choisir les fichiers de factures", "es": "Elegir archivos de facturas", "de": "Rechnungsdateien auswählen", "pt": "Escolher arquivos de faturas", "ru": "Выбор файлов счетов", "zh": "选择发票文件", "hi": "इनवॉइस फ़ाइलें चुनें", "id": "Pilih berkas faktur", "tr": "Fatura dosyalarını seç", "ur": "انوائس فائلیں منتخب کریں"}}
+
+
+def localize_attrs(html, lang):
+    for ar, table in ATTR_TX.items():
+        v = table.get(lang)
+        if not v:
+            continue
+        html = html.replace('"%s"' % ar, '"%s"' % v)
+    return html
+
 def url(lang):
     return BASE + '/' if lang == 'ar' else BASE + '/' + lang + '/'
 
@@ -93,6 +105,7 @@ def build_page(src, lang):
                 "if(m[1]==='ar'){location.replace('%s/'+location.hash);return;}"
                 "location.replace('%s/'+m[1]+'/'+location.hash);})();</script>") % (lang, BASE, BASE)
     h = h.replace('</head>', redirect + '</head>', 1)
+    h = localize_attrs(h, lang)
     return h
 
 
