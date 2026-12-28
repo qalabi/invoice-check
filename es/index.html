@@ -203,6 +203,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+<button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
 <button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
 <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
 <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
@@ -811,6 +812,44 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 
 
 
+
+  <!-- ================= وضع المشاريع ================= -->
+  <section id="s-projects" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="prjTitle">مشاريع وربحية</h2>
+        <span class="chip info" id="prjChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="prjIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل المشروع مرة واحدة، وبعدها كل إيراد وكل مصروف بيتحسب عليه.</div>
+      <h3 class="sec" id="prjProjHead" style="font-size:14px;margin:6px 0 8px">مشروع جديد</h3>
+      <form id="prjProjForm" class="frgrid">
+        <div class="frfield"><label for="prjName" id="prjLblName">اسم المشروع</label><input id="prjName" placeholder=""></div>
+        <div class="frfield"><label for="prjClient" id="prjLblClient">العميل</label><input id="prjClient" placeholder=""></div>
+        <div class="frfield"><label for="prjBudget" id="prjLblBudget">الميزانية</label><input id="prjBudget" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="prjCur" id="prjLblCur">العملة</label><input id="prjCur" placeholder="USD" maxlength="3" dir="ltr" value="USD"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="prjAddProj" type="submit" form="prjProjForm">أضف المشروع</button>
+        <button class="btn ghost" id="prjCsv" type="button">نزّل CSV</button>
+      </div>
+      <h3 class="sec" id="prjMoveHead" style="font-size:14px;margin:18px 0 8px">حركة على المشروع</h3>
+      <form id="prjMoveForm" class="frgrid">
+        <div class="frfield"><label for="prjDate" id="prjLblDate">التاريخ</label><input id="prjDate" type="date"></div>
+        <div class="frfield"><label for="prjPick">المشروع</label><select id="prjPick"></select></div>
+        <div class="frfield"><label for="prjKind" id="prjLblKind">النوع</label><select id="prjKind"><option value="income">إيراد</option><option value="cost">مصروف</option></select></div>
+        <div class="frfield"><label for="prjDesc" id="prjLblDesc">الوصف</label><input id="prjDesc" placeholder=""></div>
+        <div class="frfield"><label for="prjAmount" id="prjLblAmount">المبلغ</label><input id="prjAmount" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="prjCur2">العملة</label><input id="prjCur2" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="prjAddMove" type="submit" form="prjMoveForm">أضف الحركة</button>
+      </div>
+      <div class="muted" id="prjMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="prjTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="prjOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع التقارير المتقدمة ================= -->
   <section id="s-reports" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -1155,7 +1194,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=80"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=81"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
@@ -1171,6 +1210,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-returns.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-cashier.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-reports.js?v=1"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-projects.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
