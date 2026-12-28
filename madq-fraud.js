@@ -26,6 +26,13 @@
     var ls = list();
     if (!ls.length) { host.hidden = true; host.innerHTML = ''; return; }
     var arch = archive();
+    var curKey = {};
+    ls.forEach(function (o) {
+      curKey[norm(o.hdr && o.hdr.invoiceNo) + '|' + norm(o.hdr && o.hdr.customer) + '|' + String((o.hdr && o.hdr.date) || '')] = 1;
+    });
+    function isThisBatch(r) {
+      return !!curKey[norm(r.invoiceNo) + '|' + norm(r.customer) + '|' + String(r.date || '')];
+    }
     var rows = [];
     ls.forEach(function (inv) {
       var no = norm(inv.hdr && inv.hdr.invoiceNo);
@@ -38,7 +45,7 @@
         var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
         if (sameNo) { hits.push({ w: 40, t: T('نفس رقم الفاتورة متكرر في الدفعة ({n} مرة).', 'The same invoice number repeats in this batch ({n} times).', { n: sameNo }) }); score += 40; }
         /* ٢) نفس الرقم اتفحص قبل كده */
-        var inArch = arch.filter(function (r) { return norm(r.invoiceNo) === no && (!cust || norm(r.customer) === cust) && norm(r.fileName) !== norm(inv.fileName); }).length;
+        var inArch = arch.filter(function (r) { return norm(r.invoiceNo) === no && (!cust || norm(r.customer) === cust) && !isThisBatch(r); }).length;
         if (inArch) { hits.push({ w: 35, t: T('الفاتورة دي اتفحصت قبل كده — نفس الرقم ونفس العميل في الأرشيف ({n} مرة).', 'This invoice was checked before — same number and customer in the archive ({n} times).', { n: inArch }) }); score += 35; }
       }
       /* ٣) إعادة إصدار: نفس العميل ونفس التاريخ ونفس المبلغ برقم مختلف */
@@ -64,7 +71,7 @@
       }
       /* ٥) مبلغ غير معتاد مقارنة بتاريخ نفس العميل في الأرشيف */
       if (cust && g) {
-        var past = arch.filter(function (r) { return norm(r.customer) === cust && r.gross != null && norm(r.fileName) !== norm(inv.fileName); }).map(function (r) { return nz(r.gross); });
+        var past = arch.filter(function (r) { return norm(r.customer) === cust && r.gross != null && !isThisBatch(r); }).map(function (r) { return nz(r.gross); });
         if (past.length >= 3) {
           var mean = past.reduce(function (a, b) { return a + b; }, 0) / past.length;
           var sd = Math.sqrt(past.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / past.length);
