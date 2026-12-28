@@ -1075,3 +1075,8 @@ body.has-qnav{padding-bottom:62px}
 #mqCodes .dsec{margin-top:12px;font-size:13px}
 #mqCodes .flist{margin:6px 0;padding-inline-start:18px}
 #codesCard .btn.sm{padding:6px 12px}
+/* زر «نزّل الملف المصحح» أوضح زر في الشاشة */
+.mv-fixrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+.mv-fixrow .mv-fixbtn{font-size:16px;padding:12px 22px;border-radius:12px;box-shadow:0 2px 8px rgba(10,92,67,.18)}
+.mv-fixrow .mv-fixnote{font-size:12.5px;color:#5b6470;max-width:560px;line-height:1.6}
+@media(max-width:520px){.mv-fixrow .mv-fixbtn{width:100%}}

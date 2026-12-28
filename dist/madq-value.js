@@ -312,8 +312,11 @@
     wrap.innerHTML = stripHTML(m, list.length > 1
       ? T('{n} فاتورة في الدفعة، والرقم مجموع عليهم كلهم.', '{n} invoices in the batch; the figure is their total.', { n: list.length })
       : '')
+      + '<div class="mv-fixrow mv-noprint">'
+      + '<button class="btn primary mv-fixbtn" id="mvFix" type="button">' + E(T('نزّل الملف المصحّح', 'Download the corrected file')) + '</button>'
+      + '<span class="mv-fixnote">' + E(T('ملف واحد جاهز لإعادة الرفع: الحسابات والأكواد اللي الأداة تعرفها بتتصحح، واللي محتاج إدخال منك متعلّم عليه.', 'One file ready to re-upload: the arithmetic and the codes the tool can fix are corrected, and whatever needs your input is marked.')) + '</span>'
+      + '</div>'
       + '<div class="mv-bar mv-noprint">'
-      + '<button class="btn primary" id="mvFix" type="button">' + E(T('نزّل الملف المصحّح', 'Download the corrected file')) + '</button>'
       + '<button class="btn" id="mvExec" type="button">' + E(T('تقرير تنفيذي (PDF)', 'Executive report (PDF)')) + '</button>'
       + '<button class="btn ghost" data-go="mv-audit" type="button">' + E(T('سجل المراجعة', 'Review log')) + '</button>'
       + '</div>'
