@@ -1004,3 +1004,10 @@ body.has-qnav{padding-bottom:62px}
 /* كارت مدقّق نفسه */
 #groups .card.selfc{border:2px solid #0A5C43;background:#f4fbf7}
 #groups .badge.selfb{background:#0A5C43;color:#fff;border-color:#0A5C43}
+/* شريط تقدّم الباكلوج */
+#progBar{margin:26px 0 8px;padding:14px 16px;border:1px solid var(--line,#e3e8ee);border-radius:12px;background:#f7f9fb}
+#progBar h3{margin:0 0 10px;font-size:16px;color:#0A5C43}
+#progBar .bar{height:10px;background:#e3e8ee;border-radius:6px;overflow:hidden}
+#progBar .fill{height:100%;background:#0A5C43;transition:width .3s}
+#progBar .pline{margin:8px 0 0;font-size:13px;color:#33414f}
+#groups .chip.srv{background:#fdeaea;color:#8a1c1c;border-color:#f3c9c9}

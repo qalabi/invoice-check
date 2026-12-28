@@ -33,7 +33,7 @@ MQ_C.push({
   cons_ar:['محتاج مبرمج أو شريك للتنصيب والتخصيص','الواجهة قديمة نسبيًا','مفيش تحسين ولا تخطيط ذكي','الدعم بيتوقف على مزود الخدمة'],
   cons_en:['Needs a developer or partner to install and customise','A relatively dated interface','No optimisation or smart planning','Support depends on the hosting provider'],
   take:[
-    { ar:'مفيش قفل على عدد المستخدمين: الفريق كله يشوف النتايج.', en:'No per-user lock: the whole team sees the results.', st:'quick' }
+    { ar:'مفيش قفل على عدد المستخدمين: الفريق كله يشوف النتايج.', en:'No per-user lock: the whole team sees the results.', srv:1, st:'quick' }
   ]
 });
 

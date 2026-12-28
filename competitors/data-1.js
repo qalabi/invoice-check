@@ -62,7 +62,7 @@ window.MQ_META = {
     { ar:'فحص دليل الأصناف المرجعي.', en:'Checking items against a reference master.', st:'big' },
     { ar:'سجل تدقيق واعتماد: مين راجع، إمتى، وافق ولا رفض، ويبان لكل الفريق.', en:'An audit and approval log: who reviewed, when, approved or rejected, visible to the whole team.', st:'quick' },
     { ar:'الشات يبني التحليل بالكلام، مش بس يجيب على سؤال.', en:'A chat that builds the analysis in words, not only answers a question.', st:'have' },
-    { ar:'API وتكامل مع أنظمة العملاء.', en:'An API and integration with customers\u2019 systems.', st:'big' }
+    { ar:'API وتكامل مع أنظمة العملاء.', en:'An API and integration with customers\u2019 systems.', srv:1, st:'big' }
   ]
 };
 

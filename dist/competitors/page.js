@@ -13,7 +13,9 @@
       weak: 'الفراغات المتكررة', weakSub: 'العيوب اللي بتتكرر في السوق، ودي اللي بتفتح لنا الباب.',
       gaps: 'اللي هم فايتنا، ومدقّق عمل إيه فيه', gapsSub: 'مرتبة بالأولوية. الحالة دي مقروءة من الموقع نفسه، مش من كلام.',
       excels: 'متفوقة في', pros: 'مميزاتها', cons: 'عيوبها', take: 'اللي مدقّق ياخده منها',
-      have: 'عندنا في مدقّق', quick: 'شغل سريع', big: 'يحتاج شغل كبير',
+      have: 'عندنا خلاص', quick: 'شغل سريع — متبقّي', big: 'يحتاج شغل كبير — متبقّي',
+      wip: 'شغال عليه', srv: 'مستحيل بدون سيرفر', prog: 'تقدّم الباكلوج',
+      doneOf: 'بند اتنفذ من', restL: 'متبقّي', wipL: 'شغال عليه', srvL: 'مستحيل بدون سيرفر',
       hot: 'الشركة اللي بدأنا منها', src: 'المصدر', comp: 'شركة', jump: 'المجموعات',
       fromFile: 'من ملف التقييم', ours: 'منتجنا'
     },
@@ -23,7 +25,9 @@
       weak: 'What repeats as a gap', weakSub: 'Weaknesses that recur across the market, these are the openings.',
       gaps: 'What they have and we did not, and what Mudaqqiq built', gapsSub: 'In priority order. Status is read from the live site, not from a claim.',
       excels: 'Excels at', pros: 'Strengths', cons: 'Weaknesses', take: 'What Mudaqqiq takes from it',
-      have: 'already in Mudaqqiq', quick: 'quick win', big: 'real work',
+      have: 'already in Mudaqqiq', quick: 'quick win — still to do', big: 'real work — still to do',
+      wip: 'in progress', srv: 'impossible without a server', prog: 'Backlog progress',
+      doneOf: 'items done of', restL: 'still to do', wipL: 'in progress', srvL: 'need a server',
       hot: 'The company this started from', src: 'Source', comp: 'company', jump: 'Groups',
       fromFile: 'From the evaluation file', ours: 'Our product'
     }
@@ -57,8 +61,9 @@
   }
   function field(o, base) { return o[base + '_' + lang] != null ? o[base + '_' + lang] : (o[base + '_en'] != null ? o[base + '_en'] : o[base]); }
 
-  function chip(st) {
-    var c = el('span', 'chip ' + st, L[st] || st);
+  function chip(st, t) {
+    var k = (t && t.srv) ? 'srv' : st;
+    var c = el('span', 'chip ' + k, L[k] || k);
     return c;
   }
 
@@ -205,7 +210,7 @@
       c.take.forEach(function (t) {
         var li = el('li');
         li.appendChild(el('span', null, lang === 'ar' ? t.ar : t.en));
-        li.appendChild(chip(t.st));
+        li.appendChild(chip(t.st, t));
         tu.appendChild(li);
       });
       tk.appendChild(tu);
@@ -239,6 +244,34 @@
     });
   }
 
+  function renderProgress() {
+    var host = document.getElementById('progBar');
+    if (!host) return;
+    host.textContent = '';
+    var tot = 0, done = 0, srv = 0, wip = 0;
+    C.forEach(function (c) {
+      (c.take || []).forEach(function (t) {
+        tot++;
+        if (t.srv) { srv++; return; }
+        if (t.st === 'have') done++;
+        else if (t.st === 'wip') wip++;
+      });
+    });
+    var rest = tot - done - srv - wip;
+    var den = tot - srv; var pct = den ? Math.round(done * 100 / den) : 0;
+    var h = el('h3', null, L.prog);
+    host.appendChild(h);
+    var bar = el('div', 'bar');
+    var fill = el('div', 'fill');
+    fill.style.width = pct + '%';
+    bar.appendChild(fill);
+    host.appendChild(bar);
+    var line = el('p', 'pline');
+    line.appendChild(el('b', null, String(done)));
+    line.appendChild(document.createTextNode(' / ' + tot + '  ' + L.doneOf + '  ·  ' + rest + ' ' + L.restL + '  ·  ' + wip + ' ' + L.wipL + '  ·  ' + srv + ' ' + L.srvL + '  (' + pct + '%)'));
+    host.appendChild(line);
+  }
+
   function paint() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -254,6 +287,7 @@
     renderJump();
     renderGroups();
     renderSources();
+    renderProgress();
     var t = document.querySelector('title');
     if (t) {
       var n = String(COMP.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });

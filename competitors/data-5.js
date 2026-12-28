@@ -14,7 +14,7 @@ MQ_C.push({ id:'quickbooks', g:'g5', name:'QuickBooks (Intuit)', country_ar:'ا�
   cons_ar:['مش مدقّق فواتير: مايقراش فاتورة المورد ويتحقق من بنودها','السعر بيغلى مع المستخدمين والإضافات','معقد على غير المحاسب','نسخة عربية ضعيفة'],
   cons_en:['Not an invoice auditor: it does not read a supplier invoice and verify its lines','Price climbs with users and add-ons','Heavy for someone who is not an accountant','A weak Arabic edition'],
   take:[{ ar:'لغة التقارير المالية: قائمة دخل وميزانية جنب نتيجة الفحص.', en:'The financial-reporting language: a P&L and balance sheet next to the audit result.', st:'big' },
-        { ar:'الربط البنكي كمرجع للتحقق من الدفع.', en:'A bank feed as the reference for verifying payment.', st:'big' }] });
+        { ar:'الربط البنكي كمرجع للتحقق من الدفع.', en:'A bank feed as the reference for verifying payment.', srv:1, st:'big' }] });
 
 MQ_C.push({ id:'zoho-books', g:'g5', name:'Zoho Books', country_ar:'الهند', country_en:'India',
   ar:'Zoho Books', en:'Zoho Books',
@@ -223,7 +223,7 @@ MQ_C.push({ id:'xero', g:'g5', name:'Xero', country_ar:'نيوزيلندا', cou
   img_en:'The evaluation file: Mudaqqiq is ahead on cloud accounting, collaboration and integration with other systems.',
   cons_ar:['مش مدقّق فواتير: مايقراش فاتورة المورد ويتحقق من بنودها','أسعار بتغلى مع الباقة والمستخدمين','نسخة عربية ضعيفة','مفيش فحص أصالة للمستند'],
   cons_en:['Not an invoice auditor: it does not read a supplier invoice and verify its lines','Price climbs with plan and users','A weak Arabic edition','No check that the document itself is authentic'],
-  take:[{ ar:'تسوية بنكية واضحة: كل حركة بنك مقابلها سطر في الدفاتر.', en:'Clear bank reconciliation: every bank line matched to a ledger line.', st:'big' }] });
+  take:[{ ar:'تسوية بنكية واضحة: كل حركة بنك مقابلها سطر في الدفاتر.', en:'Clear bank reconciliation: every bank line matched to a ledger line.', srv:1, st:'big' }] });
 
 MQ_META.groups.push(
   { id:'g5', ar:'المحاسبة وإدارة الأعمال', en:'Accounting and business management',
@@ -331,9 +331,9 @@ MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'م�
   pros_en:['Invoice audit: 30+ validation rules and a health score','Inventory, item movement and reorder alerts','Receivables, suppliers and ageing','Returns and refunds','Cashier and shifts','Reports and a dashboard','Projects and tasks','Costing, shipping and HS codes','Purchase order ↔ receipt ↔ invoice matching','Reading an invoice image (Arabic/English OCR) on demand'],
   cons_ar:['مفيش ربط بنكي ولا تسوية بنكية','مفيش رواتب ولا حضور وانصراف','مفيش تعدد شركات أو فروع أو عملات محاسبية','مفيش تطبيق موبايل','مفيش تكامل مع ERP أو API','البيانات على جهازك: مش متزامنة بين جهازين','مفيش دعم مدفوع ولا SLA','مفيش كشف احتيال متقدم (تكرار/مورد/دفع)'],
   cons_en:['No bank connection and no bank reconciliation','No payroll, attendance or timekeeping','No multi-company, multi-branch or accounting currencies','No mobile app','No ERP integration or API','Data lives on your device: not synced between two devices','No paid support and no SLA','No advanced fraud detection (duplicates, supplier, payment)'],
-  take:[{ ar:'الربط البنكي والتسوية: عند QuickBooks وXero.', en:'Bank connection and reconciliation: QuickBooks and Xero have it.', st:'big' },
-        { ar:'تعدد المستخدمين والصلاحيات: عند SAP Concur وCoupa.', en:'Users and permissions: SAP Concur and Coupa have it.', st:'big' },
+  take:[{ ar:'الربط البنكي والتسوية: عند QuickBooks وXero.', en:'Bank connection and reconciliation: QuickBooks and Xero have it.', srv:1, st:'big' },
+        { ar:'تعدد المستخدمين والصلاحيات: عند SAP Concur وCoupa.', en:'Users and permissions: SAP Concur and Coupa have it.', srv:1, st:'big' },
         { ar:'كشف الاحتيال: عند Medius وKlearStack.', en:'Fraud detection: Medius and KlearStack have it.', st:'big' },
         { ar:'قراءة PDF والصور: عند Concur وKlearStack — ومدقّق بدأها بـOCR.', en:'PDF and image reading: Concur and KlearStack have it — Mudaqqiq started with OCR.', st:'quick' },
-        { ar:'التكامل مع ERP: عند NetSuite وDynamics.', en:'ERP integration: NetSuite and Dynamics have it.', st:'big' },
+        { ar:'التكامل مع ERP: عند NetSuite وDynamics.', en:'ERP integration: NetSuite and Dynamics have it.', srv:1, st:'big' },
         { ar:'تعدد العملات والضرائب حسب البلد: عند Zoho Books.', en:'Multi-currency and per-country tax: Zoho Books has it.', st:'quick' }] });
