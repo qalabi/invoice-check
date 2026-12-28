@@ -180,7 +180,9 @@
 
   function addMove() {
     var t = d(), st = load();
-    var code = document.getElementById('invItem').value;
+    fillItems();
+    var sel = document.getElementById('invItem');
+    var code = sel.value || (st.items[0] ? st.items[0].code : '');
     var kind = document.getElementById('invKind').value;
     var qty = Number(document.getElementById('invQty').value) || 0;
     var reason = document.getElementById('invReason').value;
@@ -202,7 +204,8 @@
     sel.innerHTML = st.items.map(function (i) {
       return '<option value="' + esc(i.code) + '">' + esc(i.code + ' — ' + i.name) + '</option>';
     }).join('');
-    if (cur) sel.value = cur;
+    if (cur && st.items.some(function (i) { return i.code === cur; })) sel.value = cur;
+    else if (st.items.length) sel.selectedIndex = 0;
   }
 
   function csvItems() {
