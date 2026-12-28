@@ -1043,3 +1043,19 @@ body.has-qnav{padding-bottom:62px}
 #heroTop .hero-btn{font-size:16px;padding:12px 22px;border-radius:12px}
 #heroTop .hero-note{margin:14px 0 0;font-size:13px;color:#5b6470}
 @media(max-width:520px){#heroTop .hero-btn{width:100%}}
+/* ===== صفحة الأدوات الإضافية ===== */
+#s-more .more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+#s-more .more-c{text-align:start;background:#f7f9fb;border:1px solid var(--line,#e3e8ee);border-radius:12px;padding:14px;cursor:pointer}
+#s-more .more-c:hover{border-color:#0A5C43;background:#f1f8f4}
+#s-more .more-c b{display:block;font-size:15px;color:#0A5C43;margin-bottom:4px}
+#s-more .more-c i{font-style:normal;font-size:12.5px;color:#5b6470;line-height:1.5}
+/* الأدوات اليومية انتقلت لصفحة «أدوات إضافية» — مخفية من شريط الأوضاع، مش محذوفة */
+#modeSeg .psegbtn[data-m="inventory"],
+#modeSeg .psegbtn[data-m="debts"],
+#modeSeg .psegbtn[data-m="cashier"],
+#modeSeg .psegbtn[data-m="returns"],
+#modeSeg .psegbtn[data-m="projects"],
+#modeSeg .psegbtn[data-m="reports"],
+#modeSeg .psegbtn[data-m="sav"],
+#modeSeg .psegbtn[data-m="score"],
+#modeSeg .msep.moved-extra{display:none}
