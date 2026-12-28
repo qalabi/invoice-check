@@ -81,6 +81,7 @@ def build_page(src, lang):
     h = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), h, count=1)
     if lang in META:
         t, desc, loc = META[lang]
+        h = re.sub(r'<title>[^<]*</title>', '<title>%s</title>' % t.replace('"', '&quot;'), h, count=1)
         h = re.sub(r'<meta name="description" content="[^"]*">',
                    '<meta name="description" content="%s">' % desc.replace('"', '&quot;'), h, count=1)
         h = re.sub(r'<meta property="og:title" content="[^"]*">',
