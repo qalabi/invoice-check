@@ -243,7 +243,11 @@
     renderGroups();
     renderSources();
     var t = document.querySelector('title');
-    if (t) t.textContent = lang === 'ar' ? 'ذكاء الشركات، ٢٢ شركة نافسناها | مدقّق' : 'Company intelligence، 22 competitors | Mudaqqiq';
+    if (t) {
+      var n = String(C.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); });
+      t.textContent = lang === 'ar' ? 'ذكاء الشركات، ' + n + ' شركة نافسناها | مدقّق'
+        : 'Company intelligence: ' + C.length + ' competitors | Mudaqqiq';
+    }
   }
 
   document.addEventListener('click', function (e) {
