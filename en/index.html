@@ -738,7 +738,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="puDate" id="puLblDate">التاريخ</label><input id="puDate" type="date"></div>
         <div class="frfield"><label for="puKind" id="puLblKind">الحالة</label><select id="puKind"><option value="expense">غير مدفوعة</option><option value="income">مدفوعة</option></select></div>
         <div class="frfield"><label for="puCat" id="puLblCat">رقم الفاتورة</label><input id="puCat" dir="ltr" placeholder="SUP-1042"></div>
-        <div class="frfield"><label for="puDesc" id="puLblDesc">المورد</label><input id="puDesc" placeholder="مصنع الدلتا"></div>
+        <div class="frfield"><label for="puDesc" id="puLblDesc">المورد</label><input id="puDesc" placeholder="Delta Factory"></div>
         <div class="frfield"><label for="puAmount" id="puLblAmount">القيمة قبل الضريبة</label><input id="puAmount" inputmode="decimal" placeholder="10000"></div>
         <div class="frfield"><label for="puVat" id="puLblVat">الضريبة %</label><input id="puVat" inputmode="decimal" placeholder="14"></div>
         <div class="frfield"><label for="puCur" id="puLblCur">العملة</label><input id="puCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
@@ -761,7 +761,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       </div>
       <div class="muted" id="pfIntro" style="font-size:12.5px;margin:6px 0 12px">الصنف وتكلفته وسعر بيعه والكمية اللي بعتها — والربح والهامش يطلعوا لوحدهم.</div>
       <form id="pfForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
-        <div class="frfield"><label for="pfName" id="pfLblName">الصنف</label><input id="pfName" placeholder="شاحن 20 واط"></div>
+        <div class="frfield"><label for="pfName" id="pfLblName">الصنف</label><input id="pfName" placeholder="20W charger"></div>
         <div class="frfield"><label for="pfCost" id="pfLblCost">تكلفة الوحدة</label><input id="pfCost" inputmode="decimal" placeholder="120"></div>
         <div class="frfield"><label for="pfPrice" id="pfLblPrice">سعر البيع</label><input id="pfPrice" inputmode="decimal" placeholder="200"></div>
         <div class="frfield"><label for="pfQty" id="pfLblQty">الكمية المباعة</label><input id="pfQty" inputmode="numeric" placeholder="25"></div>
@@ -787,8 +787,8 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       <form id="exForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="exDate" id="exLblDate">التاريخ</label><input id="exDate" type="date"></div>
         <div class="frfield"><label for="exKind" id="exLblKind">النوع</label><select id="exKind"><option value="expense">مصروف</option><option value="income">إيراد آخر</option></select></div>
-        <div class="frfield"><label for="exCat" id="exLblCat">التصنيف</label><input id="exCat" placeholder="إيجار / كهربا / شحن"></div>
-        <div class="frfield"><label for="exDesc" id="exLblDesc">الوصف</label><input id="exDesc" placeholder="إيجار المخزن — ديسمبر"></div>
+        <div class="frfield"><label for="exCat" id="exLblCat">التصنيف</label><input id="exCat" placeholder="Rent / electricity / freight"></div>
+        <div class="frfield"><label for="exDesc" id="exLblDesc">الوصف</label><input id="exDesc" placeholder="Warehouse rent — December"></div>
         <div class="frfield"><label for="exAmount" id="exLblAmount">المبلغ</label><input id="exAmount" inputmode="decimal" placeholder="3500"></div>
         <div class="frfield"><label for="exCur" id="exLblCur">العملة</label><input id="exCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
       </form>
@@ -811,7 +811,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       <div class="muted" id="ptIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل عميل ومورد مرة واحدة: النوع، الاسم، التليفون، والرصيد الافتتاحي.</div>
       <form id="ptForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="ptKind" id="ptLblKind">النوع</label><select id="ptKind"><option value="customer">عميل</option><option value="supplier">مورد</option></select></div>
-        <div class="frfield"><label for="ptName" id="ptLblName">الاسم</label><input id="ptName" placeholder="شركة النيل للتجارة"></div>
+        <div class="frfield"><label for="ptName" id="ptLblName">الاسم</label><input id="ptName" placeholder="Nile Trading Company"></div>
         <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+20 100 000 0000"></div>
         <div class="frfield"><label for="ptEmail" id="ptLblEmail">البريد (اختياري)</label><input id="ptEmail" dir="ltr" placeholder="name@company.com"></div>
         <div class="frfield"><label for="ptOpen" id="ptLblOpen">الرصيد الافتتاحي</label><input id="ptOpen" inputmode="decimal" placeholder="0"></div>
