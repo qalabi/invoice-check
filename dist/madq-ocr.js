@@ -4,7 +4,9 @@
    لو التحميل فشل: الشاشة تكمّل شغالة وترجّع للمستخدم إنه يلصق النص أو يرفع PDF نصّي. */
 (function () {
   'use strict';
-  var BASE = 'vendor/ocr/';
+  var BASE = (function () {
+    try { return new URL('vendor/ocr/', location.href).href; } catch (e) { return 'vendor/ocr/'; }
+  })();
   var loading = null;
   var worker = null;
 
@@ -47,9 +49,10 @@
     if (worker) return Promise.resolve(worker);
     return loadEngine().then(function (Tess) {
       return Tess.createWorker(['ara', 'eng'], 1, {
-        workerPath: BASE + 'worker.min.js?v=1',
+        workerPath: BASE + 'worker.min.js',
         corePath: BASE,
         langPath: BASE,
+        workerBlobURL: false,
         gzip: true,
         logger: onProgress || function () {}
       }).then(function (w) { worker = w; return w; });
