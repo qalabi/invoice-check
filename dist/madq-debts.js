@@ -161,7 +161,7 @@
       note: (document.getElementById('dbtNote').value || '').trim()
     });
     save(st);
-    ['dbtParty', 'dbtAmount', 'dbtNote'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
+    ['dbtAmount', 'dbtNote'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
     paint();
     if (msg) msg.textContent = t.saved;
   }
