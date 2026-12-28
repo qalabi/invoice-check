@@ -1058,4 +1058,4 @@ body.has-qnav{padding-bottom:62px}
 #modeSeg .psegbtn[data-m="reports"],
 #modeSeg .psegbtn[data-m="sav"],
 #modeSeg .psegbtn[data-m="score"],
-#modeSeg .msep.moved-extra{display:none}
+#modeSeg .msep.moved-extra{display:none!important}
