@@ -12,7 +12,7 @@
       date: 'التاريخ', party: 'الطرف', dir: 'الاتجاه', kind: 'النوع', amount: 'المبلغ', cur: 'العملة', due: 'تاريخ الاستحقاق', note: 'ملاحظة',
       owedToMe: 'ليه عندي', iOwe: 'عليّا',
       charge: 'دين', payment: 'سداد',
-      add: 'أضف الحركة', saved: 'الحركة اتسجلت.', need: 'اكتب اسم الطرف ومبلغ أكبر من صفر.',
+      add: 'أضف الحركة', saved: 'الحركة اتسجلت.', need: 'اكتب اسم الطرف، والمبلغ أكبر من صفر.',
       empty: 'مفيش حركات لسه. ابدأ من الفورم فوق.',
       csv: 'نزّل CSV', del: 'حذف',
       thBal: ['الطرف', 'ليه عندي', 'عليّا', 'الصافي', ''],
@@ -103,9 +103,7 @@
   function render() {
     var t = d(), st = load(), tot = totals(st);
     var out = document.getElementById('dbtOut');
-    var totEl = document.getElementById('dbtTotals');
     if (!out) return;
-    if (totEl) totEl.textContent = t.totals(n2(tot.sumMe), n2(tot.sumThem));
 
     if (!st.rows.length) {
       out.innerHTML = '<div class="muted" style="font-size:12.5px;margin-top:10px">' + esc(t.empty) + '</div>';

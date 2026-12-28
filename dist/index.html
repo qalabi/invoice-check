@@ -743,7 +743,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="puDesc" id="puLblDesc">المورد</label><input id="puDesc" placeholder="مصنع الدلتا"></div>
         <div class="frfield"><label for="puAmount" id="puLblAmount">القيمة قبل الضريبة</label><input id="puAmount" inputmode="decimal" placeholder="10000"></div>
         <div class="frfield"><label for="puVat" id="puLblVat">الضريبة %</label><input id="puVat" inputmode="decimal" placeholder="14"></div>
-        <div class="frfield"><label for="puCur" id="puLblCur">العملة</label><input id="puCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="puCur" id="puLblCur">العملة</label><input id="puCur" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button class="btn primary" id="puAdd" type="button" onclick="document.getElementById('puForm').requestSubmit()">أضف فاتورة</button>
@@ -767,7 +767,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="pfCost" id="pfLblCost">تكلفة الوحدة</label><input id="pfCost" inputmode="decimal" placeholder="120"></div>
         <div class="frfield"><label for="pfPrice" id="pfLblPrice">سعر البيع</label><input id="pfPrice" inputmode="decimal" placeholder="200"></div>
         <div class="frfield"><label for="pfQty" id="pfLblQty">الكمية المباعة</label><input id="pfQty" inputmode="numeric" placeholder="25"></div>
-        <div class="frfield"><label for="pfCur" id="pfLblCur">العملة</label><input id="pfCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="pfCur" id="pfLblCur">العملة</label><input id="pfCur" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button class="btn primary" id="pfAdd" type="button" onclick="document.getElementById('pfForm').requestSubmit()">أضف الصنف</button>
@@ -792,7 +792,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="exCat" id="exLblCat">التصنيف</label><input id="exCat" placeholder="إيجار / كهربا / شحن"></div>
         <div class="frfield"><label for="exDesc" id="exLblDesc">الوصف</label><input id="exDesc" placeholder="إيجار المخزن — ديسمبر"></div>
         <div class="frfield"><label for="exAmount" id="exLblAmount">المبلغ</label><input id="exAmount" inputmode="decimal" placeholder="3500"></div>
-        <div class="frfield"><label for="exCur" id="exLblCur">العملة</label><input id="exCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="exCur" id="exLblCur">العملة</label><input id="exCur" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button class="btn primary" id="exAdd" type="button" onclick="document.getElementById('exForm').requestSubmit()">أضف الحركة</button>
@@ -820,7 +820,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="dbtDir" id="dbtLblDir">الاتجاه</label><select id="dbtDir"><option value="owed_to_me">ليه عندي</option><option value="i_owe">عليّا</option></select></div>
         <div class="frfield"><label for="dbtKind" id="dbtLblKind">النوع</label><select id="dbtKind"><option value="charge">دين</option><option value="payment">سداد</option></select></div>
         <div class="frfield"><label for="dbtAmount" id="dbtLblAmount">المبلغ</label><input id="dbtAmount" inputmode="decimal" placeholder="0"></div>
-        <div class="frfield"><label for="dbtCur" id="dbtLblCur">العملة</label><input id="dbtCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="dbtCur" id="dbtLblCur">العملة</label><input id="dbtCur" placeholder="USD" maxlength="3" dir="ltr"></div>
         <div class="frfield"><label for="dbtDue" id="dbtLblDue">تاريخ الاستحقاق</label><input id="dbtDue" type="date"></div>
         <div class="frfield"><label for="dbtNote" id="dbtLblNote">ملاحظة</label><input id="dbtNote" placeholder=""></div>
       </form>
@@ -830,7 +830,6 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
       </div>
       <div class="muted" id="dbtHint" style="font-size:11.5px;margin-top:6px"></div>
       <div class="muted" id="dbtMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
-      <div class="muted" id="dbtTotals" style="font-size:12.5px;margin-top:6px"></div>
       <div id="dbtOut" aria-live="polite"></div>
     </div>
   </section>
@@ -892,7 +891,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+20 100 000 0000"></div>
         <div class="frfield"><label for="ptEmail" id="ptLblEmail">البريد (اختياري)</label><input id="ptEmail" dir="ltr" placeholder="name@company.com"></div>
         <div class="frfield"><label for="ptOpen" id="ptLblOpen">الرصيد الافتتاحي</label><input id="ptOpen" inputmode="decimal" placeholder="0"></div>
-        <div class="frfield"><label for="ptCur" id="ptLblCur">العملة</label><input id="ptCur" placeholder="EGP" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="ptCur" id="ptLblCur">العملة</label><input id="ptCur" placeholder="USD" maxlength="3" dir="ltr"></div>
       </form>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
         <button class="btn primary" id="ptAdd" type="button" onclick="document.getElementById('ptForm').requestSubmit()">أضف الطرف</button>
@@ -1004,7 +1003,7 @@ window.loadXLSX = function(){
   return window.__xlsxP;
 };
 </script>
-<script src="https://qalabi.github.io/invoice-check/madq-money.js?v=4"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-money.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-xml.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-detect.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n.js?v=5"></script>
@@ -1026,7 +1025,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-parties.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-debts.js?v=3"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-debts.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=4"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
