@@ -7152,6 +7152,12 @@ function renderAging(){
     set('ret-rows', (r.rows || []).length);
     set('cash-receipts', (c.receipts || []).length);
     set('proj-count', (p.projects || []).length);
+    var withData = 0;
+    if ((inv.items || []).length) withData++;
+    if ((d.rows || []).length) withData++;
+    if ((r.rows || []).length) withData++;
+    if ((c.receipts || []).length) withData++;
+    set('rep-modules', withData);
   }
   function wire() {
     var box = document.getElementById('dash');
@@ -7174,4 +7180,46 @@ function renderAging(){
     setInterval(function () { if (!document.hidden) paint(); }, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();
+
+/* شريط تنقّل ثابت: خمسة اختصارات تحت الشاشة، بيوصلوا لنفس أزرار الأوضاع. */
+(function () {
+  'use strict';
+  var ITEMS = [
+    ['dash', 'اللوحة', 'Dashboard'],
+    ['invoice', 'فحص', 'Check'],
+    ['inventory', 'مخزون', 'Stock'],
+    ['debts', 'ديون', 'Debts'],
+    ['reports', 'تقارير', 'Reports']
+  ];
+  function go(mode) {
+    if (mode === 'dash') {
+      var d = document.getElementById('dash');
+      if (d) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { d.scrollIntoView(); } }
+      return;
+    }
+    var btn = document.querySelector('#modeSeg .psegbtn[data-m="' + mode + '"]');
+    if (btn) btn.click();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); }
+  }
+  function build() {
+    if (document.getElementById('qnav')) return;
+    var nav = document.createElement('nav');
+    nav.id = 'qnav';
+    nav.setAttribute('aria-label', 'التنقّل السريع');
+    ITEMS.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qnav-b';
+      b.setAttribute('data-q', it[0]);
+      var a = document.createElement('span'); a.className = 'i18n-ar'; a.textContent = it[1];
+      var e = document.createElement('span'); e.className = 'i18n-en'; e.textContent = it[2];
+      b.appendChild(a); b.appendChild(e);
+      b.addEventListener('click', function () { go(it[0]); });
+      nav.appendChild(b);
+    });
+    document.body.appendChild(nav);
+    document.body.classList.add('has-qnav');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

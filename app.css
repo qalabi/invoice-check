@@ -982,3 +982,9 @@ html:not([lang="ar"]) .dash-c .i18n-ar,html[lang="ar"] .dash-c .i18n-en{display:
 #modeSeg.modecards .msep::after{content:"";flex:1;height:1px;background:var(--line,#e3e8ee)}
 html:not([lang="ar"]) .msep .i18n-ar,html[lang="ar"] .msep .i18n-en{display:none}
 @media(max-width:640px){.dash-grid{grid-template-columns:repeat(2,1fr)}.dash-c{padding:9px 10px}.dash-c b{font-size:19px}}
+/* شريط التنقّل الثابت */
+body.has-qnav{padding-bottom:62px}
+#qnav{position:fixed;inset-inline:0;bottom:0;z-index:70;display:flex;gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line,#e3e8ee);box-shadow:0 -2px 12px rgba(16,32,48,.07)}
+.qnav-b{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 4px;border:1px solid var(--line,#e3e8ee);border-radius:10px;background:#fff;font:inherit;font-size:12.5px;line-height:1.2;color:inherit;cursor:pointer}
+.qnav-b:hover,.qnav-b:focus-visible{border-color:var(--brand,#0A5C43);outline:none}
+@media(min-width:900px){#qnav{inset-inline:auto;bottom:18px;inset-inline-end:18px;border:1px solid var(--line,#e3e8ee);border-radius:14px;padding:7px;box-shadow:0 6px 22px rgba(16,32,48,.14)}.qnav-b{flex:0 0 auto;padding:8px 12px}body.has-qnav{padding-bottom:0}}
