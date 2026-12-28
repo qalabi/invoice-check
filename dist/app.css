@@ -992,7 +992,7 @@ body.has-qnav{padding-bottom:62px}
 #matOut .tbl{width:100%;border-collapse:collapse;font-size:12.5px}
 #matOut .tbl th,#matOut .tbl td{padding:7px 8px;border-bottom:1px solid var(--line,#e3e8ee);text-align:start;vertical-align:top}
 #matOut .tbl thead th{background:#f7f9fb;font-weight:600;font-size:12px;white-space:nowrap}
-#matOut .tbl td .chip{display:inline-block;margin:1px 2px 1px 0;font-size:11px}
+#matOut .tbl td .chip{display:inline-block;margin:2px 0;margin-inline-end:5px;font-size:11px;white-space:nowrap}
 #matOut tr.row-bad td{background:#fdf3f1}
 #matOut tr.row-warn td{background:#fdf9ef}
 #matOut tr.row-ok td{background:#fff}
