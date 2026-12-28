@@ -7135,3 +7135,43 @@ function renderAging(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   window.MQ_readerCard = card;
 })();
+
+/* لوحة الوحدات: أرقام حيّة من التخزين المحلي، وضغطة تفتح الوحدة. */
+(function () {
+  'use strict';
+  var K = { inv: 'madq:inventory:v1', debts: 'madq:debts:v1', ret: 'madq:returns:v1', cash: 'madq:cashier:v1', proj: 'madq:projects:v1' };
+  function rd(k) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v || {}; } catch (e) { return {}; } }
+  function set(name, n) {
+    var els = document.querySelectorAll('[data-c="' + name + '"]');
+    for (var i = 0; i < els.length; i++) els[i].textContent = String(n);
+  }
+  function paint() {
+    var inv = rd(K.inv), d = rd(K.debts), r = rd(K.ret), c = rd(K.cash), p = rd(K.proj);
+    set('inv-items', (inv.items || []).length);
+    set('debts-rows', (d.rows || []).length);
+    set('ret-rows', (r.rows || []).length);
+    set('cash-receipts', (c.receipts || []).length);
+    set('proj-count', (p.projects || []).length);
+  }
+  function wire() {
+    var box = document.getElementById('dash');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.dash-c') : null;
+      if (!b) return;
+      var m = b.getAttribute('data-m');
+      var btn = document.querySelector('#modeSeg .psegbtn[data-m="' + m + '"]');
+      if (btn) btn.click();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); }
+    });
+    paint();
+    var up = document.getElementById('s-upload');
+    if (up && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) paint(); }); }, { threshold: 0.01 }).observe(up);
+    }
+    document.addEventListener('visibilitychange', paint);
+    if (window.MutationObserver) new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    setInterval(function () { if (!document.hidden) paint(); }, 5000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();

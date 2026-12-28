@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mudaqqiq — проверьте файлы перед отправкой</title>
 <meta name="description" content="Mudaqqiq — проверьте счета и файлы до утверждения: коды позиций, данные строк, расчёты, ваши требования или полный анализ файла компании. Всё обрабатывается в браузере.">
-<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=23">
+<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=24">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/restyle.css?v=21">
 
 
@@ -154,6 +154,20 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
     <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
   </div>
+  <div class="dash" id="dash">
+    <div class="dash-h">
+      <b><span class="i18n-ar">لوحة الوحدات</span><span class="i18n-en">Modules dashboard</span></b>
+      <span class="dash-note"><span class="i18n-ar">أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.</span><span class="i18n-en">Numbers from your browser, refreshed when this screen opens. Tap a module to open it.</span></span>
+    </div>
+    <div class="dash-grid">
+      <button type="button" class="dash-c" data-m="inventory"><span class="dash-n"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></span><b data-c="inv-items">0</b><i><span class="i18n-ar">صنف مسجّل</span><span class="i18n-en">items on file</span></i></button>
+      <button type="button" class="dash-c" data-m="debts"><span class="dash-n"><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></span><b data-c="debts-rows">0</b><i><span class="i18n-ar">حركة دين</span><span class="i18n-en">debt entries</span></i></button>
+      <button type="button" class="dash-c" data-m="returns"><span class="dash-n"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></span><b data-c="ret-rows">0</b><i><span class="i18n-ar">مرتجع مسجّل</span><span class="i18n-en">returns logged</span></i></button>
+      <button type="button" class="dash-c" data-m="cashier"><span class="dash-n"><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></span><b data-c="cash-receipts">0</b><i><span class="i18n-ar">إيصال محفوظ</span><span class="i18n-en">saved receipts</span></i></button>
+      <button type="button" class="dash-c" data-m="projects"><span class="dash-n"><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></span><b data-c="proj-count">0</b><i><span class="i18n-ar">مشروع مفتوح</span><span class="i18n-en">projects</span></i></button>
+      <button type="button" class="dash-c" data-m="reports"><span class="dash-n"><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></span><b>&#8592;</b><i><span class="i18n-ar">الخمسة في صفحة واحدة</span><span class="i18n-en">all five on one page</span></i></button>
+    </div>
+  </div>
     <div class="card sheet hero" style="padding:26px 20px 22px">
       <div style="margin-bottom:14px">
         <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
@@ -190,26 +204,30 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
     <div class="card modesbar" style="margin-bottom:14px;padding:12px 14px">
       <div class="pseg modecards" id="modeSeg">
+        <span class="msep"><b class="i18n-ar">فحص الملفات</b><b class="i18n-en">File checks</b></span>
         <button type="button" class="psegbtn on" data-m="invoice"><b>فحص فواتير</b><i>فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.</i></button>
         <button type="button" class="psegbtn" data-m="file"><b>متطلباتك</b><i>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</i></button>
         <button type="button" class="psegbtn" data-m="co"><b>تحليل شركة</b><i>جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.</i></button>
         <button type="button" class="psegbtn" data-m="bud"><b>التكلفة ودراسة الجدوى</b><i>تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.</i></button>
         <button type="button" class="psegbtn" data-m="any"><b>أي ملف</b><i>أي جدول، والأداة تقولك فيه إيه وتطلع خطة من أرقامه.</i></button>
         <button type="button" class="psegbtn" data-m="month"><b><span class="i18n-ar">تقرير مالي شهري</span><span class="i18n-en">Monthly financial report</span></b><i><span class="i18n-ar">ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</span><span class="i18n-en">The month's file, and the report compared with last month.</span></i></button>
-        <button type="button" class="psegbtn" data-m="sav"><b><span class="i18n-ar">حصيلة — عائد الادخار</span><span class="i18n-en">Hassila — savings return</span></b><i><span class="i18n-ar">المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</span><span class="i18n-en">Amount, rate and term, and you see the return monthly, quarterly and yearly.</span></i></button>
-        <button type="button" class="psegbtn" data-m="freight"><b><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></b><i><span class="i18n-ar">فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</span><span class="i18n-en">The carrier's invoice against the agreed price sheet, in any currency.</span></i></button>
+        <span class="msep"><b class="i18n-ar">الشراء والشحن</b><b class="i18n-en">Purchasing and shipping</b></span>
         <button type="button" class="psegbtn" data-m="purchases"><b><span class="i18n-ar">المشتريات</span><span class="i18n-en">Purchases</span></b><i><span class="i18n-ar">فواتير الموردين بحالتها وضريبتها، والإجمالي يتحسب لوحده.</span><span class="i18n-en">Supplier invoices with their status and tax, and the total computed for you.</span></i></button>
-        <button type="button" class="psegbtn" data-m="profit"><b><span class="i18n-ar">تكلفة وصافي ربح لكل صنف</span><span class="i18n-en">Cost and net profit per item</span></b><i><span class="i18n-ar">تكلفة الوحدة وسعر البيع والكمية، والربح والهامش لكل صنف.</span><span class="i18n-en">Unit cost, selling price and quantity, with profit and margin per item.</span></i></button>
-        <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
-        <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
+        <button type="button" class="psegbtn" data-m="freight"><b><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></b><i><span class="i18n-ar">فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</span><span class="i18n-en">The carrier's invoice against the agreed price sheet, in any currency.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
-<button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
-<button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
-<button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
-<button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
-<button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
-<button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
         <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
+        <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
+        <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
+        <button type="button" class="psegbtn" data-m="profit"><b><span class="i18n-ar">تكلفة وصافي ربح لكل صنف</span><span class="i18n-en">Cost and net profit per item</span></b><i><span class="i18n-ar">تكلفة الوحدة وسعر البيع والكمية، والربح والهامش لكل صنف.</span><span class="i18n-en">Unit cost, selling price and quantity, with profit and margin per item.</span></i></button>
+        <span class="msep"><b class="i18n-ar">التشغيل اليومي</b><b class="i18n-en">Daily operations</b></span>
+        <button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
+        <button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
+        <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
+        <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
+        <button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
+        <button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
+        <span class="msep"><b class="i18n-ar">أدوات</b><b class="i18n-en">Tools</b></span>
+        <button type="button" class="psegbtn" data-m="sav"><b><span class="i18n-ar">حصيلة — عائد الادخار</span><span class="i18n-en">Hassila — savings return</span></b><i><span class="i18n-ar">المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</span><span class="i18n-en">Amount, rate and term, and you see the return monthly, quarterly and yearly.</span></i></button>
         <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.</div>
@@ -1194,7 +1212,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=81"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=82"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 
