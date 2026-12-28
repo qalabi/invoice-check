@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mudaqqiq — check your files before you submit</title>
 <meta name="description" content="Mudaqqiq — check your invoices and files before you approve them: item codes, line data, calculations, your requirements, or a full company file analysis. Files are read in the browser.">
-<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=36">
+<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=37">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/restyle.css?v=21">
 
 
@@ -185,6 +185,18 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
         <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
       </div>
       <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" id="codesCard" style="margin-top:14px;padding:14px 16px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <b style="font-size:15px"><span class="i18n-ar">قائمة أكوادك المسجّلة (اختياري)</span><span class="i18n-en">Your registered code list (optional)</span></b>
+        <span class="chip info" id="codesChip">—</span>
+        <div style="flex:1"></div>
+        <label class="btn ghost sm" for="codesFile" style="cursor:pointer"><span class="i18n-ar">ارفع قائمة الأكواد</span><span class="i18n-en">Upload the code list</span></label>
+        <input type="file" id="codesFile" accept=".xlsx,.xls,.csv" hidden>
+        <button class="btn ghost sm" id="codesClear" type="button"><span class="i18n-ar">امسح القائمة</span><span class="i18n-en">Clear the list</span></button>
+      </div>
+      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
     </div>
 
   <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
@@ -517,6 +529,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
     </div>
 
     <div id="mqDecide" hidden></div>
+    <div id="mqCodes" hidden></div>
     <div id="mqFraud" hidden></div>
     <div id="issues"></div>
     <div id="issuesProf"></div>
@@ -1316,6 +1329,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-value.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-decide.js?v=2"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-fraud.js?v=3"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-codes.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/counter.js?v=21" defer></script>
 <div class="legal-notice" dir="auto" style="max-width:1100px;margin:10px auto 20px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7"><span data-i18n="© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي."><span class="i18n-ar">© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.</span><span class="i18n-en">© 2026 Mudaqqiq — All rights reserved. Copying the site, its design, its data or republishing it without written permission is not allowed.</span></span></div>
 <script>
