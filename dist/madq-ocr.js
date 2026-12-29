@@ -113,6 +113,48 @@
     });
   }
 
+  function binarize(file, scale) {
+    return new Promise(function (resolve) {
+      try {
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var c = document.createElement('canvas');
+          c.width = Math.round(w * (scale || 2)); c.height = Math.round(h * (scale || 2));
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          try {
+            var d = ctx.getImageData(0, 0, c.width, c.height), a = d.data;
+            var hist = new Array(256).fill(0), total = a.length / 4;
+            for (var i = 0; i < a.length; i += 4) hist[Math.round(0.299*a[i] + 0.587*a[i+1] + 0.114*a[i+2])]++;
+            /* عتبة أوتسو: تفصل الحبر عن الورق أحسن من رقم ثابت */
+            var sum = 0; for (var t = 0; t < 256; t++) sum += t * hist[t];
+            var sumB = 0, wB = 0, best = 0, thr = 128;
+            for (var t2 = 0; t2 < 256; t2++) {
+              wB += hist[t2]; if (!wB) continue;
+              var wF = total - wB; if (!wF) break;
+              sumB += t2 * hist[t2];
+              var mB = sumB / wB, mF = (sum - sumB) / wF;
+              var between = wB * wF * (mB - mF) * (mB - mF);
+              if (between > best) { best = between; thr = t2; }
+            }
+            for (var k = 0; k < a.length; k += 4) {
+              var g = 0.299*a[k] + 0.587*a[k+1] + 0.114*a[k+2];
+              var v = g > thr ? 255 : 0;
+              a[k] = a[k+1] = a[k+2] = v;
+            }
+            ctx.putImageData(d, 0, 0);
+          } catch (e) {}
+          URL.revokeObjectURL(url);
+          c.toBlob(function (b) { resolve(b || file); }, 'image/png');
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      } catch (e) { resolve(file); }
+    });
+  }
+
   function read(file, onProgress, timeoutMs) {
     var limit = timeoutMs || 150000;
     var job = shrink(file, 1600).then(function (img) {
@@ -125,16 +167,18 @@
         }
         return once(img).then(function (first) {
           /* تمريرة تانية بنسخة مكبّرة عالية التباين — ناخد الأفضل بعدد الأرقام المفهومة. */
+          var score = function (r) {
+            var t = String(r.text || '');
+            var nums = (t.match(/\d[\d.,]*/g) || []).length;
+            return (r.confidence || 0) + nums * 2;
+          };
           return enhance(img, 1.8, 1.4).then(function (alt) {
-            return once(alt).then(function (second) {
-              var score = function (r) {
-                var t = String(r.text || '');
-                var nums = (t.match(/\d[\d.,]*/g) || []).length;
-                return (r.confidence || 0) + nums * 2;
-              };
-              return score(second) > score(first) ? second : first;
-            }).catch(function () { return first; });
-          }).catch(function () { return first; });
+            return once(alt);
+          }).catch(function () { return first; }).then(function (best) {
+            return binarize(img, 2).then(function (bw) { return once(bw); })
+              .then(function (third) { return score(third) > score(best) ? third : best; })
+              .catch(function () { return best; });
+          }).then(function (best) { return score(best) > score(first) ? best : first; });
         });
       });
     });
