@@ -1,6 +1,6 @@
 /* مدقّق — مراقبة الأسعار (ذكاء الفواتير): يقارن سعر السطر بسعر متفق عليه من ملف،
    وبآخر سعر لنفس الصنف من نفس المورد. كل رقم مرجعه ملف المستخدم أو سجله هو.
-   لو مفيش مرجع: السطر يتقال عليه «لا يوجد سعر مرجعي» — مفيش تقدير ولا رقم مخترع.
+   وإذا لم يوجد مرجع، يُكتب أمام السطر «لا يوجد سعر مرجعي» — لا تقدير ولا رقم مخترع.
    كله في المتصفح: مفيش رفع ولا سيرفر. */
 (function () {
   'use strict';
@@ -155,7 +155,7 @@
 
   function currentInv() {
     try {
-      /* S معرّفة كـconst في app.js: موجودة كاسم عام لكن مش خاصية على window */
+      /* S معرّفة كـconst في app.js: موجودة كاسم عام، وليست خاصية على window */
       var st = (typeof window.S !== 'undefined' && window.S) ? window.S : (typeof S !== 'undefined' ? S : null);
       if (!st || !st.invoices || !st.invoices.length) return null;
       if (st.invoices.length === 1) return st.invoices[0];
@@ -183,7 +183,7 @@
     if (r.insufficient) { out.innerHTML = ''; return; }
     if (!AGREED && !Object.keys(hist).length) {
       out.innerHTML = '<div class="muted" style="font-size:12.5px;margin-top:8px">' +
-        esc(t('مفيش مرجع للمقارنة بعد: حمّل ملف الأسعار المتفق عليها، أو احفظ أسعار هذه الفاتورة لتبقى مرجعًا للمرة القادمة.',
+        esc(t('لا يوجد مرجع للمقارنة بعد: حمّل ملف الأسعار المتفق عليها، أو احفظ أسعار هذه الفاتورة لتكون مرجعًا للمرة القادمة.',
               'No reference yet: load the agreed price file, or save this invoice prices to use as a reference next time.')) + '</div>';
     }
     var LBL = {
@@ -216,7 +216,7 @@
       if (msg) msg.textContent = AGREED.items.length
         ? t('أسعار محمّلة: ' + AGREED.items.length + (AGREED.skipped.length ? ' · سطور متخطاة: ' + AGREED.skipped.length : ''),
             'Prices loaded: ' + AGREED.items.length + (AGREED.skipped.length ? ' · skipped rows: ' + AGREED.skipped.length : ''))
-        : t('الملف مفيهوش أسعار مفهومة. لازم عمود سعر، وعمود كود أو اسم.', 'No readable prices in the file. A price column plus a code or name column is required.');
+        : t('الملف مفيهوش أسعار مفهومة. يلزم عمود سعر، وعمود كود أو اسم.', 'No readable prices in the file. A price column plus a code or name column is required.');
       render();
     });
     inp.value = '';
@@ -224,7 +224,7 @@
 
   function saveCurrent() {
     var inv = currentInv(), msg = g('prcMsg');
-    if (!inv || !(inv.lines || []).length) { if (msg) msg.textContent = t('مفيش فاتورة مفحوصة بأسطر.', 'No checked invoice with lines.'); return; }
+    if (!inv || !(inv.lines || []).length) { if (msg) msg.textContent = t('لا توجد فاتورة مفحوصة بأسطر.', 'No checked invoice with lines.'); return; }
     var h = loadHist();
     h = remember(h, (inv.hdr && inv.hdr.seller) || inv.fileName || '', inv.lines, (inv.hdr && inv.hdr.date) || '');
     saveHist(h);

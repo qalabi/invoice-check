@@ -1,11 +1,11 @@
 /* مدقّق — نقطة إعادة الطلب والأصناف الراكدة (ذكاء المخزون).
-   كل رقم محسوب من حركة المخزون اللي سجّلها المستخدم + مدخلاته (مهلة التوريد، أيام الأمان).
-   لو الحركة مش كفاية، الصنف يتقال عليه «البيانات غير كافية» — مفيش تقدير مخترع.
-   كله في المتصفح: مفيش سيرفر. */
+   كل رقم محسوب من حركة المخزون التي سجّلها المستخدم + مدخلاته (مهلة التوريد، أيام الأمان).
+   وإذا لم تكن الحركة كافية، يُكتب أمام الصنف «البيانات غير كافية» — لا تقدير مخترع.
+   كله في المتصفح: بلا سيرفر. */
 (function () {
   'use strict';
   var WINDOW_DAYS = 90;   /* نافذة حساب متوسط الاستهلاك */
-  var MIN_DAYS = 14;      /* أقل من كده: البيانات غير كافية */
+  var MIN_DAYS = 14;      /* أقل من ذلك: البيانات غير كافية */
 
   function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
   function dayDiff(a, b) { /* a - b بالأيام */
@@ -53,7 +53,7 @@
       });
       var balance = num(it.openQty) + inQ - outQ;
 
-      /* الأيام اللي بنحسب عليها المتوسط: من بداية النافذة أو أول حركة، أيهما أقرب */
+      /* الأيام التي نحسب عليها المتوسط: من بداية النافذة أو أول حركة، أيهما أقرب */
       var spanFrom = (firstMove && firstMove > from) ? firstMove : from;
       var span = dayDiff(today, spanFrom);
       var enough = ms.length > 0 && span != null && span >= MIN_DAYS;
@@ -122,7 +122,7 @@
 
     if (sum) {
       sum.textContent = r.insufficient
-        ? t('البيانات غير كافية: مفيش أصناف وحركة مخزون كفاية. سجّل الأصناف والحركة في قسم المخزون الأول.',
+        ? t('البيانات غير كافية: لا توجد أصناف وحركة مخزون كافية. سجّل الأصناف والحركة في قسم المخزون أولًا.',
             'Not enough data: no items with enough movement. Record items and movements in the inventory section first.')
         : t('أصناف: ' + r.rows.length + ' · اطلب الآن: ' + (r.counts.order || 0) + ' · قريب ينتهي: ' + (r.counts.low || 0) + ' · راكد: ' + (r.counts.dead || 0) + ' · كافي: ' + (r.counts.ok || 0) + ' · بلا بيانات: ' + (r.counts.nodata || 0),
             'Items: ' + r.rows.length + ' · order now: ' + (r.counts.order || 0) + ' · running low: ' + (r.counts.low || 0) + ' · dead: ' + (r.counts.dead || 0) + ' · covered: ' + (r.counts.ok || 0) + ' · no data: ' + (r.counts.nodata || 0));
