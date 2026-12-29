@@ -992,6 +992,12 @@ function hdrFromColumns(inv){
       if (counts[v] > topN){ topN = counts[v]; top = v; }
     });
     if (!top) return;
+    /* إجماليات الفاتورة: لا تُقرأ من عمود سطري. لو القيم تختلف بين السطور فهذا عمود
+       إجمالي/ضريبة لكل سطر، وليس إجمالي الفاتورة — نتركه فارغًا بدل رقم مخترع. */
+    if (key === 'statedNet' || key === 'statedVat' || key === 'statedGross' || key === 'statedDiscount' || key === 'statedSales'){
+      const distinct = Object.keys(counts).length;
+      if (distinct > 1) return;
+    }
     inv.hdr[key] = top;
     inv.hdrSrc[key] = true;
     inv.hdrAuto.push({k: key, name: String(inv.headers[best] || '')});
