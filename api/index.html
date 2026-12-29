@@ -60,7 +60,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
   <main>
     <h1><span class="t-ar">API مدقّق</span><span class="t-en">Mudaqqiq API</span></h1>
     <p class="lead">
-      <span class="t-ar">واجهة واحدة بسيطة: تسجّل نتيجة فحص في مدقّق من نظامك إنت. لا يوجد قراءة، ومفيش بيانات حد تاني.</span>
+      <span class="t-ar">واجهة واحدة بسيطة: تسجّل نتيجة فحص في مدقّق من نظامك أنت. لا يوجد قراءة، ولا توجد بيانات شخص آخر.</span>
       <span class="t-en">One simple endpoint: record a check result from your own system. No reading, and no access to anyone else's data.</span>
     </p>
 
@@ -78,7 +78,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
         <thead><tr><th><span class="t-ar">الحقل</span><span class="t-en">Field</span></th><th><span class="t-ar">النوع والحد</span><span class="t-en">Type and limit</span></th><th><span class="t-ar">إجباري</span><span class="t-en">Required</span></th></tr></thead>
         <tbody>
           <tr><td><code class="inline">kind</code></td><td>invoice_check | monthly_report | seasonality | item_master | other</td><td><span class="t-ar">أيوه</span><span class="t-en">yes</span></td></tr>
-          <tr><td><code class="inline">client_ref</code></td><td><span class="t-ar">نص لحد ٨٠ حرف، مرجعك إنت</span><span class="t-en">text, up to 80 characters, your own reference</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
+          <tr><td><code class="inline">client_ref</code></td><td><span class="t-ar">نص لحد ٨٠ حرف، مرجعك أنت</span><span class="t-en">text, up to 80 characters, your own reference</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
           <tr><td><code class="inline">issues_count</code></td><td><span class="t-ar">عدد صحيح من ٠ لحد ١٠٠٠٠٠٠</span><span class="t-en">integer from 0 to 1,000,000</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
           <tr><td><code class="inline">total_amount</code></td><td><span class="t-ar">رقم بحد أقصى منزلتين عشريتين</span><span class="t-en">number, up to two decimals</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
           <tr><td><code class="inline">payload</code></td><td><span class="t-ar">JSON لحد ٦٤ كيلوبايت</span><span class="t-en">JSON up to 64 KB</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
