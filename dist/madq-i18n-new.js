@@ -3090,3 +3090,92 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* دفعة ترجمة ١٩: فحص الاحتيال الموسّع + شكل الرقم الضريبي. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Première relation avec ce nom : absent de l’archive et du reste du lot. Ce n’est pas un risque en soi — mais un changement de coordonnées bancaires est plus risqué lors d’un premier paiement.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "La date de la facture tombe un {d}. Tout à fait normal pour beaucoup d’entreprises — mais si l’émetteur ne travaille jamais ce jour-là, cela mérite une question.",
+      "شكل الرقم الضريبي غير مطابق": "Format du numéro fiscal non conforme",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Le numéro commence par {p} ; sa structure documentée est {n}. Numéro tel que fourni : {v}. Contrôle de format uniquement — pas une vérification d’enregistrement.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Vérifiez le numéro avec l’autre partie. Si le numéro est réellement correct, cette entrée de format est incomplète.",
+      "بنية أرقام ضريبة القيمة المضافة": "Structure des numéros de TVA"
+    },
+    de: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Erste Geschäftsbeziehung mit diesem Namen: nicht im Archiv und nicht sonst im Stapel. Für sich kein Risiko — aber eine Änderung der Bankverbindung ist bei einer ersten Zahlung riskanter.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Das Rechnungsdatum fällt auf einen {d}. Für viele Betriebe völlig normal — aber wenn der Aussteller an diesem Tag nie arbeitet, ist eine Rückfrage sinnvoll.",
+      "شكل الرقم الضريبي غير مطابق": "Format der Steuernummer stimmt nicht",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Die Nummer beginnt mit {p}; ihre dokumentierte Struktur ist {n}. Nummer wie angegeben: {v}. Nur eine Formatprüfung — keine Prüfung der Registrierung.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Prüfen Sie die Nummer mit der anderen Partei. Ist die Nummer wirklich richtig, ist dieser Formateintrag unvollständig.",
+      "بنية أرقام ضريبة القيمة المضافة": "Struktur der Umsatzsteuer-Identifikationsnummern"
+    },
+    es: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Primera relación con este nombre: no está en el archivo ni en el resto del lote. No es un riesgo en sí — pero un cambio de datos bancarios es más arriesgado en un primer pago.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "La fecha de la factura cae en {d}. Muy normal en muchos negocios — pero si el emisor nunca trabaja ese día, merece una pregunta.",
+      "شكل الرقم الضريبي غير مطابق": "El formato del número fiscal no coincide",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "El número empieza por {p}; su estructura documentada es {n}. Número tal como viene: {v}. Es solo una comprobación de formato, no de registro.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Comprueba el número con la otra parte. Si el número es realmente correcto, esta entrada de formato está incompleta.",
+      "بنية أرقام ضريبة القيمة المضافة": "Estructura de los números de IVA"
+    },
+    pt: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Primeira relação com este nome: não está no arquivo nem no resto do lote. Não é um risco por si — mas uma alteração de dados bancários é mais arriscada num primeiro pagamento.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "A data da fatura cai num {d}. Muito normal em muitos negócios — mas se o emissor nunca trabalha nesse dia, vale uma pergunta.",
+      "شكل الرقم الضريبي غير مطابق": "O formato do número fiscal não corresponde",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "O número começa por {p}; a sua estrutura documentada é {n}. Número tal como vem: {v}. É apenas uma verificação de formato — não de registo.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Confirme o número com a outra parte. Se o número estiver realmente certo, esta entrada de formato está incompleta.",
+      "بنية أرقام ضريبة القيمة المضافة": "Estrutura dos números de IVA"
+    },
+    ru: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Первое сотрудничество с этим именем: его нет ни в архиве, ни в остальной партии. Само по себе не риск — но смена банковских реквизитов при первом платеже рискованнее.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Дата счёта приходится на {d}. Для многих компаний это нормально — но если у вас принято не выставлять счета в этот день, стоит уточнить.",
+      "شكل الرقم الضريبي غير مطابق": "Формат налогового номера не совпадает",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Номер начинается с {p}; его документированная структура — {n}. Номер как указан: {v}. Это только проверка формата, а не проверка регистрации.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Проверьте номер у другой стороны. Если номер действительно верный, значит запись формата неполная.",
+      "بنية أرقام ضريبة القيمة المضافة": "Структура номеров НДС"
+    },
+    tr: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Bu adla ilk iş: arşivde ve partinin geri kalanında yok. Tek başına risk değil — ama ilk ödemede banka bilgisi değişikliği daha risklidir.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Fatura tarihi {d} gününe denk geliyor. Birçok işletme için normal — ama karşı taraf o gün hiç fatura kesmiyorsa sormaya değer.",
+      "شكل الرقم الضريبي غير مطابق": "Vergi numarası biçimi uyuşmuyor",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Numara {p} ile başlıyor; belgelenmiş yapısı {n}. Numara olduğu gibi: {v}. Bu yalnızca biçim denetimi — kayıt denetimi değil.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Numarayı karşı tarafla kontrol edin. Numara gerçekten doğruysa bu biçim kaydı eksik.",
+      "بنية أرقام ضريبة القيمة المضافة": "KDV numarası yapısı"
+    },
+    id: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Pertama kali dengan nama ini: tidak ada di arsip dan tidak ada di bagian lain berkas. Bukan risiko dengan sendirinya — tetapi perubahan data bank lebih berisiko pada pembayaran pertama.",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Tanggal faktur jatuh pada hari {d}. Wajar bagi banyak usaha — tetapi bila penerbit tidak pernah menerbitkan pada hari itu, perlu ditanyakan.",
+      "شكل الرقم الضريبي غير مطابق": "Format nomor pajak tidak cocok",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Nomor dimulai dengan {p}; struktur terdokumentasinya {n}. Nomor sebagaimana adanya: {v}. Ini hanya pemeriksaan format — bukan pemeriksaan pendaftaran.",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Periksa nomor dengan pihak lain. Bila nomor memang benar, entri format ini belum lengkap.",
+      "بنية أرقام ضريبة القيمة المضافة": "Struktur nomor PPN"
+    },
+    zh: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "首次与该名称往来：档案和本批其他文件中都没有。本身不算风险 —— 但首次付款时银行资料变更风险更大。",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "发票日期是{d}。很多企业都很正常 —— 但如果对方那天从不开发票，值得问一句。",
+      "شكل الرقم الضريبي غير مطابق": "税号格式不符",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "号码以 {p} 开头；其有据可查的结构是 {n}。实际号码：{v}。这里只做格式检查，不核验是否已登记。",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "与对方核对号码。若号码确实正确，说明这里的格式条目不完整。",
+      "بنية أرقام ضريبة القيمة المضافة": "增值税号结构"
+    },
+    hi: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "इस नाम के साथ पहला लेन-देन: न अभिलेख में है और न बाकी बैच में। अपने आप में जोखिम नहीं — लेकिन पहले भुगतान में बैंक विवरण बदलना ज़्यादा जोखिम भरा है।",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "चालान की तारीख {d} है। कई कारोबारों में सामान्य — लेकिन अगर जारी करने वाला उस दिन कभी चालान नहीं बनाता, तो पूछना बनता है।",
+      "شكل الرقم الضريبي غير مطابق": "कर संख्या का प्रारूप मेल नहीं खाता",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "संख्या {p} से शुरू होती है; उसका प्रलेखित ढाँचा {n} है। संख्या जैसी है: {v}। यह केवल प्रारूप जाँच है — पंजीकरण की जाँच नहीं।",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "संख्या दूसरे पक्ष से जाँचें। अगर संख्या सचमुच सही है तो यह प्रारूप प्रविष्टि अधूरी है।",
+      "بنية أرقام ضريبة القيمة المضافة": "वैट संख्या का ढाँचा"
+    },
+    ur: {
+      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "اس نام کے ساتھ پہلا لین دین: نہ محفوظ شدہ ریکارڈ میں ہے نہ باقی بیچ میں۔ بذات خود خطرہ نہیں — لیکن پہلی ادائیگی میں بینک تفصیلات کی تبدیلی زیادہ خطرناک ہے۔",
+      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "چالان کی تاریخ {d} ہے۔ بہت سے کاروبار میں معمول — لیکن اگر جاری کرنے والا اُس دن کبھی چالان نہیں بناتا تو پوچھنا بنتا ہے۔",
+      "شكل الرقم الضريبي غير مطابق": "ٹیکس نمبر کا فارمیٹ مماثل نہیں",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "نمبر {p} سے شروع ہوتا ہے؛ اُس کی مستند ساخت {n} ہے۔ نمبر جیسا ہے: {v}۔ یہ صرف فارمیٹ کی جانچ ہے — رجسٹریشن کی جانچ نہیں۔",
+      "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "نمبر دوسرے فریق سے جانچیں۔ اگر نمبر واقعی درست ہے تو یہ فارمیٹ اندراج ادھورا ہے۔",
+      "بنية أرقام ضريبة القيمة المضافة": "ویٹ نمبر کی ساخت"
+    },
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
