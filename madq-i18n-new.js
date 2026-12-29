@@ -2445,3 +2445,132 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* مفاتيح الصفحة الأولى بعد إعادة الصياغة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Vérifiez votre facture avant que le portail ne la rejette",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.",
+      "ارفع فاتورتك": "Importez votre facture",
+      "نزّل نموذج": "Télécharger un modèle",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratuit · sans compte · votre fichier ne quitte pas votre appareil",
+      "لم تجد وضعك؟ كل الأدوات ←": "Vous ne trouvez pas votre cas ? Tous les outils →",
+      "أدوات إضافية": "Outils supplémentaires",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Tout ce qui n’est pas le contrôle de factures, au même endroit. Le contrôle a sa page dédiée ci-dessus.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Intelligence concurrentielle — comparez-vous à vos concurrents",
+      "رجوع لفحص الفاتورة ←": "Retour au contrôle de facture →"
+    },
+    es: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Revise su factura antes de que el portal la rechace",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Suba la factura: la herramienta le muestra los errores y el dinero en juego antes de enviarla.",
+      "ارفع فاتورتك": "Suba su factura",
+      "نزّل نموذج": "Descargar una plantilla",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratis · sin cuenta · su archivo no sale de su dispositivo",
+      "لم تجد وضعك؟ كل الأدوات ←": "¿No encuentra su caso? Todas las herramientas →",
+      "أدوات إضافية": "Herramientas adicionales",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Todo lo que no es la revisión de facturas, en un solo lugar. La revisión tiene su página propia arriba.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Inteligencia de competidores — compárese con sus competidores",
+      "رجوع لفحص الفاتورة ←": "Volver a la revisión de factura →"
+    },
+    de: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Prüfen Sie Ihre Rechnung, bevor das Portal sie ablehnt",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Laden Sie die Rechnung hoch: Das Werkzeug zeigt Ihnen die Fehler und das Geld, um das es geht, vor dem Versand.",
+      "ارفع فاتورتك": "Rechnung hochladen",
+      "نزّل نموذج": "Vorlage herunterladen",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Kostenlos · ohne Konto · Ihre Datei verlässt Ihr Gerät nicht",
+      "لم تجد وضعك؟ كل الأدوات ←": "Ihren Fall nicht gefunden? Alle Werkzeuge →",
+      "أدوات إضافية": "Weitere Werkzeuge",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat oben ihre eigene Seite.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Wettbewerbsanalyse — vergleichen Sie sich mit Ihren Wettbewerbern",
+      "رجوع لفحص الفاتورة ←": "Zurück zur Rechnungsprüfung →"
+    },
+    pt: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Verifique a sua fatura antes de o portal a rejeitar",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Envie a fatura: a ferramenta mostra os erros e o dinheiro em jogo antes do envio.",
+      "ارفع فاتورتك": "Envie a sua fatura",
+      "نزّل نموذج": "Descarregar um modelo",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Grátis · sem conta · o seu ficheiro não sai do seu dispositivo",
+      "لم تجد وضعك؟ كل الأدوات ←": "Não encontra o seu caso? Todas as ferramentas →",
+      "أدوات إضافية": "Ferramentas adicionais",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Tudo o que não é a verificação de faturas, num só lugar. A verificação tem a sua página própria acima.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Inteligência de concorrentes — compare-se com os seus concorrentes",
+      "رجوع لفحص الفاتورة ←": "Voltar à verificação de fatura →"
+    },
+    ru: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Проверьте счёт до того, как портал его отклонит",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Загрузите счёт: инструмент покажет ошибки и сумму на кону до отправки.",
+      "ارفع فاتورتك": "Загрузить счёт",
+      "نزّل نموذج": "Скачать шаблон",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Бесплатно · без аккаунта · файл не покидает устройство",
+      "لم تجد وضعك؟ كل الأدوات ←": "Не нашли свой случай? Все инструменты →",
+      "أدوات إضافية": "Дополнительные инструменты",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Всё, кроме проверки счетов, в одном месте. У проверки своя страница выше.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Анализ конкурентов — сравните себя с конкурентами",
+      "رجوع لفحص الفاتورة ←": "Назад к проверке счёта →"
+    },
+    tr: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Portal reddetmeden önce faturanızı denetleyin",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Faturayı yükleyin: araç hataları ve göndermeden önce tehlikedeki tutarı gösterir.",
+      "ارفع فاتورتك": "Faturanızı yükleyin",
+      "نزّل نموذج": "Şablon indir",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Ücretsiz · hesapsız · dosyanız cihazınızdan çıkmaz",
+      "لم تجد وضعك؟ كل الأدوات ←": "Durumunuzu bulamadınız mı? Tüm araçlar →",
+      "أدوات إضافية": "Ek araçlar",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Fatura denetimi dışındaki her şey tek yerde. Denetimin yukarıda kendi sayfası var.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Rakip zekâsı — kendinizi rakiplerinizle karşılaştırın",
+      "رجوع لفحص الفاتورة ←": "Fatura denetimine dön →"
+    },
+    zh: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "在门户拒绝之前检查您的发票",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "上传发票：工具会在发送前显示错误和涉及金额。",
+      "ارفع فاتورتك": "上传您的发票",
+      "نزّل نموذج": "下载模板",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "免费 · 无需账户 · 文件不离开您的设备",
+      "لم تجد وضعك؟ كل الأدوات ←": "找不到您的情况？全部工具 →",
+      "أدوات إضافية": "其他工具",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "除发票检查之外的一切都在一处。发票检查在上方有自己的页面。",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "竞争对手洞察——与竞争对手比较",
+      "رجوع لفحص الفاتورة ←": "返回发票检查 →"
+    },
+    hi: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "पोर्टल द्वारा अस्वीकार होने से पहले अपना इनवॉइस जाँचें",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "इनवॉइस अपलोड करें: उपकरण भेजने से पहले त्रुटियाँ और दाँव पर लगी राशि दिखाता है।",
+      "ارفع فاتورتك": "अपना इनवॉइस अपलोड करें",
+      "نزّل نموذج": "टेम्पलेट डाउनलोड करें",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "मुफ़्त · बिना खाते के · आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती",
+      "لم تجد وضعك؟ كل الأدوات ←": "अपनी स्थिति नहीं मिली? सभी उपकरण →",
+      "أدوات إضافية": "अतिरिक्त उपकरण",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "इनवॉइस जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "प्रतिस्पर्धी बुद्धिमत्ता — अपने प्रतिस्पर्धियों से तुलना करें",
+      "رجوع لفحص الفاتورة ←": "इनवॉइस जाँच पर वापस →"
+    },
+    id: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "Periksa faktur Anda sebelum portal menolaknya",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Unggah faktur: alat ini menunjukkan kesalahan dan nilai yang dipertaruhkan sebelum dikirim.",
+      "ارفع فاتورتك": "Unggah faktur Anda",
+      "نزّل نموذج": "Unduh templat",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratis · tanpa akun · berkas Anda tidak keluar dari perangkat",
+      "لم تجد وضعك؟ كل الأدوات ←": "Tidak menemukan kasus Anda? Semua alat →",
+      "أدوات إضافية": "Alat tambahan",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "Semua selain pemeriksaan faktur di satu tempat. Pemeriksaan punya halamannya sendiri di atas.",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "Intelijen pesaing — bandingkan diri dengan pesaing Anda",
+      "رجوع لفحص الفاتورة ←": "Kembali ke pemeriksaan faktur →"
+    },
+    ur: {
+      "افحص فاتورتك قبل أن ترفضها البوابة": "پورٹل کے مسترد کرنے سے پہلے اپنی انوائس جانچیں",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "انوائس اپ لوڈ کریں: آلہ بھیجنے سے پہلے خرابیاں اور داؤ پر لگی رقم دکھاتا ہے۔",
+      "ارفع فاتورتك": "اپنی انوائس اپ لوڈ کریں",
+      "نزّل نموذج": "ٹیمپلیٹ ڈاؤن لوڈ کریں",
+      "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "مفت · بغیر اکاؤنٹ · آپ کی فائل آپ کے آلے سے باہر نہیں جاتی",
+      "لم تجد وضعك؟ كل الأدوات ←": "اپنی صورتحال نہیں ملی؟ تمام آلات →",
+      "أدوات إضافية": "اضافی آلات",
+      "كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.": "انوائس جانچ کے علاوہ سب کچھ ایک جگہ۔ جانچ کا اپنا صفحہ اوپر ہے۔",
+      "ذكاء الشركات — قارن نفسك بمنافسينك": "حریف ذہانت — اپنے حریفوں سے موازنہ کریں",
+      "رجوع لفحص الفاتورة ←": "انوائس جانچ پر واپس →"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
