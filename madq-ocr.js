@@ -82,13 +82,59 @@
     });
   }
 
+  /* نسخة محسّنة للقراءة: تكبير + تدرّج رمادي + زيادة تباين. الصور الملتقطة بالجوال
+     بتطلع صغيرة أو باهتة، والقراءة الخام بتضيّع أرقام مهمة. */
+  function enhance(file, scale, contrast) {
+    return new Promise(function (resolve) {
+      try {
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var c = document.createElement('canvas');
+          c.width = Math.round(w * (scale || 1)); c.height = Math.round(h * (scale || 1));
+          var ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          try {
+            var d = ctx.getImageData(0, 0, c.width, c.height), a = d.data, k = contrast || 1.35;
+            for (var i = 0; i < a.length; i += 4) {
+              var g = 0.299 * a[i] + 0.587 * a[i+1] + 0.114 * a[i+2];
+              g = Math.max(0, Math.min(255, (g - 128) * k + 128));
+              a[i] = a[i+1] = a[i+2] = g;
+            }
+            ctx.putImageData(d, 0, 0);
+          } catch (e) {}
+          URL.revokeObjectURL(url);
+          c.toBlob(function (b) { resolve(b || file); }, 'image/png');
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+      } catch (e) { resolve(file); }
+    });
+  }
+
   function read(file, onProgress, timeoutMs) {
     var limit = timeoutMs || 150000;
     var job = shrink(file, 1600).then(function (img) {
       return getWorker(onProgress).then(function (w) {
-        return w.recognize(img).then(function (res) {
-          var d = res && res.data ? res.data : {};
-          return { text: String(d.text || '').trim(), confidence: Math.round(d.confidence || 0) };
+        function once(src) {
+          return w.recognize(src).then(function (res) {
+            var d = res && res.data ? res.data : {};
+            return { text: String(d.text || '').trim(), confidence: Math.round(d.confidence || 0) };
+          });
+        }
+        return once(img).then(function (first) {
+          /* تمريرة تانية بنسخة مكبّرة عالية التباين — ناخد الأفضل بعدد الأرقام المفهومة. */
+          return enhance(img, 1.8, 1.4).then(function (alt) {
+            return once(alt).then(function (second) {
+              var score = function (r) {
+                var t = String(r.text || '');
+                var nums = (t.match(/\d[\d.,]*/g) || []).length;
+                return (r.confidence || 0) + nums * 2;
+              };
+              return score(second) > score(first) ? second : first;
+            }).catch(function () { return first; });
+          }).catch(function () { return first; });
         });
       });
     });
