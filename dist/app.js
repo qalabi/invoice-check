@@ -872,6 +872,43 @@ function loadMapping(sig){
    الشكل الشائع في الفواتير: وصف … رقم رقم (كمية وسعر/إجمالي). لو غير واضح
    بنسيبه صف واحد بعمود واحد، والسطر هذا بيتعلّم «راجع السطر هذا» بدل التخمين. */
 const COL_WORDS = ['كود الصنف','كود البند','وصف الصنف','إجمالي السطر','اجمالي السطر','سعر الوحدة','الكمية','الكميه','الإجمالي','الاجمالي','الوصف','الصنف','الوحدة','السعر','الخصم','الضريبة','item code','description','quantity','unit price','line total','total','price','qty','unit','discount','vat','code'];
+/* صفوف من نص صورة فاتورة: الكود والكمية والسعر والإجمالي، والأرقام الملزوقة بتتفصل.
+   ما بنخمّنش صف مش مقروء — بناخد اللي فيه كود وكمية وسعر وإجمالي بس. */
+function parsePhotoRows(text){
+  var out = [];
+  var num = function(x){ var v = Number(String(x || '').replace(/[^\d.\-]/g, '')); return isFinite(v) ? v : null; };
+  var splitGlued = function(tok){
+    var m = String(tok).match(/^(-?)(\d{1,3}(?:,\d{3})*\.\d{2})(-?\d{1,3}(?:,\d{3})*\.\d{2})$/);
+    return m ? [m[1] + m[2], m[3]] : null;
+  };
+  String(text || '').split(/\r?\n/).forEach(function(line){
+    var codeM = String(line).match(/([A-Z]{1,2}-\d{2,4})\s+(\d{1,3})/);
+    if (!codeM) return;
+    var toks = String(line).match(/-?\d[\d.,]*/g) || [];
+    if (toks.length < 3) return;
+    var tail = toks[toks.length - 1], priceTok = null, priceIdx = toks.length - 2;
+    var g = splitGlued(tail);
+    if (g) { priceTok = g[0]; tail = g[1]; priceIdx = toks.length - 1; }
+    else { priceTok = toks[toks.length - 2]; }
+    var qtyTok = priceIdx > 0 ? toks[priceIdx - 1] : null;
+    var qty = num(qtyTok);
+    /* «.2» في القراءة معناها -2 (السالب بيتقري بنقطة) */
+    if (/(?:^|\s)\.\d+\s/.test(String(line)) && qty != null) qty = -Math.abs(qty);
+    var desc = String(line).replace(/([A-Z]{1,2}-\d{2,4})\s+\d{1,3}/, ' ').replace(/[\d.,\-\u200e\u200f]+/g, ' ').replace(/\s{2,}/g, ' ').trim().slice(0, 80);
+    out.push({ code: codeM[1], no: Number(codeM[2]), desc: desc, qty: qty, price: num(priceTok), total: num(tail) });
+  });
+  return out.filter(function(r){ return r.qty != null && r.price != null && r.total != null; });
+}
+function photoRowsCsv(rows, hf){
+  var q = function(v){ var t = String(v == null ? '' : v); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  var head = ['Invoice No','Invoice Date','Customer','Item Code','Description','Quantity','Unit Price','Discount','Line Total'];
+  var lines = [head.join(',')];
+  rows.forEach(function(r){
+    lines.push([q((hf && hf.invoiceNo) || ''), q((hf && hf.date) || ''), q((hf && hf.seller) || ''),
+      q(r.code), q(r.desc), r.qty, r.price, 0, r.total].join(','));
+  });
+  return lines.join('\n');
+}
 function textToRows(text){
   const out = [];
   const lines = String(text || '').split(/\r?\n/);
@@ -7420,6 +7457,13 @@ function renderAging(){
             return '<label style="display:block;margin-top:8px;font-size:13px">' + esc(label)
               + '<input class="mq-hf" data-k="' + id + '" value="' + esc(val) + '" style="display:block;width:100%;margin-top:3px;padding:6px 8px;font:inherit;border:1px solid #ddd;border-radius:8px"></label>';
           };
+          /* الصورة بقت تدخل نفس محرك الفحص: بنحوّل الجدول المقروء لـCSV ونسلّمه للمسار المختبر. */
+          var photoRows = [];
+          try { photoRows = parsePhotoRows(r.text); } catch (e) { photoRows = []; }
+          var photoCheck = photoRows.length >= 2
+            ? '<button type="button" id="mqPhotoCheck" class="btn" style="margin-top:10px">'
+              + esc(T('افحص الجدول المقروء (' + photoRows.length + ' سطور)', 'Check the table I read (' + photoRows.length + ' rows)')) + '</button>'
+            : '';
           h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
             + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('الحقول التي قدرت أقراها من الصورة', 'The fields I could read from the picture')) + '</div>'
             + '<div style="font-size:13px;margin-bottom:6px">' + esc(T('راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.', 'Check and correct them — this is a rough reading, not a full table.')) + '</div>'
@@ -7429,9 +7473,18 @@ function renderAging(){
             + box('total', T('الإجمالي', 'Total'), hf.total)
             + box('vat', T('الضريبة', 'VAT'), hf.vat)
             + '<button type="button" id="mqHfCopy" class="btn ghost" style="margin-top:10px">' + esc(T('انسخ التي كتبته', 'Copy what I typed')) + '</button>'
-            + '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('للتحليل الكامل ارفع الـPDF أو ملف الـExcel.', 'For the full check, upload the PDF or the Excel file.')) + '</div>'
+            + photoCheck
+            + '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.', 'The table read from the picture is approximate: review the numbers before relying on it.')) + '</div>'
             + '</div>';
           setTimeout(function(){
+            var pc = document.getElementById('mqPhotoCheck');
+            if (pc) pc.onclick = function(){
+              try {
+                var csv = photoRowsCsv(photoRows, hf);
+                var file = new File([csv], 'invoice-from-photo.csv', { type: 'text/csv' });
+                window.loadFiles([file]);
+              } catch (e) {}
+            };
             var b = document.getElementById('mqHfCopy');
             if (!b) return;
             b.onclick = function(){
