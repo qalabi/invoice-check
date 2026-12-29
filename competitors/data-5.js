@@ -132,7 +132,7 @@ MQ_C.push({ id:'tipalti', g:'g2', name:'Tipalti', country_ar:'الولايات �
   pros_en:['Payments in many currencies worldwide','Supplier onboarding and screening before payment','Integration with accounting systems','A supplier portal where they enter their own data'],
   cons_ar:['مؤسسي وسعره مرتفع','تركيزه على الدفع مش على فحص الفاتورة','تسجيل الموردين إجراء طويل','مفيش عربي'],
   cons_en:['Enterprise, and priced high','Focused on paying, not on auditing the invoice','Supplier onboarding is a long process','No Arabic'],
-  take:[{ ar:'بيانات المورد في مكان واحد قبل أي دفع.', en:'Supplier details in one place before any payment.', st:'quick' }] });
+  take:[{ ar:'بيانات المورد في مكان واحد قبل أي دفع.', en:'Supplier details in one place before any payment.', st:'have' }] });
 
 MQ_C.push({ id:'bill', g:'g2', name:'BILL', country_ar:'الولايات المتحدة', country_en:'United States',
   ar:'BILL', en:'BILL',
@@ -154,7 +154,7 @@ MQ_C.push({ id:'basware', g:'g2', name:'Basware', country_ar:'فنلندا', cou
   pros_en:['E-invoicing and international compliance','A ready supplier network','Invoice-to-purchase-order matching','Enterprise-level reporting'],
   cons_ar:['مشروع تنفيذ طويل','مكلف','مش لمكتب صغير','مفيش عربي'],
   cons_en:['A long implementation project','Expensive','Not for a small office','No Arabic'],
-  take:[{ ar:'استيراد دفعة فواتير من ملف أو بريد مرة واحدة.', en:'Import a batch of invoices from a file or mailbox in one go.', st:'quick' }] });
+  take:[{ ar:'استيراد دفعة فواتير من ملف أو بريد مرة واحدة.', en:'Import a batch of invoices from a file or mailbox in one go.', st:'have' }] });
 
 MQ_C.push({ id:'avidxchange', g:'g2', name:'AvidXchange', country_ar:'الولايات المتحدة', country_en:'United States',
   ar:'AvidXchange', en:'AvidXchange',
