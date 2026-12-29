@@ -7401,8 +7401,15 @@ function renderAging(){
     if (mode === 'more') { var m = document.getElementById('s-more'); if (m) { go2('more'); } return; }
     if (mode === 'competitors') { location.href = 'competitors/'; return; }
     if (mode === 'dash') {
+      /* اللوحة مخفية في صفحة الأدوات — من أي صفحة تانية نروح الرئيسية الأول وبعدين ننزل عليها. */
       var d = document.getElementById('dash');
-      if (d) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { d.scrollIntoView(); } }
+      var hidden = !d || getComputedStyle(d).display === 'none';
+      if (hidden) {
+        var base = location.pathname.replace(/[^\/]*$/, '');
+        location.href = base + '#dash';
+        return;
+      }
+      try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { d.scrollIntoView(); }
       return;
     }
     var btn = document.querySelector('#modeSeg .psegbtn[data-m="' + mode + '"]');
