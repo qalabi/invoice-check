@@ -1046,3 +1046,28 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ١١ — نصوص الهيرو بعد التنضيف + سطر «كل الأدوات» */
+(function () {
+  'use strict';
+  var A = "إنْتَ المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح.";
+  var B = "ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.";
+  var C = "نزّل نموذج";
+  var D = "مش لاقي وضعك؟ كل الأدوات →";
+  var ADD = {
+    fr: { [A]: "Gérant, comptable et magasinier à la fois ? Chargez votre fichier — factures, stock et dettes sur un seul écran. Tous les calculs tournent sur votre appareil, et rien ne quitte le navigateur.", [B]: "Déposez n’importe quel fichier : l’outil reconnaît ce que c’est et l’analyse tout de suite.", [C]: "Télécharger un exemple", [D]: "Vous ne trouvez pas votre cas ? Tous les outils →" },
+    es: { [A]: "¿Gerente, contable y almacenista a la vez? Sube tu archivo: facturas, stock y deudas en una sola pantalla. Todos los cálculos se hacen en tu dispositivo y nada sale del navegador.", [B]: "Suelta cualquier archivo: la herramienta reconoce qué es y lo analiza al momento.", [C]: "Descargar un ejemplo", [D]: "¿No encuentras tu caso? Todas las herramientas →" },
+    de: { [A]: "Geschäftsführer, Buchhalter und Lagerist in einem? Laden Sie Ihre Datei hoch — Rechnungen, Bestand und offene Beträge auf einem Bildschirm. Alle Berechnungen laufen auf Ihrem Gerät, und nichts verlässt den Browser.", [B]: "Legen Sie eine beliebige Datei ab — das Werkzeug erkennt, was es ist, und analysiert sie sofort.", [C]: "Beispiel herunterladen", [D]: "Ihren Fall nicht gefunden? Alle Werkzeuge →" },
+    pt: { [A]: "Gerente, contabilista e armazém ao mesmo tempo? Carregue o seu ficheiro — faturas, stock e dívidas num só ecrã. Todos os cálculos correm no seu dispositivo e nada sai do navegador.", [B]: "Largue qualquer ficheiro: a ferramenta reconhece o que é e analisa logo.", [C]: "Descarregar um exemplo", [D]: "Não encontra o seu caso? Todas as ferramentas →" },
+    ru: { [A]: "Вы и директор, и бухгалтер, и кладовщик? Загрузите файл — счета, склад и долги на одном экране. Все расчёты идут на вашем устройстве, и ничего не покидает браузер.", [B]: "Перетащите любой файл — инструмент определит, что это, и сразу разберёт.", [C]: "Скачать пример", [D]: "Не нашли свой случай? Все инструменты →" },
+    tr: { [A]: "Yönetici, muhasebeci ve depocu aynı anda mısınız? Dosyanızı yükleyin — faturalar, stok ve borçlar tek ekranda. Tüm hesaplar cihazınızda çalışır ve hiçbir şey tarayıcıdan çıkmaz.", [B]: "Herhangi bir dosyayı bırakın; araç ne olduğunu anlar ve hemen inceler.", [C]: "Örnek indir", [D]: "Durumunuzu bulamadınız mı? Tüm araçlar →" },
+    zh: { [A]: "同时是管理者、会计和仓管？上传文件——发票、库存和欠款一屏看完。所有计算都在你的设备上运行，任何内容都不会离开浏览器。", [B]: "拖入任意文件，工具会识别它是什么并立即分析。", [C]: "下载示例", [D]: "找不到你的情况？全部工具 →" },
+    hi: { [A]: "एक ही व्यक्ति प्रबंधक, मुनीम और भंडारी? अपनी फ़ाइल अपलोड करें — बिल, स्टॉक और बकाया एक स्क्रीन पर। सारी गणनाएँ आपके डिवाइस पर चलती हैं, कुछ भी ब्राउज़र से बाहर नहीं जाता।", [B]: "कोई भी फ़ाइल छोड़ें — टूल पहचानता है कि यह क्या है और तुरंत विश्लेषण करता है।", [C]: "नमूना डाउनलोड करें", [D]: "अपना मामला नहीं मिला? सभी उपकरण →" },
+    id: { [A]: "Manajer, akuntan, dan petugas gudang sekaligus? Unggah berkas Anda — faktur, stok, dan utang dalam satu layar. Semua perhitungan berjalan di perangkat Anda, dan tidak ada yang keluar dari peramban.", [B]: "Letakkan berkas apa pun; alat mengenali isinya dan langsung menganalisisnya.", [C]: "Unduh contoh", [D]: "Tidak menemukan kasus Anda? Semua alat →" },
+    ur: { [A]: "ایک ہی شخص منیجر، اکاؤنٹنٹ اور گودام دار؟ اپنی فائل اپ لوڈ کریں — بل، اسٹاک اور واجبات ایک اسکرین پر۔ سارے حساب آپ کے آلے پر چلتے ہیں، کچھ بھی براؤزر سے باہر نہیں جاتا۔", [B]: "کوئی بھی فائل ڈالیں — اوزار پہچانتا ہے کہ یہ کیا ہے اور فوراً تجزیہ کرتا ہے۔", [C]: "نمونہ ڈاؤن لوڈ کریں", [D]: "اپنا معاملہ نہیں ملا؟ تمام اوزار →" }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();
