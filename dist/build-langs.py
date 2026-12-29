@@ -92,6 +92,11 @@ def url(lang):
     return BASE + '/' if lang == 'ar' else BASE + '/' + lang + '/'
 
 
+LANG_CSS = ('<style>.langlinks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:18px 12px 26px;'
+            'font-size:12.5px}.langlinks a{color:inherit;opacity:.72;text-decoration:none;border:1px solid rgba(0,0,0,.12);'
+            'border-radius:999px;padding:4px 10px}.langlinks a:hover{opacity:1}.langlinks a[aria-current]{opacity:1;font-weight:600}'
+            '</style>')
+
 def head_block(lang):
     out = ['<link rel="canonical" href="%s">' % url(lang)]
     for l in LANGS:
@@ -135,10 +140,23 @@ def build_page(src, lang):
                    '<meta property="og:site_name" content="Mudaqqiq">', h, count=1)
         h = h.replace('"name": "مدقق"', '"name": "Mudaqqiq"', 1)
         h = re.sub(r'"description": "[^"]*"', '"description": "%s"' % desc.replace('"','\\"'), h, count=1)
+    # مبدّل لغة بلينكات حقيقية في صفحة الأدوات: ١٢ لينك تعرّف محركات البحث بالنسخ المترجمة.
+    if 'tools.html' in src:
+        names = {'ar': 'العربية', 'en': 'English', 'fr': 'Français', 'es': 'Español', 'de': 'Deutsch',
+                 'pt': 'Português', 'ru': 'Русский', 'zh': '中文', 'hi': 'हिन्दी', 'id': 'Bahasa Indonesia',
+                 'tr': 'Türkçe', 'ur': 'اردو'}
+        links = ''.join('<a href="%stools.html" hreflang="%s"%s>%s</a>' % (
+            (BASE + '/' if l == 'ar' else BASE + '/' + l + '/'), l,
+            ' aria-current="page"' if l == lang else '', names.get(l, l)) for l in LANGS)
+        h = h.replace('</body>', '<nav class="langlinks" aria-label="Language">%s</nav>\n</body>' % links, 1)
+
+    # صفحة الأدوات المترجمة يتيمة: كل لينك ليها من الصفحة الرئيسية يروح لنسخة اللغة نفسها.
+    if lang != 'ar':
+        h = re.sub(r'href="([^"]*?)tools\.html"', lambda m: 'href="%s/%s/tools.html"' % (BASE, lang), h)
     h = re.sub(r'<link rel="canonical"[^>]*>', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', h)
     h = absolutize(h)
-    h = h.replace('</head>', head_block(lang) + '</head>', 1)
+    h = h.replace('</head>', head_block(lang) + LANG_CSS + '</head>', 1)
     # كل صفحة لغتها مثبتة من المسار — حتى العربي، عشان <html lang> ما يتغيّرش من التخزين
     h = h.replace('</head>', '<script>window.MADQ_FIXED_LANG="%s";</script>' % lang + '</head>', 1)
     # ?lang=xx يتحوّل للمسار الصح من أي صفحة (حتى العربي)
@@ -200,7 +218,12 @@ def main():
             n += 1
     if BUNDLE_FILES:
         open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(make_bundle(BUNDLE_FILES))
-    open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
+    # الخريطة الكاملة (٢٨ رابط) جاية من sitemap-source.xml — بتغلب المولَّد
+    src_map = os.path.join(ROOT, 'sitemap-source.xml')
+    if os.path.exists(src_map):
+        shutil.copy2(src_map, os.path.join(DIST, 'sitemap.xml'))
+    else:
+        open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', len(LANGS))
 
 
