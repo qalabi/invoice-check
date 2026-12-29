@@ -15,7 +15,7 @@ MQ_C.push({
   cons_ar:['التنفيذ محتاج شريك، مش تنصيب','جودة الإضافات متفاوتة','مش محسّن: بيسجّل ويدير، مش بيقولك أفضل قرار','النسخة السحابية مقفولة على التخصيص'],
   cons_en:['Implementation needs a partner; it is not an install','Add-on quality varies','Not optimised: it records and manages, it does not give the best decision','The cloud edition is closed to customisation'],
   take:[
-    { ar:'وحدات مترابطة بسعر واحد بدل أدوات متفرقة.', en:'Connected modules at one price instead of separate tools.', st:'big' }
+    { ar:'وحدات مترابطة بسعر واحد بدل أدوات متفرقة.', en:'Connected modules at one price instead of separate tools.', st:'have' }
   ]
 });
 
