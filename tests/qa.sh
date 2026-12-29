@@ -31,6 +31,19 @@ done
 say "== ٣. نسخة الـservice worker موجودة"
 run=$((run+1)); curl -s --max-time 20 "$BASE/sw.js" | grep -q 'madq-v[0-9]\+' || bad "sw.js مفيهوش رقم نسخة"
 
+say "== ٣ب. تغطية الترجمة: أي نص عربي من غير ترجمة في لغة = نص إنجليزي في الصفحة"
+BASE_MISSING=144
+cov="$(node tests/i18n-coverage.mjs 2>/dev/null | tail -n +2)"
+printf '%s\n' "$cov" | while IFS=$'\t' read -r lg _ miss; do
+  n="$(printf '%s' "$miss" | tr -dc '0-9')"
+  [ -z "$n" ] && continue
+  if [ "$n" -gt "$BASE_MISSING" ]; then say "FAIL  $lg فيها $n نص من غير ترجمة (السقف $BASE_MISSING)"; fi
+done
+run=$((run+1))
+if printf '%s\n' "$cov" | awk -F'\t' '{gsub(/[^0-9]/,"",$3); if ($3+0 > 144) bad=1} END{exit bad?0:1}'; then
+  bad "فيه لغة عدّت سقف النصوص غير المترجمة (١٤٤)"
+fi
+
 say "== ٤. الصفحات الأساسية بترجع ٢٠٠"
 for u in "" competitors/ en/ 404.html; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$BASE/$u")"
