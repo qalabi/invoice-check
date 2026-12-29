@@ -1447,3 +1447,23 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* فوتر: من غير رقم مكتوب بالإيد. */
+(function () {
+  'use strict';
+  var K = "ذكاء الشركات — قارن نفسك بمنافسينك";
+  var T = {
+    fr: "Veille concurrentielle : comparez-vous",
+    es: "Inteligencia de la competencia: compárate",
+    de: "Wettbewerbsanalyse: Vergleichen Sie sich",
+    pt: "Inteligência da concorrência: compare-se",
+    ru: "Анализ конкурентов: сравните себя",
+    tr: "Rakip analizi: kendinizi karşılaştırın",
+    zh: "同行情报：看看你处在什么位置",
+    hi: "प्रतिस्पर्धी जानकारी: अपनी तुलना करें",
+    id: "Intel pesaing: bandingkan diri Anda",
+    ur: "حریف معلومات: اپنا موازنہ کریں"
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();
