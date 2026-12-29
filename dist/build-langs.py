@@ -240,7 +240,9 @@ def main():
         shutil.copy2(src_map, os.path.join(DIST, 'sitemap.xml'))
     else:
         open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
-    print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', len(LANGS))
+    _sm = os.path.join(DIST, 'sitemap.xml')
+    _urls = open(_sm, encoding='utf-8').read().count('<url>') if os.path.exists(_sm) else 0
+    print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', _urls)
 
 
 if __name__ == '__main__':
