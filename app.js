@@ -377,6 +377,23 @@ function findHeaderValues(rows, upto){
       }
     }
   }
+  /* استخراج النص من PDF عربي أحيانًا بيلخبط ترتيب حروف العناوين («رقم الفاتو:ةر»).
+     فلو الحقل لسه فاضي، بندوّر على القيمة بنمط مباشر: جذع الكلمة + أرقام. مش تخمين،
+     شرط إن الجذع نفسه موجود. */
+  if (out.invoiceNo === undefined || !String(out.invoiceNo || '').trim()){
+    for (let i = 0; i < upto; i++){
+      const joined = (rows[i] || []).map(x => String(x == null ? '' : x)).join(' ');
+      const m = joined.match(/فاتو[\s\S]{0,10}?([A-Za-z0-9][A-Za-z0-9\-\/]{1,})/);
+      if (m && !/فاتو/.test(m[1])){ out.invoiceNo = m[1]; src.invoiceNo = true; break; }
+    }
+  }
+  if (out.date === undefined || !String(out.date || '').trim()){
+    for (let i = 0; i < upto; i++){
+      const joined = (rows[i] || []).map(x => String(x == null ? '' : x)).join(' ');
+      const m = joined.match(/\b(\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4})\b/);
+      if (m){ out.date = m[1]; src.date = true; break; }
+    }
+  }
   return {out, src};
 }
 
