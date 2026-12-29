@@ -276,7 +276,7 @@ MQ_C.push({ id:'procurify', g:'g6', name:'Procurify', country_ar:'كندا', cou
   pros_en:['A purchase request and approval before the spend','A budget per department','Spend reports','Relatively simple'],
   cons_ar:['مفيش قراءة فواتير','مش للسوق العربي','سعر بالمستخدم','تكامل محدود'],
   cons_en:['No invoice reading','Not built for the Arabic market','Priced per user','Limited integration'],
-  take:[{ ar:'اعتماد قبل الصرف مش بعده.', en:'Approval before the spend, not after.', st:'quick' }] });
+  take:[{ ar:'اعتماد قبل الصرف مش بعده.', en:'Approval before the spend, not after.', st:'have' }] });
 
 MQ_C.push({ id:'precoro', g:'g6', name:'Precoro', country_ar:'أوكرانيا', country_en:'Ukraine',
   ar:'Precoro', en:'Precoro',
@@ -333,7 +333,7 @@ MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'', 
   cons_en:['No bank connection and no bank reconciliation','No payroll, attendance or timekeeping','No multi-company, multi-branch or accounting currencies','No mobile app','No ERP integration or API','Data lives on your device: not synced between two devices','No paid support and no SLA','No advanced fraud detection (duplicates, supplier, payment)'],
   take:[{ ar:'الربط البنكي والتسوية: عند QuickBooks وXero.', en:'Bank connection and reconciliation: QuickBooks and Xero have it.', srv:1, st:'big' },
         { ar:'تعدد المستخدمين والصلاحيات: عند SAP Concur وCoupa.', en:'Users and permissions: SAP Concur and Coupa have it.', srv:1, st:'big' },
-        { ar:'كشف الاحتيال: عند Medius وKlearStack.', en:'Fraud detection: Medius and KlearStack have it.', st:'big' },
+        { ar:'كشف الاحتيال: عند Medius وKlearStack.', en:'Fraud detection: Medius and KlearStack have it.', st:'have' },
         { ar:'قراءة PDF والصور: عند Concur وKlearStack — ومدقّق بدأها بـOCR.', en:'PDF and image reading: Concur and KlearStack have it — Mudaqqiq started with OCR.', st:'quick' },
         { ar:'التكامل مع ERP: عند NetSuite وDynamics.', en:'ERP integration: NetSuite and Dynamics have it.', srv:1, st:'big' },
         { ar:'تعدد العملات والضرائب حسب البلد: عند Zoho Books.', en:'Multi-currency and per-country tax: Zoho Books has it.', st:'have' }] });
