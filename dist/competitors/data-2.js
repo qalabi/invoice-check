@@ -2,7 +2,7 @@
 window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
-  id:'pelico', g:'g1', name:'Pelico', country_ar:'فرنسا', country_en:'France',
+  id:'pelico', g:'g1', name:'Pelico',
   ar:'Pelico', en:'Pelico',
   exc_ar:'الوصول للقيمة في ١٢ أسبوع على أرض المصنع: تنبيهات نقص القطع والتعاون اليومي بين فرق التشغيل.',
   exc_en:'Value on the plant floor in 12 weeks: part-shortage alerts and daily collaboration between operations teams.',
@@ -25,7 +25,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'optessa', g:'g1', name:'Optessa (Eyelit)', country_ar:'كندا', country_en:'Canada',
+  id:'optessa', g:'g1', name:'Optessa (Eyelit)',
   ar:'Optessa, Eyelit', en:'Optessa (Eyelit)',
   exc_ar:'محرك تسلسل الإنتاج: بيرتّب ملايين التوليفات في خط التجميع وبيطلع الترتيب ما يقلل التغييرات والتأخير.',
   exc_en:'A production-sequencing engine: it orders millions of configuration combinations on an assembly line and returns the sequence that cuts changeovers and lateness.',
@@ -43,7 +43,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'intelmatix', g:'g1', name:'Intelmatix', country_ar:'السعودية', country_en:'Saudi Arabia',
+  id:'intelmatix', g:'g1', name:'Intelmatix',
   ar:'Intelmatix', en:'Intelmatix',
   exc_ar:'إنها بنت منتج ذكاء قرار على بيانات المنطقة نفسها، وبيشتغل من غير فريق ذكاء اصطناعي عند العميل.',
   exc_en:'A decision-intelligence product built on the region\u2019s own data, running without an AI team at the customer.',
@@ -64,7 +64,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'algebra', g:'g1', name:'Algebra AI', country_ar:'الإمارات', country_en:'UAE',
+  id:'algebra', g:'g1', name:'Algebra AI',
   ar:'Algebra AI', en:'Algebra AI',
   exc_ar:'نموذج «خدمة بشكل برنامج»: بتبني نظام الذكاء الاصطناعي حوالين طريقة شغل العميل، وتفضل هي ما تشغّله وتطوّره، لا يوجد تسليم وخلاص.',
   exc_en:'A service-as-software model: it builds the AI system around how the customer actually works, then keeps running and refining it, no hand-over and walk away.',
@@ -82,7 +82,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'modulus', g:'g1', name:'Modulus', country_ar:'مصر', country_en:'Egypt',
+  id:'modulus', g:'g1', name:'Modulus',
   ar:'Modulus', en:'Modulus',
   exc_ar:'لوجستيات بالذكاء الاصطناعي موجهة للشركات المتوسطة والصغيرة في MENA، بتمويل قوي وخطط توسع إقليمي.',
   exc_en:'AI logistics aimed at mid-sized and small companies in MENA, with strong funding and regional expansion plans.',
@@ -90,8 +90,8 @@ MQ_C.push({
     { ar:'٢٥ مليون دولار جولة Series B بقيادة Nile Ventures، سبتمبر ٢٠٢٦.', en:'A $25M Series B led by Nile Ventures in September 2026.',
       mark:'ok', src:'https://af.net/realtime/egyptian-ai-startup-modulus-raises-25m-in-series-b-funding-to-expand-logistics-platform/', lbl:'TechAfricaNews via af.net' }
   ],
-  pros_ar:['تستهدف الشريحة التي كل الشركات التانية بتسيبها: الشركة المتوسطة','تمويل كبير بالنسبة للسوق المصري','فهم محلي للطرق والموردين والظروف'],
-  pros_en:['Targets the segment everyone else leaves: the mid-sized company','Large funding by Egyptian market standards','Local understanding of roads, suppliers and conditions'],
+  pros_ar:['تستهدف الشريحة التي كل الشركات التانية بتسيبها: الشركة المتوسطة','تمويل كبير بحسب معايير السوق','فهم محلي للطرق والموردين والظروف'],
+  pros_en:['Targets the segment everyone else leaves: the mid-sized company','Large funding by market standards','Local understanding of roads, suppliers and conditions'],
   cons_ar:['تفاصيل المنتج علنًا قليلة جدًا، صعب تحكم على عمقه','عملاء صغار وحساسين للسعر','منافسة عالية من شركات التوصيل نفسها ومنصات عالمية'],
   cons_en:['Very few public product details, so its depth is hard to judge','Small, price-sensitive customers','Heavy competition from delivery companies themselves and global platforms'],
   take:[
@@ -100,7 +100,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'fabritec', g:'g1', name:'Fabritec', country_ar:'مصر', country_en:'Egypt',
+  id:'fabritec', g:'g1', name:'Fabritec',
   ar:'Fabritec', en:'Fabritec',
   exc_ar:'نظام تنفيذ تصنيع محلي للورش والمصنّعين، بيربط الرسم الهندسي بالتنفيذ وبالجودة والشحن في مكان واحد، بدعم قريب من العميل.',
   exc_en:'A local manufacturing-execution system for workshops and fabricators, linking engineering drawings to production, quality and shipping in one place, with close local support.',
@@ -110,15 +110,15 @@ MQ_C.push({
   ],
   pros_ar:['قريبة من العميل، دعم محلي وبتتكلم لغته','بتغطي دورة كاملة من أمر البيع للرسم للتشغيل للشحن','تحكم في نسخ الرسومات، وهذا وجع حقيقي في الورش','سعرها في متناول المصنع المتوسط، عكس المنصات العالمية'],
   pros_en:['Close to the customer, with local support in the customer\u2019s language','Covers the whole cycle from sales order to drawing to production to shipping','Drawing revision control, a real pain in fabrication shops','Priced within reach of a mid-sized factory, unlike global platforms'],
-  cons_ar:['تنفيذ فقط، لا يوجد تحسين ولا تخطيط ذكي','حجم صغير جدًا، وأرقامها غير منشورة','سوقها مصر بالدرجة الأولى','نظام منفصل، غير منصة قرار'],
-  cons_en:['Execution only, with no optimisation or smart planning','Very small, with no published figures','Its market is mainly Egypt','A standalone system, not a decision platform'],
+  cons_ar:['تنفيذ فقط، لا يوجد تحسين ولا تخطيط ذكي','حجم صغير جدًا، وأرقامها غير منشورة','سوقها محدود جغرافيًا','نظام منفصل، غير منصة قرار'],
+  cons_en:['Execution only, with no optimisation or smart planning','Very small, with no published figures','Its market is geographically narrow','A standalone system, not a decision platform'],
   take:[
     { ar:'الرسم أو الملف الأصلي هو المرجع ما يتحقق منه، غير إدخال يدوي.', en:'The drawing or original file is the reference that gets checked, not manual entry.', st:'big' }
   ]
 });
 
 MQ_C.push({
-  id:'rossum', g:'g2', name:'Rossum (Coupa)', country_ar:'التشيك / أمريكا', country_en:'Czechia / US',
+  id:'rossum', g:'g2', name:'Rossum (Coupa)',
   ar:'Rossum، بقت جوه Coupa', en:'Rossum (now part of Coupa)',
   exc_ar:'سحب بيانات الفاتورة من أي صيغة من غير قوالب: XML، EDI، PDF، صور، ولغات مختلفة.',
   exc_en:'Invoice capture from any format with no templates: XML, EDI, PDF, images, across languages.',

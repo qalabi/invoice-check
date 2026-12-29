@@ -69,24 +69,24 @@ window.MQ_META = {
 window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
-  id:'makkook', g:'g1', hot:true, name:'Makkook.AI (DIOS)', country_ar:'مصر', country_en:'Egypt',
+  id:'makkook', g:'g1', hot:true, name:'Makkook.AI (DIOS)',
   ar:'مكوك، Makkook.AI (DIOS)', en:'Makkook.AI (DIOS)',
   exc_ar:'إن فريق التشغيل نفسه هو التي يبني القرار الرياضي ويعدّله، من غير ما يستنى محلل بيانات، والنظام يقعد فوق أنظمة المصنع الموجودة (ERP / MES / SCADA) كطبقة قرار، لا ديل عنها.',
   exc_en:'The operations team itself builds and edits the mathematical decision without waiting for a data analyst, and the system sits on top of the plant\u2019s existing systems (ERP / MES / SCADA) as a decision layer, not a replacement.',
   facts:[
     { ar:'طلبت ٣٥ مليون جنيه مقابل ٥٪ (تقييم ٧٠٠ مليون)، والعرض النهائي ٣٥ مليون مقابل ٧٪ (تقييم ٥٠٠ مليون) زائد ١٣٪ أسهم استشارية بتنزل لـ٨٪ عند تقييم ٢٠ مليون دولار.', en:'Asked 35M EGP for 5% (a 700M EGP valuation); the final offer was 35M for 7% (a 500M valuation) plus 13% advisory shares falling to 8% at a $20M valuation.',
-      mark:'ok', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'Shark Tank Egypt Directory' },
+      mark:'ok', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'دليل برنامج ريادة أعمال تلفزيوني' },
     { ar:'٦ تنفيذات ناجحة مع ٦ عملاء كبار و١٤ مليون جنيه قيمة عقود في ٧ شهور، رقم من الشركة نفسها.', en:'Six successful implementations with six large clients and 14M EGP of contract value in seven months, the company\u2019s own figure.',
       mark:'wn', src:'https://makkook.ai/resources/is-it-just-another-ai-tool-what-we-told-the-sharks-on-shark-tank-egypt', lbl:'Makkook' },
-    { ar:'مكتب في القاهرة ومكتب في المنامة، البحرين.', en:'An office in Cairo and one in Manama, Bahrain.',
+    { ar:'مكتبان إقليميان للتواصل والتشغيل.', en:'Two regional offices for contact and operations.',
       mark:'ok', src:'https://makkook.ai/resources/is-it-just-another-ai-tool-what-we-told-the-sharks-on-shark-tank-egypt', lbl:'Makkook' },
     { ar:'داتا العميل بتفضل على سيرفراته، كلام الشركة.', en:'Client data stays on the client\u2019s own servers, the company\u2019s claim.',
-      mark:'wn', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'Shark Tank Egypt Directory' }
+      mark:'wn', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'دليل برنامج ريادة أعمال تلفزيوني' }
   ],
   pros_ar:['جوهر رياضي يعطي أفضل حل تحت القيود، غير اقتراح يتناقش فيه','أهداف متعددة في نموذج واحد: إنتاج وتأخير وتكلفة','بتحسّن الشركة كلها غير المصنع فقط','تقيس جودة الحل وبتشرح البدائل والمقايضات','بتنشر على سيرفر العميل، فالداتا ما بتخرجش','تكلفتها لمصنع مصري أقل بكتير من منصة عالمية'],
   pros_en:['A mathematical core that returns the best feasible plan, not a suggestion to debate','Several objectives in one model: output, lateness, cost','Optimises the whole company, not just the plant','Scores the quality of the solution and explains alternatives and trade-offs','Deploys on the customer\u2019s server, so data does not leave','Far cheaper than a global platform for a local factory'],
-  cons_ar:['صغيرة: ٦ عملاء وعمر قصير، فمخاطرة استمرارية حقيقية','كل عميل محتاج نمذجة مخصصة، فالبيع ما بيتوسعش لوحده','تغطية جغرافية ضيقة: مصر والبحرين','لا يوجد منتج تقدر تجربه لوحدك، كله ديمو ومكالمات مبيعات','التسعير غير معلن، فالمقارنة صعبة'],
-  cons_en:['Small: six clients and a short history, so real continuity risk','Every client needs bespoke modelling, so sales do not scale on their own','Narrow geography: Egypt and Bahrain','No product you can try alone; it is all demos and sales calls','Pricing is not published, so comparison is hard'],
+  cons_ar:['صغيرة: ٦ عملاء وعمر قصير، فمخاطرة استمرارية حقيقية','كل عميل محتاج نمذجة مخصصة، فالبيع ما بيتوسعش لوحده','تغطية جغرافية ضيقة','لا يوجد منتج تقدر تجربه لوحدك، كله ديمو ومكالمات مبيعات','التسعير غير معلن، فالمقارنة صعبة'],
+  cons_en:['Small: six clients and a short history, so real continuity risk','Every client needs bespoke modelling, so sales do not scale on their own','Narrow geography','No product you can try alone; it is all demos and sales calls','Pricing is not published, so comparison is hard'],
   take:[
     { ar:'حساب العائد قبل التعاقد: العميل يشوف الفايدة بالأرقام قبل ما يدفع.', en:'Return computed before the contract: the customer sees the benefit in numbers before paying.', st:'have' },
     { ar:'تفسير البدائل والمقايضات جنب القرار، غير قرار أعمى.', en:'Alternatives and trade-offs explained next to the decision, not a blind answer.', st:'have' }
@@ -94,7 +94,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'kinaxis', g:'g1', name:'Kinaxis (Maestro)', country_ar:'كندا', country_en:'Canada',
+  id:'kinaxis', g:'g1', name:'Kinaxis (Maestro)',
   ar:'Kinaxis, Maestro', en:'Kinaxis (Maestro)',
   exc_ar:'التخطيط المتزامن على توأم رقمي كامل لسلسلة التوريد، بمحرك بيحسب السيناريو في ثواني، ومعاه أكبر مرجعية مؤسسية في السوق.',
   exc_en:'Concurrent planning on a full digital twin of the supply chain, with an engine that computes a scenario in seconds, and the largest enterprise reference base in the market.',
@@ -115,7 +115,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'o9', g:'g1', name:'o9 Solutions', country_ar:'أمريكا والهند', country_en:'US and India',
+  id:'o9', g:'g1', name:'o9 Solutions',
   ar:'o9 Solutions', en:'o9 Solutions',
   exc_ar:'دمج التخطيط التجاري والطلب والعرض والمالية في نموذج واحد على مقياس مؤسسي كبير.',
   exc_en:'Merging commercial, demand, supply and financial planning into one model at large enterprise scale.',
@@ -136,7 +136,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'toolsgroup', g:'g1', name:'ToolsGroup / Decion', country_ar:'إيطاليا وأمريكا', country_en:'Italy and US',
+  id:'toolsgroup', g:'g1', name:'ToolsGroup / Decion',
   ar:'ToolsGroup, Decion', en:'ToolsGroup / Decion',
   exc_ar:'تحسين المخزون متعدد المستويات والتنبؤ الاحتمالي: ٣٠ سنة نماذج مخزون، وبتقيس المخزون في كل مستوى من شبكة التوزيع.',
   exc_en:'Multi-echelon inventory optimisation and probabilistic forecasting: 30 years of inventory models, measuring stock at every level of the network.',
@@ -155,7 +155,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'riverlogic', g:'g1', name:'River Logic', country_ar:'أمريكا', country_en:'US',
+  id:'riverlogic', g:'g1', name:'River Logic',
   ar:'River Logic', en:'River Logic',
   exc_ar:'ربط قرار سلسلة التوريد بالقوائم المالية: تخبرك القرار هذا هيعمل ماذا في الأرباح والميزانية والكاش.',
   exc_en:'Tying the supply-chain decision to the financial statements: what the decision does to profit, the balance sheet and cash.',

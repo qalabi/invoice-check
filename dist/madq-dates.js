@@ -72,7 +72,7 @@
     cal.className = 'btn ghost';
     cal.style.cssText = 'padding:4px 8px;line-height:1;';
     cal.textContent = '📅';
-    cal.setAttribute('aria-label', 'اختار من التقويم');
+    cal.setAttribute('aria-label', 'اختر من التقويم');
 
     el.parentNode.insertBefore(box, el);
     box.appendChild(view);

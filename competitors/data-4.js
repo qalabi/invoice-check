@@ -2,7 +2,7 @@
 window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
-  id:'odoo', g:'g3', name:'Odoo', country_ar:'بلجيكا', country_en:'Belgium',
+  id:'odoo', g:'g3', name:'Odoo',
   ar:'Odoo', en:'Odoo',
   exc_ar:'كل تطبيقات الشركة في نظام واحد بسعر مستخدم واحد: محاسبة، مخزون، تصنيع، مشتريات، مبيعات.',
   exc_en:'Every company app in one system at one per-user price: accounting, inventory, manufacturing, purchasing, sales.',
@@ -20,7 +20,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'erpnext', g:'g3', name:'ERPNext / Frappe', country_ar:'الهند', country_en:'India',
+  id:'erpnext', g:'g3', name:'ERPNext / Frappe',
   ar:'ERPNext, Frappe', en:'ERPNext / Frappe',
   exc_ar:'مفتوح المصدر بالكامل: تدفع على حجم الموقع ما تشغله، غير على عدد المستخدمين.',
   exc_en:'Fully open source: you pay for the size of the site you run, not for the number of users.',
@@ -38,14 +38,14 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'tulip', g:'g3', name:'Tulip', country_ar:'أمريكا', country_en:'US',
+  id:'tulip', g:'g3', name:'Tulip',
   ar:'Tulip', en:'Tulip',
   exc_ar:'منصة تشغيل للعامل على أرض المصنع: تطبيقات بتتبني من غير كود وبتشتغل على تابلت أو موبايل.',
   exc_en:'A frontline-operations platform for the worker on the floor: no-code apps that run on a tablet or phone.',
   facts:[
     { ar:'Mitsubishi Electric استثمرت فيها ووقّعت اتفاق تحالف استراتيجي في ٢٢ ديسمبر ٢٠٢٥، والتقرير عن قيمة الاستثمار بيتكلم عن ١٢٠ مليون دولار.', en:'Mitsubishi Electric invested and signed a strategic alliance on 22 December 2025, with the reported investment value at $120M.',
       mark:'ok', src:'https://tulip.co/press/tulip-announces-investment-and-strategic-alliance-agreement-from-mitsubishi-electric/', lbl:'Tulip' },
-    { ar:'مكاتب في سومرفيل (أمريكا) وميونخ وبودابست وسنغافورة وتل أبيب وطوكيو.', en:'Offices in Somerville (US), Munich, Budapest, Singapore, Tel Aviv and Tokyo.',
+    { ar:'شبكة مكاتب دولية للبيع والدعم.', en:'An international office network for sales and support.',
       mark:'ok', src:'https://tulip.co/press/tulip-announces-investment-and-strategic-alliance-agreement-from-mitsubishi-electric/', lbl:'Tulip' }
   ],
   pros_ar:['العامل بيستخدم تطبيق بسيط، غير شيت إكسل','تطبيقات بتتبني بسرعة من غير مبرمج','تعمل على تابلت وموبايل في أرض المصنع','شريك صناعي كبير مثل Mitsubishi'],
@@ -58,7 +58,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'wheniwork', g:'g4', name:'When I Work', country_ar:'أمريكا', country_en:'US',
+  id:'wheniwork', g:'g4', name:'When I Work',
   ar:'When I Work', en:'When I Work',
   exc_ar:'جدولة شيفتات على الموبايل بأرخص وأسرع تجربة في السوق: الموظف نفسه بياخد شيفته ويبدّلها.',
   exc_en:'Mobile shift scheduling with the cheapest, fastest experience in the market: the employee takes and swaps shifts themselves.',
@@ -76,7 +76,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'routific', g:'g4', name:'Routific', country_ar:'كندا', country_en:'Canada',
+  id:'routific', g:'g4', name:'Routific',
   ar:'Routific', en:'Routific',
   exc_ar:'تسعير بالطلب لا المستخدم، ومسارات توصيل بتتحسب في دقايق.',
   exc_en:'Pricing per order, not per user, and delivery routes computed in minutes.',

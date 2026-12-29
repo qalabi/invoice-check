@@ -2,7 +2,7 @@
 window.MQ_C = window.MQ_C || [];
 
 MQ_C.push({
-  id:'stampli', g:'g2', name:'Stampli', country_ar:'أمريكا', country_en:'US',
+  id:'stampli', g:'g2', name:'Stampli',
   ar:'Stampli', en:'Stampli',
   exc_ar:'محادثة على كل فاتورة: الموافقة والسؤال والملاحظة بيحصلوا في نفس مكان الفاتورة، غير في إيميلات متفرقة.',
   exc_en:'A conversation on every invoice: approval, questions and notes happen on the invoice itself, not in scattered emails.',
@@ -21,7 +21,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'nanonets', g:'g2', name:'Nanonets', country_ar:'أمريكا والهند', country_en:'US and India',
+  id:'nanonets', g:'g2', name:'Nanonets',
   ar:'Nanonets', en:'Nanonets',
   exc_ar:'تسعير بالتشغيل: بتدفع على قد الشغل ما تعمله، غير اشتراك كبير شهري ثابت.',
   exc_en:'Usage-based pricing: you pay for the work actually done, not a big fixed monthly subscription.',
@@ -41,7 +41,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'apex', g:'g2', name:'APEX Analytix', country_ar:'أمريكا', country_en:'US',
+  id:'apex', g:'g2', name:'APEX Analytix',
   ar:'APEX Analytix', en:'APEX Analytix',
   exc_ar:'منع واسترجاع المدفوعات الزائدة على مستوى الموردين: بتفحص تاريخ المدفوعات كلها وتلاقي الأموال التي اتدفعت زيادة أو مرتين.',
   exc_en:'Preventing and recovering overpayments across the supplier base: it scans payment history and finds money paid twice or too much.',
@@ -59,7 +59,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'mrpeasy', g:'g3', name:'MRPeasy', country_ar:'إستونيا', country_en:'Estonia',
+  id:'mrpeasy', g:'g3', name:'MRPeasy',
   ar:'MRPeasy', en:'MRPeasy',
   exc_ar:'أرخص وأسرع نظام تصنيع تشتغل بيه فورًا، بسعر معلن على النت ومن غير مكالمة مبيعات.',
   exc_en:'The cheapest, fastest manufacturing system you can run immediately, with published pricing and no sales call.',
@@ -77,7 +77,7 @@ MQ_C.push({
 });
 
 MQ_C.push({
-  id:'katana', g:'g3', name:'Katana', country_ar:'إستونيا', country_en:'Estonia',
+  id:'katana', g:'g3', name:'Katana',
   ar:'Katana', en:'Katana',
   exc_ar:'مخزون وتصنيع لمتجر إلكتروني: بيربط المخزون بالتصنيع بالبيع في واجهة نظيفة وسريعة.',
   exc_en:'Inventory and manufacturing for an online store: it links stock, production and sales in a clean, fast interface.',

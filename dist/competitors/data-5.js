@@ -2,7 +2,7 @@
    من ملف تقييم GPT (٢٨/١٢/٢٠٢٦). كل شركة بمصدرها الرسمي. لا يوجد رقم من غير رابطه. */
 window.MQ_C = window.MQ_C || [];
 
-MQ_C.push({ id:'quickbooks', g:'g5', name:'QuickBooks (Intuit)', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'quickbooks', g:'g5', name:'QuickBooks (Intuit)',
   ar:'QuickBooks', en:'QuickBooks',
   exc_ar:'المحاسبة المتكاملة: حسابات وتقارير مالية وربط بنكي وبطاقات وتطبيق جوال.',
   exc_en:'Integrated accounting: ledgers, financial reports, bank and card connections, a mobile app.',
@@ -16,7 +16,7 @@ MQ_C.push({ id:'quickbooks', g:'g5', name:'QuickBooks (Intuit)', country_ar:'ا�
   take:[{ ar:'لغة التقارير المالية: قائمة دخل وميزانية جنب نتيجة الفحص.', en:'The financial-reporting language: a P&L and balance sheet next to the audit result.', st:'big' },
         { ar:'الربط البنكي كمرجع للتحقق من الدفع.', en:'A bank feed as the reference for verifying payment.', srv:1, st:'big' }] });
 
-MQ_C.push({ id:'zoho-books', g:'g5', name:'Zoho Books', country_ar:'الهند', country_en:'India',
+MQ_C.push({ id:'zoho-books', g:'g5', name:'Zoho Books',
   ar:'Zoho Books', en:'Zoho Books',
   exc_ar:'سعر منخفض داخل حزمة Zoho: فواتير ومصروفات ومخزون وحسابات في اشتراك واحد.',
   exc_en:'Low price inside the Zoho suite: invoices, expenses, inventory and books on one subscription.',
@@ -29,7 +29,7 @@ MQ_C.push({ id:'zoho-books', g:'g5', name:'Zoho Books', country_ar:'الهند',
   cons_en:['A fragmented, confusing experience across many apps','Less accounting depth than QuickBooks','No supplier-invoice verification','A long setup before first use'],
   take:[{ ar:'المخزون والفاتورة في نفس الشاشة من غير تنقل.', en:'Inventory and the invoice on one screen, without navigating away.', st:'have' }] });
 
-MQ_C.push({ id:'sage-intacct', g:'g5', name:'Sage Intacct', country_ar:'المملكة المتحدة', country_en:'United Kingdom',
+MQ_C.push({ id:'sage-intacct', g:'g5', name:'Sage Intacct',
   ar:'Sage Intacct', en:'Sage Intacct',
   exc_ar:'التقارير المالية المتقدمة وإدارة الكيانات المتعددة.',
   exc_en:'Advanced financial reporting and multi-entity management.',
@@ -40,7 +40,7 @@ MQ_C.push({ id:'sage-intacct', g:'g5', name:'Sage Intacct', country_ar:'المم
   cons_en:['High, unpublished pricing; you must talk to sales','Implementation takes months','No Arabic invoice reading','Too complex for a small office'],
   take:[{ ar:'أبعاد تحليلية على كل سطر: فرع ومشروع وعميل.', en:'Analytic dimensions on every line: branch, project, customer.', st:'big' }] });
 
-MQ_C.push({ id:'dynamics-bc', g:'g5', name:'Microsoft Dynamics 365 Business Central', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'dynamics-bc', g:'g5', name:'Microsoft Dynamics 365 Business Central',
   ar:'Dynamics 365 Business Central', en:'Dynamics 365 Business Central',
   exc_ar:'التكامل مع Microsoft 365 وExcel والعمليات.',
   exc_en:'Integration with Microsoft 365, Excel and operations.',
@@ -51,7 +51,7 @@ MQ_C.push({ id:'dynamics-bc', g:'g5', name:'Microsoft Dynamics 365 Business Cent
   cons_en:['Costly implementation through certified partners','Heavy upgrades','Not aimed at a small office','Limited Arabic support'],
   take:[{ ar:'تصدير أي جدول لملف يفتح في Excel جاهز للفلترة.', en:'Export any table to a file that opens in Excel ready to filter.', st:'have' }] });
 
-MQ_C.push({ id:'netsuite', g:'g5', name:'Oracle NetSuite', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'netsuite', g:'g5', name:'Oracle NetSuite',
   ar:'Oracle NetSuite', en:'Oracle NetSuite',
   exc_ar:'إدارة الشركات متعددة الدول والفروع والعملات.',
   exc_en:'Running companies across countries, subsidiaries and currencies.',
@@ -62,7 +62,7 @@ MQ_C.push({ id:'netsuite', g:'g5', name:'Oracle NetSuite', country_ar:'الول�
   cons_en:['The most expensive tier in the market','Long, costly implementation','Sales-only, no published price','No supplier-invoice audit as a standalone tool'],
   take:[{ ar:'كل مبلغ بعملته الأصلية ومعاه مكافئه بالدولار.', en:'Every amount in its original currency with a USD equivalent beside it.', st:'have' }] });
 
-MQ_C.push({ id:'freshbooks', g:'g5', name:'FreshBooks', country_ar:'كندا', country_en:'Canada',
+MQ_C.push({ id:'freshbooks', g:'g5', name:'FreshBooks',
   ar:'FreshBooks', en:'FreshBooks',
   exc_ar:'سهولة الاستخدام والفواتير والمصروفات.',
   exc_en:'Ease of use, invoicing and expenses.',
@@ -73,7 +73,7 @@ MQ_C.push({ id:'freshbooks', g:'g5', name:'FreshBooks', country_ar:'كندا', c
   cons_en:['Weak on inventory and manufacturing','Not for invoices coming in from suppliers','Customer limits on the smaller plans','No accounting depth'],
   take:[{ ar:'شاشة فاتورة واحدة بخطوات قليلة وزر حفظ واحد.', en:'A single invoice screen with few steps and one save button.', st:'quick' }] });
 
-MQ_C.push({ id:'wave', g:'g5', name:'Wave', country_ar:'كندا', country_en:'Canada',
+MQ_C.push({ id:'wave', g:'g5', name:'Wave',
   ar:'Wave', en:'Wave',
   exc_ar:'سهولة البدء وانخفاض تكلفة الدخول.',
   exc_en:'Easy start and a low entry cost.',
@@ -84,7 +84,7 @@ MQ_C.push({ id:'wave', g:'g5', name:'Wave', country_ar:'كندا', country_en:'C
   cons_en:['No real inventory','Paid services advertised inside the account','Limited support','Not for multi-branch businesses'],
   take:[{ ar:'أول فاتورة في دقيقة، من غير تسجيل طويل.', en:'A first invoice in a minute, without a long signup.', st:'have' }] });
 
-MQ_C.push({ id:'sap-concur', g:'g2', name:'SAP Concur', country_ar:'ألمانيا', country_en:'Germany',
+MQ_C.push({ id:'sap-concur', g:'g2', name:'SAP Concur',
   ar:'SAP Concur', en:'SAP Concur',
   exc_ar:'من الاستلام إلى الموافقة: مصروفات وسفر وموافقات مؤسسية.',
   exc_en:'From receipt to approval: expenses, travel and enterprise approvals.',
@@ -97,7 +97,7 @@ MQ_C.push({ id:'sap-concur', g:'g2', name:'SAP Concur', country_ar:'ألماني
   cons_en:['A heavy, slow experience','Enterprise pricing','Long implementation','Not for a small office'],
   take:[{ ar:'قاعدة سياسة واحدة ترفض البند وتوري السبب.', en:'One policy rule that rejects a line and shows why.', st:'have' }] });
 
-MQ_C.push({ id:'medius', g:'g2', name:'Medius', country_ar:'السويد', country_en:'Sweden',
+MQ_C.push({ id:'medius', g:'g2', name:'Medius',
   ar:'Medius', en:'Medius',
   exc_ar:'كشف الاحتيال: الفواتير المكررة، تغيير بيانات الموردين، وتحويلات الدفع المشبوهة.',
   exc_en:'Fraud detection: duplicate invoices, changed supplier details and suspicious payment changes.',
@@ -110,7 +110,7 @@ MQ_C.push({ id:'medius', g:'g2', name:'Medius', country_ar:'السويد', count
   cons_en:['Enterprise only, no light edition','Unpublished pricing','Needs complete supplier data','No Arabic'],
   take:[{ ar:'تنبيه إن نفس رقم الفاتورة أو نفس المبلغ اتسجل قبل كذلك لنفس المورد.', en:'A warning when the same invoice number or amount was already recorded for the same supplier.', st:'have' }] });
 
-MQ_C.push({ id:'klearstack', g:'g2', name:'KlearStack', country_ar:'الهند', country_en:'India',
+MQ_C.push({ id:'klearstack', g:'g2', name:'KlearStack',
   ar:'KlearStack', en:'KlearStack',
   exc_ar:'فحص المستندات: التلاعب في ملفات الفواتير، النسخ المتكررة، والمطابقة مع أمر الشراء وإيصال الاستلام.',
   exc_en:'Document inspection: tampering in invoice files, duplicate copies, and matching against purchase order and goods receipt.',
@@ -123,7 +123,7 @@ MQ_C.push({ id:'klearstack', g:'g2', name:'KlearStack', country_ar:'الهند',
   cons_en:['Enterprise sales, no published price','No Arabic interface','Integration needs a project','Aimed at large AP teams'],
   take:[{ ar:'تقرير فحص قابل للتوثيق: كل بند ونتيجته ومصدره.', en:'A defensible audit report: every line, its result and its source.', st:'have' }] });
 
-MQ_C.push({ id:'tipalti', g:'g2', name:'Tipalti', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'tipalti', g:'g2', name:'Tipalti',
   ar:'Tipalti', en:'Tipalti',
   exc_ar:'المدفوعات الدولية والامتثال الضريبي للموردين.',
   exc_en:'International payments and supplier tax compliance.',
@@ -134,7 +134,7 @@ MQ_C.push({ id:'tipalti', g:'g2', name:'Tipalti', country_ar:'الولايات �
   cons_en:['Enterprise, and priced high','Focused on paying, not on auditing the invoice','Supplier onboarding is a long process','No Arabic'],
   take:[{ ar:'بيانات المورد في مكان واحد قبل أي دفع.', en:'Supplier details in one place before any payment.', st:'have' }] });
 
-MQ_C.push({ id:'bill', g:'g2', name:'BILL', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'bill', g:'g2', name:'BILL',
   ar:'BILL', en:'BILL',
   exc_ar:'دورة الفواتير والموافقات والمدفوعات.',
   exc_en:'The invoice, approval and payment cycle.',
@@ -145,7 +145,7 @@ MQ_C.push({ id:'bill', g:'g2', name:'BILL', country_ar:'الولايات الم�
   cons_en:['No deep verification of invoice lines','A fee on some payment types','Built for the US market','No Arabic reading'],
   take:[{ ar:'قائمة موافقات واحدة مرتّبة بالأولوية والمبلغ.', en:'One approval queue ordered by priority and amount.', st:'quick' }] });
 
-MQ_C.push({ id:'basware', g:'g2', name:'Basware', country_ar:'فنلندا', country_en:'Finland',
+MQ_C.push({ id:'basware', g:'g2', name:'Basware',
   ar:'Basware', en:'Basware',
   exc_ar:'الفوترة الإلكترونية والتعامل مع أحجام فواتير ضخمة.',
   exc_en:'E-invoicing and handling very large invoice volumes.',
@@ -156,7 +156,7 @@ MQ_C.push({ id:'basware', g:'g2', name:'Basware', country_ar:'فنلندا', cou
   cons_en:['A long implementation project','Expensive','Not for a small office','No Arabic'],
   take:[{ ar:'استيراد دفعة فواتير من ملف أو بريد مرة واحدة.', en:'Import a batch of invoices from a file or mailbox in one go.', st:'have' }] });
 
-MQ_C.push({ id:'avidxchange', g:'g2', name:'AvidXchange', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'avidxchange', g:'g2', name:'AvidXchange',
   ar:'AvidXchange', en:'AvidXchange',
   exc_ar:'أتمتة فواتير قطاعات بعينها: العقارات والإنشاءات والرعاية الصحية.',
   exc_en:'Invoice automation for specific sectors: property, construction and healthcare.',
@@ -167,7 +167,7 @@ MQ_C.push({ id:'avidxchange', g:'g2', name:'AvidXchange', country_ar:'الولا
   cons_en:['US-focused','A payment fee','No Arabic','No deep line-level verification'],
   take:[{ ar:'قالب بنود جاهز حسب نوع النشاط.', en:'A line template ready for each kind of business.', st:'have' }] });
 
-MQ_C.push({ id:'yooz', g:'g2', name:'Yooz', country_ar:'فرنسا', country_en:'France',
+MQ_C.push({ id:'yooz', g:'g2', name:'Yooz',
   ar:'Yooz', en:'Yooz',
   exc_ar:'التقاط الفواتير ومسارات الموافقة.',
   exc_en:'Invoice capture and approval routing.',
@@ -178,7 +178,7 @@ MQ_C.push({ id:'yooz', g:'g2', name:'Yooz', country_ar:'فرنسا', country_en:
   cons_en:['No Arabic','Priced by invoice volume','Not for the smallest end of the market','Implementation needs a partner'],
   take:[{ ar:'سحب الفاتورة من الإيميل مباشرة بدون تحميل.', en:'Pull the invoice straight from email without downloading it.', st:'big' }] });
 
-MQ_C.push({ id:'quadient-ap', g:'g2', name:'Quadient AP', country_ar:'فرنسا', country_en:'France',
+MQ_C.push({ id:'quadient-ap', g:'g2', name:'Quadient AP',
   ar:'Quadient AP', en:'Quadient AP',
   exc_ar:'إدارة الفواتير والعمليات متعددة الفروع.',
   exc_en:'Managing invoices and operations across many branches.',
@@ -189,7 +189,7 @@ MQ_C.push({ id:'quadient-ap', g:'g2', name:'Quadient AP', country_ar:'فرنسا
   cons_en:['The product identity shifted after acquisitions','Complex setup','Enterprise pricing','No Arabic'],
   take:[{ ar:'بيانات كل فرع منفصلة وتقرير واحد مجمّع.', en:'Each branch\u2019s data separate with one consolidated report.', st:'big' }] });
 
-MQ_C.push({ id:'highradius', g:'g2', name:'HighRadius', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'highradius', g:'g2', name:'HighRadius',
   ar:'HighRadius', en:'HighRadius',
   exc_ar:'إدارة الحسابات المدينة والتحصيل والتنبؤ بالدفعات.',
   exc_en:'Receivables management, collections and payment forecasting.',
@@ -200,7 +200,7 @@ MQ_C.push({ id:'highradius', g:'g2', name:'HighRadius', country_ar:'الولاي
   cons_en:['Very enterprise','Long and costly implementation','Its AI needs at least a year of data','No Arabic'],
   take:[{ ar:'عمر الدين لكل عميل بترتيب الأولوية والتأخير.', en:'Each customer\u2019s receivable age, ordered by priority and delay.', st:'have' }] });
 
-MQ_C.push({ id:'vic-ai', g:'g2', name:'Vic.ai', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'vic-ai', g:'g2', name:'Vic.ai',
   ar:'Vic.ai', en:'Vic.ai',
   exc_ar:'ترميز الفواتير والتعلم من المعاملات السابقة.',
   exc_en:'Coding invoices and learning from past transactions.',
@@ -212,7 +212,7 @@ MQ_C.push({ id:'vic-ai', g:'g2', name:'Vic.ai', country_ar:'الولايات ا�
   take:[{ ar:'اقتراح تصنيف البند من الفواتير السابقة، والمستخدم يوافق.', en:'Suggest a line\u2019s category from past invoices, and the user confirms.', st:'big' }] });
 
 
-MQ_C.push({ id:'xero', g:'g5', name:'Xero', country_ar:'نيوزيلندا', country_en:'New Zealand',
+MQ_C.push({ id:'xero', g:'g5', name:'Xero',
   ar:'Xero', en:'Xero',
   exc_ar:'تجربة المحاسبين: تسوية الحسابات البنكية، وتعاون المحاسب مع العميل، وتطبيقات خارجية متعددة.',
   exc_en:'The accountant experience: bank reconciliation, accountant-client collaboration, and many outside apps.',
@@ -234,7 +234,7 @@ MQ_META.groups.push(
     d_en:'Companies that control the spend before it happens: purchase order, approval, and a card with a limit.' }
 );
 
-MQ_C.push({ id:'coupa', g:'g6', name:'Coupa', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'coupa', g:'g6', name:'Coupa',
   ar:'Coupa', en:'Coupa',
   exc_ar:'دورة المشتريات والموردين والموافقات على مستوى الشركة.',
   exc_en:'Procurement, suppliers and approvals across the company.',
@@ -245,7 +245,7 @@ MQ_C.push({ id:'coupa', g:'g6', name:'Coupa', country_ar:'الولايات ال�
   cons_en:['Enterprise and expensive','Long implementation','No light edition','No Arabic'],
   take:[{ ar:'أمر شراء مرجعي تتقارن بيه كل فاتورة واردة.', en:'A reference purchase order every incoming invoice is matched against.', st:'have' }] });
 
-MQ_C.push({ id:'ramp', g:'g6', name:'Ramp', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'ramp', g:'g6', name:'Ramp',
   ar:'Ramp', en:'Ramp',
   exc_ar:'التحكم في إنفاق الموظفين والمشتريات.',
   exc_en:'Controlling employee spend and purchasing.',
@@ -256,7 +256,7 @@ MQ_C.push({ id:'ramp', g:'g6', name:'Ramp', country_ar:'الولايات الم�
   cons_en:['A US corporate card','Not a supplier-invoice audit','Mostly a US market','No Arabic'],
   take:[{ ar:'حد لكل بند وتحذير لما يتجاوز.', en:'A limit per line item and a warning when it goes over.', st:'have' }] });
 
-MQ_C.push({ id:'brex', g:'g6', name:'Brex', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'brex', g:'g6', name:'Brex',
   ar:'Brex', en:'Brex',
   exc_ar:'إدارة المصروفات والبطاقات والإنفاق المؤسسي.',
   exc_en:'Expense, card and corporate-spend management.',
@@ -267,7 +267,7 @@ MQ_C.push({ id:'brex', g:'g6', name:'Brex', country_ar:'الولايات الم�
   cons_en:['US-oriented','Not for small businesses outside it','No invoice audit','No Arabic'],
   take:[{ ar:'ربط كل مصروف ببند في الميزانية.', en:'Tie every expense to a budget line.', st:'have' }] });
 
-MQ_C.push({ id:'procurify', g:'g6', name:'Procurify', country_ar:'كندا', country_en:'Canada',
+MQ_C.push({ id:'procurify', g:'g6', name:'Procurify',
   ar:'Procurify', en:'Procurify',
   exc_ar:'طلبات الشراء والاعتمادات ومراقبة الميزانيات.',
   exc_en:'Purchase requests, approvals and budget control.',
@@ -278,7 +278,7 @@ MQ_C.push({ id:'procurify', g:'g6', name:'Procurify', country_ar:'كندا', cou
   cons_en:['No invoice reading','Not built for the Arabic market','Priced per user','Limited integration'],
   take:[{ ar:'اعتماد قبل الصرف لا عده.', en:'Approval before the spend, not after.', st:'have' }] });
 
-MQ_C.push({ id:'precoro', g:'g6', name:'Precoro', country_ar:'أوكرانيا', country_en:'Ukraine',
+MQ_C.push({ id:'precoro', g:'g6', name:'Precoro',
   ar:'Precoro', en:'Precoro',
   exc_ar:'مطابقة أوامر الشراء والفواتير وسير الموافقات.',
   exc_en:'Matching purchase orders with invoices, and approval routing.',
@@ -289,7 +289,7 @@ MQ_C.push({ id:'precoro', g:'g6', name:'Precoro', country_ar:'أوكرانيا',
   cons_en:['Less marketing presence','Limited integration','No Arabic','No document-authenticity check'],
   take:[{ ar:'مطابقة الفاتورة بأمر الشراء بضغطة، والفرق ظاهر.', en:'Match the invoice to the purchase order in one click, with the difference shown.', st:'have' }] });
 
-MQ_C.push({ id:'airbase', g:'g6', name:'Airbase (Paylocity)', country_ar:'الولايات المتحدة', country_en:'United States',
+MQ_C.push({ id:'airbase', g:'g6', name:'Airbase (Paylocity)',
   ar:'Airbase', en:'Airbase',
   exc_ar:'الجمع بين المشتريات والمصروفات والحسابات الدائنة.',
   exc_en:'Purchasing, expenses and accounts payable in one place.',
@@ -322,7 +322,7 @@ MQ_META.groups.push({ id:'g7', ar:'منتجنا — بنفس المسطرة', en
   d_ar:'مدقّق في نفس الجدول معاهم، بالمميزات والعيوب الحقيقية، وما يأخذه من كل واحد.',
   d_en:'Mudaqqiq in the same table, with real strengths and real weaknesses, and what it takes from each of them.' });
 
-MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'', country_en:'',
+MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق',
   ar:'مدقّق', en:'Mudaqqiq',
   exc_ar:'عربي أصلي · شغل جوّه المتصفح من غير رفع لسيرفر · لا يوجد تسجيل دخول · مطابقة أمر شراء ↔ استلام ↔ فاتورة · قراءة صورة فاتورة · لا يوجد اشتراك شهري ولا تنفيذ بمستشار.',
   exc_en:'Native Arabic · runs inside the browser with no upload to a server · no sign-in · purchase order ↔ receipt ↔ invoice matching · reads an invoice image · no monthly subscription and no consultant to implement it.',

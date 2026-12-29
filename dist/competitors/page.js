@@ -154,7 +154,6 @@
     d.id = 'c-' + c.id;
     var head = el('div', 'ch');
     head.appendChild(el('span', 'nm', lang === 'ar' ? c.ar : c.en));
-    head.appendChild(el('span', 'cc', lang === 'ar' ? c.country_ar : c.country_en));
     if (c.hot) head.appendChild(el('span', 'badge', L.hot));
     if (c.self) head.appendChild(el('span', 'badge selfb', L.ours));
     d.appendChild(head);

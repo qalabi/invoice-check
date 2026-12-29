@@ -1,6 +1,6 @@
 /* مدقق — مستندات الشركة والعقود: سجل محلي للعقود والاتفاقيات مع تنبيهات الانتهاء،
    وهدف الشركة (حساب بسيط من أرقامك أنت). كل البيانات في متصفح المستخدم فقط — لا يوجد رفع ولا سيرفر.
-   ده سجل وتذكير، وليس مشورة قانونية. */
+   هذا سجل وتذكير، وليس مشورة قانونية. */
 (function () {
   'use strict';
   var KEY = 'madq:docs:v1';
@@ -9,36 +9,36 @@
   var TXT = {
     ar: {
       title: 'مستندات الشركة والعقود', chip: 'في متصفحك فقط',
-      intro: 'سجّل كل عقد أو اتفاقية مرة واحدة: الطرف، تاريخ البداية والنهاية. الأداة تنبهك لللي انتهى أو قرب ينتهي. البيانات تفضل على جهازك، ومفيش أي رفع.',
-      disclaimer: 'ده سجل وتذكير، مش مشورة قانونية ولا رأي في صحة العقد.',
+      intro: 'سجّل كل عقد أو اتفاقية مرة واحدة: الطرف وتاريخا البداية والنهاية. تنبّهك الأداة إلى ما انتهى أو يقترب من الانتهاء. تبقى البيانات على جهازك، ولا يُرفع منها شيء.',
+      disclaimer: 'هذا سجل وتذكير، وليس مشورة قانونية ولا رأيًا في صحة العقد.',
       formHead: 'مستند جديد',
       kind: 'نوع المستند', party: 'الطرف', start: 'تاريخ البداية', end: 'تاريخ الانتهاء',
       value: 'القيمة (اختياري)', cur: 'العملة', auto: 'تجديد تلقائي', note: 'ملاحظة',
-      add: 'أضف المستند', csv: 'نزّل CSV',
-      saved: 'المستند اتسجل.', need: 'اكتب نوع المستند واسم الطرف.',
+      add: 'أضف المستند', csv: 'تنزيل CSV',
+      saved: 'سُجّل المستند.', need: 'اكتب نوع المستند واسم الطرف.',
       badDates: 'تاريخ الانتهاء قبل تاريخ البداية — راجع التواريخ.',
-      empty: 'لا يوجد مستندات لسه. ابدأ من الفورم فوق.',
-      kEnded: 'منتهي', kSoon: 'بينتهي خلال 30 يوم', kOpen: 'ساري', kNoEnd: 'من غير تاريخ انتهاء',
-      tot: function (n, ended, soon) { return 'المستندات: ' + n + ' · منتهي: ' + ended + ' · بينتهي خلال 30 يوم: ' + soon; },
+      empty: 'لا توجد مستندات بعد. ابدأ من النموذج أعلاه.',
+      kEnded: 'منتهي', kSoon: 'ينتهي خلال 30 يومًا', kOpen: 'ساري', kNoEnd: 'بلا تاريخ انتهاء',
+      tot: function (n, ended, soon) { return 'المستندات: ' + n + ' · منتهي: ' + ended + ' · ينتهي خلال 30 يومًا: ' + soon; },
       th: ['النوع', 'الطرف', 'البداية', 'النهاية', 'الحالة', 'القيمة', ''],
       del: 'حذف',
       goalHead: 'هدف الشركة',
-      goalIntro: 'اكتب هدفك وأرقامك أنت — الحساب بيتم من الأرقام دي بس، ومفيش أي رقم مفترض.',
+      goalIntro: 'اكتب هدفك وأرقامك أنت؛ فالحساب يقوم على هذه الأرقام وحدها، ولا يُفترض أي رقم.',
       goalTarget: 'هدف الإيراد للفترة', goalDone: 'الإيراد المحقق لحد الآن', goalEnd: 'الفترة بتنتهي في',
       goalCalc: 'احسب',
-      goalNeed: 'اكتب هدف أكبر من صفر وتاريخ نهاية.',
+      goalNeed: 'اكتب هدفًا أكبر من صفر وتاريخ نهاية.',
       goalRes: function (left, months, perMonth, pct) {
-        return 'الباقي على الهدف: ' + left + ' · الشهور الباقية: ' + months + ' · اللازم شهريًا: ' + perMonth + ' · الإنجاز: ' + pct + '%';
+        return 'المتبقي على الهدف: ' + left + ' · الأشهر المتبقية: ' + months + ' · المطلوب شهريًا: ' + perMonth + ' · نسبة الإنجاز: ' + pct + '%';
       },
-      goalDoneMsg: 'الهدف اتحقق.',
-      readHead: 'اقرا مستند وطلّع بنوده', readIntro: 'PDF نصّي أو ملف نصي — بيتقرا على جهازك. الممسوح الضوئي (صورة) مش هنا.',
-      readBtn: 'اقرا وحلّل', reading: 'بقرا المستند…', readFail: 'مقدرتش أقرا الملف ده. جرّب PDF نصّي أو ملف txt.',
-      readEmpty: 'مفيش نص كفاية في الملف.', fDates: 'تواريخ', fAmounts: 'مبالغ ونِسب', fDurations: 'مدد', fClauses: 'بنود محتملة',
-      fNote: 'قواعد نصية: كل بند معروض بجملته. ده استخراج من نص المستند، مش رأي قانوني.',
-      planHead: 'خطة الوصول لهدف الإنتاج', planNow: 'الطاقة الحالية شهريًا', planWant: 'هدف الإنتاج شهريًا', planMonths: 'خطة على كام شهر',
-      planBtn: 'احسب الخطة', planNeed: 'اكتب الطاقة الحالية والهدف، والاتنين أكبر من صفر.',
+      goalDoneMsg: 'تحقق الهدف.',
+      readHead: 'اقرأ مستندًا واستخرج بنوده', readIntro: 'ملف PDF نصي أو ملف نصي — يُقرأ على جهازك. أما الممسوح الضوئي (صورة) فغير مشمول هنا.',
+      readBtn: 'اقرأ وحلّل', reading: 'جارٍ قراءة المستند…', readFail: 'تعذّرت قراءة هذا الملف. جرّب ملف PDF نصيًا أو ملف txt.',
+      readEmpty: 'لا يوجد نص كافٍ في الملف.', fDates: 'تواريخ', fAmounts: 'مبالغ ونِسب', fDurations: 'مدد', fClauses: 'بنود محتملة',
+      fNote: 'قواعد نصية: يُعرض كل بند بجملته. هذا استخراج من نص المستند، وليس رأيًا قانونيًا.',
+      planHead: 'خطة الوصول لهدف الإنتاج', planNow: 'الطاقة الحالية شهريًا', planWant: 'هدف الإنتاج شهريًا', planMonths: 'الخطة على كم شهر',
+      planBtn: 'احسب الخطة', planNeed: 'اكتب الطاقة الحالية والهدف، وكلاهما أكبر من صفر.',
       planDone: 'الطاقة الحالية كافية للهدف.',
-      planRes: function (gap, pct, months, monthly) { return 'الفرق: ' + gap + ' وحدة شهريًا · نسبة الزيادة: ' + pct + '%' + (months > 0 ? ' · على ' + months + ' شهر: ' + monthly + ' وحدة زيادة كل شهر' : ''); },
+      planRes: function (gap, pct, months, monthly) { return 'الفارق: ' + gap + ' وحدة شهريًا · نسبة الزيادة: ' + pct + '%' + (months > 0 ? ' · على مدى ' + months + ' شهرًا: ' + monthly + ' وحدة إضافية كل شهر' : ''); },
       kinds: ['عقد عميل', 'عقد مورد', 'اتفاقية سرية', 'عقد عمل', 'عقد إيجار', 'ترخيص', 'مستند تاني']
     },
     en: {
@@ -131,13 +131,23 @@
     var tot = g('docTotals'); if (tot) tot.textContent = t.tot(st.rows.length, ended, soon);
     if (!st.rows.length) { out.innerHTML = '<div class="muted" style="font-size:12.5px;margin-top:10px">' + esc(t.empty) + '</div>'; return; }
     var head = '<tr>' + t.th.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>';
-    var body = st.rows.slice().reverse().map(function (r, i) {
+    var ORDER = { ended: 0, soon: 1, open: 2 };
+    var idx = st.rows.map(function (r, i) { return { r: r, i: i }; });
+    idx.sort(function (a, b) {
+      var sa = status(a.r), sb = status(b.r);
+      var ka = a.r.end ? ORDER[sa.key] : 3, kb = b.r.end ? ORDER[sb.key] : 3;
+      if (ka !== kb) return ka - kb;
+      var da = a.r.end ? a.r.end : '9999-99-99', db = b.r.end ? b.r.end : '9999-99-99';
+      if (da !== db) return da < db ? -1 : 1;
+      return a.i - b.i;
+    });
+    var body = idx.map(function (o) { var r = o.r, i = o.i;
       var s = status(r), idx = st.rows.length - 1 - i;
       return '<tr><td>' + esc(kindLabel(r)) + '</td><td>' + esc(r.party) + '</td>' +
         '<td dir="ltr">' + esc(r.start || '') + '</td><td dir="ltr">' + esc(r.end || '') + '</td>' +
         '<td><span class="chip ' + s.cls + '">' + esc(s.label) + '</span>' + (r.auto ? ' <span class="chip info">' + esc(t.auto) + '</span>' : '') + '</td>' +
         '<td>' + (r.value === '' || r.value == null ? '—' : n2(r.value) + (r.cur ? ' ' + esc(r.cur) : '')) + '</td>' +
-        '<td><button class="btn ghost" type="button" data-doc-del="' + idx + '">' + esc(t.del) + '</button></td></tr>';
+        '<td><button class="btn ghost" type="button" data-doc-del="' + i + '">' + esc(t.del) + '</button></td></tr>';
     }).join('');
     out.innerHTML = '<div style="overflow:auto;margin-top:10px"><table class="tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
     out.querySelectorAll('[data-doc-del]').forEach(function (b) {
@@ -171,8 +181,8 @@
 
   function csv() {
     var st = load();
-    var rows = [['kind', 'party', 'start', 'end', 'value', 'currency', 'auto_renews', 'note', 'status']];
-    st.rows.forEach(function (r) { rows.push([kindLabel(r), r.party, r.start, r.end, r.value, r.cur, r.auto ? 'yes' : 'no', r.note, status(r).key]); });
+    var rows = [isEN() ? ['type', 'party', 'start', 'end', 'value', 'currency', 'auto_renews', 'note', 'status'] : ['النوع', 'الطرف', 'البداية', 'النهاية', 'القيمة', 'العملة', 'تجديد تلقائي', 'ملاحظة', 'الحالة']];
+    st.rows.forEach(function (r) { rows.push([kindLabel(r), r.party, r.start, r.end, r.value, r.cur, r.auto ? (isEN() ? 'yes' : 'نعم') : (isEN() ? 'no' : 'لا'), r.note, status(r).label]); });
     var text = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
@@ -209,7 +219,7 @@
 
   /* ============ قراءة مستند وتحليله (لوكال) ============
      قواعد نصية بسيطة: تواريخ، مبالغ، نِسب، مدد، وبنود (تجديد · إنهاء · غرامة · سرية · حصرية · سداد · تسليم).
-     كل بند بيتعرض مع الجملة اللي جواه — مفيش استنتاج من غير نص. مفيش رفع لأي سيرفر. */
+     يُعرض كل بند مع الجملة التي ورد فيها — لا استنتاج بلا نص. ولا رفع إلى أي سيرفر. */
   var RULES = [
     { key: 'renew', ar: 'تجديد', en: 'Renewal', re: /(يتجدد|تجديد|يجدد تلقائ|renew|auto-renew)/i },
     { key: 'term', ar: 'إنهاء أو فسخ', en: 'Termination', re: /(إنهاء|انهاء|فسخ|إلغاء|terminat|cancel)/i },
