@@ -7365,7 +7365,13 @@ function renderAging(){
             };
             var totLine = lineWith(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)/i);
             if (totLine && !/(قبل الضريبة|subtotal|before tax)/i.test(totLine)) hf.total = lastNum(totLine);
-            var vatLine = lineWith(/(?:ضريبة|vat|tax)/i);
+            /* «الإجمالي قبل الضريبة» مش سطر ضريبة، ولا «بدون ضريبة». */
+            var vatLine = '';
+            String(t).split(/\r?\n/).some(function(ln){
+              if (!/(?:ضريبة|vat|tax)/i.test(ln)) return false;
+              if (/(قبل الضريبة|بدون ضريبة|before tax|excl)/i.test(ln)) return false;
+              vatLine = ln; return true;
+            });
             if (vatLine) hf.vat = lastNum(vatLine);
             /* فحص المعقولية: رقم الإجمالي لازم يكون أكبر من الضريبة، وما يكونش رقم هاتف أو رقم ضريبي. */
             var tv = numOf(hf.total), vv = numOf(hf.vat);
@@ -7378,6 +7384,7 @@ function renderAging(){
               if (invm) hf.invoiceNo = invm[0].replace(/\s+/g, '');
             }
           })();
+          hf.seller = String(hf.seller || '').replace(/\s*(رقم\s*[:：].*|INV[-\s]?\S*)\s*$/i, '').trim();
           var box = function(id, label, val){
             return '<label style="display:block;margin-top:8px;font-size:13px">' + esc(label)
               + '<input class="mq-hf" data-k="' + id + '" value="' + esc(val) + '" style="display:block;width:100%;margin-top:3px;padding:6px 8px;font:inherit;border:1px solid #ddd;border-radius:8px"></label>';
