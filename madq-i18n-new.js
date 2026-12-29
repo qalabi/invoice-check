@@ -1349,3 +1349,52 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
+
+/* حالة «قراءة تقريبية»: مفيش جدول = مفيش حكم. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "قراءة تقريبية": "Lecture approximative",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Le tableau n'est pas net sur l'image, donc aucun résultat n'est donné. Importez le PDF d'origine pour obtenir la vérification complète."
+    },
+    es: {
+      "قراءة تقريبية": "Lectura aproximada",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "La tabla no se ve clara en la imagen, así que no se da ningún resultado. Sube el PDF original y tendrás la revisión completa."
+    },
+    de: {
+      "قراءة تقريبية": "Ungefähre Lesung",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Die Tabelle ist im Bild nicht klar, deshalb gibt es kein Ergebnis. Laden Sie das Original-PDF hoch, dann bekommen Sie die vollständige Prüfung."
+    },
+    pt: {
+      "قراءة تقريبية": "Leitura aproximada",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "A tabela não está clara na imagem, então nenhum resultado é dado. Envie o PDF original e você recebe a verificação completa."
+    },
+    ru: {
+      "قراءة تقريبية": "Приблизительное чтение",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Таблица на изображении нечёткая, поэтому результат не выдаётся. Загрузите исходный PDF, и вы получите полную проверку."
+    },
+    tr: {
+      "قراءة تقريبية": "Yaklaşık okuma",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Görselde tablo net değil, bu yüzden sonuç verilmiyor. Orijinal PDF'i yükleyin, tam denetimi alın."
+    },
+    zh: {
+      "قراءة تقريبية": "近似读取",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "图片里的表格不清晰，所以不给出结果。上传原始 PDF，即可获得完整检查。"
+    },
+    hi: {
+      "قراءة تقريبية": "अनुमानित पठन",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "तस्वीर में तालिका साफ़ नहीं है, इसलिए कोई नतीजा नहीं दिया जाता। मूल PDF अपलोड करें और पूरी जाँच पाएँ।"
+    },
+    id: {
+      "قراءة تقريبية": "Pembacaan perkiraan",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Tabelnya tidak jelas di gambar, jadi tidak ada hasil yang diberikan. Unggah PDF aslinya dan Anda mendapat pemeriksaan penuh."
+    },
+    ur: {
+      "قراءة تقريبية": "تخمینی قراءت",
+      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "تصویر میں جدول واضح نہیں ہے، اس لیے کوئی نتیجہ نہیں دیا جاتا۔ اصل PDF اپ لوڈ کریں اور مکمل جانچ حاصل کریں۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

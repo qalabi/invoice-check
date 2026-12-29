@@ -84,8 +84,12 @@
       var ok = false;
       try {
         if (typeof f.test === 'function') ok = !!f.test(body);
-        else if (f.label) ok = lower.indexOf(String(f.label).toLowerCase()) >= 0;
-        else if (f.key) ok = lower.indexOf(String(f.key).toLowerCase()) >= 0;
+        if (!ok && f.aliases && f.aliases.length) {
+          /* الفاتورة العربية بتكتب «رقم الفاتورة»، والفاتورة الإنجليزية «Invoice No» — الاتنين مقبولين */
+          ok = f.aliases.some(function (a) { return a && lower.indexOf(String(a).toLowerCase()) >= 0; });
+        }
+        if (!ok && f.label) ok = lower.indexOf(String(f.label).toLowerCase()) >= 0;
+        if (!ok && f.key) ok = lower.indexOf(String(f.key).toLowerCase()) >= 0;
       } catch (e) { ok = false; }
       (ok ? found : absent).push(f.key || f.label);
     });

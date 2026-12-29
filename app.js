@@ -7099,11 +7099,11 @@ function renderAging(){
 (function(){
   'use strict';
   var FIELDS = [
-    { key: 'invoiceNo', ar: 'رقم الفاتورة', en: 'Invoice number', label: 'invoice', impact_ar: 'من غيره مش بنعرف نربط الملف بأي فاتورة.', impact_en: 'Without it the file cannot be tied to any invoice.' },
-    { key: 'date', ar: 'التاريخ', en: 'Date', label: 'date', impact_ar: 'من غيره مفيش استحقاق ولا أعمار ديون.', impact_en: 'Without it there is no due date and no aging.' },
-    { key: 'customer', ar: 'العميل', en: 'Customer', label: 'customer', impact_ar: 'من غيره مفيش مطابقة مع كشف البنك.', impact_en: 'Without it there is no matching against a bank statement.' },
-    { key: 'total', ar: 'الإجمالي', en: 'Total', label: 'total', impact_ar: 'من غيره مفيش فحص حسابات ولا أعمار.', impact_en: 'Without it there are no arithmetic checks and no aging.' },
-    { key: 'taxNo', ar: 'الرقم الضريبي', en: 'Tax number', label: 'tax', impact_ar: 'من غيره الفاتورة مش مكتملة للفحص الضريبي.', impact_en: 'Without it the invoice is not complete for a tax check.' }
+    { key: 'invoiceNo', ar: 'رقم الفاتورة', en: 'Invoice number', label: 'invoice', aliases: ['رقم الفاتورة', 'رقم الفاتوره', 'فاتورة رقم', 'invoice no', 'invoice number', 'inv no', 'bill no'], impact_ar: 'من غيره مش بنعرف نربط الملف بأي فاتورة.', impact_en: 'Without it the file cannot be tied to any invoice.' },
+    { key: 'date', ar: 'التاريخ', en: 'Date', label: 'date', aliases: ['التاريخ', 'تاريخ الفاتورة', 'تاريخ', 'invoice date'], impact_ar: 'من غيره مفيش استحقاق ولا أعمار ديون.', impact_en: 'Without it there is no due date and no aging.' },
+    { key: 'customer', ar: 'العميل', en: 'Customer', label: 'customer', aliases: ['العميل', 'اسم العميل', 'الزبون', 'المشتري', 'bill to', 'client'], impact_ar: 'من غيره مفيش مطابقة مع كشف البنك.', impact_en: 'Without it there is no matching against a bank statement.' },
+    { key: 'total', ar: 'الإجمالي', en: 'Total', label: 'total', aliases: ['الإجمالي', 'الاجمالي', 'إجمالي الفاتورة', 'المجموع', 'amount due', 'grand total'], impact_ar: 'من غيره مفيش فحص حسابات ولا أعمار.', impact_en: 'Without it there are no arithmetic checks and no aging.' },
+    { key: 'taxNo', ar: 'الرقم الضريبي', en: 'Tax number', label: 'tax', aliases: ['الرقم الضريبي', 'الرقم الضريبى', 'الرقم الضريبي للعميل', 'tax no', 'vat no', 'tax number'], impact_ar: 'من غيره الفاتورة مش مكتملة للفحص الضريبي.', impact_en: 'Without it the invoice is not complete for a tax check.' }
   ];
   function lang(){ try { if (typeof LANG !== 'undefined' && LANG) return LANG; } catch(e){} return 'ar'; }
   function T(a,b){
@@ -7216,8 +7216,13 @@ function renderAging(){
               };
             }, 0);
           } else {
-            h += '<div style="margin-top:12px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">'
-              + esc(T('النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.', 'This text has no clear table (description, quantity, price). Paste the text or upload the sheet itself.')) + '</div>';
+            /* مفيش جدول = مفيش حكم. الكلمة «ناقص» ممنوعة هنا: إحنا مش متأكدين من أي حاجة. */
+            h = '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
+              + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('قراءة تقريبية', 'Rough reading')) + '</div>'
+              + '<div style="font-size:13.5px">' + esc(T('الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.', 'The table is not clear in the picture, so no result is given. Upload the original PDF and you get the full check.')) + '</div>'
+              + '</div>';
+            out.innerHTML = h + '<div style="margin-top:10px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:120px;overflow:auto;white-space:pre-wrap">' + esc(r.text.slice(0, 600)) + '</div>';
+            return;
           }
         }
         h += '<div style="margin-top:10px;font-size:14px">'
