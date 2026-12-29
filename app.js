@@ -6071,6 +6071,26 @@ function autoFillMapping(inv){
       inv.mapping.price = '';
       inv.priceUnmapped = true;
     }
+    /* عمود «إجمالي» أو «amount» اتحط مكان سعر الوحدة؟ ده إجمالي السطر، مش سعر. */
+    if (/(اجمالي|إجمالي|total|amount|قيمة)/.test(h) && !/سعر|price|rate|وحدة|unit/.test(h)){
+      inv.mapping.price = '';
+      inv.priceUnmapped = true;
+    }
+    /* أو قيمه هي نفس قيم عمود إجمالي السطر في أغلب السطور — يبقى مش سعر وحدة. */
+    const li = inv.mapping.lineTotal;
+    if (inv.mapping.price !== '' && li !== '' && li != null && Number(li) !== Number(inv.mapping.price)){
+      let same = 0, both = 0;
+      inv.data.forEach(r => {
+        const a = toNum(r[inv.mapping.price]), b = toNum(r[li]);
+        if (a == null || b == null) return;
+        both++;
+        if (Math.abs(a - b) < 0.005) same++;
+      });
+      if (both >= 3 && same / both >= 0.8){
+        inv.mapping.price = '';
+        inv.priceUnmapped = true;
+      }
+    }
   })();
 
   /* شكل البيانات: لما الاسم ميقولش */
