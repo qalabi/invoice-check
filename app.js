@@ -7451,3 +7451,20 @@ function renderAging(){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
   window.addEventListener('resize', fit);
 })();
+
+/* مدخل مطابقة أمر الشراء من شاشة الفاتورة نفسها — بيفتح شاشة المطابقة الموجودة. */
+(function () {
+  'use strict';
+  function wire() {
+    var a = document.getElementById('goMatch');
+    if (!a || a.getAttribute('data-wired')) return;
+    a.setAttribute('data-wired', '1');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var btn = document.querySelector('#modeSeg .psegbtn[data-m="match"]');
+      if (btn) btn.click();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e2) { window.scrollTo(0, 0); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
+})();

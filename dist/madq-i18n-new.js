@@ -2200,3 +2200,42 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* مدخل مطابقة أمر الشراء من شاشة الفاتورة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "عندك أمر شراء؟ طابقه": "Vous avez un bon de commande ? Rapprochez-le"
+    },
+    es: {
+      "عندك أمر شراء؟ طابقه": "¿Tienes una orden de compra? Compárala"
+    },
+    de: {
+      "عندك أمر شراء؟ طابقه": "Sie haben eine Bestellung? Gleichen Sie sie ab"
+    },
+    pt: {
+      "عندك أمر شراء؟ طابقه": "Tem uma ordem de compra? Compare"
+    },
+    ru: {
+      "عندك أمر شراء؟ طابقه": "Есть заказ на поставку? Сверьте его"
+    },
+    tr: {
+      "عندك أمر شراء؟ طابقه": "Satın alma siparişiniz var mı? Eşleştirin"
+    },
+    zh: {
+      "عندك أمر شراء؟ طابقه": "有采购订单？来核对"
+    },
+    hi: {
+      "عندك أمر شراء؟ طابقه": "खरीद आदेश है? उससे मिलाएँ"
+    },
+    id: {
+      "عندك أمر شراء؟ طابقه": "Punya pesanan pembelian? Cocokkan"
+    },
+    ur: {
+      "عندك أمر شراء؟ طابقه": "خریداری آرڈر ہے؟ اسے ملائیں"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
