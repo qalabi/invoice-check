@@ -2406,3 +2406,42 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* تعريف الصفحة الأولى. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq est un outil qui vérifie vos fichiers et vos factures avant l’envoi, et calcule chaque chiffre à partir de votre propre fichier."
+    },
+    es: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq es una herramienta que revisa tus archivos y facturas antes de enviarlas, y calcula cada cifra desde tu propio archivo."
+    },
+    de: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq ist ein Werkzeug, das Ihre Dateien und Rechnungen vor dem Versand prüft und jede Zahl aus Ihrer eigenen Datei berechnet."
+    },
+    pt: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq é uma ferramenta que verifica os seus ficheiros e faturas antes do envio, e calcula cada valor a partir do seu próprio ficheiro."
+    },
+    ru: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq — инструмент, который проверяет ваши файлы и счета перед отправкой и вычисляет каждую цифру из вашего собственного файла."
+    },
+    tr: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq, dosyalarınızı ve faturalarınızı göndermeden önce denetleyen ve her rakamı kendi dosyanızdan hesaplayan bir araçtır."
+    },
+    zh: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq 是一款在发送前检查您的文件和发票、并从您自己的文件计算每个数字的工具。"
+    },
+    hi: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq एक ऐसा उपकरण है जो भेजने से पहले आपकी फ़ाइलों और इनवॉइस की जाँच करता है और हर आँकड़ा आपकी अपनी फ़ाइल से निकालता है।"
+    },
+    id: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq adalah alat yang memeriksa berkas dan faktur Anda sebelum dikirim, dan menghitung setiap angka dari berkas Anda sendiri."
+    },
+    ur: {
+      "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq ایک ایسا آلہ ہے جو بھیجنے سے پہلے آپ کی فائلوں اور انوائس کی جانچ کرتا ہے اور ہر عدد آپ کی اپنی فائل سے نکالتا ہے۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
