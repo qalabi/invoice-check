@@ -1,7 +1,7 @@
 /* مدقّق — التدفق النقدي المتوقع (الذكاء المالي).
    المصدر: دفتر الديون (المستحق لك والمستحق عليك) بتواريخ استحقاقها + رصيد افتتاحي يكتبه المستخدم.
-   البنود اللي بلا تاريخ استحقاق لا تُحسب في أي شريحة، وتُعرض منفصلة.
-   لو مفيش بنود بتاريخ استحقاق: «البيانات غير كافية». مفيش رقم مخترع، ومفيش سيرفر. */
+   البنود التي بلا تاريخ استحقاق لا تُحسب في أي شريحة، وتُعرض منفصلة.
+   وإذا لم توجد بنود بتاريخ استحقاق: «البيانات غير كافية». لا رقم مخترع، ولا سيرفر. */
 (function () {
   'use strict';
   var HORIZONS = [30, 60, 90];
@@ -76,4 +76,66 @@
   }
 
   window.MQ_CASHFLOW = { project: project, HORIZONS: HORIZONS, addDays: addDays, dayDiff: dayDiff };
+
+  /* ---------- الواجهة ---------- */
+  var DEBTS_KEY = 'madq:debts:v1';
+  var OPT_KEY = 'madq:cash:v1';
+  function isEN() { return document.documentElement.lang === 'en'; }
+  function t(a, e) { return isEN() ? e : a; }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+  function g(id) { return document.getElementById(id); }
+  function n2(v) { return (Math.round((+v || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function loadDebts() { try { var o = JSON.parse(localStorage.getItem(DEBTS_KEY) || '{"rows":[]}'); return (o && o.rows) ? o.rows : []; } catch (e) { return []; } }
+  function loadOpt() { try { return JSON.parse(localStorage.getItem(OPT_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saveOpt(o) { try { localStorage.setItem(OPT_KEY, JSON.stringify(o)); } catch (e) {} }
+
+  function render() {
+    var out = g('cashOut'), sum = g('cashSum');
+    if (!out) return;
+    var opening = Number((g('cashOpening') || {}).value) || 0;
+    var r = project(loadDebts(), { opening: opening });
+    saveOpt({ opening: opening });
+    if (sum) {
+      sum.textContent = r.insufficient
+        ? t('البيانات غير كافية: لا توجد بنود بتاريخ استحقاق في دفتر الديون. سجّل المستحق لك والمستحق عليك بتواريخها في قسم ضبط الأعمال.',
+            'Not enough data: no entries with a due date in the debt ledger. Record what is owed to you and by you, with dates, in the business control section.')
+        : t('بنود بتاريخ استحقاق: ' + r.dated + ' · متأخر: ' + r.overdueItems + ' · بلا تاريخ: ' + r.undatedItems,
+            'Entries with a due date: ' + r.dated + ' · overdue: ' + r.overdueItems + ' · undated: ' + r.undatedItems);
+    }
+    if (r.insufficient) { out.innerHTML = ''; return; }
+    var head = '<tr>' + [t('الفترة', 'Period'), t('داخل', 'In'), t('خارج', 'Out'), t('الصافي', 'Net'), t('الرصيد المتوقع', 'Projected balance')]
+      .map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>';
+    var body = r.buckets.map(function (b) {
+      return '<tr><td>' + esc(t('خلال ' + b.horizon + ' يوم', 'Within ' + b.horizon + ' days')) + '</td>' +
+        '<td dir="ltr">' + n2(b.cumIn) + '</td><td dir="ltr">' + n2(b.cumOut) + '</td>' +
+        '<td dir="ltr">' + n2(b.cumIn - b.cumOut) + '</td><td dir="ltr"><b>' + n2(b.balance) + '</b></td></tr>';
+    }).join('');
+    var extra = '';
+    if (r.overdueItems) extra += '<div class="muted" style="font-size:12px;margin-top:8px">' +
+      esc(t('متأخر (قبل اليوم): لك ' + n2(r.overdueIn) + ' · عليك ' + n2(r.overdueOut), 'Overdue (before today): owed to you ' + n2(r.overdueIn) + ' · you owe ' + n2(r.overdueOut))) + '</div>';
+    if (r.undatedItems) extra += '<div class="muted" style="font-size:12px;margin-top:4px">' +
+      esc(t('بلا تاريخ استحقاق (غير محسوب في الشرائح): لك ' + n2(r.undatedIn) + ' · عليك ' + n2(r.undatedOut), 'No due date (not counted above): owed to you ' + n2(r.undatedIn) + ' · you owe ' + n2(r.undatedOut))) + '</div>';
+    var cur = Object.keys(r.currencies);
+    if (cur.length > 1) extra += '<div class="muted" style="font-size:12px;margin-top:4px">' +
+      esc(t('تحذير: العملات مختلفة (' + cur.join(' · ') + ') والأرقام بتتجمع مع بعض. راجع العملات في دفتر الديون.', 'Warning: mixed currencies (' + cur.join(' · ') + ') and the figures are added together. Check the currencies in the debt ledger.')) + '</div>';
+    out.innerHTML = '<div style="overflow:auto;margin-top:10px"><table class="tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' + extra;
+  }
+
+  function mount() {
+    if (typeof document === 'undefined') return;
+    if (!g('cashOut')) return;
+    var o = loadOpt();
+    if (g('cashOpening') && o.opening != null) g('cashOpening').value = o.opening;
+    var b = g('cashCalc'); if (b) b.addEventListener('click', function (e) { e.preventDefault(); render(); });
+    var inp = g('cashOpening'); if (inp) inp.addEventListener('input', render);
+    render();
+    var lb = g('mqLang'); if (lb) lb.addEventListener('change', function () { setTimeout(render, 60); });
+  }
+  window.MQ_CASHFLOW = window.MQ_CASHFLOW || {};
+  window.MQ_CASHFLOW.render = render;
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { mount(); } catch (e) {} });
+    else { try { mount(); } catch (e) {} }
+  }
+
 })();
