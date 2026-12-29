@@ -2574,3 +2574,271 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* دفعة ترجمة ١٥: نصوص فرق السطر وحارس عمود السعر والقراءة الجزئية. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "فرق بين الكمية × السعر والإجمالي": "Écart entre quantité × prix et total",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Saisi {a}, quantité × prix {b}. Écart {d} — peut être une remise de ligne, pas une erreur confirmée.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Vérifiez : s’il y a une remise sur la ligne, saisissez-la dans la colonne remise ; sinon mettez le total à {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Écart confirmé dans les chiffres : {v} — détaillé ligne par ligne ci-dessous.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Aucun écart chiffré confirmé. Les problèmes signalés sont dans les données elles-mêmes, pas dans le calcul.",
+      "لا يوجد عمود سعر وحدة": "Aucune colonne de prix unitaire",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Le fichier n’a pas de colonne de prix unitaire claire : le contrôle quantité × prix n’a pas été exécuté. Les autres contrôles ont été exécutés.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Ajoutez la colonne du prix unitaire si votre fichier d’origine en a une, puis renvoyez le fichier.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "Le fichier a été lu partiellement : pas assez de chiffres à comparer"
+    },
+    de: {
+      "فرق بين الكمية × السعر والإجمالي": "Abweichung zwischen Menge × Preis und Summe",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Erfasst {a}, Menge × Preis {b}. Abweichung {d} — möglich ist ein Zeilenrabatt, kein bestätigter Fehler.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Prüfen: Gibt es einen Zeilenrabatt, tragen Sie ihn in die Rabattspalte ein; sonst setzen Sie die Summe auf {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Bestätigte Abweichung in den Zahlen: {v} — unten Zeile für Zeile aufgeschlüsselt.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Keine bestätigte Zahlenabweichung. Die markierten Probleme liegen in den Daten selbst, nicht in der Rechnung.",
+      "لا يوجد عمود سعر وحدة": "Keine Spalte für Einzelpreis",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Die Datei hat keine klare Spalte für den Einzelpreis; die Prüfung Menge × Preis wurde nicht ausgeführt. Die übrigen Prüfungen liefen.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Fügen Sie die Spalte für den Einzelpreis hinzu, falls Ihre Originaldatei eine hat, und laden Sie die Datei erneut hoch.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "Die Datei wurde teilweise gelesen: zu wenige Zahlen zum Vergleichen"
+    },
+    es: {
+      "فرق بين الكمية × السعر والإجمالي": "Diferencia entre cantidad × precio y total",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Registrado {a}, cantidad × precio {b}. Diferencia {d} — puede ser un descuento de línea, no un error confirmado.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Revísalo: si hay descuento en la línea, escríbelo en la columna de descuento; si no, pon el total en {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Diferencia confirmada en las cifras: {v} — detallada línea por línea abajo.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "No hay diferencia numérica confirmada. Los problemas marcados están en los datos, no en el cálculo.",
+      "لا يوجد عمود سعر وحدة": "No hay columna de precio unitario",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "El archivo no tiene una columna clara de precio unitario, así que no se ejecutó la comprobación de cantidad × precio. Las demás comprobaciones sí se ejecutaron.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Añade la columna de precio unitario si tu archivo original la tiene y vuelve a subir el archivo.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "El archivo se leyó parcialmente: no hay cifras suficientes para comparar"
+    },
+    pt: {
+      "فرق بين الكمية × السعر والإجمالي": "Diferença entre quantidade × preço e total",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Registado {a}, quantidade × preço {b}. Diferença {d} — pode ser um desconto de linha, não um erro confirmado.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Reveja: se houver desconto na linha, escreva-o na coluna de desconto; se não houver, ponha o total em {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Diferença confirmada nos números: {v} — detalhada linha a linha abaixo.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Não há diferença numérica confirmada. Os problemas assinalados estão nos dados, não no cálculo.",
+      "لا يوجد عمود سعر وحدة": "Não existe coluna de preço unitário",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "O ficheiro não tem uma coluna clara de preço unitário, por isso a verificação quantidade × preço não foi executada. As restantes foram executadas.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Acrescente a coluna de preço unitário se o ficheiro original a tiver e volte a carregar o ficheiro.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "O ficheiro foi lido parcialmente: não há números suficientes para comparar"
+    },
+    ru: {
+      "فرق بين الكمية × السعر والإجمالي": "Расхождение между количеством × ценой и итогом",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Записано {a}, количество × цена {b}. Расхождение {d} — возможна скидка по строке, а не подтверждённая ошибка.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Проверьте: если по строке есть скидка, укажите её в столбце скидки; если нет, поставьте итог {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Подтверждённое расхождение в цифрах: {v} — ниже разбор по строкам.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Подтверждённого числового расхождения нет. Отмеченные проблемы в самих данных, а не в расчёте.",
+      "لا يوجد عمود سعر وحدة": "Нет столбца цены за единицу",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "В файле нет явного столбца цены за единицу, поэтому проверка количество × цена не выполнялась. Остальные проверки выполнены.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Добавьте столбец цены за единицу, если он есть в исходном файле, и загрузите файл снова.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "Файл прочитан частично: недостаточно цифр для сравнения"
+    },
+    tr: {
+      "فرق بين الكمية × السعر والإجمالي": "Miktar × fiyat ile toplam arasındaki fark",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Kayıtlı {a}, miktar × fiyat {b}. Fark {d} — satır indirimi olabilir, kesin hata değil.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Kontrol edin: satırda indirim varsa indirim sütununa yazın; yoksa toplamı {v} yapın.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Rakamlarda kesinleşen fark: {v} — aşağıda satır satır açıklanmıştır.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Kesinleşmiş sayısal fark yok. İşaretlenen sorunlar hesaplamada değil, verilerin kendisinde.",
+      "لا يوجد عمود سعر وحدة": "Birim fiyat sütunu yok",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Dosyada net bir birim fiyat sütunu yok, bu yüzden miktar × fiyat kontrolü yapılmadı. Diğer kontroller yapıldı.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Orijinal dosyanızda varsa birim fiyat sütununu ekleyip dosyayı yeniden yükleyin.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "Dosya kısmen okundu: karşılaştırmaya yetecek sayı yok"
+    },
+    id: {
+      "فرق بين الكمية × السعر والإجمالي": "Selisih antara jumlah × harga dan total",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Tercatat {a}, jumlah × harga {b}. Selisih {d} — mungkin diskon baris, bukan kesalahan pasti.",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "Periksa: jika ada diskon pada baris, tulis di kolom diskon; jika tidak, isi total dengan {v}.",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Selisih pasti pada angka: {v} — dirinci baris per baris di bawah.",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Tidak ada selisih angka yang pasti. Masalah yang ditandai ada pada datanya, bukan pada hitungan.",
+      "لا يوجد عمود سعر وحدة": "Tidak ada kolom harga satuan",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Berkas tidak punya kolom harga satuan yang jelas, jadi pemeriksaan jumlah × harga tidak dijalankan. Pemeriksaan lain tetap dijalankan.",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Tambahkan kolom harga satuan jika berkas asli Anda punya, lalu unggah berkas lagi.",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "Berkas terbaca sebagian: angka belum cukup untuk dibandingkan"
+    },
+    zh: {
+      "فرق بين الكمية × السعر والإجمالي": "数量 × 单价与合计之间的差额",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "记录为 {a}，数量 × 单价为 {b}。差额 {d} —— 可能是行折扣，并非确定错误。",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "请核对：如果该行有折扣，请写入折扣列；如果没有，请把合计改为 {v}。",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "已确认的数字差额：{v} —— 下方逐行列出。",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "没有已确认的数字差额。被标记的问题在数据本身，不在计算。",
+      "لا يوجد عمود سعر وحدة": "没有单价列",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "文件中没有明确的单价列，因此未执行“数量 × 单价”检查。其余检查已执行。",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "如果原始文件有单价列，请补上后重新上传文件。",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "文件仅部分读取：可比对的数字不足"
+    },
+    hi: {
+      "فرق بين الكمية × السعر والإجمالي": "मात्रा × दाम और कुल के बीच अंतर",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "दर्ज {a}, मात्रा × दाम {b}। अंतर {d} — यह पंक्ति पर छूट हो सकती है, पक्की गलती नहीं।",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "जाँचें: पंक्ति पर छूट है तो छूट कॉलम में लिखें; नहीं है तो कुल को {v} करें।",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "आँकड़ों में पक्का अंतर: {v} — नीचे पंक्ति-दर-पंक्ति विवरण।",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "कोई पक्का संख्यात्मक अंतर नहीं। चिह्नित समस्याएँ गणना में नहीं, डेटा में हैं।",
+      "لا يوجد عمود سعر وحدة": "इकाई मूल्य का कॉलम नहीं है",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "फ़ाइल में इकाई मूल्य का साफ़ कॉलम नहीं है, इसलिए मात्रा × दाम की जाँच नहीं चली। बाकी जाँचें चलीं।",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "अगर आपकी मूल फ़ाइल में इकाई मूल्य का कॉलम है तो जोड़ें, फिर फ़ाइल दोबारा अपलोड करें।",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "फ़ाइल आंशिक रूप से पढ़ी गई: तुलना के लिए आँकड़े कम हैं"
+    },
+    ur: {
+      "فرق بين الكمية × السعر والإجمالي": "مقدار × قیمت اور کل کے درمیان فرق",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "درج {a}، مقدار × قیمت {b}۔ فرق {d} — یہ سطر پر رعایت ہو سکتی ہے، پکی غلطی نہیں۔",
+      "راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.": "جائزہ لیں: سطر پر رعایت ہو تو رعایت کالم میں لکھیں؛ نہ ہو تو کل {v} کر دیں۔",
+      "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "اعداد میں پکا فرق: {v} — نیچے سطر بہ سطر تفصیل۔",
+      "مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "کوئی پکا عددی فرق نہیں۔ نشان زدہ مسائل حساب میں نہیں، ڈیٹا میں ہیں۔",
+      "لا يوجد عمود سعر وحدة": "فی وحدہ قیمت کا کالم نہیں ہے",
+      "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "فائل میں فی وحدہ قیمت کا واضح کالم نہیں، اس لیے مقدار × قیمت کی جانچ نہیں چلی۔ باقی جانچیں چلیں۔",
+      "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "اگر آپ کی اصل فائل میں فی وحدہ قیمت کا کالم ہے تو شامل کریں، پھر فائل دوبارہ اپ لوڈ کریں۔",
+      "الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها": "فائل جزوی طور پر پڑھی گئی: موازنے کے لیے اعداد کم ہیں"
+    },
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
+
+/* دفعة ترجمة ١٦: القراءة الجزئية وشريط الاعتماد. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "الملف اتقرا جزئيًا": "Le fichier a été lu partiellement",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Le texte extrait du PDF n’est pas propre : certaines lignes sont arrivées sans quantité ni prix. Les chiffres visibles ont été comptés, les manquants non.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Si vous avez une version Excel ou CSV de la même facture, envoyez-la pour un contrôle complet. Sinon, vérifiez à la main les lignes incomplètes.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Le tableau lu sur l’image est approximatif : vérifiez les chiffres avant de vous y fier.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Les cinq champs sont visibles — vérifiez-les avant le contrôle.",
+      "لا توجد قائمة محفوظة": "Aucune liste enregistrée",
+      "متستلمش الفاتورة قبل التصحيح": "Ne réceptionnez pas la facture avant correction",
+      "اعتمد الفاتورة": "Valider la facture",
+      "الفحص ملقاش أي ملاحظة.": "Le contrôle n’a rien trouvé.",
+      "أخطاء حرجة": "Erreurs critiques",
+      "تنبيهات": "Alertes",
+      "فواتير لازم تراجعها الأول": "Factures à vérifier d’abord"
+    },
+    de: {
+      "الملف اتقرا جزئيًا": "Die Datei wurde teilweise gelesen",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Der aus der PDF gewonnene Text ist nicht sauber: Einige Zeilen kamen ohne Menge oder Preis an. Sichtbare Zahlen wurden gezählt, fehlende nicht.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Wenn Sie eine Excel- oder CSV-Version derselben Rechnung haben, laden Sie sie für eine vollständige Prüfung hoch. Sonst prüfen Sie die unvollständigen Zeilen von Hand.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Die aus dem Bild gelesene Tabelle ist ungefähr: Prüfen Sie die Zahlen, bevor Sie sich darauf verlassen.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Alle fünf Felder sind sichtbar — prüfen Sie sie vor der Kontrolle.",
+      "لا توجد قائمة محفوظة": "Keine gespeicherte Liste",
+      "متستلمش الفاتورة قبل التصحيح": "Rechnung erst nach der Korrektur annehmen",
+      "اعتمد الفاتورة": "Rechnung bestätigen",
+      "الفحص ملقاش أي ملاحظة.": "Die Prüfung hat nichts gefunden.",
+      "أخطاء حرجة": "Kritische Fehler",
+      "تنبيهات": "Hinweise",
+      "فواتير لازم تراجعها الأول": "Rechnungen, die zuerst geprüft werden müssen"
+    },
+    es: {
+      "الملف اتقرا جزئيًا": "El archivo se leyó parcialmente",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "El texto extraído del PDF no está limpio: algunas líneas llegaron sin cantidad o sin precio. Las cifras visibles se contaron; las que faltan, no.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Si tienes una versión Excel o CSV de la misma factura, súbela para una comprobación completa. Si no, revisa a mano las líneas incompletas.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "La tabla leída de la imagen es aproximada: revisa las cifras antes de fiarte de ellas.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Los cinco campos están visibles — revísalos antes de la comprobación.",
+      "لا توجد قائمة محفوظة": "No hay ninguna lista guardada",
+      "متستلمش الفاتورة قبل التصحيح": "No recibas la factura antes de corregirla",
+      "اعتمد الفاتورة": "Aprobar la factura",
+      "الفحص ملقاش أي ملاحظة.": "La comprobación no encontró nada.",
+      "أخطاء حرجة": "Errores críticos",
+      "تنبيهات": "Avisos",
+      "فواتير لازم تراجعها الأول": "Facturas que hay que revisar primero"
+    },
+    pt: {
+      "الملف اتقرا جزئيًا": "O ficheiro foi lido parcialmente",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "O texto extraído do PDF não está limpo: algumas linhas chegaram sem quantidade ou sem preço. Os números visíveis foram contados; os que faltam, não.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Se tiver uma versão Excel ou CSV da mesma fatura, carregue-a para uma verificação completa. Caso contrário, reveja à mão as linhas incompletas.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "A tabela lida da imagem é aproximada: reveja os números antes de confiar neles.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Os cinco campos estão visíveis — reveja-os antes da verificação.",
+      "لا توجد قائمة محفوظة": "Não existe nenhuma lista guardada",
+      "متستلمش الفاتورة قبل التصحيح": "Não receba a fatura antes da correção",
+      "اعتمد الفاتورة": "Aprovar a fatura",
+      "الفحص ملقاش أي ملاحظة.": "A verificação não encontrou nada.",
+      "أخطاء حرجة": "Erros críticos",
+      "تنبيهات": "Avisos",
+      "فواتير لازم تراجعها الأول": "Faturas a rever primeiro"
+    },
+    ru: {
+      "الملف اتقرا جزئيًا": "Файл прочитан частично",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Текст из PDF не чистый: некоторые строки пришли без количества или цены. Видимые цифры учтены, отсутствующие — нет.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Если у вас есть версия этой счёта в Excel или CSV, загрузите её для полной проверки. Иначе проверьте неполные строки вручную.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Таблица, прочитанная с изображения, приблизительна: проверьте цифры, прежде чем полагаться на них.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Все пять полей видны — проверьте их перед проверкой.",
+      "لا توجد قائمة محفوظة": "Сохранённого списка нет",
+      "متستلمش الفاتورة قبل التصحيح": "Не принимайте счёт до исправления",
+      "اعتمد الفاتورة": "Утвердить счёт",
+      "الفحص ملقاش أي ملاحظة.": "Проверка ничего не нашла.",
+      "أخطاء حرجة": "Критические ошибки",
+      "تنبيهات": "Предупреждения",
+      "فواتير لازم تراجعها الأول": "Счета, которые нужно проверить первыми"
+    },
+    tr: {
+      "الملف اتقرا جزئيًا": "Dosya kısmen okundu",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF’ten alınan metin temiz değil: bazı satırlar miktar veya fiyat olmadan geldi. Görünen rakamlar sayıldı, eksikler sayılmadı.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Aynı faturanın Excel veya CSV sürümü varsa tam kontrol için yükleyin. Yoksa eksik satırları elle gözden geçirin.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Görüntüden okunan tablo yaklaşıktır: rakamlara güvenmeden önce kontrol edin.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Beş alan da görünüyor — kontrolden önce gözden geçirin.",
+      "لا توجد قائمة محفوظة": "Kayıtlı liste yok",
+      "متستلمش الفاتورة قبل التصحيح": "Düzeltmeden faturayı kabul etmeyin",
+      "اعتمد الفاتورة": "Faturoyu onayla",
+      "الفحص ملقاش أي ملاحظة.": "Kontrol hiçbir şey bulamadı.",
+      "أخطاء حرجة": "Kritik hatalar",
+      "تنبيهات": "Uyarılar",
+      "فواتير لازم تراجعها الأول": "Önce gözden geçirilmesi gereken faturalar"
+    },
+    id: {
+      "الملف اتقرا جزئيًا": "Berkas terbaca sebagian",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Teks dari PDF tidak bersih: sebagian baris datang tanpa jumlah atau harga. Angka yang terlihat dihitung, yang hilang tidak.",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Jika Anda punya versi Excel atau CSV dari faktur yang sama, unggah untuk pemeriksaan penuh. Jika tidak, periksa baris yang kurang secara manual.",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Tabel yang dibaca dari gambar bersifat perkiraan: periksa angkanya sebelum dipakai.",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Kelima kolom terlihat — periksa sebelum pemeriksaan.",
+      "لا توجد قائمة محفوظة": "Tidak ada daftar tersimpan",
+      "متستلمش الفاتورة قبل التصحيح": "Jangan terima faktur sebelum diperbaiki",
+      "اعتمد الفاتورة": "Setujui faktur",
+      "الفحص ملقاش أي ملاحظة.": "Pemeriksaan tidak menemukan apa pun.",
+      "أخطاء حرجة": "Kesalahan kritis",
+      "تنبيهات": "Peringatan",
+      "فواتير لازم تراجعها الأول": "Faktur yang harus diperiksa dulu"
+    },
+    zh: {
+      "الملف اتقرا جزئيًا": "文件仅部分读取",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "从 PDF 提取的文本不干净：有些行缺少数量或价格。可见的数字已计入，缺失的未计入。",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "如果同一张发票有 Excel 或 CSV 版本，请上传以做完整检查；否则请手动核对这些不完整的行。",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "从图片读出的表格是近似的：采信前请核对数字。",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "五个字段都可见 —— 检查前请先核对。",
+      "لا توجد قائمة محفوظة": "没有已保存的列表",
+      "متستلمش الفاتورة قبل التصحيح": "修正前不要接收该发票",
+      "اعتمد الفاتورة": "确认该发票",
+      "الفحص ملقاش أي ملاحظة.": "检查没有发现任何问题。",
+      "أخطاء حرجة": "严重错误",
+      "تنبيهات": "提示",
+      "فواتير لازم تراجعها الأول": "需要先复核的发票"
+    },
+    hi: {
+      "الملف اتقرا جزئيًا": "फ़ाइल आंशिक रूप से पढ़ी गई",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF से निकला टेक्स्ट साफ़ नहीं है: कुछ पंक्तियाँ बिना मात्रा या दाम के आईं। दिखने वाले आँकड़े गिने गए, छूटे हुए नहीं।",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "अगर इसी बिल का Excel या CSV संस्करण है तो पूरी जाँच के लिए अपलोड करें। वरना अधूरी पंक्तियाँ हाथ से देखें।",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "तस्वीर से पढ़ी गई तालिका अनुमानित है: आँकड़ों पर भरोसा करने से पहले जाँचें।",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "पाँचों फ़ील्ड दिख रहे हैं — जाँच से पहले इन्हें देख लें।",
+      "لا توجد قائمة محفوظة": "कोई सहेजी हुई सूची नहीं",
+      "متستلمش الفاتورة قبل التصحيح": "सुधार से पहले बिल न लें",
+      "اعتمد الفاتورة": "बिल स्वीकृत करें",
+      "الفحص ملقاش أي ملاحظة.": "जाँच में कुछ नहीं मिला।",
+      "أخطاء حرجة": "गंभीर गलतियाँ",
+      "تنبيهات": "चेतावनियाँ",
+      "فواتير لازم تراجعها الأول": "जिन बिलों को पहले देखना है"
+    },
+    ur: {
+      "الملف اتقرا جزئيًا": "فائل جزوی طور پر پڑھی گئی",
+      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF سے نکلا متن صاف نہیں: کچھ سطریں بغیر مقدار یا قیمت کے آئیں۔ نظر آنے والے اعداد گنے گئے، چھوٹے ہوئے نہیں۔",
+      "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "اگر اسی بل کا Excel یا CSV نسخہ ہے تو مکمل جانچ کے لیے اپ لوڈ کریں۔ ورنہ ادھوری سطریں ہاتھ سے دیکھیں۔",
+      "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "تصویر سے پڑھی گئی جدول اندازاً ہے: اعداد پر بھروسہ کرنے سے پہلے جانچ لیں۔",
+      "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "پانچوں خانے نظر آ رہے ہیں — جانچ سے پہلے دیکھ لیں۔",
+      "لا توجد قائمة محفوظة": "کوئی محفوظ فہرست نہیں",
+      "متستلمش الفاتورة قبل التصحيح": "درستی سے پہلے بل وصول نہ کریں",
+      "اعتمد الفاتورة": "بل منظور کریں",
+      "الفحص ملقاش أي ملاحظة.": "جانچ میں کچھ نہیں ملا۔",
+      "أخطاء حرجة": "سنگین غلطیاں",
+      "تنبيهات": "انتباہات",
+      "فواتير لازم تراجعها الأول": "وہ بل جنہیں پہلے دیکھنا ہے"
+    },
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
