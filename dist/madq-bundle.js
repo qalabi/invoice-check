@@ -7974,8 +7974,11 @@
           });
           (inv.lines || []).forEach(function (l) { if (l && l.desc) blob.push(String(l.desc)); });
         } catch (e) {}
-        var flat = blob.join(' ').toUpperCase().replace(/[ \t]/g, '');
-        var found = (flat.match(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/g) || []).filter(function (x) { return x.length <= 34; });
+        /* بنسيب مسافة بين الخلايا، وإلا الأرقام بتلزق في الكلمات وحدود الكلمة بتضيع. */
+        var flat = blob.join(' ').toUpperCase().replace(/[ \t]+/g, ' ');
+        var found = (flat.match(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/g) || [])
+          .map(function (x) { return x.replace(/\s+/g, ''); })
+          .filter(function (x) { return x.length >= 15 && x.length <= 34; });
         if (!found.length || !cust) return;
         var iban = found[0];
         var key = 'madq-iban:' + cust;
