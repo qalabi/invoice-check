@@ -198,7 +198,7 @@
     var skipN = skipped.length, failN = findings.length;
     var runN = Math.max(0, totalChecks - skipN);
     var stats = { total: totalChecks, run: runN, pass: Math.max(0, runN - failN), fail: failN, skip: skipN };
-    try { window.MQ_STATS = stats; } catch (e) {}
+    try { window.MQ_STATS = stats; if (typeof window.paintIdentityScore === 'function') window.paintIdentityScore(); } catch (e) {}
     return { findings: findings, skipped: skipped, lines: lines.length, checkedLines: lines.length, stats: stats };
   }
 
