@@ -1344,7 +1344,7 @@ function renderHdrForm(){
 
 /* ---------- navigation ---------- */
 function go(name){
-  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', more:'s-more', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties', expenses:'s-expenses', profit:'s-profit', purchases:'s-purchases', inventory:'s-inventory', debts:'s-debts', docs:'s-docs', prices:'s-prices', reorder:'s-reorder', cash:'s-cash', approvals:'s-approvals', returns:'s-returns', cashier:'s-cashier', reports:'s-reports', projects:'s-projects', match:'s-match'};
+  const map = {upload:'s-upload', map:'s-map', batch:'s-batch', sheet:'s-sheet', issues:'s-issues', review:'s-review', archive:'s-archive', file:'s-file', 'co-map':'s-co-map', more:'s-more', co:'s-co', bud:'s-bud', budrep:'s-budrep', any:'s-any', insights:'s-insights', invoices:'s-invoices', pay:'s-pay', sav:'s-sav', score:'s-score', freight:'s-freight', hs:'s-hs', ship:'s-ship', parties:'s-parties', expenses:'s-expenses', profit:'s-profit', purchases:'s-purchases', inventory:'s-inventory', debts:'s-debts', docs:'s-docs', prices:'s-prices', reorder:'s-reorder', cash:'s-cash', approvals:'s-approvals', landed:'s-landed', returns:'s-returns', cashier:'s-cashier', reports:'s-reports', projects:'s-projects', match:'s-match'};
   const id = map[name] || 's-upload';
   $$('.screen').forEach(s => s.classList.remove('on'));
   $(id).classList.add('on');
@@ -2911,7 +2911,7 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع التي جاي من الرابط بيفضل ثابت، لا يتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs','ship','parties','expenses','profit','purchases','inventory','debts','docs','prices','reorder','cash','approvals','returns','cashier','reports','projects','match'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs','ship','parties','expenses','profit','purchases','inventory','debts','docs','prices','reorder','cash','approvals','landed','returns','cashier','reports','projects','match'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
@@ -3383,6 +3383,7 @@ function setModeCopy(){
       reorder: ['نقطة إعادة الطلب', 'Reorder point'],
       cash: ['التدفق النقدي المتوقع', 'Projected cash flow'],
       approvals: ['سجل الاعتماد', 'Approval log'],
+      landed: ['التكلفة الواقعة والهامش', 'Landed cost and margin'],
       cashier: ['ورق الكاشير', 'Cashier sheets'],
       projects: ['المشاريع', 'Projects'],
       month: ['تقرير مالي شهري', 'Monthly financial report']
@@ -3482,10 +3483,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses' || m === 'profit' || m === 'purchases' || m === 'inventory' || m === 'debts' || m === 'docs' || m === 'prices' || m === 'reorder' || m === 'cash' || m === 'approvals' || m === 'returns' || m === 'cashier' || m === 'reports' || m === 'projects' || m === 'match') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses' || m === 'profit' || m === 'purchases' || m === 'inventory' || m === 'debts' || m === 'docs' || m === 'prices' || m === 'reorder' || m === 'cash' || m === 'approvals' || m === 'landed' || m === 'returns' || m === 'cashier' || m === 'reports' || m === 'projects' || m === 'match') ? m : 'auto';
   setModeCopy();
   setSteps();
-  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses', profit: 'profit', purchases: 'purchases', inventory: 'inventory', debts: 'debts', docs: 'docs', prices: 'prices', reorder: 'reorder', cash: 'cash', approvals: 'approvals', returns: 'returns', cashier: 'cashier', reports: 'reports', projects: 'projects', match: 'match' };
+  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses', profit: 'profit', purchases: 'purchases', inventory: 'inventory', debts: 'debts', docs: 'docs', prices: 'prices', reorder: 'reorder', cash: 'cash', approvals: 'approvals', landed: 'landed', returns: 'returns', cashier: 'cashier', reports: 'reports', projects: 'projects', match: 'match' };
   go(_screenFor[S.mode] || 'upload');
 }
 

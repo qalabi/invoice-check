@@ -269,6 +269,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">سجل الاعتماد</span><span class="i18n-en">Approval log</span></b><i><span class="i18n-ar">كل اعتماد مُسجَّل: الفاتورة والمراجع والقرار والمبلغ على المحك، وفواتير مفحوصة لم تُعتمد.</span><span class="i18n-en">Every recorded approval: invoice, reviewer, decision, amount at risk, plus checked invoices with no approval.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="approvals"><span class="i18n-ar">افتح السجل</span><span class="i18n-en">Open the log</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">مستندات الشركة والعقود</span><span class="i18n-en">Company documents and contracts</span></b><i><span class="i18n-ar">سجل عقودك واتفاقياتك، وتنبيه لما انتهى أو يقترب من الانتهاء، وهدف الشركة — كل ذلك على جهازك.</span><span class="i18n-en">Your contracts and agreements, alerts for what ended or ends soon, and the company goal — all on your device.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="docs"><span class="i18n-ar">افتح السجل</span><span class="i18n-en">Open the register</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء التجارة</span><span class="i18n-en">Trade intelligence</span></b><i><span class="i18n-ar">فواتير الشحن وسجل الشحنات واقتراح كود HS.</span><span class="i18n-en">Freight invoices, shipments log and HS code suggestion.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="freight"><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></button><button type="button" class="secb" data-sec="ship"><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></button><button type="button" class="secb" data-sec="hs"><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">التكلفة الواقعة والهامش</span><span class="i18n-en">Landed cost and margin</span></b><i><span class="i18n-ar">لكل شحنة: بضاعة + شحن + رسوم = التكلفة الواقعة، والهامش الحقيقي بعدها.</span><span class="i18n-en">Per shipment: goods + freight + fees = landed cost, and the real margin after it.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="landed"><span class="i18n-ar">افتح الحساب</span><span class="i18n-en">Open the calculation</span></button></div></div>
       </div>
     </section>
 <style>
@@ -306,6 +307,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button type="button" class="psegbtn" data-m="reorder"><b><span class="i18n-ar">نقطة إعادة الطلب</span><span class="i18n-en">Reorder point</span></b><i><span class="i18n-ar">من الحركة الفعلية: متى تُعيد الطلب، وما الذي راكد.</span><span class="i18n-en">From actual movement: when to order again, and what is dead stock.</span></i></button>
         <button type="button" class="psegbtn" data-m="cash"><b><span class="i18n-ar">التدفق النقدي المتوقع</span><span class="i18n-en">Projected cash flow</span></b><i><span class="i18n-ar">داخل وخارج المتوقع خلال ٣٠ و٦٠ و٩٠ يوم من تواريخ الاستحقاق.</span><span class="i18n-en">Expected in and out over 30, 60 and 90 days from due dates.</span></i></button>
         <button type="button" class="psegbtn" data-m="approvals"><b><span class="i18n-ar">سجل الاعتماد</span><span class="i18n-en">Approval log</span></b><i><span class="i18n-ar">مين وافق على إيه وامتى، وفواتير فُحصت ولم تُعتمد.</span><span class="i18n-en">Who approved what and when, and invoices checked but not approved.</span></i></button>
+        <button type="button" class="psegbtn" data-m="landed"><b><span class="i18n-ar">التكلفة الواقعة والهامش</span><span class="i18n-en">Landed cost and margin</span></b><i><span class="i18n-ar">بضاعة + شحن + رسوم لكل شحنة، والهامش الحقيقي بعدهم.</span><span class="i18n-en">Goods + freight + fees per shipment, and the real margin after them.</span></i></button>
         <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
         <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
         <button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
@@ -1194,6 +1196,22 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     </div>
   </section>
 
+  <!-- ================= وضع التكلفة الواقعة ================= -->
+  <section id="s-landed" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">التكلفة الواقعة والهامش</h2>
+        <span class="chip info">في متصفحك فقط</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 10px">لكل شحنة من سجل الشحنات: التكلفة الواقعة = قيمة البضاعة + تكلفة الشحن + الرسوم، والهامش = قيمة البيع − التكلفة الواقعة. أي شحنة ناقصة أرقامها تُكتب «بيانات ناقصة» ولا يُحسب لها هامش.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="lndRefresh" type="button">حدّث الحساب</button>
+      </div>
+      <div class="muted" id="lndSum" style="font-size:12.5px;margin-top:8px" aria-live="polite"></div>
+      <div id="lndOut" aria-live="polite"></div>
+    </div>
+  </section>
+
   <!-- ================= وضع سجل الاعتماد ================= -->
   <section id="s-approvals" class="screen">
     <div class="card" style="padding:16px 18px">
@@ -1512,7 +1530,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=166"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=167"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-dates.js?v=1"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=128"></script>
@@ -1523,6 +1541,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-reorder.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-cashflow.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-approvals.js?v=1" defer></script>
+<script src="https://qalabi.github.io/invoice-check/madq-landed.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/counter.js?v=21" defer></script>
 <div class="legal-notice" dir="auto" style="max-width:1100px;margin:10px auto 20px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7"><span data-i18n="© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي."><span class="i18n-ar">© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.</span><span class="i18n-en">© 2026 Mudaqqiq — All rights reserved. Copying the site, its design, its data or republishing it without written permission is not allowed.</span></span></div>
 <script>
