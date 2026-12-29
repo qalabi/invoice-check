@@ -79,13 +79,20 @@
           what: T('الملف لا يوجد فيه إجمالي للسطر هذا، فلا يوجد شيء أقارنه.', 'The file has no total for this line, so there is nothing to compare.')
         });
       } else if (Math.abs(lt - calc) > TOL) {
+        /* إجمالي أقل من الكمية × السعر ممكن يكون خصم سطر مش مكتوب كعمود.
+           إجمالي أكبر مستحيل يكون خصم، فده خطأ قاطع. */
+        var lower = lt < calc;
         findings.push({
-          level: 'error',
+          level: lower ? 'warn' : 'error',
           where: T('السطر {r}', 'line {r}', { r: row }),
-          title: T('إجمالي السطر غير مطابق', 'Line total does not match'),
+          title: lower
+            ? T('فرق بين الكمية × السعر والإجمالي — ممكن خصم سطر', 'Gap between quantity × price and the total — may be a line discount')
+            : T('إجمالي السطر غير مطابق', 'Line total does not match'),
           expected: money(calc, cur),
           actual: money(lt, cur),
-          rule: T('إجمالي السطر = الكمية × سعر الوحدة − الخصم.', 'Line total = quantity × unit price − discount.')
+          rule: lower
+            ? T('الإجمالي أقل من الكمية × السعر بمقدار {d}. ممكن يكون خصم على السطر أو خطأ — راجعه، مش مؤكد.', 'The total is {d} below quantity × price. That may be a line discount or a mistake — check it, it is not confirmed.', { d: money(r2(calc - lt), cur) })
+            : T('إجمالي السطر = الكمية × سعر الوحدة − الخصم.', 'Line total = quantity × unit price − discount.')
         });
       }
 
