@@ -854,6 +854,7 @@ function loadMapping(sig){
    بنقسّم السطر على مسافتين أو أكتر أو تاب. لو السطر طلع خلية واحدة، بنجرّب
    الشكل الشائع في الفواتير: وصف … رقم رقم (كمية وسعر/إجمالي). لو مش واضح
    بنسيبه صف واحد بعمود واحد، والسطر ده بيتعلّم «راجع السطر ده» بدل التخمين. */
+const COL_WORDS = ['كود الصنف','كود البند','وصف الصنف','إجمالي السطر','اجمالي السطر','سعر الوحدة','الكمية','الكميه','الإجمالي','الاجمالي','الوصف','الصنف','الوحدة','السعر','الخصم','الضريبة','item code','description','quantity','unit price','line total','total','price','qty','unit','discount','vat','code'];
 function textToRows(text){
   const out = [];
   const lines = String(text || '').split(/\r?\n/);
@@ -862,9 +863,31 @@ function textToRows(text){
     if (!raw.trim()) { out.push([]); return; }
     let cells = raw.split(/\s{2,}|\t|\s*\|\s*/).map(c => c.trim()).filter(c => c !== '');
     if (cells.length < 2){
-      const m = raw.trim().match(/^(.*?\S)\s+(\d[\d.,]*)\s+(\d[\d.,]*)\s*$/);
-      if (m) cells = [m[1].trim(), m[2], m[3]];
-      else cells = [raw.trim()];
+      /* سطر عناوين ملزوق («كود الصنف الوصف الكمية السعر الإجمالي»): بنقسّمه على أسماء الأعمدة نفسها */
+      const low = raw.toLowerCase();
+      const hits = [];
+      COL_WORDS.forEach(function(w){
+        let from = 0, idx;
+        while ((idx = low.indexOf(w.toLowerCase(), from)) > -1){ hits.push({i: idx, w: w.length}); from = idx + w.length; }
+      });
+      const uniq = [];
+      hits.sort((a, b) => a.i - b.i).forEach(function(h){
+        if (!uniq.length || h.i >= uniq[uniq.length - 1].i + uniq[uniq.length - 1].w) uniq.push(h);
+      });
+      if (uniq.length >= 3){
+        cells = uniq.map((h, k) => raw.slice(h.i, k + 1 < uniq.length ? uniq[k + 1].i : raw.length).trim()).filter(c => c !== '');
+      } else {
+        /* سطر بند: النص الأول، وبعده كل رقم خلية لوحده — الترتيب زي ما هو، والسطر بيتعلّم للمراجعة */
+        const parts = raw.trim().split(/\s+/);
+        const nums = [];
+        parts.forEach(function(p){ if (/^[-+]?\d[\d.,]*$/.test(p)) nums.push(p); });
+        if (nums.length >= 2){
+          const firstNum = raw.trim().indexOf(nums[0]);
+          const head = raw.trim().slice(0, firstNum).trim();
+          const tail = raw.trim().slice(firstNum).split(/\s+/).filter(Boolean);
+          cells = (head ? [head] : []).concat(tail);
+        } else cells = [raw.trim()];
+      }
     }
     out.push(cells);
   });
