@@ -1092,6 +1092,20 @@ async function loadFiles(fileList){
   } else {
     go('batch');
   }
+  /* لو الفاتورة اتقدمت قبل كده في نفس الجلسة، الشاشة لازم تقولها — مش سطر مخفي في الدفعة */
+  const dupInv = S.invoices.filter(i => i.sessionDup)[0];
+  if (dupInv){
+    setTimeout(function(){
+      const host = document.querySelector('.screen.on') || document.body;
+      const old = document.getElementById('mqDupBanner');
+      if (old) old.remove();
+      const bn = document.createElement('div');
+      bn.id = 'mqDupBanner';
+      bn.style.cssText = 'margin:12px 0;padding:11px 13px;border-radius:12px;background:#fdecec;border:1px solid #f3c2c2;font-size:13.5px;color:#8c1c1c';
+      bn.textContent = T('الفاتورة دي اترفعت قبل كده في نفس الجلسة — رقم ', 'This invoice was already uploaded in this session: no. ') + (dupInv.sessionDup || '');
+      host.insertBefore(bn, host.firstChild);
+    }, 400);
+  }
 }
 
 function buildLines(inv){
