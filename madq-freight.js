@@ -209,7 +209,7 @@
     html += '</div>';
 
     html += '<div class="frnote">' + L(
-      'الفرق كله «للمراجعة» غير مبلغ مسترد. المؤكد هو الخطأ الحسابي بس؛ فروق الأسعار والبنود غير في الاتفاق والتكرار محتاجة مراجعة أو موافقة.',
+      'الفرق كله «للمراجعة» غير مبلغ مسترد. المؤكد هو الخطأ الحسابي فقط؛ فروق الأسعار والبنود غير في الاتفاق والتكرار محتاجة مراجعة أو موافقة.',
       'Every difference is “to review”, not a refund. Only arithmetic errors are certain; rate differences, unagreed charges and duplicates need checking or approval.'
     ) + '</div>';
 

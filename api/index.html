@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API — مدقّق</title>
-<meta name="description" content="واجهة برمجية بسيطة لتسجيل نتيجة فحص في مدقّق: الحقول، المفتاح، مثال curl ومثال JavaScript، وإيه اللي أي زائر يقدر يعمله.">
+<meta name="description" content="واجهة برمجية بسيطة لتسجيل نتيجة فحص في مدقّق: الحقول، المفتاح، مثال curl ومثال JavaScript، وإيه التي أي زائر يقدر يعمله.">
 <link rel="canonical" href="https://qalabi.github.io/invoice-check/api/">
 <meta name="robots" content="index">
 <meta name="theme-color" content="#0A5C43">
@@ -60,7 +60,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
   <main>
     <h1><span class="t-ar">API مدقّق</span><span class="t-en">Mudaqqiq API</span></h1>
     <p class="lead">
-      <span class="t-ar">واجهة واحدة بسيطة: تسجّل نتيجة فحص في مدقّق من نظامك إنت. مفيش قراءة، ومفيش بيانات حد تاني.</span>
+      <span class="t-ar">واجهة واحدة بسيطة: تسجّل نتيجة فحص في مدقّق من نظامك إنت. لا يوجد قراءة، ومفيش بيانات حد تاني.</span>
       <span class="t-en">One simple endpoint: record a check result from your own system. No reading, and no access to anyone else's data.</span>
     </p>
 
@@ -68,7 +68,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
       <h2><span class="t-ar">العنوان والمفتاح</span><span class="t-en">Endpoint and key</span></h2>
       <p><span class="t-ar">العنوان:</span><span class="t-en">Endpoint:</span><br><code class="inline">POST https://looepytttvyowhtenmnp.supabase.co/rest/v1/mudq_api_events</code></p>
       <p><span class="t-ar">المفتاح (public، مصمم للمتصفح):</span><span class="t-en">Key (public, built for the browser):</span><br><code class="inline">sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df</code></p>
-      <p class="warn"><span class="t-ar">المفتاح ده بيسمح بالإضافة بس. مفيش مفتاح إداري في أي كود بيوصل للمتصفح، ومفيش حد يقدر يقرا السجلات من غير حساب صاحب المشروع.</span>
+      <p class="warn"><span class="t-ar">المفتاح هذا بيسمح بالإضافة فقط. لا يوجد مفتاح إداري في أي كود يصل للمتصفح، ومفيش حد يقدر يقرا السجلات من غير حساب صاحب المشروع.</span>
       <span class="t-en">This key allows inserts only. No admin key is ever shipped to a browser, and nobody can read the records without the project owner's account.</span></p>
     </div>
 
@@ -84,7 +84,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
           <tr><td><code class="inline">payload</code></td><td><span class="t-ar">JSON لحد ٦٤ كيلوبايت</span><span class="t-en">JSON up to 64 KB</span></td><td><span class="t-ar">لأ</span><span class="t-en">no</span></td></tr>
         </tbody>
       </table>
-      <p class="warn"><span class="t-ar">متحطّش في <code class="inline">payload</code> بيانات شخصية أو أسعار عملاء. اللي بتبعتة بيتحفظ زي ما هو، وأي زائر عنده المفتاح يقدر يبعت.</span>
+      <p class="warn"><span class="t-ar">متحطّش في <code class="inline">payload</code> بيانات شخصية أو أسعار عملاء. ما تبعتة يُحفَظ مثل ما هو، وأي زائر عنده المفتاح يقدر يبعت.</span>
       <span class="t-en">Do not put personal data or customer prices in <code class="inline">payload</code>. What you send is stored as sent, and anyone holding the key can send.</span></p>
     </div>
 
@@ -111,10 +111,10 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
     </div>
 
     <div class="card">
-      <h2><span class="t-ar">إيه اللي أي زائر يقدر يعمله وإيه اللي لأ</span><span class="t-en">What anyone can and cannot do</span></h2>
-      <p class="ok"><span class="t-ar"><b>يقدر:</b> يضيف سجل واحد في المرة، بالحقول المسموحة بس، وبحد أقصى للحجم.</span><span class="t-en"><b>Can:</b> add one record at a time, with the allowed fields only, within the size limits.</span></p>
-      <p class="warn"><span class="t-ar"><b>ما يقدرش:</b> يقرا أي سجل (حتى اللي هو كتبه)، يعدّل، يمسح، يشوف بيانات حد تاني، أو يستخدم مفتاح إداري.</span><span class="t-en"><b>Cannot:</b> read any record (not even the one it wrote), update, delete, see anyone else's data, or use an admin key.</span></p>
-      <p><span class="t-ar">القراءة والتصدير من لوحة صاحب المشروع بس. القيود على مستوى الجدول: Row Level Security مفعّلة، والصلاحية الممنوحة للمفتاح العام هي «إضافة» فقط.</span>
+      <h2><span class="t-ar">ماذا التي أي زائر يقدر يعمله وإيه التي لأ</span><span class="t-en">What anyone can and cannot do</span></h2>
+      <p class="ok"><span class="t-ar"><b>يقدر:</b> يضيف سجل واحد في المرة، بالحقول المسموحة فقط، وبحد أقصى للحجم.</span><span class="t-en"><b>Can:</b> add one record at a time, with the allowed fields only, within the size limits.</span></p>
+      <p class="warn"><span class="t-ar"><b>ما يقدرش:</b> يقرا أي سجل (حتى التي هو كتبه)، يعدّل، يمسح، يشوف بيانات حد تاني، أو يستخدم مفتاح إداري.</span><span class="t-en"><b>Cannot:</b> read any record (not even the one it wrote), update, delete, see anyone else's data, or use an admin key.</span></p>
+      <p><span class="t-ar">القراءة والتصدير من لوحة صاحب المشروع فقط. القيود على مستوى الجدول: Row Level Security مفعّلة، والصلاحية الممنوحة للمفتاح العام هي «إضافة» فقط.</span>
       <span class="t-en">Reading and exporting happen only in the project owner's dashboard. The restrictions are enforced on the table: Row Level Security is on, and the public key is granted insert only.</span></p>
     </div>
 
@@ -129,7 +129,7 @@ html[lang="ar"] .t-en{display:none}html[lang="en"] .t-ar{display:none}
     </div>
 
     <footer>
-      <div><span class="t-ar">مدقّق: API. المفتاح العام للإضافة بس.</span><span class="t-en">Mudaqqiq API. The public key is insert only.</span></div>
+      <div><span class="t-ar">مدقّق: API. المفتاح العام للإضافة فقط.</span><span class="t-en">Mudaqqiq API. The public key is insert only.</span></div>
       <a href="../"><span class="t-ar">افحص ملفك</span><span class="t-en">Check your file</span></a>
     </footer>
   </main>

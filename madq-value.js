@@ -388,7 +388,7 @@
       + '<div class="mv-sub">' + E(T('الأرقام هذه محسوبة من ملفك. اسأل أي سؤال عن الملف وهتلاقي الإجابة من الأرقام نفسها.', 'These numbers come from your file. Ask anything about the file and the answer comes from those numbers.')) + '</div>'
       + '<div class="mv-ans" id="mvAnsText">' + E(analysisText(list)) + '</div>'
       + '<div class="mv-chat">'
-      + '<input id="mvQ" type="text" placeholder="' + E(T('مثال: أكبر مشكلة فين؟ الإجمالي كام؟ الضريبة كام؟', 'e.g. where is the biggest problem? what is the total? how much VAT?')) + '">'
+      + '<input id="mvQ" type="text" placeholder="' + E(T('مثال: أكبر مشكلة أين؟ الإجمالي كام؟ الضريبة كام؟', 'e.g. where is the biggest problem? what is the total? how much VAT?')) + '">'
       + '<button class="btn primary" id="mvAsk" type="button">' + E(T('اسأل', 'Ask')) + '</button>'
       + '</div>'
       + '<div class="mv-ans" id="mvAns"></div>'
@@ -715,7 +715,7 @@
         'Last month the money at stake was {p}, this month {n}: {w}.',
         { p: fm(before.risk, inv), n: fm(now.risk, inv), w: d > 0 ? T('زاد', 'up') : d < 0 ? T('قل', 'down') : T('مثل ما هو', 'flat') });
     } else {
-      trend = T('لا يوجد شهر سابق متسجل على الجهاز ده، فالمقارنة هتظهر من الشهر الجاي.', 'No earlier month is recorded on this device, so the comparison appears next month.');
+      trend = T('لا يوجد شهر سابق متسجل على الجهاز هذا، فالمقارنة هتظهر من الشهر الجاي.', 'No earlier month is recorded on this device, so the comparison appears next month.');
     }
     var cur = m.cur || '';
     var bullets = [];
@@ -954,7 +954,7 @@
       + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><h2 class="sec">' + E(T('توقع المبيعات من تاريخك', 'Sales forecast from your history')) + '</h2>'
       + '<span class="chip info">' + E(T('بالاتجاه والموسمية', 'trend and seasonality')) + '</span><div style="flex:1"></div>'
       + '<button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الصق مبيعاتك شهر بشهر من Excel: سنة-شهر وفاصلة والمبلغ. 12 شهر أحسن حاجة، و24 شهر يشغّل الموسمية كاملة.', 'Paste your monthly sales from Excel: year-month, comma, amount. 12 months is good; 24 months turns on full seasonality.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الصق مبيعاتك شهر بشهر من Excel: سنة-شهر وفاصلة والمبلغ. 12 شهر أحسن شيء، و24 شهر يشغّل الموسمية كاملة.', 'Paste your monthly sales from Excel: year-month, comma, amount. 12 months is good; 24 months turns on full seasonality.')) + '</div>'
       + '<textarea id="mvFcIn" rows="6" style="width:100%;padding:10px 12px;border:1px solid var(--line,#e5e7eb);border-radius:10px;font:inherit;font-size:13px;background:var(--card,#fff);color:inherit" placeholder="2026-01, 12000&#10;2026-02, 13500&#10;2026-03, 12800"></textarea>'
       + '<div style="margin-top:10px"><button class="btn primary" id="mvFcRun" type="button">' + E(T('احسب التوقع', 'Forecast')) + '</button></div>'
       + '<div id="mvFcOut" style="margin-top:14px">' + out + '</div>'

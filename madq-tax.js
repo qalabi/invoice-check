@@ -289,7 +289,7 @@
     if (!taxNo) {
       out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الفاتورة مفيهاش رقم ضريبي.', 'The invoice carries no tax number.'), fix: t('اكتب الرقم الضريبي للطرف التاني في خانته.', 'Enter the other party tax number in its field.'), ref: t('الرقم الضريبي للطرفين', 'tax number for both parties'), src: SRC_PEPPOL });
     } else if (ref.digitsOnly && !/^\d+$/.test(taxNo)) {
-      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}»، والمعيار عندك أرقام فقط.', 'The number contains letters or symbols: "{v}", and your standard is digits only.', { v: taxNo }), fix: t('خليه أرقام بس، أو غيّر الشكل في معايير الفحص.', 'Make it digits only, or change the shape in the check settings.'), ref: t('أرقام فقط', 'digits only'), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}»، والمعيار عندك أرقام فقط.', 'The number contains letters or symbols: "{v}", and your standard is digits only.', { v: taxNo }), fix: t('خليه أرقام فقط، أو غيّر الشكل في معايير الفحص.', 'Make it digits only, or change the shape in the check settings.'), ref: t('أرقام فقط', 'digits only'), src: SRC_PEPPOL });
     } else if (ref.taxNoLen && taxNo.length !== ref.taxNoLen) {
       out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} خانة، والطول التي محدد {b}.', 'The number is {a} characters and the set length is {b}.', { a: taxNo.length, b: ref.taxNoLen }), fix: t('راجع الرقم، أو غيّر الطول من فوق.', 'Check the number, or change the length above.'), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
     } else if (!ref.taxNoLen) {
@@ -667,7 +667,7 @@
       return {
         a: hits.length === 1
           ? t('{d} (كود {c}): كمية {q}، سعر {p}، إجمالي {v} · السطر {r}.', '{d} (code {c}): quantity {q}, price {p}, total {v} · line {r}.', { d: one.desc || '·', c: one.code || '·', q: fmt(one.qty), p: fmt(one.price), v: money2(v1, i), r: one.rowNo })
-          : t('لقيت {n} بند فيهم الكلمة دي، أولهم {d} (كود {c}) بإجمالي {v}.', 'I found {n} items with that word; the first is {d} (code {c}) with a total of {v}.', { n: hits.length, d: one.desc || '·', c: one.code || '·', v: money2(v1, i) }),
+          : t('لقيت {n} بند فيهم الكلمة هذه، أولهم {d} (كود {c}) بإجمالي {v}.', 'I found {n} items with that word; the first is {d} (code {c}) with a total of {v}.', { n: hits.length, d: one.desc || '·', c: one.code || '·', v: money2(v1, i) }),
         w: t('من سطور الملف نفسه.', 'From the file lines themselves.')
       };
     }
@@ -868,7 +868,7 @@
         + (s.afterMoney ? ' ' + E(t('فرق الضريبة في السطور هذه {v} · راجع مع المحاسب الطريقة المعتمدة عندكم.', 'The VAT difference on those lines is {v} · check with your accountant which method you use.', { v: money2(s.afterMoney, i) })) : '')
         + '</div>';
     } else if (s.n) {
-      disc = '<div class="mi-note">' + E(t('لا يوجد خصم على السطور في الملف ده، فمقارنة «قبل/بعد الضريبة» مااتعملتش.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
+      disc = '<div class="mi-note">' + E(t('لا يوجد خصم على السطور في الملف هذا، فمقارنة «قبل/بعد الضريبة» مااتعملتش.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
     }
 
     var rows = la.rows.map(function (r) {
@@ -1079,7 +1079,7 @@
       + '<div class="mi-card"><div class="mi-h">' + E(t('أنواع الأخطاء', 'Error types')) + '<span class="mi-hs">' + E(t('أعلى 6', 'top 6')) + '</span></div>'
       + (typeRows || '<div class="mi-none">' + E(t('لا توجد ملاحظات في الشهر هذا.', 'No notes this month.')) + '</div>')
       + '</div></div>'
-      + '<div class="mi-cap">' + E(t('السجلات التي اتفحصت قبل التحديث هذا محفوظة بعدد الملاحظات بس، من غير إجماليات، فغير داخلة في المصروف الضريبي.',
+      + '<div class="mi-cap">' + E(t('السجلات التي اتفحصت قبل التحديث هذا محفوظة بعدد الملاحظات فقط، من غير إجماليات، فغير داخلة في المصروف الضريبي.',
         'Checks made before this update stored note counts only, without totals, so they are not part of the tax expense.')) + '</div>';
   }
 

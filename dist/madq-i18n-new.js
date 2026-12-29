@@ -6,7 +6,7 @@
     fr: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Chiffres de votre navigateur, actualisés à l’ouverture de l’écran. Cliquez sur un module pour l’ouvrir.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Articles et mouvements entrants et sortants ; le solde se calcule à partir des mouvements.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Qui doit quoi, et chaque paiement est déduit du solde.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Qui doit quoi, et chaque paiement est déduit du solde.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Retour client et retour fournisseur ; le stock se met à jour tout seul.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Un reçu depuis le navigateur ; la vente sort du stock.",
       "مشاريع وربحية": "Projets et rentabilité",
@@ -64,7 +64,7 @@
     es: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artículos y movimientos de entrada y salida; el saldo se calcula con los movimientos.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Quién debe qué, y cada pago se descuenta del saldo.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Quién debe qué, y cada pago se descuenta del saldo.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Devolución de cliente y de proveedor; el stock se actualiza solo.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Un recibo desde el navegador; la venta sale del stock.",
       "مشاريع وربحية": "Proyectos y rentabilidad",
@@ -122,7 +122,7 @@
     de: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artikel und Zu- und Abgänge; der Bestand wird aus den Bewegungen berechnet.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Wer wem was schuldet; jede Zahlung wird vom Saldo abgezogen.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Wer wem was schuldet; jede Zahlung wird vom Saldo abgezogen.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Kunden- und Lieferantenrücksendung; der Bestand aktualisiert sich selbst.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Ein Beleg aus dem Browser; der Verkauf geht vom Lager ab.",
       "مشاريع وربحية": "Projekte und Rentabilität",
@@ -180,7 +180,7 @@
     pt: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artigos e movimentos de entrada e saída; o saldo é calculado a partir dos movimentos.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Quem deve o quê, e cada pagamento é deduzido do saldo.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Quem deve o quê, e cada pagamento é deduzido do saldo.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Devolução de cliente e de fornecedor; o stock atualiza-se sozinho.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Um recibo a partir do navegador; a venda sai do stock.",
       "مشاريع وربحية": "Projetos e rentabilidade",
@@ -238,7 +238,7 @@
     ru: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Позиции и приход-расход; остаток считается по движениям.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Кто кому сколько должен; каждый платёж вычитается из остатка.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Кто кому сколько должен; каждый платёж вычитается из остатка.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Возврат от клиента и поставщику; склад обновляется сам.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Чек из браузера; продажа списывается со склада.",
       "مشاريع وربحية": "Проекты и рентабельность",
@@ -296,7 +296,7 @@
     tr: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Kalemler ve giriş-çıkış hareketleri; bakiye hareketlerden hesaplanır.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Kim kime ne borçlu; her ödeme bakiyeden düşülür.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Kim kime ne borçlu; her ödeme bakiyeden düşülür.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Müşteri ve tedarikçi iadesi; stok kendiliğinden güncellenir.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Tarayıcıdan bir fiş; satış stoktan düşer.",
       "مشاريع وربحية": "Projeler ve kârlılık",
@@ -354,7 +354,7 @@
     zh: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "品项与出入库；结余按出入库计算。",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "谁欠谁多少；每笔付款都从余额中扣除。",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "谁欠谁多少；每笔付款都从余额中扣除。",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "客户退货与供应商退货；库存自动更新。",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "在浏览器里开收据；销售从库存扣减。",
       "مشاريع وربحية": "项目与盈利",
@@ -412,7 +412,7 @@
     hi: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "किस पर कितना बाकी; हर भुगतान शेष से घटता है।",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "किस पर कितना बाकी; हर भुगतान शेष से घटता है।",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "ग्राहक और आपूर्तिकर्ता वापसी; स्टॉक अपने आप बदलता है।",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "ब्राउज़र से रसीद; बिक्री स्टॉक से घटती है।",
       "مشاريع وربحية": "परियोजनाएँ और लाभप्रदता",
@@ -470,7 +470,7 @@
     id: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Barang dan mutasi masuk-keluar; saldo dihitung dari mutasi.",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Siapa berutang apa; setiap pembayaran mengurangi saldo.",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Siapa berutang apa; setiap pembayaran mengurangi saldo.",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Pengembalian pelanggan dan pemasok; stok diperbarui sendiri.",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Struk dari peramban; penjualan mengurangi stok.",
       "مشاريع وربحية": "Proyek dan profitabilitas",
@@ -528,7 +528,7 @@
     ur: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
-      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "کس پر کتنا باقی ہے؛ ہر ادائیگی بقیہ سے کم ہوتی ہے۔",
+      "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "کس پر کتنا باقی ہے؛ ہر ادائیگی بقیہ سے کم ہوتی ہے۔",
       "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "گاہک اور سپلائر کی واپسی؛ اسٹاک خود بہ خود بدلتا ہے۔",
       "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "براؤزر سے رسید؛ فروخت اسٹاک سے کم ہوتی ہے۔",
       "مشاريع وربحية": "منصوبے اور نفع",

@@ -73,7 +73,7 @@ small,.note,.muted{font-size:13px}
 </head>
 <body>
 <div id="movedNotice" style="margin:0;padding:14px 18px;background:#e8f5ee;border-bottom:1px solid #bfe3cd;color:#14532d;font:400 15px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;text-align:center">
-  <b>حاسبة العائد اتنقلت جوه مدقق.</b> نفس الحاسبة بقت وضع «حصيلة — عائد الادخار» جوه مدقق. بنحوّلك عليها دلوقتي — أو
+  <b>حاسبة العائد اتنقلت جوه مدقق.</b> نفس الحاسبة بقت وضع «حصيلة — عائد الادخار» جوه مدقق. بنحوّلك عليها الآن — أو
   <a href="https://qalabi.github.io/invoice-check/?mode=sav" style="color:#0b6b4d;font-weight:700">افتح حاسبة عائد الادخار في مدقق</a>.
 </div>
 <script>setTimeout(function(){try{location.replace('https://qalabi.github.io/invoice-check/?mode=sav');}catch(e){}},2000);</script>
@@ -91,11 +91,11 @@ small,.note,.muted{font-size:13px}
   </header>
   <main>
     <h1><span class="i18n-ar">حاسبة عائد الادخار</span><span class="i18n-en">Savings yield calculator</span></h1>
-    <p class="lead"><span class="i18n-ar">اكتب المبلغ والعملة والسعر اللي عندك، والأداة تقولك العائد السنوي والشهري والربع سنوي وإجمالي المدة. مفيش أسعار جاهزة ولا بنك معيّن، والحساب كله على جهازك.</span><span class="i18n-en">Enter the amount, the currency and your own rate, and the tool shows the annual, monthly and quarterly yield and the total for the term. No preset rates and no particular bank; everything is computed on your device.</span></p>
+    <p class="lead"><span class="i18n-ar">اكتب المبلغ والعملة والسعر التي عندك، والأداة تخبرك العائد السنوي والشهري والربع سنوي وإجمالي المدة. لا يوجد أسعار جاهزة ولا بنك معيّن، والحساب كله على جهازك.</span><span class="i18n-en">Enter the amount, the currency and your own rate, and the tool shows the annual, monthly and quarterly yield and the total for the term. No preset rates and no particular bank; everything is computed on your device.</span></p>
     <div class="card">
       <label for="amt"><span class="i18n-ar">المبلغ</span><span class="i18n-en">Amount</span></label>
       <input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="100000">
-      <label for="cur"><span class="i18n-ar">العملة (رمز أو اسم، زي USD أو EUR)</span><span class="i18n-en">Currency (a code or a name, such as USD or EUR)</span></label>
+      <label for="cur"><span class="i18n-ar">العملة (رمز أو اسم، مثل USD أو EUR)</span><span class="i18n-en">Currency (a code or a name, such as USD or EUR)</span></label>
       <input id="cur" type="text" maxlength="12" placeholder="USD">
       <label for="rate"><span class="i18n-ar">سعر العائد السنوي (%)</span><span class="i18n-en">Annual yield rate (%)</span></label>
       <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5">
@@ -104,12 +104,12 @@ small,.note,.muted{font-size:13px}
       <button class="go" id="go" type="button"><span class="i18n-ar">احسب</span><span class="i18n-en">Calculate</span></button>
       <div class="res" id="out" aria-live="polite"></div>
     </div>
-    <h2><span class="i18n-ar">إزاي بنحسب؟</span><span class="i18n-en">How is it computed?</span></h2>
-    <p><span class="i18n-ar">العائد السنوي = المبلغ × السعر ÷ 100. العائد الشهري = العائد السنوي ÷ 12، والربع سنوي = العائد السنوي ÷ 4. إجمالي المدة = العائد السنوي × عدد السنوات، والمبلغ الأصلي بيرجع في النهاية زي ما هو.</span><span class="i18n-en">Annual yield = amount × rate ÷ 100. Monthly yield = annual ÷ 12, quarterly = annual ÷ 4. Total for the term = annual × the number of years, and the principal comes back unchanged at the end.</span></p>
-    <p class="note"><span class="i18n-ar">الحساب بسيط: مفيش تراكم عائد على عائد، ومفيش ضريبة ولا رسوم. لو السعر بيتغيّر مع الوقت، احسب كل فترة لوحدها بسعرها.</span><span class="i18n-en">The calculation is simple: no compounding, no tax and no fees. If the rate changes over time, calculate each period on its own with its own rate.</span></p>
-    <p class="note"><span class="i18n-ar">مثال: 10,000 بأي عملة وبسعر 5% = 500 في السنة، يعني 41.67 في الشهر، وعلى سنتين = 1,000 عائد.</span><span class="i18n-en">Example: 10,000 in any currency at 5% = 500 a year, which is 41.67 a month, and over two years = 1,000 of yield.</span></p>
+    <h2><span class="i18n-ar">كيف بنحسب؟</span><span class="i18n-en">How is it computed?</span></h2>
+    <p><span class="i18n-ar">العائد السنوي = المبلغ × السعر ÷ 100. العائد الشهري = العائد السنوي ÷ 12، والربع سنوي = العائد السنوي ÷ 4. إجمالي المدة = العائد السنوي × عدد السنوات، والمبلغ الأصلي يُعيد في النهاية مثل ما هو.</span><span class="i18n-en">Annual yield = amount × rate ÷ 100. Monthly yield = annual ÷ 12, quarterly = annual ÷ 4. Total for the term = annual × the number of years, and the principal comes back unchanged at the end.</span></p>
+    <p class="note"><span class="i18n-ar">الحساب بسيط: لا يوجد تراكم عائد على عائد، ومفيش ضريبة ولا رسوم. لو السعر بيتغيّر مع الوقت، احسب كل فترة لوحدها بسعرها.</span><span class="i18n-en">The calculation is simple: no compounding, no tax and no fees. If the rate changes over time, calculate each period on its own with its own rate.</span></p>
+    <p class="note"><span class="i18n-ar">مثال: 10,000 بأي عملة وبسعر 5% = 500 في السنة، أي 41.67 في الشهر، وعلى سنتين = 1,000 عائد.</span><span class="i18n-en">Example: 10,000 in any currency at 5% = 500 a year, which is 41.67 a month, and over two years = 1,000 of yield.</span></p>
   </main>
-  <footer><span class="i18n-ar">أداة حساب تقريبية للتعريف فقط، مش نصيحة مالية. الحساب بسيط (من غير ضريبة أو رسوم) وبيتم على جهازك.</span><span class="i18n-en">An approximate calculator for information only, not financial advice. The calculation is simple (no tax or fees) and runs on your device.</span></footer>
+  <footer><span class="i18n-ar">أداة حساب تقريبية للتعريف فقط، غير نصيحة مالية. الحساب بسيط (من غير ضريبة أو رسوم) وبيتم على جهازك.</span><span class="i18n-en">An approximate calculator for information only, not financial advice. The calculation is simple (no tax or fees) and runs on your device.</span></footer>
 </div>
 <script>
 (function(){

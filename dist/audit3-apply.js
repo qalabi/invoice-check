@@ -49,7 +49,7 @@
     var c = cur(), lang = window.LANG === 'en' ? 'en' : 'ar';
     var tol = 0.05;
 
-    /* 1) فرق التقريب: لو التطبيق قال «إجمالي السطر غلط» والفرق صغير، يبقى تنبيه مش خطأ */
+    /* 1) فرق التقريب: لو التطبيق قال «إجمالي السطر غلط» والفرق صغير، يبقى تنبيه غير خطأ */
     inv.findings.forEach(function (f) {
       if (f.scope === 'line' && f.row && /إجمالي السطر غلط|Line total/.test(String(f.type))) {
         var ln = (inv.lines || []).filter(function (l) { return l.rowNo === f.row; })[0];
@@ -59,7 +59,7 @@
         var diff = Math.round((lt - (q * p - d)) * 100) / 100;
         if (Math.abs(diff) > 0 && Math.abs(diff) <= tol) {
           f.sev = 'warn';
-          f.why = String(f.why || '') + ' ' + T('الفرق {x} بس، وده فرق تقريب مش خطأ حسابي.', 'The difference is only {x}, which is rounding, not an arithmetic error.', { x: A.money(Math.abs(diff), c) });
+          f.why = String(f.why || '') + ' ' + T('الفرق {x} فقط، وهذا فرق تقريب غير خطأ حسابي.', 'The difference is only {x}, which is rounding, not an arithmetic error.', { x: A.money(Math.abs(diff), c) });
         }
       }
     });

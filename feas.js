@@ -96,7 +96,7 @@
       + field('fName', 'اسم المشروع', '', 'text', { ph: 'مثال: ورشة صغيرة' })
       + field('fCur', 'العملة', 'الرمز التي تحب يظهر جنب الأرقام', 'text', { ph: 'USD' })
       + field('fUnit', 'اسم الوحدة', 'ما تبيعه', 'text', { ph: 'قطعة' })
-      + field('fDesc', 'وصف قصير', '', 'textarea', { wide: true, ph: 'المشروع يفعل إيه، لمين' })
+      + field('fDesc', 'وصف قصير', '', 'textarea', { wide: true, ph: 'المشروع يفعل ماذا، لمين' })
       + field('fPrice', 'سعر بيع الوحدة', 'رقم', 'number')
       + field('fVar', 'التكلفة المتغيرة للوحدة', 'الخامات والشغل لكل وحدة', 'number')
       + field('fVol', 'الكمية المتوقعة شهريًا', 'بالوحدة', 'number')
@@ -179,7 +179,7 @@
       capNote = r.minCash < 0 ? 'منهم ' + money(-r.minCash, cur) + ' عجز كاش في الشهر ' + r.fundingGapMonth : 'الكاش مبيغطاش تحت الصفر بالأرقام هذه';
     } else if (r.totals.startup) {
       capNeed = r.totals.startup;
-      capNote = 'تكاليف البدء بس؛ العجز محتاج رأس المال والكمية';
+      capNote = 'تكاليف البدء فقط؛ العجز محتاج رأس المال والكمية';
     }
     rows.push(['رأس المال المطلوب', money(capNeed, cur), capNote, '']);
 

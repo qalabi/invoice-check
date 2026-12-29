@@ -122,7 +122,7 @@ function T(ar,en){ return LANG==='en' ? en : ar; }
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]}); }
 
-/* نفس مفتاح السجل اللي الأداة بتستخدمه، عشان الدمج ما يكررش الفحص */
+/* نفس مفتاح السجل التي الأداة بتستخدمه، لكي الدمج ما يكررش الفحص */
 function recKey(r){
   var str=[r.ts||'',r.fileName||'',r.sheetName||'',r.invoiceNo||'',r.findings||0,r.customer||''].join('|');
   var h=5381,i;
@@ -173,21 +173,21 @@ function paint(){
   $('lead').textContent=T('كل فحص سجّلته الأداة، الأحدث الأول.','Every check the tool recorded, newest first.');
   $('backL').textContent=T('← رجوع لمدقّق','← Back to Mudaqqiq');
   $('emptyA').textContent=T('افتح مدقّق وافحص فاتورة','Open Mudaqqiq and check an invoice');
-  $('emptyH').textContent=T('مفيش فحوصات في الأرشيف لسه','Nothing in the archive yet');
-  $('emptyP').textContent=T('أول ما تفحص فاتورة أو ملف في مدقّق، الفحص بيتسجل هنا وبتشوفه في الصفحة دي.','As soon as you check an invoice or a file in Mudaqqiq, the check is recorded and shows up on this page.');
+  $('emptyH').textContent=T('لا يوجد فحوصات في الأرشيف ما زال','Nothing in the archive yet');
+  $('emptyP').textContent=T('أول ما تفحص فاتورة أو ملف في مدقّق، الفحص بيتسجل هنا وبتشوفه في الصفحة هذه.','As soon as you check an invoice or a file in Mudaqqiq, the check is recorded and shows up on this page.');
 
   var s=$('src');
   if(state.source==='cloud'){
     s.className='src';
-    s.innerHTML=T('<b>أرشيف حسابك</b> ('+esc(state.email)+') مع أرشيف المتصفح ده، مدموجين ومن غير تكرار.',
+    s.innerHTML=T('<b>أرشيف حسابك</b> ('+esc(state.email)+') مع أرشيف المتصفح هذا، مدموجين ومن غير تكرار.',
                   '<b>Your account archive</b> ('+esc(state.email)+') together with this browser\'s archive, merged without duplicates.');
   }else if(state.err){
     s.className='src bad';
-    s.innerHTML=T('مقدرناش نجيب أرشيف حسابك دلوقتي ('+esc(state.err)+'). اللي تحت من أرشيف المتصفح ده بس، وممكن يكون ناقص فحوصات محفوظة على حسابك.',
+    s.innerHTML=T('مقدرناش نجيب أرشيف حسابك الآن ('+esc(state.err)+'). التي تحت من أرشيف المتصفح هذا فقط، وممكن يكون ناقص فحوصات محفوظة على حسابك.',
                   'We could not load your account archive right now ('+esc(state.err)+'). Everything below is from this browser only, and may be missing checks saved to your account.');
   }else{
     s.className='src';
-    s.innerHTML=T('الصفحة دي بتقرا أرشيف المتصفح ده. سجّل دخولك في مدقّق وهتشوف أرشيف حسابك كمان على أي جهاز.',
+    s.innerHTML=T('الصفحة هذه تقرأ أرشيف المتصفح هذا. سجّل دخولك في مدقّق وهتشوف أرشيف حسابك أيضًا على أي جهاز.',
                   'This page reads this browser\'s archive. Sign in on Mudaqqiq to see your account archive on any device too.');
   }
 
@@ -215,7 +215,7 @@ function paint(){
   $('tbody').innerHTML=a.map(function(r){
     var f=Number(r.findings)||0, bad=Number(r.bad)||0;
     var chip = f
-      ? (bad ? '<span class="chip bad">'+T('تحتاج تصحيح','Needs fixing')+'</span>' : '<span class="chip warn">'+T('ملاحظات بس','Notes only')+'</span>')
+      ? (bad ? '<span class="chip bad">'+T('تحتاج تصحيح','Needs fixing')+'</span>' : '<span class="chip warn">'+T('ملاحظات فقط','Notes only')+'</span>')
       : '<span class="chip ok">'+T('سليمة','Clean')+'</span>';
     var name=esc(r.fileName||'—')+(r.sheetName?' <span style="color:var(--ink2)">/ '+esc(r.sheetName)+'</span>':'')
       +(r.profile?'<div style="color:var(--ink2);font-size:.78rem">'+T('ملف ','profile ')+esc(r.profile)+'</div>':'');
@@ -225,7 +225,7 @@ function paint(){
 
   $('note').textContent=T('الفحص بيتسجل بالتاريخ والملف وعدد الملاحظات، من غير نصوص الفواتير نفسها.',
                           'A check is recorded with its date, file name and note count. The invoice text itself is not stored here.');
-  $('foot').innerHTML=T('الأرشيف محفوظ في المتصفح ده، وبيتزامن مع حسابك لو سجلت دخول في مدقّق. الأرقام دي سجل فحص، مش إقرار ضريبي. · <a href="../">مدقّق</a>',
+  $('foot').innerHTML=T('الأرشيف محفوظ في المتصفح هذا، وبيتزامن مع حسابك لو سجلت دخول في مدقّق. الأرقام هذه سجل فحص، غير إقرار ضريبي. · <a href="../">مدقّق</a>',
                         'The archive is saved in this browser, and syncs to your account when you sign in on Mudaqqiq. These figures are a check log, not a tax filing. · <a href="../">Mudaqqiq</a>');
 }
 

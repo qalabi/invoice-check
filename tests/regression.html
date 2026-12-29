@@ -1402,8 +1402,16 @@ window.loadXLSX = function(){
         var r = await fetch('../tests/fixtures/test-invoice-errors.csv');
         var b = await r.blob();
         var f = new File([b], 'test-invoice-errors.csv', {type:'text/csv'});
-        await window.loadFiles([f]);
-        await new Promise(function(x){ setTimeout(x, 2500); });
+        var inp = document.getElementById('file') || document.querySelector('input[type=file]');
+        try {
+          var dt = new DataTransfer(); dt.items.add(f);
+          if (inp) { inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles:true})); }
+          else { await window.loadFiles([f]); }
+        } catch(e) { await window.loadFiles([f]); }
+        for (var i=0;i<30;i++){
+          await new Promise(function(x){ setTimeout(x, 400); });
+          if (window.S && S.invoices && S.invoices.length) break;
+        }
         var inv = (window.S && S.invoices && S.invoices[0]) ? S.invoices[0] : null;
         if(!inv){ out({error:'no invoice'}); return; }
         out({

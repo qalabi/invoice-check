@@ -390,7 +390,7 @@
     var out = document.getElementById('logOut');
     var list = logRead().slice().sort(function (a, b) { return b.ts - a.ts; });
     if (!list.length) {
-      out.innerHTML = '<div class="alert info">' + esc(T('لا يوجد سجلات ما زال. كل اعتماد أو رفض بتسجله هنا يظهر في الجدول ده، وبيطلع معاك ملف.', 'No records yet. Every approval or rejection you record here appears in this table and exports as a file.')) + '</div>';
+      out.innerHTML = '<div class="alert info">' + esc(T('لا يوجد سجلات ما زال. كل اعتماد أو رفض بتسجله هنا يظهر في الجدول هذا، وبيطلع معاك ملف.', 'No records yet. Every approval or rejection you record here appears in this table and exports as a file.')) + '</div>';
       return;
     }
     var decName = {

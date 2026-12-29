@@ -71,12 +71,12 @@
   /* ---------------- سجل القواعد: معرّف + نص + تاريخ + مصدر ---------------- */
   var RULES = {
     A1: { date: '2026-12-08', ar: 'كمية × سعر − خصم السطر = إجمالي السطر', en: 'Quantity × unit price − line discount = line total',
-          srcAr: 'حساب حسابي مباشر على الأرقام اللي في الملف نفسه', srcEn: 'Direct arithmetic on the numbers in the file itself' },
+          srcAr: 'حساب حسابي مباشر على الأرقام التي في الملف نفسه', srcEn: 'Direct arithmetic on the numbers in the file itself' },
     A2: { date: '2026-12-08', ar: 'مجموع إجماليات الأسطر = الصافي المعلن', en: 'Sum of line totals = stated net',
           srcAr: 'حساب حسابي مباشر على الملف', srcEn: 'Direct arithmetic on the file' },
     A3: { date: '2026-12-08', ar: 'الصافي + الضريبة = الإجمالي المعلن', en: 'Net + VAT = stated gross',
           srcAr: 'حساب حسابي مباشر على الملف', srcEn: 'Direct arithmetic on the file' },
-    A4: { date: '2026-12-08', ar: 'أي مبلغ في الإجمالي مش جاي من سطر', en: 'Any amount in the total that no line explains',
+    A4: { date: '2026-12-08', ar: 'أي مبلغ في الإجمالي غير جاي من سطر', en: 'Any amount in the total that no line explains',
           srcAr: 'مقارنة الإجمالي المعلن بمجموع الأسطر', srcEn: 'Comparing the stated total with the sum of lines' },
     D1: { date: '2026-12-08', ar: 'نفس رقم الفاتورة عند نفس المورّد', en: 'Same invoice number from the same vendor',
           srcAr: 'مقارنة رقم الفاتورة والمورّد بين كل الملفات المرفوعة والمحفوظة على جهازك', srcEn: 'Comparing invoice number and vendor across every file uploaded and kept on your device' },
@@ -88,14 +88,14 @@
           srcAr: 'مقارنة بصمة الأسطر (الكود والوصف والكمية والسعر)', srcEn: 'Comparing the line fingerprint (code, description, quantity, price)' },
     V1: { date: '2026-12-08', ar: 'رقم الآيبان: مجموع تحقّق mod-97', en: 'IBAN: mod-97 check digits',
           srcAr: 'ISO 13616 (الآيبان) وطريقة التحقق المنشورة من SWIFT', srcEn: 'ISO 13616 (IBAN) and the check method published by SWIFT' },
-    V2: { date: '2026-12-08', ar: 'الآيبان اتغيّر عن اللي محفوظ للمورّد', en: 'IBAN differs from the one on record for this vendor',
-          srcAr: 'السجل اللي بنيته على جهازك من فواتير سابقة', srcEn: 'The record built on your device from earlier invoices' },
+    V2: { date: '2026-12-08', ar: 'الآيبان اتغيّر عن التي محفوظ للمورّد', en: 'IBAN differs from the one on record for this vendor',
+          srcAr: 'السجل ما نيته على جهازك من فواتير سابقة', srcEn: 'The record built on your device from earlier invoices' },
     V3: { date: '2026-12-08', ar: 'الرقم الضريبي: صيغة وطول حسب البلد', en: 'Tax number: format and length for the country',
-          srcAr: 'طول وصيغة الرقم الضريبي كما تنشره الجهة الضريبية في كل بلد؛ مفيش مجموع تحقّق عام منشور بنستخدمه، فالفحص على الصيغة بس', srcEn: 'Tax-number length and format as published by each country tax authority; no public check digit exists that we could source, so this is a format check only' },
+          srcAr: 'طول وصيغة الرقم الضريبي كما تنشره الجهة الضريبية في كل بلد؛ لا يوجد مجموع تحقّق عام منشور بنستخدمه، فالفحص على الصيغة فقط', srcEn: 'Tax-number length and format as published by each country tax authority; no public check digit exists that we could source, so this is a format check only' },
     V4: { date: '2026-12-08', ar: 'نفس الرقم الضريبي باسم مورّد مختلف', en: 'Same tax number under a different vendor name',
           srcAr: 'مقارنة بالاسم المحفوظ لنفس الرقم الضريبي على جهازك', srcEn: 'Compared with the name stored for that tax number on your device' },
     V5: { date: '2026-12-08', ar: 'مورّد أول مرة', en: 'First-time vendor',
-          srcAr: 'مفيش فاتورة سابقة بنفس المورّد على جهازك', srcEn: 'No earlier invoice from this vendor on your device' }
+          srcAr: 'لا يوجد فاتورة سابقة بنفس المورّد على جهازك', srcEn: 'No earlier invoice from this vendor on your device' }
   };
 
   /* ---------------- 1) فحص الحساب ---------------- */
@@ -119,7 +119,7 @@
       out.push({
         family: 'A', rule: 'A1', sev: rounding ? 'warn' : 'bad', row: l.rowNo,
         amount: Math.abs(diff), currency: cur,
-        type: rounding ? T('فرق تقريب في السطر', 'Rounding difference on the line') : T('حساب السطر مش مطابق', 'Line total does not match'),
+        type: rounding ? T('فرق تقريب في السطر', 'Rounding difference on the line') : T('حساب السطر غير مطابق', 'Line total does not match'),
         why: T('الكمية {q} × السعر {p} ' + (disc ? '− خصم {d} ' : '') + '= {e}، والمكتوب في السطر {t}. الفرق {x}.',
                'Quantity {q} × price {p} ' + (disc ? '− discount {d} ' : '') + '= {e}, but the line says {t}. Difference {x}.',
                { q: qty, p: money(price, cur), d: money(disc, cur), e: money(exp, cur), t: money(lt, cur), x: money(Math.abs(diff), cur) }),
@@ -135,11 +135,11 @@
         out.push({
           family: 'A', rule: 'A2', sev: 'bad',
           amount: Math.abs(d2), currency: cur,
-          type: T('مجموع الأسطر مش مطابق للصافي', 'Lines do not add up to the stated net'),
+          type: T('مجموع الأسطر غير مطابق للصافي', 'Lines do not add up to the stated net'),
           why: T('مجموع إجماليات {n} سطر = {s}، والصافي المكتوب في الفاتورة {net}. الفرق {x}.',
                  'The {n} line totals add up to {s}, but the invoice states {net}. Difference {x}.',
                  { n: computed, s: money(lineSum, cur), net: money(net, cur), x: money(Math.abs(d2), cur) }),
-          fix: T('راجع الصافي في بيانات الفاتورة، أو السطور اللي مش داخلة في المجموع.', 'Check the stated net in the invoice details, or which lines are left out of the total.')
+          fix: T('راجع الصافي في بيانات الفاتورة، أو السطور التي غير داخلة في المجموع.', 'Check the stated net in the invoice details, or which lines are left out of the total.')
         });
       }
     }
@@ -150,7 +150,7 @@
         out.push({
           family: 'A', rule: 'A3', sev: 'bad',
           amount: Math.abs(d3), currency: cur,
-          type: T('الصافي + الضريبة مش مطابق للإجمالي', 'Net plus VAT does not match the total'),
+          type: T('الصافي + الضريبة غير مطابق للإجمالي', 'Net plus VAT does not match the total'),
           why: T('الصافي {n} + الضريبة {v} = {s}، والإجمالي المكتوب {g}. الفرق {x}.',
                  'Net {n} + VAT {v} = {s}, but the stated total is {g}. Difference {x}.',
                  { n: money(net, cur), v: money(vat, cur), s: money(net + vat, cur), g: money(gross, cur), x: money(Math.abs(d3), cur) }),
@@ -193,16 +193,16 @@
       if (myNo && oNo && norm(myNo) === norm(oNo) && sameVendor) {
         out.push({ family: 'D', rule: 'D1', sev: 'bad', amount: myAmt, currency: cur, other: o.id,
           type: T('نفس رقم الفاتورة مرتين', 'The same invoice number twice'),
-          why: T('الفاتورة {no} موجودة كمان في {f} بنفس المورّد. لو اتحسبت مرتين، المبلغ {x} بيتدفع مرتين.',
+          why: T('الفاتورة {no} موجودة أيضًا في {f} بنفس المورّد. لو اتحسبت مرتين، المبلغ {x} بيتدفع مرتين.',
                  'Invoice {no} also appears in {f} from the same vendor. If both are processed, {x} is paid twice.',
                  { no: myNo, f: o.fileName || o.id, x: money(myAmt, cur) }),
-          fix: T('اتأكد إنها مش نسخة مكررة قبل ما تدفع.', 'Confirm it is not a duplicate before paying.') });
+          fix: T('اتأكد إنها غير نسخة مكررة قبل ما تدفع.', 'Confirm it is not a duplicate before paying.') });
         return;
       }
       if (myNo && oNo && norm(myNo) === norm(oNo)) {
         out.push({ family: 'D', rule: 'D1', sev: 'warn', amount: myAmt, currency: cur, other: o.id,
           type: T('نفس رقم الفاتورة باسم مورّد مختلف', 'The same invoice number under a different vendor'),
-          why: T('الرقم {no} مستخدم كمان في {f} لمورّد مختلف ({v}).', 'Number {no} is also used in {f} by a different vendor ({v}).', { no: myNo, f: o.fileName || o.id, v: oV || '—' }),
+          why: T('الرقم {no} مستخدم أيضًا في {f} لمورّد مختلف ({v}).', 'Number {no} is also used in {f} by a different vendor ({v}).', { no: myNo, f: o.fileName || o.id, v: oV || '—' }),
           fix: T('راجع الرقمين: واحد منهم غالبًا غلط.', 'Check both numbers: one of them is probably wrong.') });
         return;
       }
@@ -212,17 +212,17 @@
           why: T('فاتورة في {f} بنفس المورّد ونفس المبلغ ({x}) ونفس التاريخ {d}، برقم مختلف ({no2}).',
                  'An invoice in {f} has the same vendor, the same amount ({x}) and the same date {d}, under a different number ({no2}).',
                  { f: o.fileName || o.id, x: money(myAmt, cur), d: myDate, no2: oNo || '—' }),
-          fix: T('لو دي إعادة إرسال، امسح واحدة. لو دي فاتورة تانية، لازم تفرق في المبلغ أو التاريخ.',
+          fix: T('لو هذه إعادة إرسال، امسح واحدة. لو هذه فاتورة تانية، لازم تفرق في المبلغ أو التاريخ.',
                  'If this is a resend, drop one. If it is a separate invoice, the amount or date has to differ.') });
         return;
       }
       if (myFp && oFpEquals(o, myFp) && norm(myNo) !== norm(oNo)) {
         out.push({ family: 'D', rule: 'D4', sev: 'bad', amount: myAmt, currency: cur, other: o.id,
           type: T('نفس الأسطر برقم فاتورة مختلف', 'Identical lines under a different invoice number'),
-          why: T('نفس الأسطر بالكميات والأسعار موجودة في {f} برقم {no2}. ده شكل إعادة إرسال برقم جديد.',
+          why: T('نفس الأسطر بالكميات والأسعار موجودة في {f} برقم {no2}. هذا شكل إعادة إرسال برقم جديد.',
                  'The same lines with the same quantities and prices appear in {f} under number {no2}. This looks like a resend with a new number.',
                  { f: o.fileName || o.id, no2: oNo || '—' }),
-          fix: T('اتأكد إن دي مش نفس الفاتورة قبل ما تدفع.', 'Confirm this is not the same invoice before paying.') });
+          fix: T('اتأكد إن هذه غير نفس الفاتورة قبل ما تدفع.', 'Confirm this is not the same invoice before paying.') });
         return;
       }
       var sim = similar(myV, oV);
@@ -253,17 +253,17 @@
       var cc = iban.slice(0, 2), want = IBAN_LEN[cc];
       if (rem === null) {
         out.push({ family: 'V', rule: 'V1', sev: 'bad', amount: amountOf(inv), currency: cur,
-          type: T('رقم الآيبان مش بصيغة صحيحة', 'The IBAN is not in a valid format'),
-          why: T('«{v}» مش على صيغة آيبان (حرفان + رقم تحقق + حساب).', '"{v}" is not an IBAN shape (two letters, two check digits, then the account).', { v: iban }),
-          fix: T('خد الآيبان من المورّد في رسالة مكتوبة، مش من صورة.', 'Get the IBAN from the vendor in writing, not from an image.') });
+          type: T('رقم الآيبان لا صيغة صحيحة', 'The IBAN is not in a valid format'),
+          why: T('«{v}» غير على صيغة آيبان (حرفان + رقم تحقق + حساب).', '"{v}" is not an IBAN shape (two letters, two check digits, then the account).', { v: iban }),
+          fix: T('خذ الآيبان من المورّد في رسالة مكتوبة، غير من صورة.', 'Get the IBAN from the vendor in writing, not from an image.') });
       } else {
         if (rem !== 1) out.push({ family: 'V', rule: 'V1', sev: 'bad', amount: amountOf(inv), currency: cur,
           type: T('الآيبان فاشل في رقم التحقق', 'The IBAN fails its own check digits'),
-          why: T('رقم التحقق في الآيبان مش مطابق (الباقي {r} بدل 1). رقم فيه غلطة مطبعية أو متعدّل.',
+          why: T('رقم التحقق في الآيبان غير مطابق (الباقي {r} بدل 1). رقم فيه غلطة مطبعية أو متعدّل.',
                  'The IBAN check digits do not match (remainder {r} instead of 1). A typo, or the number was changed.', { r: rem }),
           fix: T('راجع الآيبان حرف بحرف مع المورّد قبل التحويل.', 'Check the IBAN character by character with the vendor before transferring.') });
         if (want && iban.length !== want) out.push({ family: 'V', rule: 'V1', sev: 'warn', amount: amountOf(inv), currency: cur,
-          type: T('طول الآيبان مش مطابق للبلد', 'IBAN length does not match the country'),
+          type: T('طول الآيبان غير مطابق للبلد', 'IBAN length does not match the country'),
           why: T('آيبان {cc} طوله {want} حرف، والتي عندك {got}.', 'An IBAN for {cc} is {want} characters, yours is {got}.', { cc: cc, want: want, got: iban.length }),
           fix: T('اتأكد من البلد والآيبان مع المورّد.', 'Confirm the country and the IBAN with the vendor.') });
       }
@@ -273,7 +273,7 @@
           why: T('المحفوظ للمورّد {old}، والتي في الفاتورة {new}. تغيير بيانات البنك من أشهر طرق الاحتيال.',
                  'On record: {old}. On this invoice: {new}. A changed bank account is one of the most common fraud routes.',
                  { old: rec.iban, new: iban }),
-          fix: T('اتصل بالمورّد على رقمه القديم المعروف قبل أي تحويل، مش على رقم في نفس الفاتورة.', 'Call the vendor on the number you already had, not one printed on this invoice, before transferring.') });
+          fix: T('اتصل بالمورّد على رقمه القديم المعروف قبل أي تحويل، غير على رقم في نفس الفاتورة.', 'Call the vendor on the number you already had, not one printed on this invoice, before transferring.') });
       }
     }
 
@@ -284,23 +284,23 @@
       var badShape = (wantLen && tax.length !== wantLen) || (digitsOnly && !/^\d+$/.test(tax));
       if (badShape) {
         out.push({ family: 'V', rule: 'V3', sev: 'bad', amount: amountOf(inv), currency: cur,
-          type: T('الرقم الضريبي مش مطابق للمعيار اللي حددته', 'The tax number does not match the standard you set'),
-          why: T('المعيار عندك: {d}، والرقم اللي في الفاتورة {t} ({n} خانة).', 'Your standard: {d}. The invoice has {t} ({n} characters).',
-                 { d: (wantLen ? wantLen + T(' خانة', ' characters') : '') + (wantLen && digitsOnly ? ' · ' : '') + (digitsOnly ? T('أرقام بس', 'digits only') : ''), t: tax, n: tax.length }),
-          fix: T('اطلب الرقم الضريبي من المورّد واكتبه زي ما هو في شهادة التسجيل، أو عدّل المعيار من إعدادات الفحص.', 'Ask the vendor for the tax number and copy it from their registration certificate, or change the standard in the check settings.') });
+          type: T('الرقم الضريبي غير مطابق للمعيار التي حددته', 'The tax number does not match the standard you set'),
+          why: T('المعيار عندك: {d}، والرقم التي في الفاتورة {t} ({n} خانة).', 'Your standard: {d}. The invoice has {t} ({n} characters).',
+                 { d: (wantLen ? wantLen + T(' خانة', ' characters') : '') + (wantLen && digitsOnly ? ' · ' : '') + (digitsOnly ? T('أرقام فقط', 'digits only') : ''), t: tax, n: tax.length }),
+          fix: T('اطلب الرقم الضريبي من المورّد واكتبه مثل ما هو في شهادة التسجيل، أو عدّل المعيار من إعدادات الفحص.', 'Ask the vendor for the tax number and copy it from their registration certificate, or change the standard in the check settings.') });
       }
       if (rec && rec.name && vName && similar(rec.name, vName) < 0.8) {
         out.push({ family: 'V', rule: 'V4', sev: 'bad', amount: amountOf(inv), currency: cur,
           type: T('الرقم الضريبي باسم تاني', 'That tax number belongs to another name'),
           why: T('الرقم {t} محفوظ عندك باسم «{a}»، والفاتورة باسم «{b}».', 'Tax number {t} is stored under "{a}", the invoice says "{b}".', { t: tax, a: rec.name, b: vName }),
-          fix: T('اتأكد إن الفاتورة من نفس المورّد اللي بتتعامل معاه.', 'Confirm the invoice comes from the vendor you actually deal with.') });
+          fix: T('اتأكد إن الفاتورة من نفس المورّد ما تتعامل معاه.', 'Confirm the invoice comes from the vendor you actually deal with.') });
       }
     }
 
     if (!rec && (tax || vName)) {
       out.push({ family: 'V', rule: 'V5', sev: 'note', amount: amountOf(inv), currency: cur,
         type: T('مورّد أول مرة', 'First-time vendor'),
-        why: T('مفيش فاتورة سابقة بنفس الرقم الضريبي أو الاسم على جهازك. مش غلط، بس أول مرة يتحوّل له فلوس.',
+        why: T('لا يوجد فاتورة سابقة بنفس الرقم الضريبي أو الاسم على جهازك. غير غلط، فقط أول مرة يتحوّل له فلوس.',
                'No earlier invoice with this tax number or name on your device. Not an error, but the first time money goes to them.'),
         fix: T('اتأكد من بيانات البنك بطريقة مستقلة قبل أول تحويل.', 'Confirm the bank details independently before the first transfer.') });
     }

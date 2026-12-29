@@ -29,7 +29,7 @@ function normTxt(v){
     .replace(/\s+/g, ' ').trim();
 }
 /* عناوين الأعمدة: الشرطة السفلية والشرطة والنقطة والمسافات كلها فاصل واحد،
-   لكي invoice_no = invoice no = Invoice-No = invoice.no. هذا للعناوين بس،
+   لكي invoice_no = invoice no = Invoice-No = invoice.no. هذا للعناوين فقط،
    غير لقيم الخلايا (مقارنة الأكواد والأرقام ليها قواعدها). */
 function normHead(v){
   return normTxt(String(v == null ? '' : v).replace(/[_\-\u2013\u2014.\/\\]+/g, ' '));
@@ -201,7 +201,7 @@ function detectHTML(){
   const savedFromFile = !!(invNow && invNow.remembered);
   const opts = PROFILES.map(p => '<option value="' + p.key + '"' + (p.key === pNow.key ? ' selected' : '') + '>' + esc(profName(p)) + '</option>').join('');
   const stdChip = d.standard ? '<span class="dtchip">' + esc(T('معيار الفاتورة: ', 'invoice standard: ') + (isEN() ? d.standard.en : d.standard.ar)) + '</span>' : '';
-  const sel = '<label class="dtlab" for="dtSel">' + esc(T('غير ده؟ غيّره', 'Not this? Change it')) + '</label>'
+  const sel = '<label class="dtlab" for="dtSel">' + esc(T('غير هذا؟ غيّره', 'Not this? Change it')) + '</label>'
     + '<select id="dtSel" class="dtsel" onchange="detectPick(this.value)">' + opts + '</select>';
   if (!d.country){
     const weak = d.confidence === 'low'
@@ -529,7 +529,7 @@ const EN = {
   'ماذا التي تقدر تعمله هنا': 'What you can do here',
   'ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.': 'Upload invoices before you send them and check codes, data and totals.',
   'متطلباتك': 'Your requirements',
-  'تكتب التي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.': 'Write what you need, one line per item, and check any file against it.',
+  'تكتب التي محتاجه سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one line per item, and check any file against it.',
   'تحليل شركة': 'Company analysis',
   'ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.': 'Upload the company file and see shortages, surpluses, pricing, budget and data errors.',
   'تحليل مصنع': 'Factory analysis',
@@ -571,7 +571,7 @@ const EN = {
   'كل متطلب': 'Each requirement',
   '— موجود ولا ناقص، وفين بالظبط، والقيم التي لقيتها.': '— found or missing, exactly where, and the values found.',
   'لماذا ناقص': 'Why it is missing',
-  '— لا يوجد عمود بالاسم ده، العمود موجود فقط فاضي، موجود في جزء من السطور بس، أو القيم برا الشرط التي كتبته.': '— no column by that name, the column exists but is empty, it covers only some rows, or the values are outside your condition.',
+  '— لا يوجد عمود بالاسم هذا، العمود موجود فقط فاضي، موجود في جزء من السطور فقط، أو القيم برا الشرط التي كتبته.': '— no column by that name, the column exists but is empty, it covers only some rows, or the values are outside your condition.',
   'مطابقة تقريبية': 'Approximate match',
   '— لو الاسم قريب من عمود موجود، بيقولك العمود التي طابقه ونسبة التشابه.': '— when a name is close to an existing column, it shows which column matched and how close.',
   'غير متقيّم': 'Not evaluated',
@@ -653,7 +653,7 @@ const EN = {
   'الحالة': 'Status',
   'إجراء': 'Action',
   'كل شيت فيه جدول سطور بيتعامل كفاتورة لوحده. لو ملف فيه شيت لكل فاتورة، ارفعه مرة واحدة وهتلاقي كل الفواتير هنا.': 'Every sheet with a line table is treated as one invoice. If a file has a sheet per invoice, upload it once and all invoices appear here.',
-  'استخدمت تعيين الأعمدة التي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، اضغط «تعديل الأعمدة».': 'Reused the column mapping you saved before, because the headers are the same. If the file is different, press "Edit columns".',
+  'استخدمت تعيين الأعمدة التي حفظته سابقًا، لأن عناوين الأعمدة هي هي. لو الملف مختلف، اضغط «تعديل الأعمدة».': 'Reused the column mapping you saved before, because the headers are the same. If the file is different, press "Edit columns".',
   'الفاتورة الإلكترونية — فحص قبل الإرسال': 'E-invoice — check before submission',
   'مراجعة بيانات السطور قبل رفعها على بوابة الضرائب': 'Review line data before submitting to the tax portal',
   'فاتورة إلكترونية — شركات': 'E-invoice — businesses',
@@ -688,7 +688,7 @@ const EN = {
   'طباعة الملخص': 'Print summary',
   'امسح الأرشيف': 'Clear archive',
   'ارجع للفواتير': 'Back to invoices',
-  'الأرشيف محفوظ في المتصفح هذا بس، على الجهاز هذا. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، لن تلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
+  'الأرشيف محفوظ في المتصفح هذا فقط، على الجهاز هذا. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، لن تلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
   'مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Mudaqqiq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
   'للتواصل:': 'Contact:',
   'إعدادات الفحص': 'Check settings',
@@ -707,7 +707,7 @@ const EN = {
   'حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. غير تحليل مالي.': 'A percentage calculator for any marks: your total, the maximum, and the marks missing for a target. Not financial analysis.',
   'كل الأوضاع وإيه ما يتحقق منه': 'Every mode and what it checks',
   'فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.': 'One invoice or a batch, with codes, totals and a review sheet.',
-  'تكتب التي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
+  'تكتب التي محتاجه سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
   'جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.': 'Stock counts, pricing, budget and data errors in the company file.',
   'تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.': 'Unit cost, break-even and cash flow, from a factory file or your own numbers.',
   'أي جدول، والأداة تخبرك فيه ماذا وتطلع خطة من أرقامه.': 'Any table: it tells you what is in it and gives you a plan from its numbers.',
@@ -1190,7 +1190,7 @@ function renderMap(){
     + (S.invoices.length > 1 ? ' · ' + T('فاتورة {a} من {b}', 'invoice {a} of {b}', {a: S.cur + 1, b: S.invoices.length}) : '');
   fillInvSelect($('mapInvSel'), S.cur, i => { S.cur = i; renderMap(); renderHdrForm(); });
   $('sheetWrap').classList.add('hidden');
-  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة التي حفظته قبل كذلك لنفس العناوين — عدّله لو محتاج.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
+  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة التي حفظتها سابقًا لنفس العناوين — عدّله لو محتاج.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
 
   const grid = $('mapGrid');
   grid.innerHTML = FIELDS.map(f => {
@@ -2286,7 +2286,7 @@ function renderArchive(){
    </table>
    </div>
    <div class="pfoot">
-     <div>${esc(T('الأرشيف محفوظ في المتصفح هذا بس، على الجهاز هذا. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني لن يوريك الفحوصات هذه.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
+     <div>${esc(T('الأرشيف محفوظ في المتصفح هذا فقط، على الجهاز هذا. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني لن يوريك الفحوصات هذه.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
      <div>${esc(T('الأرقام هذه سجل فحص، غير إقرار ضريبي.', 'These figures are a check log, not a tax filing.'))}</div>
    </div>`;
 }
@@ -2806,7 +2806,7 @@ function init(){
   if ($('btnPay')) $('btnPay').onclick = () => go('pay');
   $('btnBatchArchive').onclick = () => go('archive');
   $('btnArchiveClear').onclick = () => {
-    if (window.confirm(T('تمسح أرشيف الفحص كله من المتصفح ده؟ لن ينفع نرجّعه.', 'Delete the whole check archive from this browser? It cannot be undone.'))){
+    if (window.confirm(T('تمسح أرشيف الفحص كله من المتصفح هذا؟ لن ينفع نرجّعه.', 'Delete the whole check archive from this browser? It cannot be undone.'))){
       saveArchive([]);
       renderArchive();
     }
@@ -3134,7 +3134,7 @@ function renderFileScreen(){
 
   if (!reqs.length){
     $('reqCount').textContent = T('لا يوجد متطلبات', 'No requirements');
-    $('reqReport').innerHTML = '<div class="note" style="margin:12px 16px 16px"><div>ℹ</div><div>' + esc(T('مكتبتش متطلبات. ارجع لخطوة الملف واكتب ما تدور عليه، سطر لكل حاجة، وبعدها اضغط «افحص المتطلبات».', 'You wrote no requirements. Go back to the file step, write what you are looking for one per line, then press "Check requirements".')) + '</div></div>';
+    $('reqReport').innerHTML = '<div class="note" style="margin:12px 16px 16px"><div>ℹ</div><div>' + esc(T('مكتبتش متطلبات. ارجع لخطوة الملف واكتب ما تدور عليه، سطر لكل شيء، وبعدها اضغط «افحص المتطلبات».', 'You wrote no requirements. Go back to the file step, write what you are looking for one per line, then press "Check requirements".')) + '</div></div>';
     setSteps();
     return;
   }
@@ -3228,7 +3228,7 @@ function setModeCopy(){
     return;
   }
   if (S.mode === 'sav'){
-    /* وضع حصيلة: حساب بس، لا يوجد ملف ولا تعيين أعمدة */
+    /* وضع حصيلة: حساب فقط، لا يوجد ملف ولا تعيين أعمدة */
     ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e3 = $(id); if (e3) e3.classList.add('hidden'); });
     const mc3 = $('modeChip'); if (mc3){ mc3.textContent = T('حصيلة — عائد الادخار', 'Haseela — savings yield'); mc3.className = 'chip info'; }
     const mn3 = $('modeNote'); if (mn3) mn3.textContent = T('وضع حصيلة: اكتب المبلغ والنسبة والمدة، وتشوف العائد الشهري والربع سنوي والسنوي وإجمالي المدة — بأي عملة، من غير ملف.', 'Haseela mode: enter the amount, the rate and the term to see monthly, quarterly, yearly and total yield, in any currency, with no file.');
@@ -3264,7 +3264,7 @@ function setModeCopy(){
     ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.',
         'Any Excel or CSV file — the tool works out what it is and gives you the result straight away.')
     : am
-    ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا التي فيه، تخبرك فيه إيه، وتطلعلك خطة عمل من أرقامه.',
+    ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا التي فيه، تخبرك فيه ماذا، وتطلعلك خطة عمل من أرقامه.',
         'Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.')
     : bm
     ? T('ملف واحد (xlsx / xls / csv) فيه أصناف وكميات وأسعار وتكلفة الوحدة. الأداة تحسب تكلفة الوحدة وربحها ونقطة التعادل لكل منتج، وبنفس شكل التقرير.',
@@ -3273,7 +3273,7 @@ function setModeCopy(){
     ? T('ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه كيف اتحسب.',
         'One file at a time (xlsx / xls / csv). It analyses shortages and surpluses, pricing, budget and data errors, and shows how every finding was calculated.')
     : (fm
-      ? T('ملف واحد في المرة. الأداة تخبرك الملف هذا إيه، وإيه التي موجود فيه وإيه التي ناقص وليه.',
+      ? T('ملف واحد في المرة. الأداة تخبرك الملف هذا ماذا، وإيه التي موجود فيه وإيه التي ناقص وليه.',
           'One file at a time. It tells you what the file is, what it has, what is missing and why.')
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
@@ -3299,7 +3299,7 @@ function setModeCopy(){
     ? T('الوضع التالت: تحليل ملف شركة — جرد وتسعير وموازنة وأخطاء بيانات، وخطط مكتوبة لكل مشكلة.',
         'Third mode: company file analysis — stock counts, pricing, budget and data errors, with a written plan for each problem.')
     : (fm
-      ? T('اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تخبرك الملف هذا إيه، وإيه التي موجود وإيه التي ناقص وليه.',
+      ? T('اكتب متطلباتك سطر لكل شيء، ارفع الملف، والأداة تخبرك الملف هذا ماذا، وإيه التي موجود وإيه التي ناقص وليه.',
           'Write your requirements one per line, upload the file, and it tells you what the file is, what it has, what is missing and why.')
       : T('الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع معايير الفحص وورقة المراجعة.',
           'The original mode: check one invoice or a batch, with the country profile and the review sheet.'));
@@ -3485,7 +3485,7 @@ function renderCoMap(){
   sel.innerHTML = co.sheets.map((s, i) => '<option value="' + i + '"' + (i === co.idx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ' سطر)</option>').join('');
   sel.onchange = () => { coPickSheet(Number(sel.value)); renderCoMap(); };
   $('coMapRemembered').textContent = co.remembered
-    ? T('استخدمت تعيين الأعمدة التي حفظته قبل كذلك لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
+    ? T('استخدمت تعيين الأعمدة التي حفظتها سابقًا لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
     : T('خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.', 'I guessed the mapping from the headers. Check every field and correct it if it is wrong.');
 
   const be = $('budFileExtra'); if (be) be.classList.toggle('hidden', S.mode !== 'bud');
@@ -4804,7 +4804,7 @@ function renderBudRep(){
   if (R.goal != null){
     parts.push('<h3 class="pt">' + esc(T('الهدف السنوي', 'The annual target')) + '</h3>');
     if (R.goalMet){
-      parts.push('<div class="cosum">' + esc(T('هدفك {g} في السنة يتحقق بالأرقام دي، وفوقه {s}.', 'Your target of {g} a year is met at these numbers, with {s} to spare.', {g: money(R.goal), s: money(R.goalSurplus)})) + '</div>');
+      parts.push('<div class="cosum">' + esc(T('هدفك {g} في السنة يتحقق بالأرقام هذه، وفوقه {s}.', 'Your target of {g} a year is met at these numbers, with {s} to spare.', {g: money(R.goal), s: money(R.goalSurplus)})) + '</div>');
     } else if (R.paths && R.paths.length){
       parts.push('<div class="cosum">' + esc(T('الهدف {g} في السنة لا يتحقق بالأرقام هذه. الطرق التي توصله، مرتبة باللي تغييره أقل:', 'The target of {g} a year is not met at these numbers. Ways to reach it, ordered by the smallest change:', {g: money(R.goal)})) + '</div>');
       parts.push('<ol class="budpaths">' + R.paths.map(p => '<li><div>' + esc(p.line) + '</div><div class="pf">' + esc(T('المعادلة: ', 'Formula: ')) + esc(isEN() ? p.en : p.ar) + '</div></li>').join('') + '</ol>');
@@ -4848,7 +4848,7 @@ function renderBudRep(){
      T('التكلفة المتغيرة للوحدة', 'Variable cost per unit')],
     [T('ماذا تكاليف النقل والتخزين والتوزيع التي ما زال ما دخلتهاش؟', 'What transport, storage and distribution costs have you not entered yet?'),
      T('التكلفة المتغيرة', 'Variable cost')],
-    [T('العميل بيدفع كاش ولا بأجل؟ وبيتأخر قد إيه؟', 'Do customers pay at once or later, and how late do payments run?'),
+    [T('العميل بيدفع كاش ولا بأجل؟ وبيتأخر قد ماذا؟', 'Do customers pay at once or later, and how late do payments run?'),
      T('الكاش التي في إيدك', 'The cash you have')],
     [T('كام شهر ممكن يعدي من غير بيع من أول ما تصرف؟', 'How many months can pass with no sales after you spend?'),
      T('الكاش على 12 شهر', 'Cash over 12 months')],
@@ -5153,7 +5153,7 @@ function anFindings(P){
   P.dates.forEach(c => {
     if (c.dMax && c.dMax > today + 86400000 * 400)
       add('low', T('تواريخ في المستقبل البعيد', 'Dates far in the future'),
-        T('عمود «{c}» فيه تاريخ {d}. راجع التاريخ ده، غالباً غلطة كتابة.', 'Column "{c}" has a date of {d}. Check it; it is usually a typo.', {c: c.name, d: anDateLabel(c.dMax)}),
+        T('عمود «{c}» فيه تاريخ {d}. راجع التاريخ هذا، غالباً غلطة كتابة.', 'Column "{c}" has a date of {d}. Check it; it is usually a typo.', {c: c.name, d: anDateLabel(c.dMax)}),
         T('القاعدة: تاريخ بعد النهارده بأكتر من سنة.', 'Rule: a date more than a year from today.'));
   });
   return F;
@@ -5327,13 +5327,13 @@ function renderAny(){
 
   parts.push('<h3 class="pt">' + esc(T('الطريقة', 'How this was worked out')) + '</h3>');
   parts.push('<ul class="budmust">'
-    + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت ده، ولا يوجد رقم من بره الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
+    + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت هذا، ولا يوجد رقم من بره الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
     + '<li>' + esc(T('الخانة الفاضية تُحسب فاضية غير صفر، والمتوسطات على المليان فقط.', 'An empty cell counts as empty, not zero, and averages are over filled cells only.')) + '</li>'
     + '<li>' + esc(T('التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف التي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.', 'Dates are read day/month/year; dates written with month names are left out rather than guessed.')) + '</li>'
     + '<li>' + esc(T('لا يوجد بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل هذا.', 'There is no market data, competitor pricing or sector average in this analysis.')) + '</li>'
     + '</ul>');
 
-  parts.push('<div class="pfoot"><div>' + esc(T('الأداة تقرأ الملف في المتصفح بس، وغير بترفع شيء لأي سيرفر. لو تريد تحليل أعمق لعمود معيّن أو مقارنة بمتطلباتك، قول وأنا أحسبها من نفس الأرقام.', 'The file is read in the browser only and nothing is uploaded. If you want a deeper look at one column or a check against your requirements, say so and I work it out from the same numbers.')) + '</div></div>');
+  parts.push('<div class="pfoot"><div>' + esc(T('الأداة تقرأ الملف في المتصفح فقط، وغير بترفع شيء لأي سيرفر. لو تريد تحليل أعمق لعمود معيّن أو مقارنة بمتطلباتك، قول وأنا أحسبها من نفس الأرقام.', 'The file is read in the browser only and nothing is uploaded. If you want a deeper look at one column or a check against your requirements, say so and I work it out from the same numbers.')) + '</div></div>');
 
   $('anyPaper').innerHTML = parts.join('');
   const sel = $('anySheetSel');
@@ -5647,7 +5647,7 @@ function showAutoNotice(pick, name){
   el.innerHTML = '<span class="chip info">' + esc(T('تلقائي', 'Automatic')) + '</span>'
     + '<span class="anowhy">' + esc(T('عرفته: {m} — {w}.', 'Picked: {m} — {w}.', {m: autoLabel(pick.mode), w: whyTxt})) + '</span>'
     + '<div style="flex:1"></div>'
-    + '<button class="btn ghost sm" id="btnAutoChange" type="button">' + esc(T('غير ده؟ غيّر الوضع', 'Not this? Change the mode')) + '</button>';
+    + '<button class="btn ghost sm" id="btnAutoChange" type="button">' + esc(T('غير هذا؟ غيّر الوضع', 'Not this? Change the mode')) + '</button>';
   const b = $('btnAutoChange');
   if (b) b.onclick = () => openModePanel();
 }
@@ -5874,7 +5874,7 @@ async function loadZipFile(file){
    صفر إدخال + الحكم
    1) الأداة تعرف أعمدة الملف لوحدها من غير ما تسأل.
    2) بعد الرفع بتفحص على طول وبتوصل للنتيجة، غير لشاشة إعدادات.
-   3) أول شيء على شاشة النتيجة: الحكم — ماذا الغلط، بيكلّفك قد إيه،
+   3) أول شيء على شاشة النتيجة: الحكم — ماذا الغلط، بيكلّفك قد ماذا،
       تبدأ بإيه، وبعده ماذا. الاختيار اليدوي باقي مثل ما هو تحت.
    ============================================================ */
 

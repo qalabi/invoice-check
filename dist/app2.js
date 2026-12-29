@@ -76,7 +76,7 @@
       } else if (lt == null) {
         skipped.push({
           rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
-          what: T('الملف مفيهوش إجمالي للسطر ده، فلا يوجد شيء أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
+          what: T('الملف مفيهوش إجمالي للسطر هذا، فلا يوجد شيء أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
         });
       } else if (Math.abs(lt - calc) > TOL) {
         findings.push({
