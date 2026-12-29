@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mudaqqiq — vérifiez vos fichiers avant l'envoi</title>
 <meta name="description" content="Mudaqqiq — vérifiez vos factures et vos fichiers avant de les valider : codes d'articles, données des lignes, calculs, vos exigences ou l'analyse complète d'un dossier d'entreprise. Tout est lu dans le navigateur.">
-<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=42">
+<link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=43">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/restyle.css?v=21">
 
 
@@ -114,6 +114,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
         <img class="logoimg" src="https://qalabi.github.io/invoice-check/brand/mark-on-dark.svg" alt="" width="34" height="34">
         <div class="bname"><span class="i18n-ar">مدقق</span><span class="i18n-en">Mudaqqiq</span></div>
       </div>
+      <button class="navtog" id="navToggle" type="button" aria-expanded="false" aria-label="الأقسام">☰</button>
       <div class="navright">
         <a class="btn link" href="https://qalabi.github.io/invoice-check/decision/"><span class="i18n-ar">أدوات القرار</span><span class="i18n-en">Decision tools</span></a>
         <a class="btn link" href="https://qalabi.github.io/invoice-check/competitors/"><span class="i18n-ar">المنافسون</span><span class="i18n-en">Competitors</span></a>
@@ -1368,5 +1369,20 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-filebtn.js?v=1" defer></script>
 <script src="https://qalabi.github.io/masar-mail.js?v=7" defer></script>
 <script>/* أي لينك قديم كان بيوصل لقسم اتنقل لصفحة الأدوات — مفيش ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="https://qalabi.github.io/invoice-check/tools.html"+a.getAttribute("href");}},true);})();</script>
+<script>
+/* موبايل: الأقسام جوّه زرار واحد. الديسكتوب ما بيتأثرش. */
+(function () {
+  var b = document.getElementById('navToggle');
+  if (!b) return;
+  var row = b.closest('.navrow');
+  b.addEventListener('click', function () {
+    var open = row.classList.toggle('nav-open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) {
+    if (!row.contains(e.target)) { row.classList.remove('nav-open'); b.setAttribute('aria-expanded', 'false'); }
+  });
+})();
+</script>
 </body>
 </html>
