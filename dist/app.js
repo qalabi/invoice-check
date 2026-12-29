@@ -1598,6 +1598,21 @@ function runChecks(inv){
     }
   }
 
+  /* ---------- شكل الرقم الضريبي: بنية موثقة، من غير ادعاء أنه «صالح» ---------- */
+  if (inv.hdr && String(inv.hdr.taxNo || '').trim() && window.MQ_VATID){
+    try {
+      const vr = window.MQ_VATID.check(inv.hdr.taxNo);
+      if (vr.status === 'format-bad'){
+        findings.push({scope:'header', sev:'warn', type: T('شكل الرقم الضريبي غير مطابق', 'Tax number format does not match'),
+          why: T('الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.',
+                 'The number starts with {p}; its documented structure is {n}. The number as given: {v}. This is a format check only — not a check that the number is registered.',
+                 {p: vr.prefix, n: vr.note, v: inv.hdr.taxNo}),
+          fix: T('راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.', 'Check the number with the other party. If the number is genuinely right, this format entry is incomplete.'),
+          ref: T('بنية أرقام ضريبة القيمة المضافة', 'VAT number structure'), src: vr.source});
+      }
+    } catch (e) {}
+  }
+
   /* ---------- تكرار الأكواد ---------- */
   const groups = {};
   inv.lines.forEach(l => {
