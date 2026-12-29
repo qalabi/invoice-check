@@ -2842,3 +2842,251 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* دفعة ترجمة ١٧: كارت الهوية والتقرير. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Une plateforme intelligente pour vérifier et analyser les factures",
+      "فحص فاتورة": "Vérifier une facture",
+      "PDF أو صورة": "PDF ou image",
+      "تحليل المخاطر": "Analyse des risques",
+      "تدقيق الحسابات": "Audit des comptes",
+      "ضرائب ومجاميع": "Taxes et totaux",
+      "نتائج وتحليلات": "Résultats et analyses",
+      "نتيجة الفحص": "Résultat du contrôle",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Calculé à partir de contrôles réels après l’envoi d’un fichier. Aucun chiffre décoratif.",
+      "خطأ مؤكد": "Erreur confirmée",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} contrôles sur {t} : {ok} réussis · {bad} échoués · {sk} non exécutés",
+      "تقرير احترافي (PDF)": "Rapport professionnel (PDF)",
+      "تقرير فحص الفواتير": "Rapport de contrôle des factures"
+    },
+    de: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Eine intelligente Plattform zum Prüfen und Analysieren von Rechnungen",
+      "فحص فاتورة": "Rechnung prüfen",
+      "PDF أو صورة": "PDF oder Bild",
+      "تحليل المخاطر": "Risikoanalyse",
+      "تدقيق الحسابات": "Konten prüfen",
+      "ضرائب ومجاميع": "Steuern und Summen",
+      "نتائج وتحليلات": "Ergebnisse und Auswertungen",
+      "نتيجة الفحص": "Prüfergebnis",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Berechnet aus echten Prüfungen nach dem Hochladen einer Datei. Keine Schmuckzahl.",
+      "خطأ مؤكد": "Bestätigter Fehler",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} Prüfungen von {t}: {ok} bestanden · {bad} fehlgeschlagen · {sk} nicht ausgeführt",
+      "تقرير احترافي (PDF)": "Professioneller Bericht (PDF)",
+      "تقرير فحص الفواتير": "Rechnungsprüfbericht"
+    },
+    es: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Una plataforma inteligente para comprobar y analizar facturas",
+      "فحص فاتورة": "Comprobar una factura",
+      "PDF أو صورة": "PDF o imagen",
+      "تحليل المخاطر": "Análisis de riesgos",
+      "تدقيق الحسابات": "Auditoría de cuentas",
+      "ضرائب ومجاميع": "Impuestos y totales",
+      "نتائج وتحليلات": "Resultados y análisis",
+      "نتيجة الفحص": "Resultado de la comprobación",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Se calcula con comprobaciones reales tras subir un archivo. Sin cifras decorativas.",
+      "خطأ مؤكد": "Error confirmado",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} comprobaciones de {t}: {ok} correctas · {bad} fallidas · {sk} no ejecutadas",
+      "تقرير احترافي (PDF)": "Informe profesional (PDF)",
+      "تقرير فحص الفواتير": "Informe de comprobación de facturas"
+    },
+    pt: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Uma plataforma inteligente para verificar e analisar faturas",
+      "فحص فاتورة": "Verificar uma fatura",
+      "PDF أو صورة": "PDF ou imagem",
+      "تحليل المخاطر": "Análise de riscos",
+      "تدقيق الحسابات": "Auditoria de contas",
+      "ضرائب ومجاميع": "Impostos e totais",
+      "نتائج وتحليلات": "Resultados e análises",
+      "نتيجة الفحص": "Resultado da verificação",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Calculado a partir de verificações reais após carregar um ficheiro. Sem números decorativos.",
+      "خطأ مؤكد": "Erro confirmado",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} verificações de {t}: {ok} aprovadas · {bad} falhadas · {sk} não executadas",
+      "تقرير احترافي (PDF)": "Relatório profissional (PDF)",
+      "تقرير فحص الفواتير": "Relatório de verificação de faturas"
+    },
+    ru: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Умная платформа для проверки и анализа счетов",
+      "فحص فاتورة": "Проверить счёт",
+      "PDF أو صورة": "PDF или изображение",
+      "تحليل المخاطر": "Анализ рисков",
+      "تدقيق الحسابات": "Аудит расчётов",
+      "ضرائب ومجاميع": "Налоги и итоги",
+      "نتائج وتحليلات": "Результаты и аналитика",
+      "نتيجة الفحص": "Результат проверки",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Считается по реальным проверкам после загрузки файла. Без декоративных чисел.",
+      "خطأ مؤكد": "Подтверждённая ошибка",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} проверок из {t}: {ok} успешно · {bad} с ошибкой · {sk} не выполнено",
+      "تقرير احترافي (PDF)": "Профессиональный отчёт (PDF)",
+      "تقرير فحص الفواتير": "Отчёт о проверке счетов"
+    },
+    tr: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Faturaları denetlemek ve analiz etmek için akıllı platform",
+      "فحص فاتورة": "Fatura denetle",
+      "PDF أو صورة": "PDF veya görsel",
+      "تحليل المخاطر": "Risk analizi",
+      "تدقيق الحسابات": "Hesapları denetle",
+      "ضرائب ومجاميع": "Vergiler ve toplamlar",
+      "نتائج وتحليلات": "Sonuçlar ve analizler",
+      "نتيجة الفحص": "Denetim sonucu",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Dosya yüklendikten sonra gerçek denetimlerden hesaplanır. Süsleme sayı yok.",
+      "خطأ مؤكد": "Kesin hata",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{t} denetimden {p}: {ok} geçti · {bad} başarısız · {sk} atlandı",
+      "تقرير احترافي (PDF)": "Profesyonel rapor (PDF)",
+      "تقرير فحص الفواتير": "Fatura denetim raporu"
+    },
+    id: {
+      "منصة ذكية لفحص وتحليل الفواتير": "Platform cerdas untuk memeriksa dan menganalisis faktur",
+      "فحص فاتورة": "Periksa faktur",
+      "PDF أو صورة": "PDF atau gambar",
+      "تحليل المخاطر": "Analisis risiko",
+      "تدقيق الحسابات": "Audit hitungan",
+      "ضرائب ومجاميع": "Pajak dan total",
+      "نتائج وتحليلات": "Hasil dan analisis",
+      "نتيجة الفحص": "Hasil pemeriksaan",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "Dihitung dari pemeriksaan nyata setelah berkas diunggah. Tanpa angka hiasan.",
+      "خطأ مؤكد": "Kesalahan pasti",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{p} pemeriksaan dari {t}: {ok} lolos · {bad} gagal · {sk} dilewati",
+      "تقرير احترافي (PDF)": "Laporan profesional (PDF)",
+      "تقرير فحص الفواتير": "Laporan pemeriksaan faktur"
+    },
+    zh: {
+      "منصة ذكية لفحص وتحليل الفواتير": "智能发票检查与分析平台",
+      "فحص فاتورة": "检查发票",
+      "PDF أو صورة": "PDF 或图片",
+      "تحليل المخاطر": "风险分析",
+      "تدقيق الحسابات": "账目审计",
+      "ضرائب ومجاميع": "税费与合计",
+      "نتائج وتحليلات": "结果与分析",
+      "نتيجة الفحص": "检查结果",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "上传文件后由真实检查计算。没有装饰性数字。",
+      "خطأ مؤكد": "确定错误",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{t} 项检查中 {p} 项：{ok} 通过 · {bad} 失败 · {sk} 跳过",
+      "تقرير احترافي (PDF)": "专业报告（PDF）",
+      "تقرير فحص الفواتير": "发票检查报告"
+    },
+    hi: {
+      "منصة ذكية لفحص وتحليل الفواتير": "चालान जाँचने और विश्लेषण करने का स्मार्ट प्लेटफ़ॉर्म",
+      "فحص فاتورة": "चालान जाँचें",
+      "PDF أو صورة": "PDF या तस्वीर",
+      "تحليل المخاطر": "जोखिम विश्लेषण",
+      "تدقيق الحسابات": "हिसाब की जाँच",
+      "ضرائب ومجاميع": "कर और कुल",
+      "نتائج وتحليلات": "नतीजे और विश्लेषण",
+      "نتيجة الفحص": "जाँच का नतीजा",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "फ़ाइल अपलोड होने के बाद असली जाँचों से गिना जाता है। कोई सजावटी अंक नहीं।",
+      "خطأ مؤكد": "पक्की गलती",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{t} में से {p} जाँच: {ok} सफल · {bad} असफल · {sk} छूटीं",
+      "تقرير احترافي (PDF)": "पेशेवर रिपोर्ट (PDF)",
+      "تقرير فحص الفواتير": "चालान जाँच रिपोर्ट"
+    },
+    ur: {
+      "منصة ذكية لفحص وتحليل الفواتير": "چالان جانچنے اور تجزیے کا سمارٹ پلیٹ فارم",
+      "فحص فاتورة": "چالان جانچیں",
+      "PDF أو صورة": "PDF یا تصویر",
+      "تحليل المخاطر": "خطرے کا تجزیہ",
+      "تدقيق الحسابات": "حساب کی جانچ",
+      "ضرائب ومجاميع": "ٹیکس اور مجموعے",
+      "نتائج وتحليلات": "نتائج اور تجزیے",
+      "نتيجة الفحص": "جانچ کا نتیجہ",
+      "تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.": "فائل اپ لوڈ ہونے کے بعد اصل جانچوں سے شمار ہوتا ہے۔ کوئی سجاوٹی عدد نہیں۔",
+      "خطأ مؤكد": "پکی غلطی",
+      "{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}": "{t} میں سے {p} جانچیں: {ok} کامیاب · {bad} ناکام · {sk} چھوڑی گئیں",
+      "تقرير احترافي (PDF)": "پیشہ ورانہ رپورٹ (PDF)",
+      "تقرير فحص الفواتير": "چالان جانچ رپورٹ"
+    },
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
+
+/* دفعة ترجمة ١٨: نصوص التنقل والتكرار. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "انتقل إلى بيانات الفاتورة": "Aller aux données de la facture",
+      "(السطر {r} فيه عناوين الأعمدة)": "(la ligne {r} contient les en-têtes de colonnes)",
+      "بقيمة {x}": "d’un montant de {x}",
+      "و{r} صنف متكرر": "et {r} articles en double",
+      "· من {a} إلى {b}": "· de {a} à {b}",
+      "الملف فيه فاتورة": "Le fichier contient une facture"
+    },
+    de: {
+      "انتقل إلى بيانات الفاتورة": "Zu den Rechnungsdaten springen",
+      "(السطر {r} فيه عناوين الأعمدة)": "(Zeile {r} enthält die Spaltenüberschriften)",
+      "بقيمة {x}": "im Wert von {x}",
+      "و{r} صنف متكرر": "und {r} doppelte Artikel",
+      "· من {a} إلى {b}": "· von {a} bis {b}",
+      "الملف فيه فاتورة": "Die Datei enthält eine Rechnung"
+    },
+    es: {
+      "انتقل إلى بيانات الفاتورة": "Ir a los datos de la factura",
+      "(السطر {r} فيه عناوين الأعمدة)": "(la fila {r} contiene los encabezados de columna)",
+      "بقيمة {x}": "por valor de {x}",
+      "و{r} صنف متكرر": "y {r} artículos duplicados",
+      "· من {a} إلى {b}": "· de {a} a {b}",
+      "الملف فيه فاتورة": "El archivo contiene una factura"
+    },
+    pt: {
+      "انتقل إلى بيانات الفاتورة": "Ir para os dados da fatura",
+      "(السطر {r} فيه عناوين الأعمدة)": "(a linha {r} contém os cabeçalhos das colunas)",
+      "بقيمة {x}": "no valor de {x}",
+      "و{r} صنف متكرر": "e {r} artigos duplicados",
+      "· من {a} إلى {b}": "· de {a} a {b}",
+      "الملف فيه فاتورة": "O ficheiro contém uma fatura"
+    },
+    ru: {
+      "انتقل إلى بيانات الفاتورة": "Перейти к данным счёта",
+      "(السطر {r} فيه عناوين الأعمدة)": "(в строке {r} находятся заголовки столбцов)",
+      "بقيمة {x}": "на сумму {x}",
+      "و{r} صنف متكرر": "и {r} повторяющихся позиций",
+      "· من {a} إلى {b}": "· с {a} по {b}",
+      "الملف فيه فاتورة": "В файле есть счёт"
+    },
+    tr: {
+      "انتقل إلى بيانات الفاتورة": "Fatura verilerine git",
+      "(السطر {r} فيه عناوين الأعمدة)": "({r}. satırda sütun başlıkları var)",
+      "بقيمة {x}": "{x} değerinde",
+      "و{r} صنف متكرر": "ve {r} yinelenen kalem",
+      "· من {a} إلى {b}": "· {a} ile {b} arası",
+      "الملف فيه فاتورة": "Dosyada bir fatura var"
+    },
+    id: {
+      "انتقل إلى بيانات الفاتورة": "Buka data faktur",
+      "(السطر {r} فيه عناوين الأعمدة)": "(baris {r} berisi judul kolom)",
+      "بقيمة {x}": "senilai {x}",
+      "و{r} صنف متكرر": "dan {r} item ganda",
+      "· من {a} إلى {b}": "· dari {a} sampai {b}",
+      "الملف فيه فاتورة": "Berkas berisi faktur"
+    },
+    zh: {
+      "انتقل إلى بيانات الفاتورة": "跳到发票数据",
+      "(السطر {r} فيه عناوين الأعمدة)": "（第 {r} 行是列标题）",
+      "بقيمة {x}": "金额为 {x}",
+      "و{r} صنف متكرر": "以及 {r} 个重复项目",
+      "· من {a} إلى {b}": "· 从 {a} 到 {b}",
+      "الملف فيه فاتورة": "文件中有一张发票"
+    },
+    hi: {
+      "انتقل إلى بيانات الفاتورة": "चालान के डेटा पर जाएँ",
+      "(السطر {r} فيه عناوين الأعمدة)": "(पंक्ति {r} में कॉलम शीर्षक हैं)",
+      "بقيمة {x}": "{x} मूल्य का",
+      "و{r} صنف متكرر": "और {r} दोहराई गई वस्तुएँ",
+      "· من {a} إلى {b}": "· {a} से {b} तक",
+      "الملف فيه فاتورة": "फ़ाइल में एक चालान है"
+    },
+    ur: {
+      "انتقل إلى بيانات الفاتورة": "چالان کے ڈیٹا پر جائیں",
+      "(السطر {r} فيه عناوين الأعمدة)": "(سطر {r} میں کالم کی سرخیاں ہیں)",
+      "بقيمة {x}": "{x} مالیت کا",
+      "و{r} صنف متكرر": "اور {r} دہرائی گئی اشیاء",
+      "· من {a} إلى {b}": "· {a} سے {b} تک",
+      "الملف فيه فاتورة": "فائل میں ایک چالان ہے"
+    },
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

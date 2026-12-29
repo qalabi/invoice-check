@@ -193,7 +193,13 @@
 
     var affected = {};
     findings.forEach(function (f) { affected[f.where] = 1; });
-    return { findings: findings, skipped: skipped, lines: lines.length, checkedLines: lines.length };
+    /* عدّ الفحوص الفعلية: كل سطر عليه فحصان (إجمالي السطر وضريبته) + ٦ فحوص على مستوى الفاتورة. */
+    var totalChecks = lines.length * 2 + 6;
+    var skipN = skipped.length, failN = findings.length;
+    var runN = Math.max(0, totalChecks - skipN);
+    var stats = { total: totalChecks, run: runN, pass: Math.max(0, runN - failN), fail: failN, skip: skipN };
+    try { window.MQ_STATS = stats; } catch (e) {}
+    return { findings: findings, skipped: skipped, lines: lines.length, checkedLines: lines.length, stats: stats };
   }
 
   function panel(inv) {

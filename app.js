@@ -831,6 +831,20 @@ function ensureCatalog(l, done){
   document.head.appendChild(s);
 }
 
+document.addEventListener('DOMContentLoaded', function(){
+  try {
+    document.querySelectorAll('[data-id-go]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var to = b.getAttribute('data-id-go');
+        try { go(to); } catch (e) {}
+        var el = document.getElementById('s-upload') || document.body;
+        if (el && el.scrollIntoView) el.scrollIntoView({block:'start'});
+      });
+    });
+    paintIdentityScore();
+  } catch (e) {}
+});
+
 function setLang(l){
   const fixed = window.MQ_I18N && window.MQ_I18N.norm(window.MADQ_FIXED_LANG);
   if (fixed) { location.href = window.MQ_I18N.langHref ? MQ_I18N.langHref(l) : ('/invoice-check/' + (l === 'ar' ? '' : l + '/')); return; }
@@ -6348,6 +6362,25 @@ function findingsCsv(){
     return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }).join(',')).join('\r\n');
 }
+/* كارت الهوية: النتيجة من فحوص فعلية — نجح/فشل/اتخطى. مفيش رقم بلا مصدر. */
+function paintIdentityScore(){
+  const v = document.getElementById('mqScore');
+  const n = document.getElementById('mqScoreNote');
+  if (!v || !n) return;
+  const st = window.MQ_STATS;
+  if (!st || !st.run){
+    v.textContent = '—';
+    n.textContent = T('تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميمي.', 'Computed from real checks once you upload a file. No decorative number.');
+    return;
+  }
+  const score = Math.round(100 * st.pass / st.run);
+  v.textContent = String(score) + '/100';
+  n.textContent = T(
+    '{p} فحص من {t}: نجح {ok} · فشل {bad} · اتخطى {sk}',
+    '{p} checks of {t}: {ok} passed · {bad} failed · {sk} skipped',
+    { p: st.run, t: st.total, ok: st.pass, bad: st.fail, sk: st.skip });
+}
+
 /* تقرير احترافي للطباعة/الحفظ PDF — يتبني من نفس بيانات الفحص، مفيش سيرفر ومفيش رقم مش من الملف. */
 function printReport(){
   const invs = S.invoices || [];
@@ -6533,6 +6566,7 @@ function renderVerdictInv(){
   if (eb) eb.onclick = () => { try { exportFindings(); } catch (e) {} };
   const pb = $('btnPrintReport');
   if (pb) pb.onclick = () => { try { printReport(); } catch (e) {} };
+  try { paintIdentityScore(); } catch (e) {}
 }
 
 const _renderIssues = renderIssues;
