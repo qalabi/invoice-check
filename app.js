@@ -319,6 +319,9 @@ function guessField(head){
   if (has('رمز qr','رمز الاستجابة','qr','كيو ار')) return 'qr';
   if (has('باركود','بار كود','barcode','gtin','ean','كود الصنف','كود صنف','كود المنتج','item code','item no','sku','upc')) return 'code';
   if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return (sellerCol && !buyerCol) ? null : 'taxNo';
+  /* «الإجمالي قبل الضريبة» فيه كلمة «ضريبة»، فلو فحصنا الضريبة الأول كان عمود الصافي
+     بيتقرا ضريبة. الصافي يتفحص قبلها. */
+  if (has('قبل الضريبة','قبل ضريبه','subtotal','net total','net amount','before tax','excl')) return 'lineTotal';
   if (has('ضريبة السطر','ضريبه السطر','vat','tax','ضريبة','ضريبه')) return 'lineVat';
   if (has('خصم','discount')) return 'discount';
   if (has('اجمالي','total','amount','قيمة','قيمه','net')) return 'lineTotal';
