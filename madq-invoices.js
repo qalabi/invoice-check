@@ -219,7 +219,7 @@
       var st = stateOf(inv), d = daysLeft(inv), t = totals(inv);
       var when = d < 0
         ? T('متأخرة ' + arCount(Math.abs(d), 'يوم واحد', 'يومين', 'أيام', 'يوم'), Math.abs(d) + ' days late')
-        : (d === 0 ? T('مستحقة النهارده', 'due today') : T('باقي ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'), d + ' days left'));
+        : (d === 0 ? T('مستحقة اليوم', 'due today') : T('باقي ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'), d + ' days left'));
       var draftNote = inv.status === 'draft'
         ? '<div class="mv-rd">' + esc(T('ما زال مسودة: علّمها مرسلة بعد ما تبعتها.', 'Still a draft: mark it sent once you send it.')) + '</div>' : '';
       return '<div class="mv-rrow">'

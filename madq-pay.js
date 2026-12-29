@@ -208,7 +208,7 @@
       if (res.candidates && res.candidates.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #2b6cb0"><b>'
           + esc(T('مرشّحات — إنت التي تقرر', 'Candidates — you decide')) + '</b>'
-          + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات غير متطابقة بالرقم، وفي فاتورة ممكن تكون بتاعتها. إحنا لا نحطها لوحدنا — اضغط «طبّق» لو صح.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
+          + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات غير متطابقة بالرقم، وربما تخص إحدى الفواتير. نحن لا نضعها وحدنا — اضغط «طبّق» إذا كان صحيحًا.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
         res.candidates.forEach(function (c) {
           html += '<div style="margin:10px 0;padding:10px;border:1px solid #e6e2da;border-radius:10px">'
             + '<div dir="auto"><b>' + esc((c.p.id || T('بدون رقم', 'no number')) + ' — ' + money(c.p.amount)) + '</b>'

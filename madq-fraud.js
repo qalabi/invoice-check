@@ -1,6 +1,6 @@
 /* مدقّق — كشف الاحتيال: تكرار · تغيّر بيانات المورد · مبلغ غير معتاد · إعادة إصدار · لوحة خطر.
    كل الحساب من الملفات التي على الجهاز (الفحص الحالي + الأرشيف المحلي). لا يوجد تخمين:
-   كل بند يقول الدليل التي خلى الأداة تعلّمه، ولو الأداة غير قادرة تفحص شيء تقول كذلك. */
+   كل بند يقول الدليل الذي جعل الأداة تعلّمه، ولو الأداة غير قادرة تفحص شيء تقول كذلك. */
 (function () {
   'use strict';
   var LS_ARCHIVE = 'invoiceCheck.archive.v1';
@@ -40,7 +40,7 @@
       var tax = norm(inv.hdr && inv.hdr.taxNo);
       var g = grossOf(inv);
       var hits = [], score = 0;
-      /* ٠) سطر مكرر جوه الفاتورة نفسها — نفس اللي بيقوله فحص السطور، عشان ما يتناقضوش */
+      /* ٠) سطر مكرر داخل الفاتورة نفسها — نفس ما يقوله فحص السطور، حتى لا يتناقضا */
       (function () {
         var seen = {}, dups = [];
         (inv.lines || []).forEach(function (l, i) {
@@ -50,11 +50,11 @@
           else seen[k] = i;
         });
         if (dups.length) {
-          hits.push({ w: 40, t: T('سطر مكرر جوه الفاتورة: السطور {r} مطابقة حرفيًا، والمجموع محسوب مرتين.', 'Duplicate line inside the invoice: lines {r} are identical, so the amount is counted twice.', { r: dups.join('، ') }) });
+          hits.push({ w: 40, t: T('سطر مكرر داخل الفاتورة: السطور {r} مطابقة حرفيًا، والمجموع محسوب مرتين.', 'Duplicate line inside the invoice: lines {r} are identical, so the amount is counted twice.', { r: dups.join('، ') }) });
           score += 40;
         }
       })();
-      /* ١) رقم فاتورة مكرر جوه نفس الدفعة */
+      /* ١) رقم فاتورة مكرر داخل الدفعة نفسها */
       if (no) {
         var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
         if (sameNo) { hits.push({ w: 40, t: T('نفس رقم الفاتورة متكرر في الدفعة ({n} مرة).', 'The same invoice number repeats in this batch ({n} times).', { n: sameNo }) }); score += 40; }
@@ -115,17 +115,17 @@
         var prev = '';
         try { prev = localStorage.getItem(key) || ''; } catch (e) {}
         if (prev && prev !== iban) {
-          hits.push({ w: 45, t: T('الحساب البنكي المسجّل لهذا الاسم اتغيّر: كان {a} وبقى {b}. ده أخطر نوع تغيير في الفواتير — أكّده بمكالمة على رقم معروف عندك، مش من نفس الفاتورة.', 'The bank account on record for this name changed: it was {a} and is now {b}. This is the riskiest kind of invoice change — confirm it with a call to a number you already know, not from this invoice.', { a: prev, b: iban }) });
+          hits.push({ w: 45, t: T('الحساب البنكي المسجّل لهذا الاسم اتغيّر: كان {a} وأصبح {b}. هذا أخطر نوع تغيير في الفواتير — أكّده بمكالمة على رقم معروف لديك، لا من الفاتورة نفسها.', 'The bank account on record for this name changed: it was {a} and is now {b}. This is the riskiest kind of invoice change — confirm it with a call to a number you already know, not from this invoice.', { a: prev, b: iban }) });
           score += 45;
         }
         try { localStorage.setItem(key, iban); } catch (e) {}
       })();
-      /* ٦) مورد/عميل جديد: الاسم مش في الأرشيف ولا في الدفعة — أول تعامل. */
+      /* ٦) مورد/عميل جديد: الاسم غير موجود في الأرشيف ولا في الدفعة — أول تعامل. */
       if (cust) {
         var seenBefore = arch.some(function (r) { return norm(r.customer) === cust && !isThisBatch(r); })
           || ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.customer) === cust; }).length > 0;
         if (!seenBefore) {
-          hits.push({ w: 15, t: T('أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.', 'First time with this name: not in the archive and not elsewhere in this batch. Not a risk by itself — but a bank-detail change is riskier on a first payment.') });
+          hits.push({ w: 15, t: T('أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.', 'First time with this name: not in the archive and not elsewhere in this batch. Not a risk by itself — but a bank-detail change is riskier on a first payment.') });
           score += 15;
         }
       }
@@ -139,7 +139,7 @@
         if (isNaN(d.getTime())) return;
         var day = d.getDay(); /* 5 = الجمعة، 6 = السبت */
         if (day === 5 || day === 6) {
-          hits.push({ w: 10, t: T('تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.', 'The invoice date falls on {d}. Perfectly normal for many businesses — but if the issuer never works that day, it is worth a question.', { d: day === 5 ? T('الجمعة', 'Friday') : T('السبت', 'Saturday') }) });
+          hits.push({ w: 10, t: T('تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.', 'The invoice date falls on {d}. Perfectly normal for many businesses — but if the issuer never works that day, it is worth a question.', { d: day === 5 ? T('الجمعة', 'Friday') : T('السبت', 'Saturday') }) });
           score += 10;
         }
       })();
@@ -159,7 +159,7 @@
       });
       h += '</ul>';
     }
-    h += '<p class="dnote">' + E(T('تغيّر الحساب البنكي بيتفحص لما رقم الحساب يبقى مكتوب في الملف. التحويلات المشبوهة وكشف الحساب محتاجين بيانات دفع منك — مش موجودة في الفاتورة.', 'A changed bank account is checked when the account number is written in the file. Suspicious transfers and bank statements need payment data from you — they are not in the invoice.')) + '</p>';
+    h += '<p class="dnote">' + E(T('تغيّر الحساب البنكي يُفحص عندما يكون رقم الحساب مكتوبًا في الملف. التحويلات المشبوهة وكشف الحساب تحتاج بيانات دفع منك — وهي غير متوفرة في الفاتورة.', 'A changed bank account is checked when the account number is written in the file. Suspicious transfers and bank statements need payment data from you — they are not in the invoice.')) + '</p>';
     host.innerHTML = h;
     host.hidden = false;
   }

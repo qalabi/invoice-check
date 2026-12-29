@@ -86,7 +86,7 @@ MQ_C.push({
     { ar:'تقول إن عملاءها شافوا مسافة ووقت قيادة أقل ١٥٪ لـ٤٠٪ مقارنة بالتخطيط اليدوي.', en:'It says its customers saw 15%–40% less mileage and drive time than manual planning.',
       mark:'wn', src:'https://routific.com/pricing', lbl:'Routific pricing' }
   ],
-  pros_ar:['أنضف نموذج تسعير في القايمة: يدفع بقدر استعماله','نتيجة فورية: مسارات في دقائق','تتبع للعميل وإثبات تسليم بالصورة والتوقيع','API يدخل جوه أي نظام'],
+  pros_ar:['أنضف نموذج تسعير في القايمة: يدفع بقدر استعماله','نتيجة فورية: مسارات في دقائق','تتبع للعميل وإثبات تسليم بالصورة والتوقيع','API يتكامل مع أي نظام'],
   pros_en:['The cleanest pricing model on the list: pay for the work','Immediate results: routes in minutes','Customer tracking and proof of delivery with photo and signature','An API that fits into any system'],
   cons_ar:['توزيع وتوصيل فقط، لا يوجد تصنيع ولا مخزون','سقفها صغير، بتبدأ تخنق عند الأحجام الكبيرة','لا يوجد تخطيط متعدد الأيام ولا قيود مصنع'],
   cons_en:['Delivery and routing only, with no manufacturing or inventory','Its ceiling is low; it starts to strain at large volumes','No multi-day planning and no plant constraints'],

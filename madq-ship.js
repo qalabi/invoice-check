@@ -23,7 +23,7 @@
       intro: 'سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن أين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات تبقى على جهازك ولا يوجد شيء تُخرج لأي سيرفر.',
       mode: 'النوع', bl: 'رقم البوليصة', carrier: 'الناقل', from: 'من', to: 'إلى', etd: 'ETD', eta: 'ETA', cost: 'تكلفة', cur: 'العملة',
       add: 'أضف الشحنة', csv: 'نزّل CSV', sea: 'بحري', air: 'جوي', land: 'بري',
-      saved: 'اتسجلت. الحالة الابتدائية: محجوز.' },
+      saved: 'تم التسجيل. الحالة الابتدائية: محجوز.' },
     en: { title: 'Shipment register', chip: 'Stays in your browser',
       intro: 'Log a shipment once: mode, bill of lading, carrier, and where it goes. Advance the status with Next until it is delivered. Everything stays on your device and nothing goes to a server.',
       mode: 'Mode', bl: 'B/L number', carrier: 'Carrier', from: 'From', to: 'To', etd: 'ETD', eta: 'ETA', cost: 'Cost', cur: 'Currency',

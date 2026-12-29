@@ -271,7 +271,7 @@
     } else if (inPeriod(i, per) === false) {
       out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('تاريخ الفاتورة {d} برّه الفترة المختارة ({p}).', 'The invoice date {d} is outside the selected period ({p}).', { d: dateOf(i), p: monthLabel(per) }), fix: t('غيّر الفترة من فوق، أو راجع تاريخ الفاتورة.', 'Change the period above, or check the invoice date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else {
-      out.push({ id: 'R2', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} جوه الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
+      out.push({ id: 'R2', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} داخل الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     }
 
     /* R3 بيانات الطرف الآخر */
@@ -1223,7 +1223,7 @@
     var linkBox = st.link
       ? '<div class="mi-card"><div class="mi-h">' + E(t('لينك المشاركة', 'Share link')) + '<span class="mi-hs">' + E(t('اتنسخ، وبيقف بعد المدة التي حددتها', 'copied, and it stops after the days you set')) + '</span></div>'
         + '<input type="text" readonly value="' + E(st.link) + '" onclick="this.select()" style="width:100%;font:inherit;font-size:12px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;direction:ltr">'
-        + '<div class="mi-cap">' + E(t('البيانات جوه اللينك نفسه، فاي حد معاه اللينك يقدر يقرا التقرير لحد ما يوقف. متبعتوش لحد غير المفروض يشوف الفاتورة.',
+        + '<div class="mi-cap">' + E(t('البيانات داخل الرابط نفسه، فأي شخص لديه الرابط يستطيع قراءة التقرير حتى يتوقف. لا ترسله إلا لمن يفترض أن يرى الفاتورة.',
           'The data lives inside the link itself, so anyone holding it can read the report until it stops. Do not send it to anyone who should not see the invoice.')) + '</div></div>'
       : '';
     var tabs = '<div class="mt-tabs" role="tablist">' + TABS.map(tabBtn).join('') + '</div>';

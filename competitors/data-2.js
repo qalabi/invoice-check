@@ -119,7 +119,7 @@ MQ_C.push({
 
 MQ_C.push({
   id:'rossum', g:'g2', name:'Rossum (Coupa)',
-  ar:'Rossum، بقت جوه Coupa', en:'Rossum (now part of Coupa)',
+  ar:'Rossum، أصبحت جزءًا من Coupa', en:'Rossum (now part of Coupa)',
   exc_ar:'سحب بيانات الفاتورة من أي صيغة من غير قوالب: XML، EDI، PDF، صور، ولغات مختلفة.',
   exc_en:'Invoice capture from any format with no templates: XML, EDI, PDF, images, across languages.',
   facts:[

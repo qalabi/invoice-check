@@ -168,7 +168,7 @@
     (inv.findings || []).forEach(function (f) {
       var m = moneyOfFinding(inv, f);
       res.perFinding.push({ f: f, amt: m.amt, group: m.group, basis: m.basis || '' });
-      /* المبلغ المعرّض للخطر من الأخطاء المؤكدة فقط. الملاحظات (تنبيه) مش فلوس على المحك. */
+      /* المبلغ المعرّض للخطر من الأخطاء المؤكدة فقط. الملاحظات (تنبيه) ليست أموالًا على المحك. */
       if (m.group === 'invoice') { res.blocked = true; }
       else if (m.group === 'line') { if (f.sev === 'bad' && !seenLine[f.row]) { seenLine[f.row] = 1; res.exposure += m.amt; } }
       else if (m.group === 'vatline') { res.arith += m.amt; }
@@ -263,7 +263,7 @@
       + '<div class="mv-i"><span class="mv-k">' + E(head) + '</span><b>' + E(fm(m.exposure, curInv())) + (m.cur ? ' ' + E(m.cur) : '') + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('فروق حسابية', 'Arithmetic gaps')) + '</span><b>' + E(fm(m.arith, curInv())) + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('إجمالي المال على المحك', 'Total money at stake')) + '</span><b>' + E(fm(m.total, curInv())) + '</b></div>'
-      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور التي فيها مشكلة + فروق الحساب. غير تقدير من بره.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
+      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور التي فيها مشكلة + فروق الحساب. وليس تقديرًا من خارج الملف.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
       + '</div>';
   }
 
@@ -527,7 +527,7 @@
         [T('الضريبة (محسوبة)', 'VAT (computed)'), r2(nz((s.expVat != null) ? s.expVat : s.vat))],
         [T('الإجمالي المستحق', 'Amount due'), r2(grossOf(inv))],
         [T('الملف الأصلي', 'Original file'), String(inv.fileName || '') + ' / ' + String(inv.sheetName || '')],
-        [T('اتعمل في', 'Created at'), new Date().toISOString().slice(0, 19).replace('T', ' ')]
+        [T('أُنشئ في', 'Created at'), new Date().toISOString().slice(0, 19).replace('T', ' ')]
       ];
       var wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), T('السطور المصححة', 'Corrected rows').slice(0, 31));
@@ -747,7 +747,7 @@
       + '@media print{body{margin:14mm}}'
       + '</style></head><body>'
       + '<h1>' + E(T('تقرير تنفيذي — مدقق', 'Executive report — Mudaqqiq')) + '</h1>'
-      + '<div class="sub">' + E(T('الشهر', 'Month')) + ' ' + E(key) + ' · ' + E(T('اتعمل', 'generated')) + ' ' + E(new Date().toISOString().slice(0, 10)) + '</div>'
+      + '<div class="sub">' + E(T('الشهر', 'Month')) + ' ' + E(key) + ' · ' + E(T('أُنشئ', 'generated')) + ' ' + E(new Date().toISOString().slice(0, 10)) + '</div>'
       + '<div class="big"><b>' + E(T('المال على المحك', 'Money at stake')) + ': ' + E(fmc(m.total, inv)) + '</b> — ' + E(T('من قيمة فواتير {v}{c} اتفحصت.', 'out of {v}{c} of invoices checked.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '' })) + '</div>'
       + '<div class="kpis">'
       + '<div class="kpi"><b>' + E(fm(now.net || 0, inv)) + '</b><span>' + E(T('قيمة الفواتير', 'Invoice value')) + ' ' + E(cur) + '</span></div>'

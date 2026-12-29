@@ -1405,43 +1405,43 @@
   var T = {
     fr: {
       "العملة غير مكتوبة في الفاتورة": "La devise n'est pas indiquée sur la facture",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Les nombres sont affichés sans symbole de devise : nous lisons ce qui est écrit, nous ne supposons rien."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Les nombres sont affichés sans symbole de devise : nous lisons ce qui est écrit, nous ne supposons rien."
     },
     es: {
       "العملة غير مكتوبة في الفاتورة": "La moneda no está escrita en la factura",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Los números se muestran sin símbolo de moneda: leemos lo que está escrito, no suponemos."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Los números se muestran sin símbolo de moneda: leemos lo que está escrito, no suponemos."
     },
     de: {
       "العملة غير مكتوبة في الفاتورة": "Die Währung steht nicht auf der Rechnung",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Die Zahlen werden ohne Währungssymbol angezeigt: Wir lesen, was geschrieben steht, und nehmen nichts an."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Die Zahlen werden ohne Währungssymbol angezeigt: Wir lesen, was geschrieben steht, und nehmen nichts an."
     },
     pt: {
       "العملة غير مكتوبة في الفاتورة": "A moeda não está escrita na fatura",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Os números aparecem sem símbolo de moeda: lemos o que está escrito, não presumimos."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Os números aparecem sem símbolo de moeda: lemos o que está escrito, não presumimos."
     },
     ru: {
       "العملة غير مكتوبة في الفاتورة": "Валюта не указана в счёте",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Числа показаны без символа валюты: мы читаем то, что написано, и ничего не предполагаем."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Числа показаны без символа валюты: мы читаем то, что написано, и ничего не предполагаем."
     },
     tr: {
       "العملة غير مكتوبة في الفاتورة": "Para birimi faturada yazılı değil",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Sayılar para birimi simgesi olmadan gösteriliyor: yazılanı okuruz, varsaymayız."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Sayılar para birimi simgesi olmadan gösteriliyor: yazılanı okuruz, varsaymayız."
     },
     zh: {
       "العملة غير مكتوبة في الفاتورة": "发票上没有写货币",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "数字不带货币符号显示：我们只读上面写的内容，不做假设。"
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "数字不带货币符号显示：我们只读上面写的内容，不做假设。"
     },
     hi: {
       "العملة غير مكتوبة في الفاتورة": "बिल पर मुद्रा नहीं लिखी है",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "संख्याएँ बिना मुद्रा चिह्न के दिखाई जा रही हैं: हम वही पढ़ते हैं जो लिखा है, अनुमान नहीं लगाते।"
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "संख्याएँ बिना मुद्रा चिह्न के दिखाई जा रही हैं: हम वही पढ़ते हैं जो लिखा है, अनुमान नहीं लगाते।"
     },
     id: {
       "العملة غير مكتوبة في الفاتورة": "Mata uangnya tidak tertulis di faktur",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Angkanya ditampilkan tanpa simbol mata uang: kami membaca yang tertulis, bukan mengira-ngira."
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "Angkanya ditampilkan tanpa simbol mata uang: kami membaca yang tertulis, bukan mengira-ngira."
     },
     ur: {
       "العملة غير مكتوبة في الفاتورة": "بل پر کرنسی نہیں لکھی ہے",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "اعداد کرنسی کی علامت کے بغیر دکھائے جا رہے ہیں: ہم وہی پڑھتے ہیں جو لکھا ہے، اندازہ نہیں لگاتے۔"
+      "الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.": "اعداد کرنسی کی علامت کے بغیر دکھائے جا رہے ہیں: ہم وہی پڑھتے ہیں جو لکھا ہے، اندازہ نہیں لگاتے۔"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -1478,7 +1478,7 @@
       "سطور غير متقرّية: ": "lignes non lues : ",
       "سطور غير متقرّية:": "lignes non lues : ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Ces lignes ne sont pas nettes sur l'image. Les voici telles quelles : saisissez la quantité et le prix dont vous êtes sûr, et laissez vide le reste.",
-      "كمّل باللي كتبته": "Continuer avec ce que j'ai saisi",
+      "أكمل بما كتبته": "Continuer avec ce que j'ai saisi",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Aucune ligne fiable. Saisissez une quantité et un prix pour au moins une ligne.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "non calculé : {n} lignes n'ont pas été lues"
     },
@@ -1488,7 +1488,7 @@
       "سطور غير متقرّية: ": "filas no leídas: ",
       "سطور غير متقرّية:": "filas no leídas: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Estas filas no se ven claras en la imagen. Aquí están tal cual: escribe la cantidad y el precio de los que estés seguro, y deja vacío el resto.",
-      "كمّل باللي كتبته": "Continuar con lo que escribí",
+      "أكمل بما كتبته": "Continuar con lo que escribí",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ninguna fila es fiable. Escribe cantidad y precio para al menos una fila.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "no calculado: {n} filas no se leyeron"
     },
@@ -1498,7 +1498,7 @@
       "سطور غير متقرّية: ": "nicht gelesene Zeilen: ",
       "سطور غير متقرّية:": "nicht gelesene Zeilen: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Diese Zeilen sind im Bild nicht klar. Hier sind sie wie gelesen: Tragen Sie Menge und Preis ein, derer Sie sicher sind, und lassen Sie den Rest leer.",
-      "كمّل باللي كتبته": "Mit meinen Eingaben weiter",
+      "أكمل بما كتبته": "Mit meinen Eingaben weiter",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Keine Zeile ist zuverlässig. Tragen Sie für mindestens eine Zeile Menge und Preis ein.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "nicht berechnet: {n} Zeilen wurden nicht gelesen"
     },
@@ -1508,7 +1508,7 @@
       "سطور غير متقرّية: ": "linhas não lidas: ",
       "سطور غير متقرّية:": "linhas não lidas: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Estas linhas não estão claras na imagem. Aqui estão como foram lidas: digite a quantidade e o preço de que tem certeza, e deixe o resto vazio.",
-      "كمّل باللي كتبته": "Continuar com o que digitei",
+      "أكمل بما كتبته": "Continuar com o que digitei",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Nenhuma linha é confiável. Digite quantidade e preço para pelo menos uma linha.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "não calculado: {n} linhas não foram lidas"
     },
@@ -1518,7 +1518,7 @@
       "سطور غير متقرّية: ": "непрочитанные строки: ",
       "سطور غير متقرّية:": "непрочитанные строки: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Эти строки нечёткие на изображении. Вот они как прочитаны: введите количество и цену, в которых уверены, остальное оставьте пустым.",
-      "كمّل باللي كتبته": "Продолжить с введённым",
+      "أكمل بما كتبته": "Продолжить с введённым",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ни одна строка не надёжна. Введите количество и цену хотя бы для одной строки.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "не рассчитано: {n} строк не прочитано"
     },
@@ -1528,7 +1528,7 @@
       "سطور غير متقرّية: ": "okunamayan satır: ",
       "سطور غير متقرّية:": "okunamayan satır: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Bu satırlar görselde net değil. Okunduğu gibi buradalar: emin olduğunuz miktar ve fiyatı yazın, emin olmadığınızı boş bırakın.",
-      "كمّل باللي كتبته": "Yazdıklarımla devam et",
+      "أكمل بما كتبته": "Yazdıklarımla devam et",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Güvenilir satır yok. En az bir satır için miktar ve fiyat yazın.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "hesaplanmadı: {n} satır okunamadı"
     },
@@ -1538,7 +1538,7 @@
       "سطور غير متقرّية: ": "未读取的行：",
       "سطور غير متقرّية:": "未读取的行：",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "这些行在图片里不清晰。下面就是读取到的内容：填写你确定的数量和单价，不确定的留空。",
-      "كمّل باللي كتبته": "用我填写的内容继续",
+      "أكمل بما كتبته": "用我填写的内容继续",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "没有可信的行。至少为一行填写数量和单价。",
       "غير محسوب — فيه {n} سطور غير متقرّية": "未计算：有 {n} 行没有读到"
     },
@@ -1548,7 +1548,7 @@
       "سطور غير متقرّية: ": "न पढ़ी गई पंक्तियाँ: ",
       "سطور غير متقرّية:": "न पढ़ी गई पंक्तियाँ: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "ये पंक्तियाँ तस्वीर में साफ़ नहीं हैं। जैसी पढ़ी गईं वैसी यहाँ हैं: जिनकी मात्रा और कीमत पर आप निश्चित हैं वे लिखें, बाकी खाली छोड़ें।",
-      "كمّل باللي كتبته": "जो लिखा उसी से आगे बढ़ें",
+      "أكمل بما كتبته": "जो लिखा उसी से आगे बढ़ें",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "कोई भरोसेमंद पंक्ति नहीं। कम से कम एक पंक्ति के लिए मात्रा और कीमत लिखें।",
       "غير محسوب — فيه {n} سطور غير متقرّية": "गणना नहीं हुई: {n} पंक्तियाँ नहीं पढ़ी गईं"
     },
@@ -1558,7 +1558,7 @@
       "سطور غير متقرّية: ": "baris tidak terbaca: ",
       "سطور غير متقرّية:": "baris tidak terbaca: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Baris ini tidak jelas di gambar. Ini seperti yang terbaca: tulis jumlah dan harga yang Anda yakini, dan biarkan sisanya kosong.",
-      "كمّل باللي كتبته": "Lanjutkan dengan yang saya tulis",
+      "أكمل بما كتبته": "Lanjutkan dengan yang saya tulis",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Tidak ada baris yang tepercaya. Tulis jumlah dan harga untuk setidaknya satu baris.",
       "غير محسوب — فيه {n} سطور غير متقرّية": "tidak dihitung: {n} baris tidak terbaca"
     },
@@ -1568,7 +1568,7 @@
       "سطور غير متقرّية: ": "نہ پڑھی گئی سطریں: ",
       "سطور غير متقرّية:": "نہ پڑھی گئی سطریں: ",
       "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "یہ سطریں تصویر میں واضح نہیں ہیں۔ جیسی پڑھی گئیں ویسی یہاں ہیں: جن کی مقدار اور قیمت پر آپ کو یقین ہے وہ لکھیں، باقی خالی چھوڑ دیں۔",
-      "كمّل باللي كتبته": "جو لکھا اسی کے ساتھ آگے بڑھیں",
+      "أكمل بما كتبته": "جو لکھا اسی کے ساتھ آگے بڑھیں",
       "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "کوئی قابلِ اعتماد سطر نہیں۔ کم از کم ایک سطر کی مقدار اور قیمت لکھیں۔",
       "غير محسوب — فيه {n} سطور غير متقرّية": "حساب نہیں ہوا: {n} سطریں نہیں پڑھی گئیں"
     }
@@ -2581,10 +2581,10 @@
   var T = {
     fr: {
       "فرق بين الكمية × السعر والإجمالي": "Écart entre quantité × prix et total",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Saisi {a}, quantité × prix {b}. Écart {d} — peut être une remise de ligne, pas une erreur confirmée.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Saisi {a}, quantité × prix {b}. Écart {d} — peut être une remise de ligne, pas une erreur confirmée.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Vérifiez : s’il y a une remise sur la ligne, saisissez-la dans la colonne remise ; sinon mettez le total à {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Écart confirmé dans les chiffres : {v} — détaillé ligne par ligne ci-dessous.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Aucun écart chiffré confirmé. Les problèmes signalés sont dans les données elles-mêmes, pas dans le calcul.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Aucun écart chiffré confirmé. Les problèmes signalés sont dans les données elles-mêmes, pas dans le calcul.",
       "لا يوجد عمود سعر وحدة": "Aucune colonne de prix unitaire",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Le fichier n’a pas de colonne de prix unitaire claire : le contrôle quantité × prix n’a pas été exécuté. Les autres contrôles ont été exécutés.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Ajoutez la colonne du prix unitaire si votre fichier d’origine en a une, puis renvoyez le fichier.",
@@ -2592,10 +2592,10 @@
     },
     de: {
       "فرق بين الكمية × السعر والإجمالي": "Abweichung zwischen Menge × Preis und Summe",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Erfasst {a}, Menge × Preis {b}. Abweichung {d} — möglich ist ein Zeilenrabatt, kein bestätigter Fehler.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Erfasst {a}, Menge × Preis {b}. Abweichung {d} — möglich ist ein Zeilenrabatt, kein bestätigter Fehler.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Prüfen: Gibt es einen Zeilenrabatt, tragen Sie ihn in die Rabattspalte ein; sonst setzen Sie die Summe auf {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Bestätigte Abweichung in den Zahlen: {v} — unten Zeile für Zeile aufgeschlüsselt.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Keine bestätigte Zahlenabweichung. Die markierten Probleme liegen in den Daten selbst, nicht in der Rechnung.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Keine bestätigte Zahlenabweichung. Die markierten Probleme liegen in den Daten selbst, nicht in der Rechnung.",
       "لا يوجد عمود سعر وحدة": "Keine Spalte für Einzelpreis",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Die Datei hat keine klare Spalte für den Einzelpreis; die Prüfung Menge × Preis wurde nicht ausgeführt. Die übrigen Prüfungen liefen.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Fügen Sie die Spalte für den Einzelpreis hinzu, falls Ihre Originaldatei eine hat, und laden Sie die Datei erneut hoch.",
@@ -2603,10 +2603,10 @@
     },
     es: {
       "فرق بين الكمية × السعر والإجمالي": "Diferencia entre cantidad × precio y total",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Registrado {a}, cantidad × precio {b}. Diferencia {d} — puede ser un descuento de línea, no un error confirmado.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Registrado {a}, cantidad × precio {b}. Diferencia {d} — puede ser un descuento de línea, no un error confirmado.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Revísalo: si hay descuento en la línea, escríbelo en la columna de descuento; si no, pon el total en {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Diferencia confirmada en las cifras: {v} — detallada línea por línea abajo.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "No hay diferencia numérica confirmada. Los problemas marcados están en los datos, no en el cálculo.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "No hay diferencia numérica confirmada. Los problemas marcados están en los datos, no en el cálculo.",
       "لا يوجد عمود سعر وحدة": "No hay columna de precio unitario",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "El archivo no tiene una columna clara de precio unitario, así que no se ejecutó la comprobación de cantidad × precio. Las demás comprobaciones sí se ejecutaron.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Añade la columna de precio unitario si tu archivo original la tiene y vuelve a subir el archivo.",
@@ -2614,10 +2614,10 @@
     },
     pt: {
       "فرق بين الكمية × السعر والإجمالي": "Diferença entre quantidade × preço e total",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Registado {a}, quantidade × preço {b}. Diferença {d} — pode ser um desconto de linha, não um erro confirmado.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Registado {a}, quantidade × preço {b}. Diferença {d} — pode ser um desconto de linha, não um erro confirmado.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Reveja: se houver desconto na linha, escreva-o na coluna de desconto; se não houver, ponha o total em {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Diferença confirmada nos números: {v} — detalhada linha a linha abaixo.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Não há diferença numérica confirmada. Os problemas assinalados estão nos dados, não no cálculo.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Não há diferença numérica confirmada. Os problemas assinalados estão nos dados, não no cálculo.",
       "لا يوجد عمود سعر وحدة": "Não existe coluna de preço unitário",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "O ficheiro não tem uma coluna clara de preço unitário, por isso a verificação quantidade × preço não foi executada. As restantes foram executadas.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Acrescente a coluna de preço unitário se o ficheiro original a tiver e volte a carregar o ficheiro.",
@@ -2625,10 +2625,10 @@
     },
     ru: {
       "فرق بين الكمية × السعر والإجمالي": "Расхождение между количеством × ценой и итогом",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Записано {a}, количество × цена {b}. Расхождение {d} — возможна скидка по строке, а не подтверждённая ошибка.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Записано {a}, количество × цена {b}. Расхождение {d} — возможна скидка по строке, а не подтверждённая ошибка.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Проверьте: если по строке есть скидка, укажите её в столбце скидки; если нет, поставьте итог {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Подтверждённое расхождение в цифрах: {v} — ниже разбор по строкам.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Подтверждённого числового расхождения нет. Отмеченные проблемы в самих данных, а не в расчёте.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Подтверждённого числового расхождения нет. Отмеченные проблемы в самих данных, а не в расчёте.",
       "لا يوجد عمود سعر وحدة": "Нет столбца цены за единицу",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "В файле нет явного столбца цены за единицу, поэтому проверка количество × цена не выполнялась. Остальные проверки выполнены.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Добавьте столбец цены за единицу, если он есть в исходном файле, и загрузите файл снова.",
@@ -2636,10 +2636,10 @@
     },
     tr: {
       "فرق بين الكمية × السعر والإجمالي": "Miktar × fiyat ile toplam arasındaki fark",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Kayıtlı {a}, miktar × fiyat {b}. Fark {d} — satır indirimi olabilir, kesin hata değil.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Kayıtlı {a}, miktar × fiyat {b}. Fark {d} — satır indirimi olabilir, kesin hata değil.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Kontrol edin: satırda indirim varsa indirim sütununa yazın; yoksa toplamı {v} yapın.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Rakamlarda kesinleşen fark: {v} — aşağıda satır satır açıklanmıştır.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Kesinleşmiş sayısal fark yok. İşaretlenen sorunlar hesaplamada değil, verilerin kendisinde.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Kesinleşmiş sayısal fark yok. İşaretlenen sorunlar hesaplamada değil, verilerin kendisinde.",
       "لا يوجد عمود سعر وحدة": "Birim fiyat sütunu yok",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Dosyada net bir birim fiyat sütunu yok, bu yüzden miktar × fiyat kontrolü yapılmadı. Diğer kontroller yapıldı.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Orijinal dosyanızda varsa birim fiyat sütununu ekleyip dosyayı yeniden yükleyin.",
@@ -2647,10 +2647,10 @@
     },
     id: {
       "فرق بين الكمية × السعر والإجمالي": "Selisih antara jumlah × harga dan total",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "Tercatat {a}, jumlah × harga {b}. Selisih {d} — mungkin diskon baris, bukan kesalahan pasti.",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "Tercatat {a}, jumlah × harga {b}. Selisih {d} — mungkin diskon baris, bukan kesalahan pasti.",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "Periksa: jika ada diskon pada baris, tulis di kolom diskon; jika tidak, isi total dengan {v}.",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "Selisih pasti pada angka: {v} — dirinci baris per baris di bawah.",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "Tidak ada selisih angka yang pasti. Masalah yang ditandai ada pada datanya, bukan pada hitungan.",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "Tidak ada selisih angka yang pasti. Masalah yang ditandai ada pada datanya, bukan pada hitungan.",
       "لا يوجد عمود سعر وحدة": "Tidak ada kolom harga satuan",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "Berkas tidak punya kolom harga satuan yang jelas, jadi pemeriksaan jumlah × harga tidak dijalankan. Pemeriksaan lain tetap dijalankan.",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "Tambahkan kolom harga satuan jika berkas asli Anda punya, lalu unggah berkas lagi.",
@@ -2658,10 +2658,10 @@
     },
     zh: {
       "فرق بين الكمية × السعر والإجمالي": "数量 × 单价与合计之间的差额",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "记录为 {a}，数量 × 单价为 {b}。差额 {d} —— 可能是行折扣，并非确定错误。",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "记录为 {a}，数量 × 单价为 {b}。差额 {d} —— 可能是行折扣，并非确定错误。",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "请核对：如果该行有折扣，请写入折扣列；如果没有，请把合计改为 {v}。",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "已确认的数字差额：{v} —— 下方逐行列出。",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "没有已确认的数字差额。被标记的问题在数据本身，不在计算。",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "没有已确认的数字差额。被标记的问题在数据本身，不在计算。",
       "لا يوجد عمود سعر وحدة": "没有单价列",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "文件中没有明确的单价列，因此未执行“数量 × 单价”检查。其余检查已执行。",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "如果原始文件有单价列，请补上后重新上传文件。",
@@ -2669,10 +2669,10 @@
     },
     hi: {
       "فرق بين الكمية × السعر والإجمالي": "मात्रा × दाम और कुल के बीच अंतर",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "दर्ज {a}, मात्रा × दाम {b}। अंतर {d} — यह पंक्ति पर छूट हो सकती है, पक्की गलती नहीं।",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "दर्ज {a}, मात्रा × दाम {b}। अंतर {d} — यह पंक्ति पर छूट हो सकती है, पक्की गलती नहीं।",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "जाँचें: पंक्ति पर छूट है तो छूट कॉलम में लिखें; नहीं है तो कुल को {v} करें।",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "आँकड़ों में पक्का अंतर: {v} — नीचे पंक्ति-दर-पंक्ति विवरण।",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "कोई पक्का संख्यात्मक अंतर नहीं। चिह्नित समस्याएँ गणना में नहीं, डेटा में हैं।",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "कोई पक्का संख्यात्मक अंतर नहीं। चिह्नित समस्याएँ गणना में नहीं, डेटा में हैं।",
       "لا يوجد عمود سعر وحدة": "इकाई मूल्य का कॉलम नहीं है",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "फ़ाइल में इकाई मूल्य का साफ़ कॉलम नहीं है, इसलिए मात्रा × दाम की जाँच नहीं चली। बाकी जाँचें चलीं।",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "अगर आपकी मूल फ़ाइल में इकाई मूल्य का कॉलम है तो जोड़ें, फिर फ़ाइल दोबारा अपलोड करें।",
@@ -2680,10 +2680,10 @@
     },
     ur: {
       "فرق بين الكمية × السعر والإجمالي": "مقدار × قیمت اور کل کے درمیان فرق",
-      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.": "درج {a}، مقدار × قیمت {b}۔ فرق {d} — یہ سطر پر رعایت ہو سکتی ہے، پکی غلطی نہیں۔",
+      "المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.": "درج {a}، مقدار × قیمت {b}۔ فرق {d} — یہ سطر پر رعایت ہو سکتی ہے، پکی غلطی نہیں۔",
       "راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.": "جائزہ لیں: سطر پر رعایت ہو تو رعایت کالم میں لکھیں؛ نہ ہو تو کل {v} کر دیں۔",
       "الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.": "اعداد میں پکا فرق: {v} — نیچے سطر بہ سطر تفصیل۔",
-      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.": "کوئی پکا عددی فرق نہیں۔ نشان زدہ مسائل حساب میں نہیں، ڈیٹا میں ہیں۔",
+      "لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.": "کوئی پکا عددی فرق نہیں۔ نشان زدہ مسائل حساب میں نہیں، ڈیٹا میں ہیں۔",
       "لا يوجد عمود سعر وحدة": "فی وحدہ قیمت کا کالم نہیں ہے",
       "الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.": "فائل میں فی وحدہ قیمت کا واضح کالم نہیں، اس لیے مقدار × قیمت کی جانچ نہیں چلی۔ باقی جانچیں چلیں۔",
       "أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.": "اگر آپ کی اصل فائل میں فی وحدہ قیمت کا کالم ہے تو شامل کریں، پھر فائل دوبارہ اپ لوڈ کریں۔",
@@ -2700,7 +2700,7 @@
   var T = {
     fr: {
       "الملف اتقرا جزئيًا": "Le fichier a été lu partiellement",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Le texte extrait du PDF n’est pas propre : certaines lignes sont arrivées sans quantité ni prix. Les chiffres visibles ont été comptés, les manquants non.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Le texte extrait du PDF n’est pas propre : certaines lignes sont arrivées sans quantité ni prix. Les chiffres visibles ont été comptés, les manquants non.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Si vous avez une version Excel ou CSV de la même facture, envoyez-la pour un contrôle complet. Sinon, vérifiez à la main les lignes incomplètes.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Le tableau lu sur l’image est approximatif : vérifiez les chiffres avant de vous y fier.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Les cinq champs sont visibles — vérifiez-les avant le contrôle.",
@@ -2714,7 +2714,7 @@
     },
     de: {
       "الملف اتقرا جزئيًا": "Die Datei wurde teilweise gelesen",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Der aus der PDF gewonnene Text ist nicht sauber: Einige Zeilen kamen ohne Menge oder Preis an. Sichtbare Zahlen wurden gezählt, fehlende nicht.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Der aus der PDF gewonnene Text ist nicht sauber: Einige Zeilen kamen ohne Menge oder Preis an. Sichtbare Zahlen wurden gezählt, fehlende nicht.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Wenn Sie eine Excel- oder CSV-Version derselben Rechnung haben, laden Sie sie für eine vollständige Prüfung hoch. Sonst prüfen Sie die unvollständigen Zeilen von Hand.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Die aus dem Bild gelesene Tabelle ist ungefähr: Prüfen Sie die Zahlen, bevor Sie sich darauf verlassen.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Alle fünf Felder sind sichtbar — prüfen Sie sie vor der Kontrolle.",
@@ -2728,7 +2728,7 @@
     },
     es: {
       "الملف اتقرا جزئيًا": "El archivo se leyó parcialmente",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "El texto extraído del PDF no está limpio: algunas líneas llegaron sin cantidad o sin precio. Las cifras visibles se contaron; las que faltan, no.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "El texto extraído del PDF no está limpio: algunas líneas llegaron sin cantidad o sin precio. Las cifras visibles se contaron; las que faltan, no.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Si tienes una versión Excel o CSV de la misma factura, súbela para una comprobación completa. Si no, revisa a mano las líneas incompletas.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "La tabla leída de la imagen es aproximada: revisa las cifras antes de fiarte de ellas.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Los cinco campos están visibles — revísalos antes de la comprobación.",
@@ -2742,7 +2742,7 @@
     },
     pt: {
       "الملف اتقرا جزئيًا": "O ficheiro foi lido parcialmente",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "O texto extraído do PDF não está limpo: algumas linhas chegaram sem quantidade ou sem preço. Os números visíveis foram contados; os que faltam, não.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "O texto extraído do PDF não está limpo: algumas linhas chegaram sem quantidade ou sem preço. Os números visíveis foram contados; os que faltam, não.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Se tiver uma versão Excel ou CSV da mesma fatura, carregue-a para uma verificação completa. Caso contrário, reveja à mão as linhas incompletas.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "A tabela lida da imagem é aproximada: reveja os números antes de confiar neles.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Os cinco campos estão visíveis — reveja-os antes da verificação.",
@@ -2756,7 +2756,7 @@
     },
     ru: {
       "الملف اتقرا جزئيًا": "Файл прочитан частично",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Текст из PDF не чистый: некоторые строки пришли без количества или цены. Видимые цифры учтены, отсутствующие — нет.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Текст из PDF не чистый: некоторые строки пришли без количества или цены. Видимые цифры учтены, отсутствующие — нет.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Если у вас есть версия этой счёта в Excel или CSV, загрузите её для полной проверки. Иначе проверьте неполные строки вручную.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Таблица, прочитанная с изображения, приблизительна: проверьте цифры, прежде чем полагаться на них.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Все пять полей видны — проверьте их перед проверкой.",
@@ -2770,7 +2770,7 @@
     },
     tr: {
       "الملف اتقرا جزئيًا": "Dosya kısmen okundu",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF’ten alınan metin temiz değil: bazı satırlar miktar veya fiyat olmadan geldi. Görünen rakamlar sayıldı, eksikler sayılmadı.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF’ten alınan metin temiz değil: bazı satırlar miktar veya fiyat olmadan geldi. Görünen rakamlar sayıldı, eksikler sayılmadı.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Aynı faturanın Excel veya CSV sürümü varsa tam kontrol için yükleyin. Yoksa eksik satırları elle gözden geçirin.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Görüntüden okunan tablo yaklaşıktır: rakamlara güvenmeden önce kontrol edin.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Beş alan da görünüyor — kontrolden önce gözden geçirin.",
@@ -2784,7 +2784,7 @@
     },
     id: {
       "الملف اتقرا جزئيًا": "Berkas terbaca sebagian",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Teks dari PDF tidak bersih: sebagian baris datang tanpa jumlah atau harga. Angka yang terlihat dihitung, yang hilang tidak.",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "Teks dari PDF tidak bersih: sebagian baris datang tanpa jumlah atau harga. Angka yang terlihat dihitung, yang hilang tidak.",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "Jika Anda punya versi Excel atau CSV dari faktur yang sama, unggah untuk pemeriksaan penuh. Jika tidak, periksa baris yang kurang secara manual.",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "Tabel yang dibaca dari gambar bersifat perkiraan: periksa angkanya sebelum dipakai.",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "Kelima kolom terlihat — periksa sebelum pemeriksaan.",
@@ -2798,7 +2798,7 @@
     },
     zh: {
       "الملف اتقرا جزئيًا": "文件仅部分读取",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "从 PDF 提取的文本不干净：有些行缺少数量或价格。可见的数字已计入，缺失的未计入。",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "从 PDF 提取的文本不干净：有些行缺少数量或价格。可见的数字已计入，缺失的未计入。",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "如果同一张发票有 Excel 或 CSV 版本，请上传以做完整检查；否则请手动核对这些不完整的行。",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "从图片读出的表格是近似的：采信前请核对数字。",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "五个字段都可见 —— 检查前请先核对。",
@@ -2812,7 +2812,7 @@
     },
     hi: {
       "الملف اتقرا جزئيًا": "फ़ाइल आंशिक रूप से पढ़ी गई",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF से निकला टेक्स्ट साफ़ नहीं है: कुछ पंक्तियाँ बिना मात्रा या दाम के आईं। दिखने वाले आँकड़े गिने गए, छूटे हुए नहीं।",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF से निकला टेक्स्ट साफ़ नहीं है: कुछ पंक्तियाँ बिना मात्रा या दाम के आईं। दिखने वाले आँकड़े गिने गए, छूटे हुए नहीं।",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "अगर इसी बिल का Excel या CSV संस्करण है तो पूरी जाँच के लिए अपलोड करें। वरना अधूरी पंक्तियाँ हाथ से देखें।",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "तस्वीर से पढ़ी गई तालिका अनुमानित है: आँकड़ों पर भरोसा करने से पहले जाँचें।",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "पाँचों फ़ील्ड दिख रहे हैं — जाँच से पहले इन्हें देख लें।",
@@ -2826,7 +2826,7 @@
     },
     ur: {
       "الملف اتقرا جزئيًا": "فائل جزوی طور پر پڑھی گئی",
-      "النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF سے نکلا متن صاف نہیں: کچھ سطریں بغیر مقدار یا قیمت کے آئیں۔ نظر آنے والے اعداد گنے گئے، چھوٹے ہوئے نہیں۔",
+      "النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.": "PDF سے نکلا متن صاف نہیں: کچھ سطریں بغیر مقدار یا قیمت کے آئیں۔ نظر آنے والے اعداد گنے گئے، چھوٹے ہوئے نہیں۔",
       "لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.": "اگر اسی بل کا Excel یا CSV نسخہ ہے تو مکمل جانچ کے لیے اپ لوڈ کریں۔ ورنہ ادھوری سطریں ہاتھ سے دیکھیں۔",
       "الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.": "تصویر سے پڑھی گئی جدول اندازاً ہے: اعداد پر بھروسہ کرنے سے پہلے جانچ لیں۔",
       "الحقول الخمسة ظاهرة — راجعها قبل الفحص.": "پانچوں خانے نظر آ رہے ہیں — جانچ سے پہلے دیکھ لیں۔",
@@ -3096,82 +3096,82 @@
   'use strict';
   var T = {
     fr: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Première relation avec ce nom : absent de l’archive et du reste du lot. Ce n’est pas un risque en soi — mais un changement de coordonnées bancaires est plus risqué lors d’un premier paiement.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "La date de la facture tombe un {d}. Tout à fait normal pour beaucoup d’entreprises — mais si l’émetteur ne travaille jamais ce jour-là, cela mérite une question.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Première relation avec ce nom : absent de l’archive et du reste du lot. Ce n’est pas un risque en soi — mais un changement de coordonnées bancaires est plus risqué lors d’un premier paiement.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "La date de la facture tombe un {d}. Tout à fait normal pour beaucoup d’entreprises — mais si l’émetteur ne travaille jamais ce jour-là, cela mérite une question.",
       "شكل الرقم الضريبي غير مطابق": "Format du numéro fiscal non conforme",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Le numéro commence par {p} ; sa structure documentée est {n}. Numéro tel que fourni : {v}. Contrôle de format uniquement — pas une vérification d’enregistrement.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "Le numéro commence par {p} ; sa structure documentée est {n}. Numéro tel que fourni : {v}. Contrôle de format uniquement — pas une vérification d’enregistrement.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Vérifiez le numéro avec l’autre partie. Si le numéro est réellement correct, cette entrée de format est incomplète.",
       "بنية أرقام ضريبة القيمة المضافة": "Structure des numéros de TVA"
     },
     de: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Erste Geschäftsbeziehung mit diesem Namen: nicht im Archiv und nicht sonst im Stapel. Für sich kein Risiko — aber eine Änderung der Bankverbindung ist bei einer ersten Zahlung riskanter.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Das Rechnungsdatum fällt auf einen {d}. Für viele Betriebe völlig normal — aber wenn der Aussteller an diesem Tag nie arbeitet, ist eine Rückfrage sinnvoll.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Erste Geschäftsbeziehung mit diesem Namen: nicht im Archiv und nicht sonst im Stapel. Für sich kein Risiko — aber eine Änderung der Bankverbindung ist bei einer ersten Zahlung riskanter.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "Das Rechnungsdatum fällt auf einen {d}. Für viele Betriebe völlig normal — aber wenn der Aussteller an diesem Tag nie arbeitet, ist eine Rückfrage sinnvoll.",
       "شكل الرقم الضريبي غير مطابق": "Format der Steuernummer stimmt nicht",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Die Nummer beginnt mit {p}; ihre dokumentierte Struktur ist {n}. Nummer wie angegeben: {v}. Nur eine Formatprüfung — keine Prüfung der Registrierung.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "Die Nummer beginnt mit {p}; ihre dokumentierte Struktur ist {n}. Nummer wie angegeben: {v}. Nur eine Formatprüfung — keine Prüfung der Registrierung.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Prüfen Sie die Nummer mit der anderen Partei. Ist die Nummer wirklich richtig, ist dieser Formateintrag unvollständig.",
       "بنية أرقام ضريبة القيمة المضافة": "Struktur der Umsatzsteuer-Identifikationsnummern"
     },
     es: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Primera relación con este nombre: no está en el archivo ni en el resto del lote. No es un riesgo en sí — pero un cambio de datos bancarios es más arriesgado en un primer pago.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "La fecha de la factura cae en {d}. Muy normal en muchos negocios — pero si el emisor nunca trabaja ese día, merece una pregunta.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Primera relación con este nombre: no está en el archivo ni en el resto del lote. No es un riesgo en sí — pero un cambio de datos bancarios es más arriesgado en un primer pago.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "La fecha de la factura cae en {d}. Muy normal en muchos negocios — pero si el emisor nunca trabaja ese día, merece una pregunta.",
       "شكل الرقم الضريبي غير مطابق": "El formato del número fiscal no coincide",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "El número empieza por {p}; su estructura documentada es {n}. Número tal como viene: {v}. Es solo una comprobación de formato, no de registro.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "El número empieza por {p}; su estructura documentada es {n}. Número tal como viene: {v}. Es solo una comprobación de formato, no de registro.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Comprueba el número con la otra parte. Si el número es realmente correcto, esta entrada de formato está incompleta.",
       "بنية أرقام ضريبة القيمة المضافة": "Estructura de los números de IVA"
     },
     pt: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Primeira relação com este nome: não está no arquivo nem no resto do lote. Não é um risco por si — mas uma alteração de dados bancários é mais arriscada num primeiro pagamento.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "A data da fatura cai num {d}. Muito normal em muitos negócios — mas se o emissor nunca trabalha nesse dia, vale uma pergunta.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Primeira relação com este nome: não está no arquivo nem no resto do lote. Não é um risco por si — mas uma alteração de dados bancários é mais arriscada num primeiro pagamento.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "A data da fatura cai num {d}. Muito normal em muitos negócios — mas se o emissor nunca trabalha nesse dia, vale uma pergunta.",
       "شكل الرقم الضريبي غير مطابق": "O formato do número fiscal não corresponde",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "O número começa por {p}; a sua estrutura documentada é {n}. Número tal como vem: {v}. É apenas uma verificação de formato — não de registo.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "O número começa por {p}; a sua estrutura documentada é {n}. Número tal como vem: {v}. É apenas uma verificação de formato — não de registo.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Confirme o número com a outra parte. Se o número estiver realmente certo, esta entrada de formato está incompleta.",
       "بنية أرقام ضريبة القيمة المضافة": "Estrutura dos números de IVA"
     },
     ru: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Первое сотрудничество с этим именем: его нет ни в архиве, ни в остальной партии. Само по себе не риск — но смена банковских реквизитов при первом платеже рискованнее.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Дата счёта приходится на {d}. Для многих компаний это нормально — но если у вас принято не выставлять счета в этот день, стоит уточнить.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Первое сотрудничество с этим именем: его нет ни в архиве, ни в остальной партии. Само по себе не риск — но смена банковских реквизитов при первом платеже рискованнее.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "Дата счёта приходится на {d}. Для многих компаний это нормально — но если у вас принято не выставлять счета в этот день, стоит уточнить.",
       "شكل الرقم الضريبي غير مطابق": "Формат налогового номера не совпадает",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Номер начинается с {p}; его документированная структура — {n}. Номер как указан: {v}. Это только проверка формата, а не проверка регистрации.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "Номер начинается с {p}; его документированная структура — {n}. Номер как указан: {v}. Это только проверка формата, а не проверка регистрации.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Проверьте номер у другой стороны. Если номер действительно верный, значит запись формата неполная.",
       "بنية أرقام ضريبة القيمة المضافة": "Структура номеров НДС"
     },
     tr: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Bu adla ilk iş: arşivde ve partinin geri kalanında yok. Tek başına risk değil — ama ilk ödemede banka bilgisi değişikliği daha risklidir.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Fatura tarihi {d} gününe denk geliyor. Birçok işletme için normal — ama karşı taraf o gün hiç fatura kesmiyorsa sormaya değer.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Bu adla ilk iş: arşivde ve partinin geri kalanında yok. Tek başına risk değil — ama ilk ödemede banka bilgisi değişikliği daha risklidir.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "Fatura tarihi {d} gününe denk geliyor. Birçok işletme için normal — ama karşı taraf o gün hiç fatura kesmiyorsa sormaya değer.",
       "شكل الرقم الضريبي غير مطابق": "Vergi numarası biçimi uyuşmuyor",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Numara {p} ile başlıyor; belgelenmiş yapısı {n}. Numara olduğu gibi: {v}. Bu yalnızca biçim denetimi — kayıt denetimi değil.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "Numara {p} ile başlıyor; belgelenmiş yapısı {n}. Numara olduğu gibi: {v}. Bu yalnızca biçim denetimi — kayıt denetimi değil.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Numarayı karşı tarafla kontrol edin. Numara gerçekten doğruysa bu biçim kaydı eksik.",
       "بنية أرقام ضريبة القيمة المضافة": "KDV numarası yapısı"
     },
     id: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "Pertama kali dengan nama ini: tidak ada di arsip dan tidak ada di bagian lain berkas. Bukan risiko dengan sendirinya — tetapi perubahan data bank lebih berisiko pada pembayaran pertama.",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "Tanggal faktur jatuh pada hari {d}. Wajar bagi banyak usaha — tetapi bila penerbit tidak pernah menerbitkan pada hari itu, perlu ditanyakan.",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "Pertama kali dengan nama ini: tidak ada di arsip dan tidak ada di bagian lain berkas. Bukan risiko dengan sendirinya — tetapi perubahan data bank lebih berisiko pada pembayaran pertama.",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "Tanggal faktur jatuh pada hari {d}. Wajar bagi banyak usaha — tetapi bila penerbit tidak pernah menerbitkan pada hari itu, perlu ditanyakan.",
       "شكل الرقم الضريبي غير مطابق": "Format nomor pajak tidak cocok",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "Nomor dimulai dengan {p}; struktur terdokumentasinya {n}. Nomor sebagaimana adanya: {v}. Ini hanya pemeriksaan format — bukan pemeriksaan pendaftaran.",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "Nomor dimulai dengan {p}; struktur terdokumentasinya {n}. Nomor sebagaimana adanya: {v}. Ini hanya pemeriksaan format — bukan pemeriksaan pendaftaran.",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "Periksa nomor dengan pihak lain. Bila nomor memang benar, entri format ini belum lengkap.",
       "بنية أرقام ضريبة القيمة المضافة": "Struktur nomor PPN"
     },
     zh: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "首次与该名称往来：档案和本批其他文件中都没有。本身不算风险 —— 但首次付款时银行资料变更风险更大。",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "发票日期是{d}。很多企业都很正常 —— 但如果对方那天从不开发票，值得问一句。",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "首次与该名称往来：档案和本批其他文件中都没有。本身不算风险 —— 但首次付款时银行资料变更风险更大。",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "发票日期是{d}。很多企业都很正常 —— 但如果对方那天从不开发票，值得问一句。",
       "شكل الرقم الضريبي غير مطابق": "税号格式不符",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "号码以 {p} 开头；其有据可查的结构是 {n}。实际号码：{v}。这里只做格式检查，不核验是否已登记。",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "号码以 {p} 开头；其有据可查的结构是 {n}。实际号码：{v}。这里只做格式检查，不核验是否已登记。",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "与对方核对号码。若号码确实正确，说明这里的格式条目不完整。",
       "بنية أرقام ضريبة القيمة المضافة": "增值税号结构"
     },
     hi: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "इस नाम के साथ पहला लेन-देन: न अभिलेख में है और न बाकी बैच में। अपने आप में जोखिम नहीं — लेकिन पहले भुगतान में बैंक विवरण बदलना ज़्यादा जोखिम भरा है।",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "चालान की तारीख {d} है। कई कारोबारों में सामान्य — लेकिन अगर जारी करने वाला उस दिन कभी चालान नहीं बनाता, तो पूछना बनता है।",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "इस नाम के साथ पहला लेन-देन: न अभिलेख में है और न बाकी बैच में। अपने आप में जोखिम नहीं — लेकिन पहले भुगतान में बैंक विवरण बदलना ज़्यादा जोखिम भरा है।",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "चालान की तारीख {d} है। कई कारोबारों में सामान्य — लेकिन अगर जारी करने वाला उस दिन कभी चालान नहीं बनाता, तो पूछना बनता है।",
       "شكل الرقم الضريبي غير مطابق": "कर संख्या का प्रारूप मेल नहीं खाता",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "संख्या {p} से शुरू होती है; उसका प्रलेखित ढाँचा {n} है। संख्या जैसी है: {v}। यह केवल प्रारूप जाँच है — पंजीकरण की जाँच नहीं।",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "संख्या {p} से शुरू होती है; उसका प्रलेखित ढाँचा {n} है। संख्या जैसी है: {v}। यह केवल प्रारूप जाँच है — पंजीकरण की जाँच नहीं।",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "संख्या दूसरे पक्ष से जाँचें। अगर संख्या सचमुच सही है तो यह प्रारूप प्रविष्टि अधूरी है।",
       "بنية أرقام ضريبة القيمة المضافة": "वैट संख्या का ढाँचा"
     },
     ur: {
-      "أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.": "اس نام کے ساتھ پہلا لین دین: نہ محفوظ شدہ ریکارڈ میں ہے نہ باقی بیچ میں۔ بذات خود خطرہ نہیں — لیکن پہلی ادائیگی میں بینک تفصیلات کی تبدیلی زیادہ خطرناک ہے۔",
-      "تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.": "چالان کی تاریخ {d} ہے۔ بہت سے کاروبار میں معمول — لیکن اگر جاری کرنے والا اُس دن کبھی چالان نہیں بناتا تو پوچھنا بنتا ہے۔",
+      "أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.": "اس نام کے ساتھ پہلا لین دین: نہ محفوظ شدہ ریکارڈ میں ہے نہ باقی بیچ میں۔ بذات خود خطرہ نہیں — لیکن پہلی ادائیگی میں بینک تفصیلات کی تبدیلی زیادہ خطرناک ہے۔",
+      "تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.": "چالان کی تاریخ {d} ہے۔ بہت سے کاروبار میں معمول — لیکن اگر جاری کرنے والا اُس دن کبھی چالان نہیں بناتا تو پوچھنا بنتا ہے۔",
       "شكل الرقم الضريبي غير مطابق": "ٹیکس نمبر کا فارمیٹ مماثل نہیں",
-      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.": "نمبر {p} سے شروع ہوتا ہے؛ اُس کی مستند ساخت {n} ہے۔ نمبر جیسا ہے: {v}۔ یہ صرف فارمیٹ کی جانچ ہے — رجسٹریشن کی جانچ نہیں۔",
+      "الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.": "نمبر {p} سے شروع ہوتا ہے؛ اُس کی مستند ساخت {n} ہے۔ نمبر جیسا ہے: {v}۔ یہ صرف فارمیٹ کی جانچ ہے — رجسٹریشن کی جانچ نہیں۔",
       "راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.": "نمبر دوسرے فریق سے جانچیں۔ اگر نمبر واقعی درست ہے تو یہ فارمیٹ اندراج ادھورا ہے۔",
       "بنية أرقام ضريبة القيمة المضافة": "ویٹ نمبر کی ساخت"
     },

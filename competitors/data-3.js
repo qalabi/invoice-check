@@ -15,7 +15,7 @@ MQ_C.push({
   cons_ar:['مؤسسية، والتسعير غير معلن','لا تحلل الفاتورة بقواعد بلد معين','بتحتاج ربط بأنظمة المحاسبة والمشتريات','لا يوجد نسخة عربية'],
   cons_en:['Enterprise, with unpublished pricing','Does not check an invoice against a specific country\u2019s rules','Needs integration with accounting and purchasing systems','No Arabic version'],
   take:[
-    { ar:'محادثة وسؤال جوه الفاتورة نفسها بدل إيميلات.', en:'A conversation and questions inside the invoice instead of emails.', st:'have' },
+    { ar:'محادثة وسؤال داخل الفاتورة نفسها بدل إيميلات.', en:'A conversation and questions inside the invoice instead of emails.', st:'have' },
     { ar:'سجل اعتماد واضح: مين راجع، إمتى، وافق ولا رفض.', en:'A clear approval log: who reviewed, when, approved or rejected.', st:'have' }
   ]
 });
@@ -51,7 +51,7 @@ MQ_C.push({
   ],
   pros_ar:['تعمل على أموال دُفعت بالفعل، فالعائد فوري وواضح','بتفحص المورد نفسه غير الفاتورة فقط','سجل تدقيق قوي لكل عملية','تعمل مع أنظمة ERP الكبيرة'],
   pros_en:['Works on money already paid, so the return is immediate and clear','Checks the supplier itself, not only the invoice','A strong audit trail for every action','Works with large ERP systems'],
-  cons_ar:['مؤسسية، ومحتاجة تاريخ مدفوعات كبير علشان تبقى مفيدة','بتحلل بعد الدفع، غير قبله','لا يوجد نسخة عربية ولا تسعير معلن','أرقامها التسويقية غير متحققة مستقلة'],
+  cons_ar:['مؤسسية، وتحتاج سجل مدفوعات كبيرًا لتكون مفيدة','بتحلل بعد الدفع، غير قبله','لا يوجد نسخة عربية ولا تسعير معلن','أرقامها التسويقية غير متحققة مستقلة'],
   cons_en:['Enterprise, and it needs a long payment history to be useful','Analyzes after payment, not before','No Arabic version and no published pricing','Its marketing figures are not independently verified'],
   take:[
     { ar:'فحص التكرار والزيادة في الدفع مقابل أرشيف الفواتير، غير الفاتورة لوحدها.', en:'Duplicate and overpayment checks against the invoice archive, not a single invoice.', st:'have' }

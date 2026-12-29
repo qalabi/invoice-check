@@ -252,7 +252,7 @@
     while ((m = re.exec(text)) && out.length < 40) {
       var raw = m[1], v = raw.replace(/,/g, '').replace(/\.$/, '');
       if (!/^\d+(\.\d+)?$/.test(v)) continue;
-      /* رقم جوه تاريخ (01/01/2026) مش مبلغ */
+      /* رقم داخل تاريخ (01/01/2026) ليس مبلغًا */
       var before = text.charAt(m.index - 1), after = text.charAt(m.index + raw.length);
       if (/[\/\-.]/.test(before) || /[\/\-.]/.test(after)) continue;
       if (!m[2] && v.length < 3) continue;

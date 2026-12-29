@@ -106,7 +106,7 @@ MQ_C.push({
   ],
   pros_ar:['أسرع محرك سيناريوهات في السوق تقريبًا','عمق تخطيط العرض والطلب على مستوى مؤسسة كاملة','تكامل واسع مع ERP وأنظمة التصنيع','مرجعية عملاء ضخمة تفتح باب البيع في الشركات الكبيرة','بدأت تضيف وكلاء ذكاء اصطناعي فوق المنصة'],
   pros_en:['Probably the fastest scenario engine on the market','Deep supply and demand planning across a whole enterprise','Broad ERP and manufacturing-system integration','A huge customer base that opens doors at large companies','Has started adding AI agents on top of the platform'],
-  cons_ar:['السعر مؤسسي، لا يوجد أي مدخل للمصنع المتوسط','لا يوجد مشتريات ولا إدارة موردين، لازم نظام تاني معاها','التركيب مشروع كامل غير تنصيب، وأغلب التكلفة في تغيير إجراءات الناس','النتيجة بالوحدات لا الأموال، ومش تقول أثر القرار على هامش الربح أو الكاش','منحنى تعلم حاد، ومحتاجة مركز خبرة داخلي','تسعير مبهم تمامًا، كل رقم تفاوض'],
+  cons_ar:['السعر مؤسسي، لا يوجد أي مدخل للمصنع المتوسط','لا يوجد مشتريات ولا إدارة موردين، يجب استخدام نظام آخر معها','التركيب مشروع كامل غير تنصيب، وأغلب التكلفة في تغيير إجراءات الناس','النتيجة بالوحدات لا الأموال، ولا تقول أثر القرار على هامش الربح أو الكاش','منحنى تعلم حاد، ومحتاجة مركز خبرة داخلي','تسعير مبهم تمامًا، كل رقم تفاوض'],
   cons_en:['Enterprise pricing with no entry point for a mid-sized factory','No purchasing or supplier management; you need another system alongside','Installation is a full project, and most of the cost is changing how people work','Results in units, not money; it does not say what the decision does to margin or cash','A steep learning curve and an internal centre of expertise','Completely opaque pricing; every number is a negotiation'],
   take:[
     { ar:'مقارنة السيناريوهات بالأرقام جنب بعض، مدقّق أصبح عنده بدائل للمقارنة.', en:'Side-by-side scenario comparison in numbers, Mudaqqiq now has alternatives to compare.', st:'have' },
@@ -149,7 +149,7 @@ MQ_C.push({
   cons_ar:['تخطيط فقط، لا يوجد تنفيذ على أرض المصنع','التنفيذ محتاج شغل داتا كبير ومدة طويلة','حضور ضعيف في الشرق الأوسط، ولا يوجد عربي','واجهة قديمة نسبيًا، ومنتجها الجديد Decion ما زال بيثبت نفسه'],
   cons_en:['Planning only, no execution on the plant floor','Implementation needs heavy data work over a long period','Weak presence in the Middle East and no Arabic','A relatively dated interface, and its new Decion product is still proving itself'],
   take:[
-    { ar:'تحويل المخزون الراكد لمبلغ بالأموال جوه تحليل الشركة.', en:'Turning dead stock into a money figure inside company analysis.', st:'have' },
+    { ar:'تحويل المخزون الراكد لمبلغ بالأموال داخل تحليل الشركة.', en:'Turning dead stock into a money figure inside company analysis.', st:'have' },
     { ar:'تحسين كمية المخزون لكل صنف على مستوى أكتر من مخزن.', en:'Optimising stock quantity per item across more than one warehouse.', st:'big' }
   ]
 });

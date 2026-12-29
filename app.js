@@ -127,7 +127,7 @@ const PROFILES = [
   {key:'es', name:'إسبانيا', nameEn:'Spain', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
    src:'https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html', note:'نسبة الضريبة القياسية 21%. الرقم الضريبي 9 خانات فيها حروف، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The tax number is 9 characters and includes letters, so no digit length is assumed here.'},
   {key:'nl', name:'هولندا', nameEn:'Netherlands', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/btw_tarief', note:'نسبة الضريبة القياسية 21%. رقم الضريبة الهولندي فيه حرف B جوه، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The Dutch VAT number contains a B, so no digit length is assumed here.'},
+   src:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/btw_tarief', note:'نسبة الضريبة القياسية 21%. رقم الضريبة الهولندي يحتوي حرف B، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The Dutch VAT number contains a B, so no digit length is assumed here.'},
   {key:'pl', name:'بولندا', nameEn:'Poland', currency:'PLN', decimals:2, vatRate:'23', taxNoLen:'10', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
    src:'https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates', srcAlt:'https://www.biznes.gov.pl/pl/portal/001406', note:'نسبة الضريبة القياسية 23%، والرقم الضريبي 10 أرقام.', noteEn:'Standard VAT rate 23%, and a 10-digit tax number.'}
 ];
@@ -144,7 +144,7 @@ function profFind(key){
 function profName(p){ return (isEN() ? ((p && p.nameEn) || (p && p.name)) : (p && p.name)) || T('مخصص', 'Custom'); }
 function profNote(p){ return (isEN() ? ((p && p.noteEn) || (p && p.note)) : (p && p.note)) || ''; }
 function profSrc(p){ return (isEN() ? ((p && p.srcEn) || (p && p.src)) : (p && p.src)) || ''; }
-/* المصدر الرسمي اللي جواه الرقم، ومصدر تاني لو الرقم التاني (طول الرقم الضريبي) من صفحة تانية */
+/* المصدر الرسمي الذي يتضمن الرقم، ومصدر آخر إذا كان الرقم الثاني (طول الرقم الضريبي) من صفحة تانية */
 function profSources(p){
   const a = profSrc(p), b = (p && p.srcAlt) || '';
   return b ? (a ? a + ' · ' + b : b) : a;
@@ -182,7 +182,7 @@ function detectApply(fileTexts, invs){
   S.detect = d;
   const savedProfile = (invs || []).some(i => i && i.remembered && i.profile && i.profile.key !== 'custom');
   const untouched = !S.profile || (S.profile.key === 'custom' && !S.profile.edited);
-  /* بلد غير متأكدين منه ما بيتطبّقش تلقائيًا: إحنا بنقترح، لا نقرر. القواعد العامة هي الافتراضي. */
+  /* بلد غير متأكدين منه ما بيتطبّقش تلقائيًا: نحن نقترح، ولا نقرر. القواعد العامة هي الافتراضي. */
   if (d && d.country && untouched && !savedProfile && d.confidence === 'high'){
     const p = profFind(d.country);
     if (p){ S.profile = p; S.profileSource = 'auto'; S.profile.edited = false; profApplyToInvoices(); }
@@ -295,7 +295,7 @@ const S = {
   reqs: [],                         // المتطلبات التي اتقرت
   fileReport: [],                   // نتيجة تقييم المتطلبات
   profile: profClone(PROFILES[0]),  // معايير الفحص الشغال
-  profileSource: 'none',            // none | auto (إحنا استنتجناها) | user (هو اختارها)
+  profileSource: 'none',            // none | auto (استنتجناها) | user (اختارها المستخدم)
   sessionKeys: {},                  // مفاتيح الفواتير التي اترفعت في الجلسة هذه — لكشف التكرار بين الرفعات
   invoices: [],   // فواتير الدفعة
   cur: 0,         // الفاتورة المفتوحة
@@ -822,11 +822,11 @@ function refreshLang(){
     if (typeof profSyncUI === 'function') profSyncUI(true);
   } catch(e){}
   /* شريط «عرفته: …» بيتكتب مرة واحدة وقت التعرّف على الملف، فكان يفضل بلغة قديمة بعد تغيير اللغة.
-     بره الـtry لكي لو شيء فوق وقعت، الشريط يفضل بيتحدّث. */
+     خارج الـtry حتى إذا وقع شيء أعلاه، الشريط يفضل بيتحدّث. */
   try { if (S.autoPick && typeof showAutoNotice === 'function') showAutoNotice(S.autoPick); } catch(e){}
 }
 
-/* كتالوج كل لغة في ملف لوحده. لو اللغة المطلوبة مش محمّلة، نجيبها الأول بعدين نطبّق. */
+/* كتالوج كل لغة في ملف لوحده. لو اللغة المطلوبة غير محمّلة، نجيبها الأول بعدين نطبّق. */
 function ensureCatalog(l, done){
   if (!l || l === 'ar' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
   const s = document.createElement('script');
@@ -910,7 +910,7 @@ function loadMapping(sig){
    بنسيبه صف واحد بعمود واحد، والسطر هذا بيتعلّم «راجع السطر هذا» بدل التخمين. */
 const COL_WORDS = ['كود الصنف','كود البند','وصف الصنف','إجمالي السطر','اجمالي السطر','سعر الوحدة','الكمية','الكميه','الإجمالي','الاجمالي','الوصف','الصنف','الوحدة','السعر','الخصم','الضريبة','item code','description','quantity','unit price','line total','total','price','qty','unit','discount','vat','code'];
 /* صفوف من نص صورة فاتورة: الكود والكمية والسعر والإجمالي، والأرقام الملزوقة بتتفصل.
-   ما بنخمّنش صف مش مقروء — بناخد اللي فيه كود وكمية وسعر وإجمالي بس. */
+   لا نخمّن صفًا غير مقروء — نأخذ فقط ما فيه كود وكمية وسعر وإجمالي. */
 function parsePhotoRows(text){
   var out = [];
   var num = function(x){ var v = Number(String(x || '').replace(/[^\d.\-]/g, '')); return isFinite(v) ? v : null; };
@@ -1450,7 +1450,7 @@ function dateFindings(raw, label){
   const diffDays = Math.round((d - today) / 86400000);
   if (diffDays > 1){
     out.push({sev:'warn', type: T(label + ' في المستقبل', label + ' is in the future'),
-      why: T('التاريخ بعد النهارده بـ {n} يوم. تواريخ الفواتير عادةً النهارده أو قبله.', 'The date is {n} days after today. Invoice dates are usually today or earlier.', {n: diffDays}),
+      why: T('التاريخ بعد اليوم بـ {n} يومًا. تواريخ الفواتير عادةً اليوم أو قبله.', 'The date is {n} days after today. Invoice dates are usually today or earlier.', {n: diffDays}),
       fix: T('راجع التاريخ قبل الإرسال.', 'Check the date before sending.')});
   } else if (diffDays < -400){
     out.push({sev:'warn', type: T(label + ' قديم', label + ' is old'),
@@ -1512,7 +1512,7 @@ function codeFinding(l, prof){
   /* كود مركّب بصيغة <حرفين>-<٩ أرقام>-<كود داخلي>: الشرطة جزء من الكود نفسه، فمنعلّمهاش غلط
      إلا لو ملف الفحص بيطلب أرقام فقط أو طول معيّن (وساعتها اتفحصت فوق). */
   if (/^[A-Z]{2}-\d{9}-[A-Za-z0-9._-]+$/i.test(String(l.code == null ? '' : l.code).trim())) return null;
-  /* الشُرَط والمسافات في الكود مقبولة: ما في قاعدة عامة تمنعها، وما نعلّمش كود بالغلط
+  /* الشُرَط والمسافات في الكود مقبولة: ما في قاعدة عامة تمنعها، ولا نعلّم كودًا بالخطأ
      من غير ملف فحص يطلب شكلًا معيّنًا (والشكل بيتفحص فوق لو الملف حدده). */
   if (p.checkScheme && p.checkScheme !== 'none' && need && a.clean.length === need && !a.ok){
     return {sev:'bad', type: T('رقم التحقق غلط', 'Wrong check digit'), from:from,
@@ -1609,7 +1609,7 @@ function runChecks(inv){
       const vr = window.MQ_VATID.check(inv.hdr.taxNo);
       if (vr.status === 'format-bad'){
         findings.push({scope:'header', sev:'warn', type: T('شكل الرقم الضريبي غير مطابق', 'Tax number format does not match'),
-          why: T('الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. ده فحص شكل فقط — مش تحقق من تسجيل الرقم.',
+          why: T('الرقم يبدأ بـ {p}، وبنيته الموثقة: {n}. الرقم كما هو: {v}. هذا فحص شكل فقط — وليس تحققًا من تسجيل الرقم.',
                  'The number starts with {p}; its documented structure is {n}. The number as given: {v}. This is a format check only — not a check that the number is registered.',
                  {p: vr.prefix, n: vr.note, v: inv.hdr.taxNo}),
           fix: T('راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.', 'Check the number with the other party. If the number is genuinely right, this format entry is incomplete.'),
@@ -1676,7 +1676,7 @@ function runChecks(inv){
     }
 
     if (l.qty == null){
-      /* في PDF: النص ممكن يكون ناقص، فما نعلّمش السطر خطأ — نعلّم الملف «اتقرا جزئيًا». */
+      /* في PDF: النص ممكن يكون ناقص، فلا نعلّم السطر خطأ — نعلّم الملف «اتقرا جزئيًا». */
       if (/\.pdf$/i.test(String(inv.fileName || ''))) inv.pdfPartial = true;
       else findings.push(Object.assign({}, base, {sev:'bad', type: T('الكمية ناقصة', 'Quantity missing'),
         why: T('الكمية غير رقم أو فاضية، فغير قادر أحسب إجمالي السطر.', 'The quantity is not a number or is empty, so I cannot compute the line total.'),
@@ -1704,12 +1704,12 @@ function runChecks(inv){
     if (hasTotalCol && l.lt == null){
       findings.push(Object.assign({}, base, {sev:'warn', type: T('إجمالي السطر فاضي', 'Line total is empty'),
         why: T('خانة إجمالي السطر فاضية. الأفضل تكون مكتوبة أو بمعادلة = الكمية × السعر − الخصم.', 'The line total cell is empty. It is better written or set as a formula = quantity × price − discount.'),
-        fix: T('خلي الخانة فيها معادلة = الكمية × السعر − الخصم.', 'Put a formula in the cell: = quantity × price − discount.')}));
+        fix: T('اجعل الخانة تحتوي معادلة = الكمية × السعر − الخصم.', 'Put a formula in the cell: = quantity × price − discount.')}));
     }
     if (hasVatCol && l.lv == null && hasRate){
       findings.push(Object.assign({}, base, {sev:'warn', type: T('ضريبة السطر فاضية', 'Line VAT is empty'),
         why: T('خانة الضريبة فاضية على السطر هذا.', 'The VAT cell is empty on this row.'),
-        fix: T('خلي الخانة فيها {p}% من إجمالي السطر.', 'Put {p}% of the line total in the cell.', {p: rateN})}));
+        fix: T('اجعل الخانة تحتوي {p}% من إجمالي السطر.', 'Put {p}% of the line total in the cell.', {p: rateN})}));
     }
 
     if (l.qty != null && l.price != null && l.qty > 0){
@@ -1718,16 +1718,16 @@ function runChecks(inv){
         const eqNet = Math.abs(l.lt - net) <= tol;
         const eqGross = l.lv != null && Math.abs(l.lt - (net + l.lv)) <= tol;
         if (!eqNet && !eqGross){
-          /* إجمالي أقل من الكمية × السعر ممكن يكون خصم سطر. مش خطأ مؤكد. */
+          /* إجمالي أقل من الكمية × السعر قد يكون خصم سطر. وليس خطأً مؤكدًا. */
           if (l.lt < net){
             findings.push(Object.assign({}, base, {sev:'warn', type: T('فرق بين الكمية × السعر والإجمالي', 'Gap between quantity × price and the total'),
-              why: T('المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.', 'Recorded {a}, quantity × price {b}. The gap is {d} — that may be a line discount, not a confirmed mistake.', {a: money(l.lt, dp), b: money(net, dp), d: money(roundN(net - l.lt, dp), dp)}),
+              why: T('المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، وليس مؤكدًا أنه خطأ.', 'Recorded {a}, quantity × price {b}. The gap is {d} — that may be a line discount, not a confirmed mistake.', {a: money(l.lt, dp), b: money(net, dp), d: money(roundN(net - l.lt, dp), dp)}),
               fix: T('راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.', 'Check it: if the line has a discount, put it in the discount column; if not, set the total to {v}.', {v: money(net, dp)})}));
             return;
           }
           findings.push(Object.assign({}, base, {sev:'bad', type: T('إجمالي السطر غلط', 'Wrong line total'),
             why: T('المسجل {a}، والصح {b}.', 'Recorded {a}, and the right figure is {b}.', {a: money(l.lt, dp), b: L(l.qty + ' × ' + money(l.price, dp) + (l.disc ? ' − ' + T('خصم', 'discount') + ' ' + money(l.disc, dp) : '') + ' = ' + money(net, dp))}),
-            fix: T('خلي الإجمالي {v} أو راجع الكمية والسعر.', 'Set the total to {v}, or check the quantity and price.', {v: money(net, dp)})}));
+            fix: T('اجعل الإجمالي {v}، أو راجع الكمية والسعر.', 'Set the total to {v}, or check the quantity and price.', {v: money(net, dp)})}));
         }
       }
       if (l.lv != null && hasRate){
@@ -1736,7 +1736,7 @@ function runChecks(inv){
         if (Math.abs(l.lv - exp) > tol){
           findings.push(Object.assign({}, base, {sev:'bad', type: T('الضريبة غير {p}%', 'VAT is not {p}%', {p: rateN}), from:prof.name,
             why: T('الضريبة المسجلة {a}، و{b} حسب نسبة ملف «{p}».', 'Recorded VAT {a}, and {b} at the rate in the "{p}" profile.', {a: money(l.lv, dp), b: L(rateN + '% ' + T('من', 'of') + ' ' + money(baseAmt, dp) + ' = ' + money(exp, dp)), p: prof.name}),
-            fix: T('خلي الضريبة {v}، أو عدّل النسبة في معايير الفحص لو غير صح.', 'Set VAT to {v}, or change the rate in the country profile if it is wrong.', {v: money(exp, dp)})}));
+            fix: T('اجعل الضريبة {v}، أو عدّل النسبة في معايير الفحص لو غير صح.', 'Set VAT to {v}, or change the rate in the country profile if it is wrong.', {v: money(exp, dp)})}));
         }
       }
     }
@@ -1761,16 +1761,16 @@ function runChecks(inv){
     });
   })();
 
-  /* PDF: النص المستخرج مش دايمًا نضيف — نقولها مرة واحدة بدل ما نعلّم كل سطر. */
+  /* PDF: النص المستخرج ليس دائمًا نقيًا — نقولها مرة واحدة بدل ما نعلّم كل سطر. */
   if (inv.pdfPartial){
     findings.push({scope:'header', sev:'warn', type: T('الملف اتقرا جزئيًا', 'The file was read only in part'),
-      why: T('النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.',
+      why: T('النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.',
               'The text taken from the PDF is not clean: some rows arrived without a quantity or a price. The visible figures were counted; the missing ones were not.'),
       fix: T('لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.',
              'If you have an Excel or CSV copy of the same invoice, upload it for a full check. Or review the incomplete rows by hand.')});
   }
 
-  /* عمود سعر الوحدة مش موجود: نقولها بصراحة بدل ما نخترع عمود. */
+  /* عمود سعر الوحدة غير موجود: نقولها بصراحة بدل ما نخترع عمود. */
   if (inv.mapping.price === '' || inv.mapping.price == null){
     findings.push({scope:'header', sev:'warn', type: T('لا يوجد عمود سعر وحدة', 'No unit price column'),
       why: T('الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.',
@@ -1801,7 +1801,7 @@ function runChecks(inv){
       : T('الضريبة المكتوبة {a}، والصح {b}، أي {p}% من {n}.', 'Written VAT {a}, and the right figure is {b}, meaning {p}% of {n}.', {a: money(statedVat, dp), b: money(sumVat, dp), p: rateN, n: money(sumNet, dp)});
     findings.push({scope:'header', sev:'bad', type: T('ضريبة الفاتورة غير مطابقة', 'Invoice VAT does not match'), from:prof.name,
       why:whyVat,
-      fix: T('خلي ضريبة الفاتورة {v}', 'Set the invoice VAT to {v}', {v: money(sumVat, dp)})
+      fix: T('اجعل ضريبة الفاتورة {v}', 'Set the invoice VAT to {v}', {v: money(sumVat, dp)})
         + (vatFromLines && Math.abs(sumVat - expVat) > Math.max(tol, 0.05) ? T('، وراجع ضريبة السطور التي غير {p}%', ', and check the lines whose VAT is not {p}%', {p: rateN}) : '') + '.'});
   }
   if (statedGross != null){
@@ -2117,7 +2117,7 @@ function renderSheet(){
       '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(sumNet, dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة غير محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
-    + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة غير مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
+    + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة غير مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
     + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('لا توجد مشاكل', 'No problems') + '</span>') : T('ما زال ما اتفحصتش', 'Not checked yet'))
     + '</div></div>';
@@ -2550,7 +2550,7 @@ async function downloadTemplate(){
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(tips), 'تعليمات');
   const p = S.profile;
   const profRows = [
-    ['معايير الفحص التي القالب اتعمل بيه'],
+    ['معايير الفحص التي أُنشئ بها القالب'],
     ['البلد', profLabel(p)],
     ['العملة', p.currency || '—'],
     ['نسبة الضريبة %', Number(p.vatRate) > 0 ? p.vatRate : '— (غير محددة)'],
@@ -4977,7 +4977,7 @@ function renderBudRep(){
     if (R.goalMet){
       parts.push('<div class="cosum">' + esc(T('هدفك {g} في السنة يتحقق بالأرقام هذه، وفوقه {s}.', 'Your target of {g} a year is met at these numbers, with {s} to spare.', {g: money(R.goal), s: money(R.goalSurplus)})) + '</div>');
     } else if (R.paths && R.paths.length){
-      parts.push('<div class="cosum">' + esc(T('الهدف {g} في السنة لا يتحقق بالأرقام هذه. الطرق التي توصله، مرتبة باللي تغييره أقل:', 'The target of {g} a year is not met at these numbers. Ways to reach it, ordered by the smallest change:', {g: money(R.goal)})) + '</div>');
+      parts.push('<div class="cosum">' + esc(T('الهدف {g} في السنة لا يتحقق بالأرقام هذه. الطرق التي توصله، مرتبة بما يكون تغييره أقل:', 'The target of {g} a year is not met at these numbers. Ways to reach it, ordered by the smallest change:', {g: money(R.goal)})) + '</div>');
       parts.push('<ol class="budpaths">' + R.paths.map(p => '<li><div>' + esc(p.line) + '</div><div class="pf">' + esc(T('المعادلة: ', 'Formula: ')) + esc(isEN() ? p.en : p.ar) + '</div></li>').join('') + '</ol>');
       parts.push('<div class="muted" style="font-size:12px">' + esc(T('الترتيب حسابي، غير معناه إن التغيير سهل في السوق.', 'The order is arithmetic; it does not mean the change is easy in the market.')) + '</div>');
     }
@@ -5265,7 +5265,7 @@ function anFindings(P){
   const add = (sev, title, body, rule) => F.push({sev: sev, title: title, body: body, rule: rule});
 
   if (P.totalRows.length){
-    add('high', T('فيه سطر إجمالي جوه البيانات', 'There is a totals row inside the data'),
+    add('high', T('يوجد سطر إجمالي داخل البيانات', 'There is a totals row inside the data'),
       T('السطر {r} قيمته بتساوي مجموع باقي السطور، فلو حسبت المجموع كله سيُحسب مرتين. امسحه قبل أي حساب.', 'Row {r} equals the sum of every other row, so a total over the whole column counts it twice. Remove it before any calculation.', {r: P.totalRows.slice(0, 3).map(n => '#' + n).join(', ')}),
       T('القاعدة: قيمة السطر = مجموع باقي السطور ±0.5%.', 'Rule: the row equals the sum of the other rows ±0.5%.'));
   }
@@ -5325,7 +5325,7 @@ function anFindings(P){
     if (c.dMax && c.dMax > today + 86400000 * 400)
       add('low', T('تواريخ في المستقبل البعيد', 'Dates far in the future'),
         T('عمود «{c}» فيه تاريخ {d}. راجع التاريخ هذا، غالباً غلطة كتابة.', 'Column "{c}" has a date of {d}. Check it; it is usually a typo.', {c: c.name, d: anDateLabel(c.dMax)}),
-        T('القاعدة: تاريخ بعد النهارده بأكتر من سنة.', 'Rule: a date more than a year from today.'));
+        T('القاعدة: تاريخ بعد اليوم بأكثر من سنة.', 'Rule: a date more than a year from today.'));
   });
   return F;
 }
@@ -5337,7 +5337,7 @@ function anPlan(P, F){
   const A = [];
   const push = (t) => A.push(t);
   if (P.totalRows.length)
-    push(T('امسح سطر الإجمالي ({r}) من البيانات، وخلي المجاميع تتحسب من الأداة. من غير كذلك كل مجموع في التقرير هذا يُحسب مرتين.', 'Delete the totals row ({r}) from the data and let the tool add things up. Otherwise every total here counts it twice.', {r: P.totalRows.map(n => '#' + n).join(', ')}));
+    push(T('احذف سطر الإجمالي ({r}) من البيانات، واجعل المجاميع تُحسب من الأداة؛ وإلا فكل مجموع في هذا التقرير يُحسب مرتين.', 'Delete the totals row ({r}) from the data and let the tool add things up. Otherwise every total here counts it twice.', {r: P.totalRows.map(n => '#' + n).join(', ')}));
   if (P.dupRows.length)
     push(T('اشيل {n} سطر مكرر قبل أي رفع أو تسليم، وراجع السطور التي حواليهم.', 'Remove the {n} duplicate rows before you send or submit the file, and check the rows around them.', {n: P.dupRows.length}));
   if (P.idCol && P.idCol.distinct < P.rows * 0.9)
@@ -5460,7 +5460,7 @@ function renderAny(){
     + '<div class="cosub">' + esc(T('شيت «{s}» · {r} سطر · {c} عمود', 'Sheet "{s}" · {r} rows · {c} columns', {s: sh.name, r: P.rows, c: P.width})) + (dr ? '<span class="dtr">' + esc(dr) + '</span>' : '') + '</div></div>');
   if (purpose) parts.push('<div class="cosum">' + esc(purpose) + '</div>');
   if (A.perFile && A.perFile.length){
-    parts.push('<h3 class="pt">' + esc(T('الملفات التي جوه الملف', 'The files inside')) + '</h3>');
+    parts.push('<h3 class="pt">' + esc(T('الملفات داخل الملف', 'The files inside')) + '</h3>');
     parts.push(anTable(A.perFile.map(f => [f.file, budInt(f.sheets), budInt(f.rows), budInt(f.cols)]),
       [T('الملف', 'File'), T('شيتات', 'Sheets'), T('سطور', 'Rows'), T('أعمدة', 'Columns')]));
     parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('التحليل تحت مجمّع على كل الملفات. العمود التي غير موجود في ملف بيسيب خانته فاضية.', 'The analysis below combines every file. A column that a file does not have is left blank for its rows.')) + '</div>');
@@ -5498,7 +5498,7 @@ function renderAny(){
 
   parts.push('<h3 class="pt">' + esc(T('الطريقة', 'How this was worked out')) + '</h3>');
   parts.push('<ul class="budmust">'
-    + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت هذا، ولا يوجد رقم من بره الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
+    + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت هذا، ولا يوجد رقم من خارج الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
     + '<li>' + esc(T('الخانة الفاضية تُحسب فاضية غير صفر، والمتوسطات على المليان فقط.', 'An empty cell counts as empty, not zero, and averages are over filled cells only.')) + '</li>'
     + '<li>' + esc(T('التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف التي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.', 'Dates are read day/month/year; dates written with month names are left out rather than guessed.')) + '</li>'
     + '<li>' + esc(T('لا يوجد بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل هذا.', 'There is no market data, competitor pricing or sector average in this analysis.')) + '</li>'
@@ -5537,7 +5537,7 @@ async function loadAnyFile(files){
 /* ============================================================
    الاتجاه التاني: خطة مرفوعة — تقييم ونتائج
    لو الملف شكله خطة عمل، بنقيّمها: مين مسؤول، إمتى، بكام،
-   وفين بتتكسر، وإيه التي يتغير. لا يوجد معايير من بره الملف.
+   وأين تتعطل، وما الذي يتغير. لا توجد معايير من خارج الملف.
    ============================================================ */
 
 const AN_TASK_KW   = ['مهمة','مهام','خطوة','خطوات','نشاط','إجراء','مرحلة','بند العمل','task','step','activity','action','milestone','deliverable','work item'];
@@ -5619,7 +5619,7 @@ function anPlanFindings(I){
   if (I.overdue.length)
     add('high', T('مهام فات تاريخها', 'Tasks past their date'),
       T('{n} مهمة من {t} تاريخها عدّى ومكتوب إنها ما زال غير خلصت، أولها «{x}». الخطة التي فيها مهام فايتة بقت قائمة متأخرات.', '{n} of {t} tasks are past their date and not marked done; the first is "{x}". A plan with overdue tasks has become a backlog.', {n: I.overdue.length, t: I.tasks, x: cell(I.overdue[0], I.taskCol) || '#' + I.overdue[0].rowNo}),
-      T('القاعدة: تاريخ النهاية قبل النهارده والحالة غير «تم».', 'Rule: the end date is before today and the status is not done.'));
+      T('القاعدة: تاريخ النهاية قبل اليوم والحالة غير «تم».', 'Rule: the end date is before today and the status is not done.'));
 
   if (I.badOrder.length)
     add('high', T('مهام بتنتهي قبل ما تبدأ', 'Tasks that end before they start'),
@@ -5824,7 +5824,7 @@ function showAutoNotice(pick, name){
 }
 
 function openModePanel(){
-  /* المحدد مخفي في الرئيسية بتصميم المرحلة ١ — الزرار لازم يوريه فعلًا مش يعمل ولا حاجة. */
+  /* المحدد مخفي في الرئيسية بتصميم المرحلة ١ — الزر يجب أن يعرضه فعلًا، لا أن يفعل شيئًا. */
   const seg = $('modeSeg');
   const hidden = !seg || getComputedStyle(seg).display === 'none';
   if (hidden) document.body.classList.add('show-modes');
@@ -5858,7 +5858,7 @@ async function autoLoad(files){
     return;
   }
   let pick = autoPickMode(wb, f.name);
-  /* PDF فاتورة: العمود اللي اسمه مشوّه بيخلي التعرّف ما يشوفش «فاتورة»، فبنستخدم النص نفسه. */
+  /* PDF فاتورة: العمود الذي اسمه مشوّه بيخلي التعرّف ما يشوفش «فاتورة»، فبنستخدم النص نفسه. */
   if (/[.](pdf)$/i.test(String(f.name || '')) && pick.mode === 'any'){
     let txt = '';
     try { txt = (wb.sheets || []).map(function(sh){ return (sh.rows || []).map(function(r){ return (r || []).join(' '); }).join(' '); }).join(' '); } catch (e) { txt = ''; }
@@ -5872,7 +5872,7 @@ async function autoLoad(files){
 /* ============================================================
    ملف واحد جواه ملفات: نفتح الـ zip في المتصفح، نطلّع منه
    كل xlsx / xls / csv، ونعمل تحليل واحد مجمّع + سطر لكل ملف.
-   لا يوجد سيرفر ولا يوجد رفع: كل شيء بتتحل جوه الصفحة.
+   لا يوجد سيرفر ولا يوجد رفع: كل شيء يُحل داخل الصفحة.
    ============================================================ */
 
 function zipU16(dv, o){ return dv.getUint16(o, true); }
@@ -5963,7 +5963,7 @@ async function autoLoadMulti(files){
     if (wb && !wb.error) wbs.push({wb: wb, name: wb.name || files[i].name});
   }
   if (!wbs.length){
-    $('loadErr').textContent = T('لا يوجد ملف جدول مفهوم جوه الملف المضغوط.', 'No readable spreadsheet inside the archive.');
+    $('loadErr').textContent = T('لا يوجد ملف جدول مفهوم داخل الملف المضغوط.', 'No readable spreadsheet inside the archive.');
     return;
   }
   let pick = {mode: 'any', score: 0, why: T('جداول بيانات', 'data tables')};
@@ -6136,7 +6136,7 @@ function autoFillMapping(inv){
     if (bi >= 0 && best >= 30){ inv.mapping[k] = bi; taken[bi] = k; guess[k] = bi; }
   });
 
-  /* حماية: عمود الضريبة ما ياخدش مكان سعر الوحدة. لو ده حصل، نلغيه ونقول إن الفحص اتخطى. */
+  /* حماية: عمود الضريبة ما ياخدش مكان سعر الوحدة. إذا حدث ذلك، نلغيه ونقول إن الفحص اتخطى. */
   (function(){
     const pi = inv.mapping.price;
     if (pi === '' || pi == null) return;
@@ -6145,12 +6145,12 @@ function autoFillMapping(inv){
       inv.mapping.price = '';
       inv.priceUnmapped = true;
     }
-    /* عمود «إجمالي» أو «amount» اتحط مكان سعر الوحدة؟ ده إجمالي السطر، مش سعر. */
+    /* عمود «إجمالي» أو «amount» اتحط مكان سعر الوحدة؟ فهو إجمالي السطر، وليس سعرًا. */
     if (/(اجمالي|إجمالي|total|amount|قيمة)/.test(h) && !/سعر|price|rate|وحدة|unit/.test(h)){
       inv.mapping.price = '';
       inv.priceUnmapped = true;
     }
-    /* أو قيمه هي نفس قيم عمود إجمالي السطر في أغلب السطور — يبقى مش سعر وحدة. */
+    /* أو قيمه هي نفس قيم عمود إجمالي السطر في أغلب السطور — فهو ليس سعر وحدة. */
     const li = inv.mapping.lineTotal;
     if (inv.mapping.price !== '' && li !== '' && li != null && Number(li) !== Number(inv.mapping.price)){
       let same = 0, both = 0;
@@ -6314,7 +6314,7 @@ function invValues(inv){
   });
   const val = l => (l.lt != null ? l.lt : ((l.qty != null && l.price != null) ? l.qty * l.price : null));
   let total = 0, totalKnown = 0, badVal = 0, badKnown = 0, badNoVal = 0, badGap = 0;
-  /* سطر دائن (قيمته سالبة) ما يتحسبش «خسارة» — هو بيقلّل الفاتورة مش بيزوّدها. */
+  /* سطر دائن (قيمته سالبة) لا يُحسب «خسارة» — فهو يقلل الفاتورة ولا يزيدها. */
   const lineByNo = {};
   inv.lines.forEach(l => { lineByNo[l.rowNo] = l; });
   inv.lines.forEach(l => {
@@ -6600,7 +6600,7 @@ function renderVerdictInv(){
             fmt('الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.', gapVars),
             fmt('Confirmed gap in the figures: {v} — itemised line by line below.', gapVars))
         : VS('verdict.gapZero', {},
-            'لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.',
+            'لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، لا في الحساب.',
             'No confirmed numeric gap. The flagged problems are in the data itself, not the arithmetic.'))
       : '';
   } else if (D.warnRows || D.headerWarn){
@@ -6753,7 +6753,7 @@ loadCoFile = async function(){
    1) تلخيص بأي عمود بضغطة: مجموع ونسبة وعدد، ورسم من نفس الأرقام.
    2) تنضيف: سطور مكررة، مسافات وحروف مخفية، نص وأرقام مخلوطة،
       ونسخة منضّفة تتنزّل من المتصفح.
-   الاتنين جوه شاشة النتيجة نفسها، لا يوجد شاشة جديدة.
+   الاثنان داخل شاشة النتيجة نفسها، ولا توجد شاشة جديدة.
    ============================================================ */
 
 function axNum(v){ const n = numOf(String(v == null ? '' : v).trim()); return n; }
@@ -7378,7 +7378,7 @@ function renderAging(){
     card.id = 'mqBankCard';
     card.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
     card.innerHTML = '<div style="font-weight:700">' + esc(T('طابِق كشف البنك', 'Match a bank statement')) + '</div>'
-      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('ارفع كشف CSV (تاريخ، مبلغ، بيان). المطابقة بتتم على جهازك: مبلغ قريب وتاريخ ±٥ أيام أو رقم الفاتورة جوه البيان.', 'Upload a CSV statement (date, amount, description). Matching runs on your device: close amount and a date within ±5 days, or the invoice number inside the description.')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('ارفع كشف CSV (تاريخ، مبلغ، بيان). المطابقة بتتم على جهازك: مبلغ قريب وتاريخ ±٥ أيام أو رقم الفاتورة داخل البيان.', 'Upload a CSV statement (date, amount, description). Matching runs on your device: close amount and a date within ±5 days, or the invoice number inside the description.')) + '</div>'
       + '<input id="mqBankFile" type="file" accept=".csv,.txt" style="font:inherit">'
       + '<div id="mqBankOut"></div>';
     host.insertBefore(card, host.firstChild);
@@ -7672,7 +7672,7 @@ function renderAging(){
               || (t.split(/\r?\n/).map(function(x){ return String(x).trim(); })
                     .filter(function(x){ return x && /(شركة|مؤسسة|مصنع|مورد|مكتب|مركز|Ltd|LLC|Company|Co\.)/i.test(x) && !/فاتورة/.test(x); })[0] || '').trim();
             /* رقم من صورة ما يتكتبش إلا لو واثقين فيه: التسمية ملتصقة بالرقم، والرقم معقول،
-               والإجمالي أكبر من الضريبة. غير كده يفضل فاضي ويقول المستخدم «راجعه». */
+               والإجمالي أكبر من الضريبة. وإلا يبقى فارغًا ويقول المستخدم «راجعه». */
             var numOf = function(x){ var v = Number(String(x || '').replace(/[^\d.]/g, '')); return isFinite(v) ? v : null; };
             var lineWith = function(re){
               var lines = String(t).split(/\r?\n/);
@@ -7683,8 +7683,8 @@ function renderAging(){
               var m = String(line).match(/\d[\d.,]*/g);
               return m && m.length ? m[m.length - 1] : '';
             };
-            /* «15%» بتتقرا ساعات «9615» وتلزق في المبلغ اللي بعدها (9615397.50).
-               الرقم الملزوق مش مبلغ: مناخدش منه غير آخر مبلغ عشري معقول. */
+            /* «15%» تُقرأ أحيانًا «9615» وتلتصق بالمبلغ الذي بعدها (9615397.50).
+               الرقم الملزوق ليس مبلغًا: لا نأخذ منه إلا آخر مبلغ عشري معقول. */
             var intLen = function(x){ return String(x || '').replace(/[^\d]/g, '').replace(/\..*$/, '').length; };
             var cleanNum = function(x){
               var v = String(x || '');
@@ -7704,7 +7704,7 @@ function renderAging(){
             var totLine = dueLine || pickLine(/(?:الإجمالي|الإجمالى|الاجمالي|إجمالي|total)/i,
               /(قبل الضريبة|subtotal|before\s*tax)/i);
             if (totLine) hf.total = cleanNum(lastNum(totLine));
-            /* «الإجمالي قبل الضريبة» مش سطر ضريبة، ولا «بدون ضريبة». */
+            /* «الإجمالي قبل الضريبة» ليس سطر ضريبة، ولا «بدون ضريبة». */
             var vatLine = '';
             String(t).split(/\r?\n/).some(function(ln){
               if (!/(?:ضريبة|vat|tax)/i.test(ln)) return false;
@@ -7781,8 +7781,8 @@ function renderAging(){
           + '</div>';
         h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
           + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';
-        /* الصورة: الحقول الرأسية هي كل اللي بنقدر نقوله. الشريط لازم يعدّها بصدق. */
-        /* العدّ من الحقول المعروضة نفسها، مش رقم ثابت — أي حقل جديد يدخل العدّ تلقائيًا. */
+        /* الصورة: الحقول الرأسية هي كل ما نستطيع قوله. الشريط لازم يعدّها بصدق. */
+        /* العدّ من الحقول المعروضة نفسها، ليس رقمًا ثابتًا — أي حقل جديد يدخل العدّ تلقائيًا. */
         var imgKeys = ['invoiceNo','date','seller','total','vat','taxNo'];
         var imgHave = 0, imgTotal = imgKeys.length;
         if (r.kind === 'image'){

@@ -246,7 +246,7 @@
     var typeCard = '<div class="mi-card"><div class="mi-h">' + esc(T('أكتر أنواع الملاحظات', 'Most frequent note types'))
       + '<span class="mi-hs">' + esc(T('أعلى 8', 'top 8')) + '</span></div>'
       + (types.length ? barRows(types, 'type')
-        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل النهارده اتسجلت بأعداد فقط، من غير تفصيل النوع. أول فحص جديد هيفتح التفصيل هذا.',
+        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل اليوم سُجّلت بأعداد فقط، دون تفصيل النوع. أول فحص جديد سيفتح هذا التفصيل.',
           'Checks saved before today recorded counts only, without the type. The next new check fills this in.')) + '</div>')
       + '<div class="mi-cap">' + esc(T('النوع مثل ما اتكتب وقت الفحص، وبعدد المرات التي ظهر فيها.',
         'The type as it was written at check time, with how many times it came up.')) + '</div></div>';
@@ -541,7 +541,7 @@
       var st = stateOf(inv), d = daysLeft(inv), t = totals(inv);
       var when = d < 0
         ? T('متأخرة ' + arCount(Math.abs(d), 'يوم واحد', 'يومين', 'أيام', 'يوم'), Math.abs(d) + ' days late')
-        : (d === 0 ? T('مستحقة النهارده', 'due today') : T('باقي ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'), d + ' days left'));
+        : (d === 0 ? T('مستحقة اليوم', 'due today') : T('باقي ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'), d + ' days left'));
       var draftNote = inv.status === 'draft'
         ? '<div class="mv-rd">' + esc(T('ما زال مسودة: علّمها مرسلة بعد ما تبعتها.', 'Still a draft: mark it sent once you send it.')) + '</div>' : '';
       return '<div class="mv-rrow">'
@@ -1246,7 +1246,7 @@
     } else if (inPeriod(i, per) === false) {
       out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('تاريخ الفاتورة {d} برّه الفترة المختارة ({p}).', 'The invoice date {d} is outside the selected period ({p}).', { d: dateOf(i), p: monthLabel(per) }), fix: t('غيّر الفترة من فوق، أو راجع تاريخ الفاتورة.', 'Change the period above, or check the invoice date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else {
-      out.push({ id: 'R2', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} جوه الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
+      out.push({ id: 'R2', sev: 'ok', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ {d} داخل الفترة {p}.', 'The date {d} falls inside {p}.', { d: dateOf(i), p: monthLabel(per) }), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     }
 
     /* R3 بيانات الطرف الآخر */
@@ -2198,7 +2198,7 @@
     var linkBox = st.link
       ? '<div class="mi-card"><div class="mi-h">' + E(t('لينك المشاركة', 'Share link')) + '<span class="mi-hs">' + E(t('اتنسخ، وبيقف بعد المدة التي حددتها', 'copied, and it stops after the days you set')) + '</span></div>'
         + '<input type="text" readonly value="' + E(st.link) + '" onclick="this.select()" style="width:100%;font:inherit;font-size:12px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;direction:ltr">'
-        + '<div class="mi-cap">' + E(t('البيانات جوه اللينك نفسه، فاي حد معاه اللينك يقدر يقرا التقرير لحد ما يوقف. متبعتوش لحد غير المفروض يشوف الفاتورة.',
+        + '<div class="mi-cap">' + E(t('البيانات داخل الرابط نفسه، فأي شخص لديه الرابط يستطيع قراءة التقرير حتى يتوقف. لا ترسله إلا لمن يفترض أن يرى الفاتورة.',
           'The data lives inside the link itself, so anyone holding it can read the report until it stops. Do not send it to anyone who should not see the invoice.')) + '</div></div>'
       : '';
     var tabs = '<div class="mt-tabs" role="tablist">' + TABS.map(tabBtn).join('') + '</div>';
@@ -2830,7 +2830,7 @@
       intro: 'سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن أين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات تبقى على جهازك ولا يوجد شيء تُخرج لأي سيرفر.',
       mode: 'النوع', bl: 'رقم البوليصة', carrier: 'الناقل', from: 'من', to: 'إلى', etd: 'ETD', eta: 'ETA', cost: 'تكلفة', cur: 'العملة',
       add: 'أضف الشحنة', csv: 'نزّل CSV', sea: 'بحري', air: 'جوي', land: 'بري',
-      saved: 'اتسجلت. الحالة الابتدائية: محجوز.' },
+      saved: 'تم التسجيل. الحالة الابتدائية: محجوز.' },
     en: { title: 'Shipment register', chip: 'Stays in your browser',
       intro: 'Log a shipment once: mode, bill of lading, carrier, and where it goes. Advance the status with Next until it is delivered. Everything stays on your device and nothing goes to a server.',
       mode: 'Mode', bl: 'B/L number', carrier: 'Carrier', from: 'From', to: 'To', etd: 'ETD', eta: 'ETA', cost: 'Cost', cur: 'Currency',
@@ -3134,7 +3134,7 @@
       intro: 'كل حركة غير فاتورة: إيجار، كهربا، شحن، مرتب، أو إيراد متنوع. من غيرها الربح يُخرج غلط لأن نص المصاريف غير مسجّل.',
       date: 'التاريخ', kind: 'النوع', cat: 'التصنيف', desc: 'الوصف', amount: 'المبلغ', cur: 'العملة',
       expense: 'مصروف', income: 'إيراد آخر', add: 'أضف الحركة', csv: 'نزّل CSV',
-      saved: 'اتسجلت.', need: 'اكتب المبلغ والوصف — من غيرهم الحركة غير مفهومة.',
+      saved: 'تم التسجيل.', need: 'اكتب المبلغ والوصف — من غيرهم الحركة غير مفهومة.',
       empty: 'لا يوجد حركات مسجلة. ابدأ من الفورم فوق.',
       th: ['#', 'التاريخ', 'النوع', 'التصنيف', 'الوصف', 'المبلغ', ''],
       del: 'حذف',
@@ -3297,7 +3297,7 @@
       date: 'التاريخ', kind: 'الاتجاه', qty: 'الكمية', reason: 'السبب', note: 'ملاحظة', item: 'الصنف',
       inK: 'داخل', outK: 'خارج',
       rPurchase: 'شراء', rSale: 'بيع', rReturnIn: 'مرتجع من عميل', rReturnOut: 'مرتجع لمورد', rAdjust: 'تسوية جرد',
-      addMove: 'أضف الحركة', moveSaved: 'الحركة اتسجلت.', moveNeed: 'اختار الصنف واكتب كمية أكبر من صفر.',
+      addMove: 'أضف الحركة', moveSaved: 'الحركة تم التسجيل.', moveNeed: 'اختار الصنف واكتب كمية أكبر من صفر.',
       noItems: 'لا يوجد أصناف ما زال. ابدأ بصنف من الفورم الأول.',
       emptyMoves: 'لا يوجد حركات على الصنف هذا.',
       csv: 'نزّل CSV', del: 'حذف',
@@ -3570,7 +3570,7 @@
       date: 'التاريخ', party: 'الطرف', dir: 'الاتجاه', kind: 'النوع', amount: 'المبلغ', cur: 'العملة', due: 'تاريخ الاستحقاق', note: 'ملاحظة',
       owedToMe: 'لماذا عندي', iOwe: 'عليّا',
       charge: 'دين', payment: 'سداد',
-      add: 'أضف الحركة', saved: 'الحركة اتسجلت.', need: 'اكتب اسم الطرف، والمبلغ أكبر من صفر.',
+      add: 'أضف الحركة', saved: 'الحركة تم التسجيل.', need: 'اكتب اسم الطرف، والمبلغ أكبر من صفر.',
       empty: 'لا يوجد حركات ما زال. ابدأ من الفورم فوق.',
       csv: 'نزّل CSV', del: 'حذف',
       thBal: ['الطرف', 'لماذا عندي', 'عليّا', 'الصافي', ''],
@@ -4516,7 +4516,7 @@
       projHead: 'مشروع جديد', movesHead: 'الحركات', project: 'المشروع', name: 'اسم المشروع', client: 'العميل', budget: 'الميزانية', cur: 'العملة',
       addProj: 'أضف المشروع', projSaved: 'تم تسجيل المشروع.', projNeed: 'اسم المشروع مطلوب.', projDup: 'الاسم هذا موجود.',
       moveHead: 'حركة على المشروع', date: 'التاريخ', kind: 'النوع', desc: 'الوصف', amount: 'المبلغ',
-      income: 'إيراد', cost: 'مصروف', addMove: 'أضف الحركة', moveSaved: 'الحركة اتسجلت.', moveNeed: 'اختار مشروع، واكتب وصف ومبلغ أكبر من صفر.',
+      income: 'إيراد', cost: 'مصروف', addMove: 'أضف الحركة', moveSaved: 'الحركة تم التسجيل.', moveNeed: 'اختار مشروع، واكتب وصف ومبلغ أكبر من صفر.',
       thProj: ['المشروع', 'العميل', 'إيراد', 'مصروف', 'الربح', 'الهامش %', 'الميزانية', ''],
       thMoves: ['التاريخ', 'المشروع', 'النوع', 'الوصف', 'المبلغ', ''],
       empty: 'لا يوجد مشاريع ما زال. ابدأ بمشروع من الفورم فوق.',
@@ -4971,7 +4971,7 @@
 
 /* ---- madq-ocr.js ---- */
 /* مدقق — قراءة صورة فاتورة داخل المتصفح (OCR).
-   المكتبة وملفات اللغة مستضافة جوه الريبو (vendor/ocr/)، وما بتتحمّلش غير لما
+   المكتبة وملفات اللغة مستضافة داخل المستودع (vendor/ocr/)، وما بتتحمّلش غير لما
    المستخدم يرمي صورة. لا يوجد أي طلب لسيرفر خارجي، والصورة ما بتطلعش من الجهاز.
    لو التحميل فشل: الشاشة تكمّل شغالة وترجّع للمستخدم إنه يلصق النص أو يرفع PDF نصّي. */
 (function () {
@@ -5375,7 +5375,7 @@
       intro: 'كل فاتورة جاية من مورد: رقمها وتاريخها وقيمتها وضريبتها، وحالتها مدفوعة ولا ما زال. الإجمالي يُحسب لوحده من القيمة + الضريبة.',
       date: 'التاريخ', kind: 'الحالة', cat: 'رقم الفاتورة', desc: 'المورد', amount: 'القيمة قبل الضريبة', cur: 'العملة', vat: 'الضريبة %',
       expense: 'غير مدفوعة', income: 'مدفوعة', add: 'أضف فاتورة', csv: 'نزّل CSV',
-      saved: 'اتسجلت.', need: 'اكتب المبلغ والوصف — من غيرهم الحركة غير مفهومة.',
+      saved: 'تم التسجيل.', need: 'اكتب المبلغ والوصف — من غيرهم الحركة غير مفهومة.',
       empty: 'لا يوجد حركات مسجلة. ابدأ من الفورم فوق.',
       th: ['#', 'التاريخ', 'الحالة', 'رقم الفاتورة', 'المورد', 'قبل الضريبة', 'الضريبة', 'الإجمالي', ''],
       del: 'حذف',
@@ -6653,7 +6653,7 @@
     (inv.findings || []).forEach(function (f) {
       var m = moneyOfFinding(inv, f);
       res.perFinding.push({ f: f, amt: m.amt, group: m.group, basis: m.basis || '' });
-      /* المبلغ المعرّض للخطر من الأخطاء المؤكدة فقط. الملاحظات (تنبيه) مش فلوس على المحك. */
+      /* المبلغ المعرّض للخطر من الأخطاء المؤكدة فقط. الملاحظات (تنبيه) ليست أموالًا على المحك. */
       if (m.group === 'invoice') { res.blocked = true; }
       else if (m.group === 'line') { if (f.sev === 'bad' && !seenLine[f.row]) { seenLine[f.row] = 1; res.exposure += m.amt; } }
       else if (m.group === 'vatline') { res.arith += m.amt; }
@@ -6748,7 +6748,7 @@
       + '<div class="mv-i"><span class="mv-k">' + E(head) + '</span><b>' + E(fm(m.exposure, curInv())) + (m.cur ? ' ' + E(m.cur) : '') + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('فروق حسابية', 'Arithmetic gaps')) + '</span><b>' + E(fm(m.arith, curInv())) + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('إجمالي المال على المحك', 'Total money at stake')) + '</span><b>' + E(fm(m.total, curInv())) + '</b></div>'
-      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور التي فيها مشكلة + فروق الحساب. غير تقدير من بره.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
+      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور التي فيها مشكلة + فروق الحساب. وليس تقديرًا من خارج الملف.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
       + '</div>';
   }
 
@@ -7012,7 +7012,7 @@
         [T('الضريبة (محسوبة)', 'VAT (computed)'), r2(nz((s.expVat != null) ? s.expVat : s.vat))],
         [T('الإجمالي المستحق', 'Amount due'), r2(grossOf(inv))],
         [T('الملف الأصلي', 'Original file'), String(inv.fileName || '') + ' / ' + String(inv.sheetName || '')],
-        [T('اتعمل في', 'Created at'), new Date().toISOString().slice(0, 19).replace('T', ' ')]
+        [T('أُنشئ في', 'Created at'), new Date().toISOString().slice(0, 19).replace('T', ' ')]
       ];
       var wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), T('السطور المصححة', 'Corrected rows').slice(0, 31));
@@ -7232,7 +7232,7 @@
       + '@media print{body{margin:14mm}}'
       + '</style></head><body>'
       + '<h1>' + E(T('تقرير تنفيذي — مدقق', 'Executive report — Mudaqqiq')) + '</h1>'
-      + '<div class="sub">' + E(T('الشهر', 'Month')) + ' ' + E(key) + ' · ' + E(T('اتعمل', 'generated')) + ' ' + E(new Date().toISOString().slice(0, 10)) + '</div>'
+      + '<div class="sub">' + E(T('الشهر', 'Month')) + ' ' + E(key) + ' · ' + E(T('أُنشئ', 'generated')) + ' ' + E(new Date().toISOString().slice(0, 10)) + '</div>'
       + '<div class="big"><b>' + E(T('المال على المحك', 'Money at stake')) + ': ' + E(fmc(m.total, inv)) + '</b> — ' + E(T('من قيمة فواتير {v}{c} اتفحصت.', 'out of {v}{c} of invoices checked.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '' })) + '</div>'
       + '<div class="kpis">'
       + '<div class="kpi"><b>' + E(fm(now.net || 0, inv)) + '</b><span>' + E(T('قيمة الفواتير', 'Invoice value')) + ' ' + E(cur) + '</span></div>'
@@ -7883,7 +7883,7 @@
 /* ---- madq-fraud.js ---- */
 /* مدقّق — كشف الاحتيال: تكرار · تغيّر بيانات المورد · مبلغ غير معتاد · إعادة إصدار · لوحة خطر.
    كل الحساب من الملفات التي على الجهاز (الفحص الحالي + الأرشيف المحلي). لا يوجد تخمين:
-   كل بند يقول الدليل التي خلى الأداة تعلّمه، ولو الأداة غير قادرة تفحص شيء تقول كذلك. */
+   كل بند يقول الدليل الذي جعل الأداة تعلّمه، ولو الأداة غير قادرة تفحص شيء تقول كذلك. */
 (function () {
   'use strict';
   var LS_ARCHIVE = 'invoiceCheck.archive.v1';
@@ -7923,7 +7923,7 @@
       var tax = norm(inv.hdr && inv.hdr.taxNo);
       var g = grossOf(inv);
       var hits = [], score = 0;
-      /* ٠) سطر مكرر جوه الفاتورة نفسها — نفس اللي بيقوله فحص السطور، عشان ما يتناقضوش */
+      /* ٠) سطر مكرر داخل الفاتورة نفسها — نفس ما يقوله فحص السطور، حتى لا يتناقضا */
       (function () {
         var seen = {}, dups = [];
         (inv.lines || []).forEach(function (l, i) {
@@ -7933,11 +7933,11 @@
           else seen[k] = i;
         });
         if (dups.length) {
-          hits.push({ w: 40, t: T('سطر مكرر جوه الفاتورة: السطور {r} مطابقة حرفيًا، والمجموع محسوب مرتين.', 'Duplicate line inside the invoice: lines {r} are identical, so the amount is counted twice.', { r: dups.join('، ') }) });
+          hits.push({ w: 40, t: T('سطر مكرر داخل الفاتورة: السطور {r} مطابقة حرفيًا، والمجموع محسوب مرتين.', 'Duplicate line inside the invoice: lines {r} are identical, so the amount is counted twice.', { r: dups.join('، ') }) });
           score += 40;
         }
       })();
-      /* ١) رقم فاتورة مكرر جوه نفس الدفعة */
+      /* ١) رقم فاتورة مكرر داخل الدفعة نفسها */
       if (no) {
         var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
         if (sameNo) { hits.push({ w: 40, t: T('نفس رقم الفاتورة متكرر في الدفعة ({n} مرة).', 'The same invoice number repeats in this batch ({n} times).', { n: sameNo }) }); score += 40; }
@@ -7998,17 +7998,17 @@
         var prev = '';
         try { prev = localStorage.getItem(key) || ''; } catch (e) {}
         if (prev && prev !== iban) {
-          hits.push({ w: 45, t: T('الحساب البنكي المسجّل لهذا الاسم اتغيّر: كان {a} وبقى {b}. ده أخطر نوع تغيير في الفواتير — أكّده بمكالمة على رقم معروف عندك، مش من نفس الفاتورة.', 'The bank account on record for this name changed: it was {a} and is now {b}. This is the riskiest kind of invoice change — confirm it with a call to a number you already know, not from this invoice.', { a: prev, b: iban }) });
+          hits.push({ w: 45, t: T('الحساب البنكي المسجّل لهذا الاسم اتغيّر: كان {a} وأصبح {b}. هذا أخطر نوع تغيير في الفواتير — أكّده بمكالمة على رقم معروف لديك، لا من الفاتورة نفسها.', 'The bank account on record for this name changed: it was {a} and is now {b}. This is the riskiest kind of invoice change — confirm it with a call to a number you already know, not from this invoice.', { a: prev, b: iban }) });
           score += 45;
         }
         try { localStorage.setItem(key, iban); } catch (e) {}
       })();
-      /* ٦) مورد/عميل جديد: الاسم مش في الأرشيف ولا في الدفعة — أول تعامل. */
+      /* ٦) مورد/عميل جديد: الاسم غير موجود في الأرشيف ولا في الدفعة — أول تعامل. */
       if (cust) {
         var seenBefore = arch.some(function (r) { return norm(r.customer) === cust && !isThisBatch(r); })
           || ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.customer) === cust; }).length > 0;
         if (!seenBefore) {
-          hits.push({ w: 15, t: T('أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.', 'First time with this name: not in the archive and not elsewhere in this batch. Not a risk by itself — but a bank-detail change is riskier on a first payment.') });
+          hits.push({ w: 15, t: T('أول تعامل مع هذا الاسم: غير موجود في الأرشيف ولا في باقي الدفعة. ليس خطرًا بحد ذاته — لكن أول مرة يكون فيها تغيير البيانات البنكية خطرًا أكبر.', 'First time with this name: not in the archive and not elsewhere in this batch. Not a risk by itself — but a bank-detail change is riskier on a first payment.') });
           score += 15;
         }
       }
@@ -8022,7 +8022,7 @@
         if (isNaN(d.getTime())) return;
         var day = d.getDay(); /* 5 = الجمعة، 6 = السبت */
         if (day === 5 || day === 6) {
-          hits.push({ w: 10, t: T('تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.', 'The invoice date falls on {d}. Perfectly normal for many businesses — but if the issuer never works that day, it is worth a question.', { d: day === 5 ? T('الجمعة', 'Friday') : T('السبت', 'Saturday') }) });
+          hits.push({ w: 10, t: T('تاريخ الفاتورة يوم {d}. هذا عادي جدًا في أعمال كثيرة — لكن إذا كانت الجهة لديك لا تصدر في ذلك اليوم، فهو يستحق سؤالًا.', 'The invoice date falls on {d}. Perfectly normal for many businesses — but if the issuer never works that day, it is worth a question.', { d: day === 5 ? T('الجمعة', 'Friday') : T('السبت', 'Saturday') }) });
           score += 10;
         }
       })();
@@ -8042,7 +8042,7 @@
       });
       h += '</ul>';
     }
-    h += '<p class="dnote">' + E(T('تغيّر الحساب البنكي بيتفحص لما رقم الحساب يبقى مكتوب في الملف. التحويلات المشبوهة وكشف الحساب محتاجين بيانات دفع منك — مش موجودة في الفاتورة.', 'A changed bank account is checked when the account number is written in the file. Suspicious transfers and bank statements need payment data from you — they are not in the invoice.')) + '</p>';
+    h += '<p class="dnote">' + E(T('تغيّر الحساب البنكي يُفحص عندما يكون رقم الحساب مكتوبًا في الملف. التحويلات المشبوهة وكشف الحساب تحتاج بيانات دفع منك — وهي غير متوفرة في الفاتورة.', 'A changed bank account is checked when the account number is written in the file. Suspicious transfers and bank statements need payment data from you — they are not in the invoice.')) + '</p>';
     host.innerHTML = h;
     host.hidden = false;
   }

@@ -80,7 +80,7 @@ MQ_C.push({ id:'wave', g:'g5', name:'Wave',
   facts:[{ ar:'الموقع الرسمي للمنتج.', en:'The official product site.', mark:'ok', src:'https://www.waveapps.com/' }],
   pros_ar:['استخدام أساسي مجاني','محاسبة مزدوجة مبسطة بدون مصطلحات','فواتير وربط بنكي','بدء سريع من غير محاسب'],
   pros_en:['Free basic use','Simplified double-entry without the jargon','Invoices and bank connections','A fast start without an accountant'],
-  cons_ar:['لا يوجد مخزون حقيقي','خدمات مدفوعة معروضة جوه الحساب','دعم محدود','غير للشركات متعددة الفروع'],
+  cons_ar:['لا يوجد مخزون حقيقي','خدمات مدفوعة معروضة داخل الحساب','دعم محدود','غير للشركات متعددة الفروع'],
   cons_en:['No real inventory','Paid services advertised inside the account','Limited support','Not for multi-branch businesses'],
   take:[{ ar:'أول فاتورة في دقيقة، من غير تسجيل طويل.', en:'A first invoice in a minute, without a long signup.', st:'have' }] });
 

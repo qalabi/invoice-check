@@ -244,7 +244,7 @@
     var typeCard = '<div class="mi-card"><div class="mi-h">' + esc(T('أكتر أنواع الملاحظات', 'Most frequent note types'))
       + '<span class="mi-hs">' + esc(T('أعلى 8', 'top 8')) + '</span></div>'
       + (types.length ? barRows(types, 'type')
-        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل النهارده اتسجلت بأعداد فقط، من غير تفصيل النوع. أول فحص جديد هيفتح التفصيل هذا.',
+        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل اليوم سُجّلت بأعداد فقط، دون تفصيل النوع. أول فحص جديد سيفتح هذا التفصيل.',
           'Checks saved before today recorded counts only, without the type. The next new check fills this in.')) + '</div>')
       + '<div class="mi-cap">' + esc(T('النوع مثل ما اتكتب وقت الفحص، وبعدد المرات التي ظهر فيها.',
         'The type as it was written at check time, with how many times it came up.')) + '</div></div>';
