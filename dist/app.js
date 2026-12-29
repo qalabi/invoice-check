@@ -1525,7 +1525,7 @@ function runChecks(inv){
   const groups = {};
   inv.lines.forEach(l => {
     const a = analyzeCode(l.code, prof);
-    if (a.clean && a.clean.length >= 4){ (groups[a.clean] = groups[a.clean] || []).push(l.rowNo); }
+    if (a.clean && a.clean.length >= 4){ (groups[a.clean] = groups[a.clean] || []).push(l); }
   });
 
   const hasVatCol = inv.mapping.lineVat !== '' && inv.mapping.lineVat != null;
@@ -1539,8 +1539,16 @@ function runChecks(inv){
     if (cf) findings.push(Object.assign({}, base, cf));
 
     const g = groups[analyzeCode(l.code, prof).clean];
-    if (g && g.length > 1){
-      const others = g.filter(r => r !== l.rowNo).join(T('، ', ', '));
+    /* نفس الكود في سطرين متطابقين = سطر مكرر (بيتكشف لوحده). التحذير هنا بس لما
+       الكود يتكرر بوصف أو سعر مختلف — ساعتها في لبس حقيقي. */
+    const conflict = g && g.length > 1 && g.some(function(o){
+      if (o.rowNo === l.rowNo) return false;
+      const d1 = String(l.desc || '').trim(), d2 = String(o.desc || '').trim();
+      const p1 = Number(l.price), p2 = Number(o.price);
+      return (d1 && d2 && d1 !== d2) || (isFinite(p1) && isFinite(p2) && p1 !== p2);
+    });
+    if (conflict){
+      const others = g.filter(r => r.rowNo !== l.rowNo).map(function(r){ return r.rowNo; }).join(T('، ', ', '));
       findings.push(Object.assign({}, base, {sev:'warn', type: T('كود مكرر', 'Duplicate code'),
         why: T('نفس الكود متكرر في السطر {r} أيضًا.', 'The same code also appears on row {r}.', {r: others}),
         fix: T('لو الصنف اتسجل مرتين، اشيل السطر الزيادة أو اجمع الكميات في سطر واحد.', 'If the item was entered twice, remove the extra row or merge the quantities into one row.')}));
@@ -1551,7 +1559,7 @@ function runChecks(inv){
         why: T('خانة وصف الصنف فاضية. الفاتورة محتاجة وصف لكل سطر.', 'The item description cell is empty. The invoice needs a description on every line.'),
         fix: T('اكتب وصف الصنف.', 'Write the item description.')}));
     }
-    if (!String(l.unit || '').trim()){
+    if (!String(l.unit || '').trim() && inv.mapping.unit !== '' && inv.mapping.unit != null){
       findings.push(Object.assign({}, base, {sev:'warn', type: T('الوحدة ناقصة', 'Unit missing'),
         why: T('خانة الوحدة فاضية (شيكارة، متر، قطعة...).', 'The unit cell is empty (bag, metre, piece...).'),
         fix: T('اكتب وحدة القياس.', 'Write the unit of measure.')}));
@@ -1575,7 +1583,7 @@ function runChecks(inv){
         why: T('الكمية غير رقم أو فاضية، فغير قادر أحسب إجمالي السطر.', 'The quantity is not a number or is empty, so I cannot compute the line total.'),
         fix: T('اكتب الكمية رقم.', 'Write the quantity as a number.')}));
     } else if (l.qty <= 0){
-      findings.push(Object.assign({}, base, {sev:'bad', type: T('الكمية صفر أو سالبة', 'Quantity is zero or negative'),
+      findings.push(Object.assign({}, base, {sev:'warn', type: T('الكمية صفر أو سالبة', 'Quantity is zero or negative'),
         why: T('الكمية {q}. الفواتير لا تقبل كميات صفر أو سالبة.', 'The quantity is {q}. Invoices do not accept zero or negative quantities.', {q: l.qty}),
         fix: T('اكتب الكمية الصح، ولو الصنف مرتجع اعمله إشعار دائن.', 'Write the right quantity; if the item was returned, issue a credit note.')}));
     }
@@ -1631,8 +1639,8 @@ function runChecks(inv){
   (function(){
     const seen = {}, groups = [];
     inv.lines.forEach(function(l){
-      const cells = (l.cells || []).map(function(c){ return String(c == null ? '' : c).trim(); }).join('\u0001');
-      if (!cells.replace(/\u0001/g, '').trim()) return;
+      const cells = [l.code, l.qty, l.price, l.disc, l.lt, l.lv].map(function(v){ return v == null ? '' : String(v); }).join('|');
+      if (!cells.replace(/\|/g, '').trim()) return;
       if (seen[cells] == null) { seen[cells] = groups.length; groups.push({rows:[l.row], line:l}); }
       else groups[seen[cells]].rows.push(l.row);
     });
