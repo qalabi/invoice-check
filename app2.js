@@ -210,8 +210,8 @@
     box.style.marginTop = '14px';
     var partial = !nErr && r.skipped.length > 0;
     var head = nErr
-      ? (nErr === 1 ? T('سطر واحد أو خانة واحدة محتاجة تصحيح قبل الإرسال', 'One line or field needs fixing before sending')
-        : T('{n} ملاحظات محتاجة تصحيح قبل الإرسال', '{n} notes need fixing before sending', { n: nErr }))
+      ? (nErr === 1 ? T('سطر واحد أو خانة واحدة تحتاج تصحيحًا قبل الإرسال', 'One line or field needs fixing before sending')
+        : T('{n} ملاحظات تحتاج تصحيحًا قبل الإرسال', '{n} notes need fixing before sending', { n: nErr }))
       : partial
         ? T('قُرئ الملف جزئيًا: لا توجد أرقام كافية للمقارنة', 'The file was read partially: not enough figures to compare')
         : T('حساب الفاتورة مطابق', 'The invoice arithmetic matches');
@@ -233,7 +233,7 @@
       + '<div style="margin-top:12px;font-size:14px;font-weight:600">' + (partial
           ? esc(T('لا توجد نتائج حسابية: البيانات المقروءة من الملف غير كافية. ', 'No arithmetic findings: what was read from the file is not enough. '))
           : esc(T('النتائج: ', 'Findings: ')) + arN(r.findings.length) + ' · ')
-      + esc(T('حاجات محتاجة بيانات ناقصة: ', 'Items needing missing data: ')) + arN(r.skipped.length) + '</div>'
+      + esc(T('بنود بياناتها ناقصة: ', 'Items needing missing data: ')) + arN(r.skipped.length) + '</div>'
       + (sk ? '<div style="margin-top:12px"><div style="font-size:14px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص ما اتنفذتش، وليه', 'Checks not run, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
       + '<div style="margin-top:10px;font-size:12.5px;opacity:.75">' + esc(T('المرجع: ', 'Reference: '))
       + '<a href="' + SRC_PEPPOL + '" target="_blank" rel="noopener">Peppol BIS 3.0</a> · '

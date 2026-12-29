@@ -510,7 +510,7 @@ const EN = {
   'من غير ملف': 'No file',
   'احسب': 'Calculate',
   'اكتب التي تعرفه فقط. الباقي سيبه فاضي والأداة تخبرك ناقص ماذا.': 'Write only what you know. Leave the rest empty and the tool tells you what is missing.',
-  'احسب وشوف التقرير': 'Calculate and see the report',
+  'احسب واعرض التقرير': 'Calculate and see the report',
   'رجوع للملف': 'Back to the file',
   'تعديل الأرقام': 'Edit the numbers',
   'عندي ملف بدل الأرقام': 'I have a file instead',
@@ -1653,7 +1653,7 @@ function runChecks(inv){
 
     if (!String(l.desc || '').trim()){
       findings.push(Object.assign({}, base, {sev:'warn', type: T('وصف الصنف ناقص', 'Item description missing'),
-        why: T('خانة وصف الصنف فاضية. الفاتورة محتاجة وصف لكل سطر.', 'The item description cell is empty. The invoice needs a description on every line.'),
+        why: T('خانة وصف الصنف فاضية. الفاتورة تحتاج وصفًا لكل سطر.', 'The item description cell is empty. The invoice needs a description on every line.'),
         fix: T('اكتب وصف الصنف.', 'Write the item description.')}));
     }
     if (!String(l.unit || '').trim() && inv.mapping.unit !== '' && inv.mapping.unit != null){
@@ -1916,7 +1916,7 @@ function renderBatch(){
   $('batchRows').innerHTML = S.invoices.map((inv, i) => {
     let chip = '<span class="chip info">' + esc(T('ما زال ما اتفحصتش', 'Not checked yet')) + '</span>';
     if (inv.sessionDup) chip = '<span class="chip bad">' + esc(T('مرفوعة قبل كذلك في نفس الجلسة — رقم ', 'Already uploaded in this session: no. ') + esc(String(inv.sessionDup))) + '</span>';
-    else if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('محتاجة تعيين أعمدة', 'Needs column mapping')) + '</span>';
+    else if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('تحتاج تعيين أعمدة', 'Needs column mapping')) + '</span>';
     else if (inv.checked) chip = inv.findings.length
       ? '<span class="chip ' + (badRowsOf(inv) || headerFindingsOf(inv).length ? 'bad' : 'warn') + '">' + noteCount(inv.findings.length) + '</span>'
       : '<span class="chip ok">' + esc(T('سليمة', 'Clean')) + '</span>';
@@ -1934,7 +1934,7 @@ function renderBatch(){
 
   $('batchCards').innerHTML = S.invoices.map((inv, i) => {
     let chip = '<span class="chip info">' + esc(T('ما زال ما اتفحصتش', 'Not checked yet')) + '</span>';
-    if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('محتاجة أعمدة', 'Needs columns')) + '</span>';
+    if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('تحتاج أعمدة', 'Needs columns')) + '</span>';
     else if (inv.checked) chip = inv.findings.length
       ? '<span class="chip ' + (badRowsOf(inv) || headerFindingsOf(inv).length ? 'bad' : 'warn') + '">' + noteCount(inv.findings.length) + '</span>'
       : '<span class="chip ok">سليمة</span>';
@@ -2119,7 +2119,7 @@ function renderSheet(){
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة غير مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
-    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('لا توجد مشاكل', 'No problems') + '</span>') : T('ما زال ما اتفحصتش', 'Not checked yet'))
+    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور تحتاج تصحيحًا', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('لا توجد مشاكل', 'No problems') + '</span>') : T('ما زال ما اتفحصتش', 'Not checked yet'))
     + '</div></div>';
 }
 
@@ -2276,9 +2276,9 @@ function renderPaper(){
   if (!inv) return;
   fillInvSelect($('revInvSel'), S.cur, i => { S.cur = i; renderPaper(); });
   const stamp = inv.findings.length
-    ? '<div class="stamp">' + esc(T('محتاجة تصحيح', 'Needs fixing')) + '<small>' + noteCount(inv.findings.length) + '</small></div>'
+    ? '<div class="stamp">' + esc(T('تحتاج تصحيحًا', 'Needs fixing')) + '<small>' + noteCount(inv.findings.length) + '</small></div>'
     : '<div class="stamp" style="border-color:var(--green);color:var(--green)">' + esc(T('جاهزة للمراجعة', 'Ready to review')) + '<small>' + esc(T('لا توجد ملاحظات', 'no notes')) + '</small></div>';
-  $('revChip').textContent = inv.findings.length ? T('محتاجة تصحيح {n}', 'Needs fixing: {n}', {n: noteCount(inv.findings.length)}) : T('لا توجد ملاحظات', 'No notes');
+  $('revChip').textContent = inv.findings.length ? T('تحتاج تصحيحًا: {n}', 'Needs fixing: {n}', {n: noteCount(inv.findings.length)}) : T('لا توجد ملاحظات', 'No notes');
   $('revChip').className = 'chip ' + (inv.findings.length ? 'warn' : 'ok');
 
   const rows = inv.findings.map(f => {
@@ -2768,7 +2768,7 @@ function checkAll(){
   S.checkedAt = ts;
   addArchive(ready);
   const skipped = S.invoices.length - ready.length;
-  if (skipped) $('batchCount').textContent = T('{n} فاتورة ({s} محتاجة تعيين أعمدة)', '{n} invoices ({s} need column mapping)', {n: S.invoices.length, s: skipped}, '{n} invoice ({s} need column mapping)');
+  if (skipped) $('batchCount').textContent = T('{n} فاتورة ({s} تحتاج تعيين أعمدة)', '{n} invoices ({s} need column mapping)', {n: S.invoices.length, s: skipped}, '{n} invoice ({s} need column mapping)');
   go('issues');
 }
 function renderProfileInit(){
@@ -4140,7 +4140,7 @@ function coSummary(R){
     else if (R.bRows.length) P.push(T('المصروف في حدود الموازنة (فرق {v}).', 'Spending is within budget (difference {v}).', {v: coMF(R.bDiff)}));
   }
   const errN = R.errs.dupes.length + R.errs.blank.length + R.errs.neg.length + R.errs.badDate.length + R.errs.mismatch.length + R.errs.dates.length;
-  if (errN) P.push(T('وفيه {n} شيء في الملف نفسه محتاجة تنظيف (تكرار، خانة فاضية، كمية سالبة، تاريخ غير مفهوم) — مذكورة تحت.', 'There are also {n} issues in the file itself that need cleaning (duplicates, blank cells, negative quantities, unreadable dates) — listed below.', {n: errN}));
+  if (errN) P.push(T('وفيه {n} أمور في الملف نفسه تحتاج تنظيفًا (تكرار، خانة فاضية، كمية سالبة، تاريخ غير مفهوم) — مذكورة تحت.', 'There are also {n} issues in the file itself that need cleaning (duplicates, blank cells, negative quantities, unreadable dates) — listed below.', {n: errN}));
   return P.join(' ');
 }
 
@@ -4154,7 +4154,7 @@ function renderCo(){
   const chip = $('coChip');
   if (chip){
     const bad = (R.canQty && R.shortU > 0) || R.belowItems.length || (R.canBudget && R.bDiff > 0);
-    chip.textContent = bad ? T('فيه مشاكل محتاجة مراجعة', 'Has issues to review') : T('لا توجد مشاكل محسوبة', 'No computed issues');
+    chip.textContent = bad ? T('توجد مشاكل تحتاج مراجعة', 'Has issues to review') : T('لا توجد مشاكل محسوبة', 'No computed issues');
     chip.className = 'chip ' + (bad ? 'warn' : 'info');
   }
   const h = [];
@@ -6298,7 +6298,7 @@ function autoCheckAfterLoad(){
 const VW = {
   rows: n => plCount(n, 'سطر واحد', 'سطرين', 'سطور', 'سطر'),
   rowsEn: n => n === 1 ? '1 row' : n + ' rows',
-  rowsAdj: n => (n === 2 ? 'محتاجين تصحيح' : (n >= 3 && n <= 10 ? 'محتاجة تصحيح' : 'محتاج تصحيح')),
+  rowsAdj: n => (n === 2 ? 'تحتاج تصحيحًا' : (n >= 3 && n <= 10 ? 'تحتاج تصحيحًا' : 'يحتاج تصحيحًا')),
   invs: n => plCount(n, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'),
   invsEn: n => n === 1 ? '1 invoice' : n + ' invoices',
   notes: n => plCount(n, 'ملاحظة واحدة', 'ملاحظتين', 'ملاحظات', 'ملاحظة'),
