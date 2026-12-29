@@ -1634,7 +1634,8 @@ function runChecks(inv){
         why: T('الكمية {q}. الفواتير لا تقبل كميات صفر أو سالبة.', 'The quantity is {q}. Invoices do not accept zero or negative quantities.', {q: l.qty}),
         fix: T('اكتب الكمية الصح، ولو الصنف مرتجع اعمله إشعار دائن.', 'Write the right quantity; if the item was returned, issue a credit note.')}));
     }
-    if (l.price == null){
+    /* الفحص نفسه اتخطى (مفيش عمود سعر وحدة واضح): ما نعلنش كل سطر خطأ. */
+    if (l.price == null && !inv.priceUnmapped){
       findings.push(Object.assign({}, base, {sev:'bad', type: T('سعر الوحدة ناقص', 'Unit price missing'),
         why: T('سعر الوحدة غير رقم أو فاضي، فغير قادر أحسب إجمالي السطر.', 'The unit price is not a number or is empty, so I cannot compute the line total.'),
         fix: T('اكتب سعر الوحدة رقم.', 'Write the unit price as a number.')}));
