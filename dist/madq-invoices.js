@@ -392,7 +392,7 @@
       + '</div>';
 
     return head + fields + lines + sum + acts
-      + '<div class="mv-foot">' + esc(T('الملف ما يتنزّل بنفس شكل القالب التي الأداة بتقراه، فتقدر تفحصه على طول.',
+      + '<div class="mv-foot">' + esc(T('الملف ما يتنزّل بنفس شكل القالب التي الأداة بتقراه، فتقدر تفحصه فورًا.',
         'The downloaded file uses the same layout the checker reads, so you can check it right away.')) + '</div>';
   }
 

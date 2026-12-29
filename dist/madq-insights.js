@@ -272,7 +272,7 @@
     if (meta.fromServer) return T('المصدر: سجلات الأرشيف في حسابك (جدول madq_audits).', 'Source: the archive records on your account (table madq_audits).');
     if (meta.err) return T('مقدرناش نقرا من الحساب الآن (' + meta.err + ')، فالأرقام من الأرشيف المحفوظ في المتصفح.',
       'We could not read from the account right now (' + meta.err + '), so the numbers come from the archive saved in this browser.');
-    return T('المصدر: الأرشيف المحفوظ في المتصفح. سجّل دخولك والأرقام تيجي من حسابك على طول.',
+    return T('المصدر: الأرشيف المحفوظ في المتصفح. سجّل دخولك والأرقام تيجي من حسابك فورًا.',
       'Source: the archive saved in this browser. Sign in and the numbers come from your account directly.');
   }
 

@@ -330,7 +330,7 @@
     h += kpi(cur + ' ' + num(L.inc), T('الدخل', 'Income'));
     h += kpi(cur + ' ' + num(L.exp), T('المصروفات', 'Expenses'));
     h += kpi(cur + ' ' + num(net), T('الصافي', 'Net'));
-    h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر التي فات', 'Net vs previous month'));
+    h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر الذي فات', 'Net vs previous month'));
     h += '</div>';
     h += '<p class="line">' + esc(T(
       'الشهر هذا: دخل ' + num(L.inc) + '، مصروف ' + num(L.exp) + '، صافي ' + num(net) + (margin == null ? '' : ' (هامش ' + num(Math.round(margin * 10) / 10) + '٪)') + '.',

@@ -524,15 +524,15 @@ const EN = {
   'وضع الفحص': 'Check mode',
   'تفحص فواتيرك قبل ما ترسلها، وتحلل ملف شركة أو مصنع، وتعمل دراسة جدوى وتكلفة — كله من أرقامك.': 'Check your invoices before you send them, analyse a company or factory file, and run a cost and feasibility study — all from your numbers.',
   'ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.': 'Drop any file and the tool works out what it is and analyses it.',
-  'كل الأوضاع وإيه ما يتحقق منه': 'Every mode and what it checks',
+  'كل الأوضاع وما يجري التحقق منه': 'Every mode and what it checks',
   'اختار الوضع بنفسك': 'Pick the mode yourself',
-  'ارفع الملف وهو يختار الوضع المناسب لوحده.': 'Drop the file and it picks the right mode by itself.',
+  'ارفع الملف وسيختار الوضع المناسب تلقائيًا.': 'Drop the file and it picks the right mode by itself.',
   'تلقائي': 'Automatic',
   'ارفع الملف': 'Upload the file',
   'ماذا التي تقدر تعمله هنا': 'What you can do here',
   'ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.': 'Upload invoices before you send them and check codes, data and totals.',
   'متطلباتك': 'Your requirements',
-  'تكتب التي محتاجه سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one line per item, and check any file against it.',
+  'تكتب التي يحتاجها سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one line per item, and check any file against it.',
   'تحليل شركة': 'Company analysis',
   'ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.': 'Upload the company file and see shortages, surpluses, pricing, budget and data errors.',
   'تحليل مصنع': 'Factory analysis',
@@ -692,7 +692,7 @@ const EN = {
   'امسح الأرشيف': 'Clear archive',
   'ارجع للفواتير': 'Back to invoices',
   'الأرشيف محفوظ في المتصفح هذا فقط، على الجهاز هذا. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، لن تلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
-  'مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Mudaqqiq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
+  'مدقق — أداة تفحص ملفاتك قبل اعتمادها: فواتير، متطلبات، أو ملف شركة كامل.': 'Mudaqqiq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
   'للتواصل:': 'Contact:',
   'إعدادات الفحص': 'Check settings',
   'تم': 'Done',
@@ -708,13 +708,13 @@ const EN = {
   'النسبة المطلوبة (%)': 'Percentage you want (%)',
   'كيف تُحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.': 'How it is worked out: percentage = (your total ÷ the maximum) × 100. You enter the maximum, so the calculator works for any school, university or exam. Example: 150 out of 200 = 75%.',
   'حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. غير تحليل مالي.': 'A percentage calculator for any marks: your total, the maximum, and the marks missing for a target. Not financial analysis.',
-  'كل الأوضاع وإيه ما يتحقق منه': 'Every mode and what it checks',
+  'كل الأوضاع وما يجري التحقق منه': 'Every mode and what it checks',
   'فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.': 'One invoice or a batch, with codes, totals and a review sheet.',
-  'تكتب التي محتاجه سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
+  'تكتب التي يحتاجها سطر لكل شيء، وتقارن أي ملف بيه.': 'Write what you need, one per line, and check any file against it.',
   'جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.': 'Stock counts, pricing, budget and data errors in the company file.',
   'تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.': 'Unit cost, break-even and cash flow, from a factory file or your own numbers.',
-  'أي جدول، والأداة تخبرك فيه ماذا وتطلع خطة من أرقامه.': 'Any table: it tells you what is in it and gives you a plan from its numbers.',
-  'ملف الشهر، والتقرير مع مقارنة بالشهر التي فات.': 'The month file, and the report compared with last month.',
+  'أي جدول، والأداة تخبرك بمحتواه وتُخرج خطة من أرقامه.': 'Any table: it tells you what is in it and gives you a plan from its numbers.',
+  'ملف الشهر، والتقرير مع مقارنة بالشهر السابق.': 'The month file, and the report compared with last month.',
   'حصيلة — عائد الادخار': 'Haseela — savings yield',
   'المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.': 'Amount, rate and term: monthly, quarterly and yearly yield.',
   'حصيلة — حاسبة عائد الادخار': 'Haseela — savings yield calculator',
@@ -1514,12 +1514,12 @@ function runChecks(inv){
     }
     if (prof.taxNoPrefix && taxDigits && !taxDigits.startsWith(String(prof.taxNoPrefix))){
       findings.push({scope:'header', sev:'warn', type: T('الرقم الضريبي غير مثل المتوقع', 'Tax number is not as expected'), from:prof.name,
-        why: T('الرقم لا يبدأ بـ {v}، وهذا الشكل التي كتبته في معايير الفحص.', 'The number does not start with {v}, which is the shape you set in the country profile.', {v: prof.taxNoPrefix}),
+        why: T('الرقم لا يبدأ بـ {v}، وهذا الشكل ما كتبته في معايير الفحص.', 'The number does not start with {v}, which is the shape you set in the country profile.', {v: prof.taxNoPrefix}),
         fix: T('راجع الرقم، أو عدّل الشكل في معايير الفحص لو غير صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
     }
     if (prof.taxNoSuffix && taxDigits && !taxDigits.endsWith(String(prof.taxNoSuffix))){
       findings.push({scope:'header', sev:'warn', type: T('الرقم الضريبي غير مثل المتوقع', 'Tax number is not as expected'), from:prof.name,
-        why: T('الرقم لا ينتهي بـ {v}، وهذا الشكل التي كتبته في معايير الفحص.', 'The number does not end with {v}, which is the shape you set in the country profile.', {v: prof.taxNoSuffix}),
+        why: T('الرقم لا ينتهي بـ {v}، وهذا الشكل ما كتبته في معايير الفحص.', 'The number does not end with {v}, which is the shape you set in the country profile.', {v: prof.taxNoSuffix}),
         fix: T('راجع الرقم، أو عدّل الشكل في معايير الفحص لو غير صح.', 'Check the number, or change the shape in the country profile if it is wrong.')});
     }
   }
@@ -2654,7 +2654,7 @@ function renderProfileInit(){
 }
 
 /* ============================================================
-   وضع حصيلة: عائد الادخار — كل رقم من التي المستخدم كتبه
+   وضع حصيلة: عائد الادخار — كل رقم مما المستخدم كتبه
    ============================================================ */
 function savNum(n){
   if (!isFinite(n)) n = 0;
@@ -3275,11 +3275,11 @@ function setModeCopy(){
   if (S.mode === 'month'){
     const mc2 = $('modeChip'); if (mc2) mc2.textContent = T('تقرير مالي شهري', 'Monthly financial report');
     const ut2 = $('uploadTitle'); if (ut2) ut2.textContent = T('ارفع ملف الشهر', 'Upload the month file');
-    const us2 = $('uploadSub'); if (us2) us2.textContent = T('ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر التي فات معاه لو تريد مقارنة.', 'An xlsx or csv with a date and an amount. Add last month\'s file too if you want the comparison.');
+    const us2 = $('uploadSub'); if (us2) us2.textContent = T('ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر الذي فات معاه لو تريد مقارنة.', 'An xlsx or csv with a date and an amount. Add last month\'s file too if you want the comparison.');
     const dt2 = $('dropTitle'); if (dt2) dt2.textContent = T('اسحب ملف الشهر هنا', 'Drop the month file here');
     const ds2 = $('dropSub'); if (ds2) ds2.textContent = T('xlsx / xls / csv / xml / json · يُقرأ في المتصفح فقط', 'xlsx / xls / csv / xml / json · read in the browser only');
     ['samplesRow','profCard','checksCard','reqCard','fileHelpCard','coHelpCard','budTabCard'].forEach(id => { const e2 = $(id); if (e2) e2.classList.add('hidden'); });
-    const mn2 = $('modeNote'); if (mn2) mn2.textContent = T('الوضع السادس: تقرير مالي شهري — ارفع ملف الشهر، والتقرير يطلع من أرقامك مع مقارنة بالشهر التي فات.', 'Sixth mode: monthly financial report — upload the month file and the report is built from your numbers, compared with last month.');
+    const mn2 = $('modeNote'); if (mn2) mn2.textContent = T('الوضع السادس: تقرير مالي شهري — ارفع ملف الشهر، والتقرير يطلع من أرقامك مع مقارنة بالشهر السابق.', 'Sixth mode: monthly financial report — upload the month file and the report is built from your numbers, compared with last month.');
     /* نصوص وضع الشهر اتظبطت فوق؛ من غير الخروج هنا كانت بتتبدّل بنصوص وضع الفواتير. */
     return;
   }
@@ -3290,7 +3290,7 @@ function setModeCopy(){
     : cm ? T('ارفع ملف الشركة', 'Upload the company file')
     : (fm ? T('ارفع الملف التي تريد تفحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
   if (us) us.textContent = au
-    ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتطلعلك النتيجة على طول.',
+    ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتظهر النتيجة فورًا.',
         'Any Excel or CSV file — the tool works out what it is and gives you the result straight away.')
     : am
     ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا التي فيه، تخبرك فيه ماذا، وتطلعلك خطة عمل من أرقامه.',
@@ -3316,7 +3316,7 @@ function setModeCopy(){
       : T('Excel أو CSV — xlsx / xls / csv · أكتر من ملف مرة واحدة', 'Excel or CSV — xlsx / xls / csv · several files at once'));
   const mn = $('modeNote');
   if (mn) mn.textContent = au
-    ? T('الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي تحت لو تريد تتحكم إنت.',
+    ? T('الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي أدناه إن أردت التحكم بنفسك.',
         'Automatic: upload and the tool picks. Pick manually below if you want control.')
     : am
     ? T('الوضع الخامس: أي ملف — تحليل لأي جدول وخطة عمل من أرقامه، من غير تعيين أعمدة.',
@@ -3941,7 +3941,7 @@ function coFindings(R){
   }
   if (E.dates.length){
     add('low', 'data', T('{n} سطر تاريخه غير في ترتيبه', '{n} rows are out of date order', {n: E.dates.length}),
-      T('الحكم: تاريخ السطر أقدم من التي قبله في الملف. غير غلط بالضرورة، فقط ممكن يلخبط أي مقارنة بالترتيب.', 'Rule: a row date is older than the one before it. Not necessarily wrong, but it can confuse any order-based comparison.'),
+      T('الحكم: تاريخ السطر أقدم مما قبله في الملف. غير غلط بالضرورة، فقط ممكن يلخبط أي مقارنة بالترتيب.', 'Rule: a row date is older than the one before it. Not necessarily wrong, but it can confuse any order-based comparison.'),
       '<div class="cfoot">' + T('السطور: {r}', 'Rows: {r}', {r: E.dates.slice(0, 12).map(r => r.rowNo).join(', ')}) + '</div>', E.dates.map(r => r.rowNo));
   }
   if (E.mismatch.length){
@@ -5596,7 +5596,7 @@ function anPlanSection(P, I){
 
 /* ============================================================
    الوضع التلقائي: الملف يدخل، والأداة تعرف نوعه لوحدها وتشغّل
-   التحليل المناسب على طول. الاختيار اليدوي باقي مثل ما هو تحت.
+   التحليل المناسب فورًا. الاختيار اليدوي باقي مثل ما هو تحت.
    ============================================================ */
 
 const AUTO_INV_W  = ['فاتورة','فواتير','invoice','bill'];
@@ -5902,7 +5902,7 @@ async function loadZipFile(file){
 /* ============================================================
    صفر إدخال + الحكم
    1) الأداة تعرف أعمدة الملف لوحدها من غير ما تسأل.
-   2) بعد الرفع بتفحص على طول وبتوصل للنتيجة، غير لشاشة إعدادات.
+   2) بعد الرفع بتفحص فورًا وبتوصل للنتيجة، غير لشاشة إعدادات.
    3) أول شيء على شاشة النتيجة: الحكم — ماذا الغلط، بيكلّفك قد ماذا،
       تبدأ بإيه، وبعده ماذا. الاختيار اليدوي باقي مثل ما هو تحت.
    ============================================================ */

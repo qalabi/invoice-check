@@ -54,7 +54,7 @@ window.MQ_META = {
   ],
   gaps: [
     { ar:'رقم بالفلوس على كل ملاحظة، وسطر واحد فوق التقرير: الفلوس على المحك كذا.', en:'A money figure on every note, and one line above the report: this much is at stake.', st:'have' },
-    { ar:'ملف مصحّح جاهز يرفعه العميل على طول.', en:'A corrected file the customer can re-upload straight away.', st:'have' },
+    { ar:'ملف مصحّح جاهز يرفعه العميل فورًا.', en:'A corrected file the customer can re-upload straight away.', st:'have' },
     { ar:'محرك تحسين صغير جوه المتصفح: توزيع كمية على مخازن بأقل تكلفة، أفضل مزيج شراء، توزيع شيفتات.', en:'A small optimisation engine in the browser: allocate quantity across warehouses at least cost, best purchase mix, shift allocation.', st:'big' },
     { ar:'سيناريوهات: قارن خطتك بخطتين تلاتة بالأرقام.', en:'Scenarios: compare your plan with two or three others in numbers.', st:'have' },
     { ar:'تنبؤ بسيط من تاريخ المبيعات بالموسمية.', en:'A simple forecast from sales history with seasonality.', st:'have' },

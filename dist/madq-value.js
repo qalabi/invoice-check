@@ -711,7 +711,7 @@
     var trend = '';
     if (before.invoices) {
       var d = now.risk - before.risk;
-      trend = T('الشهر التي فات كان المال على المحك {p}، والشهر هذا {n}: {w}.',
+      trend = T('الشهر الذي فات كان المال على المحك {p}، والشهر هذا {n}: {w}.',
         'Last month the money at stake was {p}, this month {n}: {w}.',
         { p: fm(before.risk, inv), n: fm(now.risk, inv), w: d > 0 ? T('زاد', 'up') : d < 0 ? T('قل', 'down') : T('مثل ما هو', 'flat') });
     } else {
@@ -825,7 +825,7 @@
       + '<span class="chip info">' + E(T('شهري', 'monthly')) + '</span><div style="flex:1"></div>'
       + '<button class="btn ghost" id="mvScenAdd" type="button">' + E(T('زيد بديل', 'Add option')) + '</button>'
       + '<button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('اكتب سعر البيع والتكلفة المتغيرة للوحدة والكمية في الشهر والتكاليف الثابتة. كل رقم يُحسب على طول، ولا يوجد شيء تُخرج من الجهاز.', 'Enter the selling price, variable cost per unit, monthly volume and fixed costs. Everything recomputes as you type, and nothing leaves the device.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('اكتب سعر البيع والتكلفة المتغيرة للوحدة والكمية في الشهر والتكاليف الثابتة. كل رقم يُحسب فورًا، ولا يوجد شيء تُخرج من الجهاز.', 'Enter the selling price, variable cost per unit, monthly volume and fixed costs. Everything recomputes as you type, and nothing leaves the device.')) + '</div>'
       + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr>'
       + '<th>' + E(T('البديل', 'Option')) + '</th><th>' + E(T('السعر', 'Price')) + '</th><th>' + E(T('تكلفة الوحدة', 'Unit cost')) + '</th><th>' + E(T('الكمية/شهر', 'Volume/mo')) + '</th><th>' + E(T('ثابت/شهر', 'Fixed/mo')) + '</th>'
       + '<th class="num">' + E(T('الإيراد', 'Revenue')) + '</th><th class="num">' + E(T('الربح', 'Profit')) + '</th><th class="num">' + E(T('هامش الربح', 'Margin')) + '</th><th class="num">' + E(T('التعادل (وحدة)', 'Break-even (units)')) + '</th><th class="num">' + E(T('أمان فوق التعادل', 'Cushion over break-even')) + '</th>'

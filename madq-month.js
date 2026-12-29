@@ -108,7 +108,7 @@
         ? T('المصروفات مثل {p} تقريبًا.', 'Spending is about level with {p}.', { p: monthLabel(m.prev.month) })
         : T(pe > 0 ? 'المصروفات زادت {x} عن {p}.' : 'المصروفات قلّت {x} عن {p}.', pe > 0 ? 'Spending rose {x} on {p}.' : 'Spending fell {x} on {p}.', { x: pct(Math.abs(pe)), p: monthLabel(m.prev.month) }));
     } else {
-      s.push(T('لا يوجد شهر سابق في الملف، فلا يوجد مقارنة. لو عندك ملف الشهر التي فات ارفعه معاه.', 'There is no earlier month in the file, so there is no comparison. Drop last month\'s file with it if you have it.'));
+      s.push(T('لا يوجد شهر سابق في الملف، فلا يوجد مقارنة. لو عندك ملف الشهر الذي فات ارفعه معاه.', 'There is no earlier month in the file, so there is no comparison. Drop last month\'s file with it if you have it.'));
     }
     if (top) s.push(T('أكبر بند مصروف: {n} بـ {a} ({p} من المصروفات).', 'Largest expense line: {n} at {a} ({p} of spending).', { n: top.name, a: money(top.amount), p: pct(top.share) }));
     html += '<ul class="mm-list">' + s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';

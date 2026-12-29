@@ -83,7 +83,7 @@
       a.download = 'mudaqqiq-fixed-' + new Date().toISOString().slice(0, 10) + '.xlsx';
       document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-      alert(T('اتنزّلت نسخة مصلّحة. عدد التغييرات: ' + out.changes + '. راجع شيت «التغييرات» قبل ما تعتمدها.',
+      alert(T('اتنزّلت نسخة مصلّحة. عدد التغييرات: ' + out.changes + '. راجع شيت «التغييرات» قبل اعتمادها.',
               'Fixed copy downloaded. Changes: ' + out.changes + '. Review the "Changes" sheet before using it.'));
     } catch (e) { alert(T('حصلت مشكلة وأنا بجهّز النسخة.', 'Something went wrong preparing the copy.')); }
     finally { btn.disabled = false; }
