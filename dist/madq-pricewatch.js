@@ -155,7 +155,8 @@
 
   function currentInv() {
     try {
-      var S = window.S;
+      /* S معرّفة كـconst في app.js: موجودة كاسم عام لكن مش خاصية على window */
+      var S = (typeof window.S !== 'undefined' && window.S) ? window.S : (typeof S !== 'undefined' ? S : null);
       if (!S || !S.invoices || !S.invoices.length) return null;
       if (S.invoices.length === 1) return S.invoices[0];
       return S.invoices.filter(function (i) { return i.checked; })[0] || S.invoices[0];
