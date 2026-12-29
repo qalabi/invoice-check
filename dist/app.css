@@ -1048,7 +1048,8 @@ body.has-qnav{padding-bottom:62px}
   #leadLine{display:none}
   #heroTop .hero-h1{font-size:22px;line-height:1.3;margin:0 0 8px}
   #heroTop .hero-sub{font-size:14.5px;line-height:1.6;margin:0 0 12px}
-  #heroTop .hero-note,#heroTop .hero-price{font-size:12.5px;margin-top:6px}
+  #heroTop .hero-note{font-size:12.5px;margin-top:6px}
+  #heroTop .hero-btn.ghost{font-size:14px;padding:9px 16px;min-height:40px}
   #heroTop .hero-more{font-size:12.5px}
   .card.sheet.hero{padding:16px 14px 14px}
 }

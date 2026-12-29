@@ -1329,3 +1329,23 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* سطر الهيرو الموحّد تحت الزرار — ١٠ لغات. */
+(function () {
+  'use strict';
+  var K = "مجاني · بدون حساب · ملفك ما بيطلعش من جهازك";
+  var T = {
+    fr: "Gratuit · sans compte · votre fichier reste sur votre appareil",
+    es: "Gratis · sin cuenta · tu archivo se queda en tu dispositivo",
+    de: "Kostenlos · ohne Konto · Ihre Datei bleibt auf Ihrem Gerät",
+    pt: "Grátis · sem conta · o arquivo fica no seu dispositivo",
+    ru: "Бесплатно · без аккаунта · файл остаётся на вашем устройстве",
+    tr: "Ücretsiz · hesap yok · dosyanız cihazınızda kalır",
+    zh: "免费 · 无需账号 · 文件留在你的设备上",
+    hi: "मुफ़्त · बिना खाता · आपकी फ़ाइल आपके डिवाइस पर ही रहती है",
+    id: "Gratis · tanpa akun · berkas tetap di perangkat Anda",
+    ur: "مفت · بغیر اکاؤنٹ · آپ کی فائل آپ کے ڈیوائس پر ہی رہتی ہے"
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();
