@@ -648,7 +648,7 @@ const EN = {
   '— حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.': '— hidden or corrupted characters in the description, code or name.',
   'الأداة': 'The tool',
   'غير': 'does not',
-  'قادرة على التأكد من صحة كود الصنف. هذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها، ولسه معندناش.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
+  'قادرة على التأكد من صحة كود الصنف. هذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها، ولم يتوفر لدينا بعد.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
   'الملفات بتتقرا داخل المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
   'الشيت': 'Sheet',
   'ملفات تانية': 'Other files',

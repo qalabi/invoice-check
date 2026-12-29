@@ -10,7 +10,7 @@ MQ_C.push({
     { ar:'تطبيق واحد مجاني تمامًا، وخطة Standard من ٣١٫١٠ دولار للمستخدم شهريًا، وخطة Custom من ٦١ دولار (بالدفع السنوي).', en:'One app free; Standard from $31.10 per user per month and Custom from $61.00 (annual billing).',
       mark:'ok', src:'https://www.odoo.com/pricing', lbl:'Odoo pricing' }
   ],
-  pros_ar:['وحدات كتير بسعر واحد، فمفيش أدوات متفرقة','سعر معلن ويبدأ من مجاني','مجتمع كبير وإضافات مفتوحة','بتغطي المحاسبة والتصنيع والمخزون مع بعض'],
+  pros_ar:['وحدات كتير بسعر واحد، فلا يوجد أدوات متفرقة','سعر معلن ويبدأ من مجاني','مجتمع كبير وإضافات مفتوحة','بتغطي المحاسبة والتصنيع والمخزون مع بعض'],
   pros_en:['Many modules at one price, so no scattered tools','Published pricing that starts free','A large community and open add-ons','Covers accounting, manufacturing and inventory together'],
   cons_ar:['التنفيذ محتاج شريك، غير تنصيب','جودة الإضافات متفاوتة','غير محسّن: بيسجّل ويدير، لا يخبرك أفضل قرار','النسخة السحابية مقفولة على التخصيص'],
   cons_en:['Implementation needs a partner; it is not an install','Add-on quality varies','Not optimised: it records and manages, it does not give the best decision','The cloud edition is closed to customisation'],

@@ -146,7 +146,7 @@ MQ_C.push({
   ],
   pros_ar:['أعمق نموذج مخزون في القايمة، بتحسب المخزون في كل مستوى من الشبكة','نتائج سريعة على تقليل المخزون ورفع التوفر','قاعدة عملاء كبيرة في التجزئة وقطع الغيار','ملكية صندوق استثمار قوي، فمستقرة ماليًا'],
   pros_en:['The deepest inventory model on the list, calculating stock at every level of the network','Fast results on cutting inventory and raising availability','A large customer base in retail and spare parts','Strong private-equity ownership, so it is financially stable'],
-  cons_ar:['تخطيط فقط، لا يوجد تنفيذ على أرض المصنع','التنفيذ محتاج شغل داتا كبير ومدة طويلة','حضور ضعيف في الشرق الأوسط، ومفيش عربي','واجهة قديمة نسبيًا، ومنتجها الجديد Decion ما زال بيثبت نفسه'],
+  cons_ar:['تخطيط فقط، لا يوجد تنفيذ على أرض المصنع','التنفيذ محتاج شغل داتا كبير ومدة طويلة','حضور ضعيف في الشرق الأوسط، ولا يوجد عربي','واجهة قديمة نسبيًا، ومنتجها الجديد Decion ما زال بيثبت نفسه'],
   cons_en:['Planning only, no execution on the plant floor','Implementation needs heavy data work over a long period','Weak presence in the Middle East and no Arabic','A relatively dated interface, and its new Decion product is still proving itself'],
   take:[
     { ar:'تحويل المخزون الراكد لمبلغ بالأموال جوه تحليل الشركة.', en:'Turning dead stock into a money figure inside company analysis.', st:'have' },

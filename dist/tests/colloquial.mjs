@@ -5,7 +5,8 @@ const WORDS = ['مفيش','اتسجل','لسه','بتتأكد','عنا','بتخ�
 const files = ['app.js','app2.js','madq-i18n-new.js','madq-i18n-catalog.js','madq-bundle.js',
   'i18n/src/index.html','i18n/src/tools.html','tools.html','index.html',
   'competitors/data-1.js','competitors/data-2.js','competitors/data-3.js','competitors/data-4.js','competitors/data-5.js','competitors/index.html'];
-const re = new RegExp('(?<![\\u0621-\\u064A])(' + WORDS.join('|') + ')(?![\\u0621-\\u064A])','g');
+/* البادئات و/ف/ب/ل/ك بتلزق في الكلمة، فالبوابة لازم تشوفها */
+const re = new RegExp('(?<![\\u0621-\\u064A])[وفبلك]?(' + WORDS.join('|') + ')(?![\\u0621-\\u064A])','g');
 let total = 0;
 for (const f of files) {
   let t; try { t = fs.readFileSync(f,'utf8'); } catch { continue; }

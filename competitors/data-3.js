@@ -10,7 +10,7 @@ MQ_C.push({
     { ar:'جولة ٦١ مليون دولار بقيادة Blackstone في أكتوبر ٢٠٢٣.', en:'A $61M funding round led by Blackstone in October 2023.',
       mark:'ok', src:'https://www.prnewswire.com/news-releases/accounts-payable-automation-solution-stampli-announces-61m-venture-funding-round-led-by-blackstone-301945745.html', lbl:'PR Newswire' }
   ],
-  pros_ar:['الموافقة بتحصل في نفس مكان الفاتورة، فمفيش فواتير تايهة في الإيميل','كل فاتورة ليها سجل محادثة واضح','بتمسك دورة الاعتماد كاملة من الاستلام للدفع','بتتكامل مع أنظمة المحاسبة الشائعة'],
+  pros_ar:['الموافقة بتحصل في نفس مكان الفاتورة، فلا يوجد فواتير تايهة في الإيميل','كل فاتورة ليها سجل محادثة واضح','بتمسك دورة الاعتماد كاملة من الاستلام للدفع','بتتكامل مع أنظمة المحاسبة الشائعة'],
   pros_en:['Approval happens on the invoice itself, so nothing gets lost in email','Every invoice has a clear conversation trail','Handles the full approval cycle from capture to payment','Integrates with common accounting systems'],
   cons_ar:['مؤسسية، والتسعير غير معلن','لا تحلل الفاتورة بقواعد بلد معين','بتحتاج ربط بأنظمة المحاسبة والمشتريات','لا يوجد نسخة عربية'],
   cons_en:['Enterprise, with unpublished pricing','Does not check an invoice against a specific country\u2019s rules','Needs integration with accounting and purchasing systems','No Arabic version'],
