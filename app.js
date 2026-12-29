@@ -6115,6 +6115,8 @@ function autoFillMapping(inv){
     hs.forEach((h, i) => {
       if (!h || taken[i]) return;
       let sc = afHit(h, AF_KEYS[k] || []);
+      /* «Tax Number» فيه كلمة tax، فعمود الضريبة كان بياخده قبل الرقم الضريبي. */
+      if (k === 'lineVat' && /(رقم\s*ضريبي|الرقم\s*الضريبي|tax\s*(number|no)|vat\s*no|\btrn\b|\btin\b)/.test(h)) sc = 0;
       /* الرقم الضريبي المطلوب الخاص العميل: عمود البائع/المورد ما يأخذه، والعميل يترجّح. */
       if (k === 'taxNo'){
         const hh = normTxt(h);
