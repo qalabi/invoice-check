@@ -237,7 +237,13 @@ def main():
     # الخريطة الكاملة (٢٨ رابط) جاية من sitemap-source.xml — بتغلب المولَّد
     src_map = os.path.join(ROOT, 'sitemap-source.xml')
     if os.path.exists(src_map):
-        shutil.copy2(src_map, os.path.join(DIST, 'sitemap.xml'))
+        # lastmod حقيقي = يوم إعادة البناء (الصفحات اتولّدت النهارده)
+        import datetime as _dt
+        _today = _dt.date.today().isoformat()
+        _sm_txt = open(src_map, encoding='utf-8').read()
+        _sm_txt = re.sub(r'(<loc>[^<]*</loc>)(?!\s*<lastmod>)',
+                         lambda m: m.group(1) + '\n    <lastmod>' + _today + '</lastmod>', _sm_txt)
+        open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(_sm_txt)
     else:
         open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     _sm = os.path.join(DIST, 'sitemap.xml')
