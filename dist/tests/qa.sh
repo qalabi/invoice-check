@@ -32,7 +32,7 @@ say "== ٣. نسخة الـservice worker موجودة"
 run=$((run+1)); curl -s --max-time 20 "$BASE/sw.js" | grep -q 'madq-v[0-9]\+' || bad "sw.js مفيهوش رقم نسخة"
 
 say "== ٣ب. تغطية الترجمة: أي نص عربي من غير ترجمة في لغة = نص إنجليزي في الصفحة"
-BASE_MISSING=75
+BASE_MISSING=67
 cov="$(node tests/i18n-coverage.mjs 2>/dev/null | tail -n +2)"
 printf '%s\n' "$cov" | while IFS=$'\t' read -r lg _ miss; do
   n="$(printf '%s' "$miss" | tr -dc '0-9')"
