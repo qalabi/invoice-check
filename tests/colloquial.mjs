@@ -1,0 +1,16 @@
+/* بوابة لغة: صفر كلمات عامية في الخام (المصادر) — مش في المرئي بس.
+   تشغيل: node tests/colloquial.mjs  →  يطبع المطابقات ويخرج بكود 1 لو فيه أي مطابقة. */
+import fs from 'node:fs';
+const WORDS = ['مفيش','اتسجل','لسه','بتتأكد','عنا','بتخرجش','في دقايق','مصري'];
+const files = ['app.js','app2.js','madq-i18n-new.js','madq-i18n-catalog.js','madq-bundle.js',
+  'i18n/src/index.html','i18n/src/tools.html','tools.html','index.html',
+  'competitors/data-1.js','competitors/data-2.js','competitors/data-3.js','competitors/data-4.js','competitors/data-5.js','competitors/index.html'];
+const re = new RegExp('(?<![\\u0621-\\u064A])(' + WORDS.join('|') + ')(?![\\u0621-\\u064A])','g');
+let total = 0;
+for (const f of files) {
+  let t; try { t = fs.readFileSync(f,'utf8'); } catch { continue; }
+  const lines = t.split('\n');
+  lines.forEach((l,i)=>{ const m = l.match(re); if (m){ total += m.length; console.log(`${f}:${i+1}: ${m.join(' ')}`); } });
+}
+console.log('TOTAL', total);
+process.exit(total === 0 ? 0 : 1);

@@ -44,6 +44,12 @@ if printf '%s\n' "$cov" | awk -F'\t' '{gsub(/[^0-9]/,"",$3); if ($3+0 > 75) bad=
   bad "فيه لغة عدّت سقف النصوص غير المترجمة (١٤٤)"
 fi
 
+say "== ٣ب. بوابة اللغة: صفر عامية في الخام"
+run=$((run+1))
+if ! node tests/colloquial.mjs >/tmp/coll.log 2>&1; then
+  bad "فيه كلمات عامية في الخام: $(tail -1 /tmp/coll.log)"
+fi
+
 say "== ٤. الصفحات الأساسية بترجع ٢٠٠"
 for u in "" competitors/ en/ 404.html; do
   code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$BASE/$u")"

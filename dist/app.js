@@ -648,7 +648,7 @@ const EN = {
   '— حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.': '— hidden or corrupted characters in the description, code or name.',
   'الأداة': 'The tool',
   'غير': 'does not',
-  'بتتأكد إن الكود الخاص الصنف الصح. هذا محتاج دليل الأصناف الرسمي للجهة ما تتعامل معاها، ولسه معندناش.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
+  'قادرة على التأكد من صحة كود الصنف. هذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها، ولسه معندناش.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
   'الملفات بتتقرا داخل المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
   'الشيت': 'Sheet',
   'ملفات تانية': 'Other files',
@@ -1648,7 +1648,7 @@ function runChecks(inv){
       const others = g.filter(r => r.rowNo !== l.rowNo).map(function(r){ return r.rowNo; }).join(T('، ', ', '));
       findings.push(Object.assign({}, base, {sev:'warn', type: T('كود مكرر', 'Duplicate code'),
         why: T('نفس الكود متكرر في السطر {r} أيضًا.', 'The same code also appears on row {r}.', {r: others}),
-        fix: T('لو الصنف اتسجل مرتين، اشيل السطر الزيادة أو اجمع الكميات في سطر واحد.', 'If the item was entered twice, remove the extra row or merge the quantities into one row.')}));
+        fix: T('إذا سُجّل الصنف مرتين فاحذف السطر الزائد أو اجمع الكميات في سطر واحد.', 'If the item was entered twice, remove the extra row or merge the quantities into one row.')}));
     }
 
     if (!String(l.desc || '').trim()){
@@ -1686,7 +1686,7 @@ function runChecks(inv){
         why: T('الكمية {q}. الفواتير لا تقبل كميات صفر أو سالبة.', 'The quantity is {q}. Invoices do not accept zero or negative quantities.', {q: l.qty}),
         fix: T('اكتب الكمية الصح، ولو الصنف مرتجع اعمله إشعار دائن.', 'Write the right quantity; if the item was returned, issue a credit note.')}));
     }
-    /* الفحص نفسه اتخطى (مفيش عمود سعر وحدة واضح): ما نعلنش كل سطر خطأ. */
+    /* الفحص نفسه تُخطّي (لا يوجد عمود سعر وحدة واضح): ما نعلنش كل سطر خطأ. */
     if (l.price == null && !inv.priceUnmapped){
       findings.push(Object.assign({}, base, {sev:'bad', type: T('سعر الوحدة ناقص', 'Unit price missing'),
         why: T('سعر الوحدة غير رقم أو فاضي، فغير قادر أحسب إجمالي السطر.', 'The unit price is not a number or is empty, so I cannot compute the line total.'),
@@ -1722,7 +1722,7 @@ function runChecks(inv){
           if (l.lt < net){
             findings.push(Object.assign({}, base, {sev:'warn', type: T('فرق بين الكمية × السعر والإجمالي', 'Gap between quantity × price and the total'),
               why: T('المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.', 'Recorded {a}, quantity × price {b}. The gap is {d} — that may be a line discount, not a confirmed mistake.', {a: money(l.lt, dp), b: money(net, dp), d: money(roundN(net - l.lt, dp), dp)}),
-              fix: T('راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.', 'Check it: if the line has a discount, put it in the discount column; if not, set the total to {v}.', {v: money(net, dp)})}));
+              fix: T('راجعه: إذا كان على السطر خصم فاكتبه في عمود الخصم، وإلا فاجعل الإجمالي {v}.', 'Check it: if the line has a discount, put it in the discount column; if not, set the total to {v}.', {v: money(net, dp)})}));
             return;
           }
           findings.push(Object.assign({}, base, {sev:'bad', type: T('إجمالي السطر غلط', 'Wrong line total'),
@@ -6397,7 +6397,7 @@ function findingsCsv(){
     return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }).join(',')).join('\r\n');
 }
-/* كارت الهوية: النتيجة من فحوص فعلية — نجح/فشل/اتخطى. مفيش رقم بلا مصدر. */
+/* كارت الهوية: النتيجة من فحوص فعلية — نجح/فشل/تخطّى. لا رقم بلا مصدر. */
 function paintIdentityScore(){
   const v = document.getElementById('mqScore');
   const n = document.getElementById('mqScoreNote');
@@ -6416,7 +6416,7 @@ function paintIdentityScore(){
     { p: st.run, t: st.total, ok: st.pass, bad: st.fail, sk: st.skip });
 }
 
-/* تقرير احترافي للطباعة/الحفظ PDF — يتبني من نفس بيانات الفحص، مفيش سيرفر ومفيش رقم مش من الملف. */
+/* تقرير احترافي للطباعة/الحفظ PDF — يُبنى من بيانات الفحص نفسها، بلا سيرفر وبلا رقم ليس من الملف. */
 function printReport(){
   const doc = buildReportHtml(true);
   const w = window.open('', '_blank');
@@ -6592,7 +6592,7 @@ function renderVerdictInv(){
         VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
         VW.notesEn(D.headerBad) + (D.headerBad === 1 ? ' in the invoice details needs' : ' in the invoice details need') + ' fixing before you send.');
     }
-    /* رقم واحد بس: الفرق المؤكد في الأرقام، مجموع بند بند من الملف. مفيش نسبة ومفيش مبلغ تاني. */
+    /* رقم واحد بس: الفرق المؤكد في الأرقام، مجموع بندًا بندًا من الملف. لا نسبة ولا مبلغ آخر. */
     const gapVars = {v: money0(D.badGap || 0)};
     sub = D.badRows > 0
       ? (D.badGap > 0
@@ -6600,7 +6600,7 @@ function renderVerdictInv(){
             fmt('الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.', gapVars),
             fmt('Confirmed gap in the figures: {v} — itemised line by line below.', gapVars))
         : VS('verdict.gapZero', {},
-            'مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.',
+            'لا يوجد فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.',
             'No confirmed numeric gap. The flagged problems are in the data itself, not the arithmetic.'))
       : '';
   } else if (D.warnRows || D.headerWarn){
@@ -7699,7 +7699,7 @@ function renderAging(){
               }
               return '';
             };
-            /* الإجمالي المستحق هو الإجمالي. لو مفيش، آخر سطر «إجمالي» غير «قبل الضريبة». */
+            /* الإجمالي المستحق هو الإجمالي. وإذا لم يوجد، فآخر سطر «إجمالي» يختلف عن «قبل الضريبة». */
             var dueLine = pickLine(/(?:المستحق|amount\s*due|total\s*due|balance\s*due)/i);
             var totLine = dueLine || pickLine(/(?:الإجمالي|الإجمالى|الاجمالي|إجمالي|total)/i,
               /(قبل الضريبة|subtotal|before\s*tax)/i);

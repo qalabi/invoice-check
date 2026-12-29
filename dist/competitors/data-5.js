@@ -108,7 +108,7 @@ MQ_C.push({ id:'medius', g:'g2', name:'Medius',
   img_en:'The evaluation file: Mudaqqiq is ahead on supplier-risk and fraud analysis, not just checking that the arithmetic is right.',
   cons_ar:['مؤسسي، لا يوجد نسخة خفيفة','سعر غير معلن','محتاج بيانات موردين كاملة','لا يوجد عربي'],
   cons_en:['Enterprise only, no light edition','Unpublished pricing','Needs complete supplier data','No Arabic'],
-  take:[{ ar:'تنبيه إن نفس رقم الفاتورة أو نفس المبلغ اتسجل قبل كذلك لنفس المورد.', en:'A warning when the same invoice number or amount was already recorded for the same supplier.', st:'have' }] });
+  take:[{ ar:'تنبيه إذا سُجّل رقم الفاتورة نفسه أو المبلغ نفسه قبل ذلك للمورد نفسه.', en:'A warning when the same invoice number or amount was already recorded for the same supplier.', st:'have' }] });
 
 MQ_C.push({ id:'klearstack', g:'g2', name:'KlearStack',
   ar:'KlearStack', en:'KlearStack',

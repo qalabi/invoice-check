@@ -213,7 +213,7 @@
       ? (nErr === 1 ? T('سطر واحد أو خانة واحدة محتاجة تصحيح قبل الإرسال', 'One line or field needs fixing before sending')
         : T('{n} ملاحظات محتاجة تصحيح قبل الإرسال', '{n} notes need fixing before sending', { n: nErr }))
       : partial
-        ? T('الملف اتقرا جزئيًا: مفيش أرقام كفاية نقارنها', 'The file was read partially: not enough figures to compare')
+        ? T('قُرئ الملف جزئيًا: لا توجد أرقام كافية للمقارنة', 'The file was read partially: not enough figures to compare')
         : T('حساب الفاتورة مطابق', 'The invoice arithmetic matches');
     var rows = r.findings.map(function (f) {
       return '<li style="margin:0 0 12px"><span style="display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;background:#fdecec;color:#a11b1b">'
@@ -231,7 +231,7 @@
         'We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.')) + '</div>'
       + (rows ? '<ol style="margin:10px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '')
       + '<div style="margin-top:12px;font-size:14px;font-weight:600">' + (partial
-          ? esc(T('مفيش نتائج حسابية: البيانات اللي اتقرت من الملف مش كفاية. ', 'No arithmetic findings: what was read from the file is not enough. '))
+          ? esc(T('لا توجد نتائج حسابية: البيانات المقروءة من الملف غير كافية. ', 'No arithmetic findings: what was read from the file is not enough. '))
           : esc(T('النتائج: ', 'Findings: ')) + arN(r.findings.length) + ' · ')
       + esc(T('حاجات محتاجة بيانات ناقصة: ', 'Items needing missing data: ')) + arN(r.skipped.length) + '</div>'
       + (sk ? '<div style="margin-top:12px"><div style="font-size:14px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص ما اتنفذتش، وليه', 'Checks not run, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
