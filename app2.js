@@ -34,6 +34,12 @@
     if (n == null || !isFinite(n)) return '—';
     return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  /* أرقام عربية في الواجهة العربية — الأرقام كانت مخلوطة في نفس السطر */
+  function arN(n) {
+    var str = String(n);
+    try { if (document.documentElement.lang === 'ar') return str.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); } catch (e) {}
+    return str;
+  }
   function curOf(inv) {
     /* العملة اللي في الفاتورة بس — مفيش افتراضي من البروفايل */
     return String((inv.hdr || {}).currency || '').trim().toUpperCase();
@@ -209,9 +215,9 @@
         'بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. مفيش قواعد بلد هنا.',
         'We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.')) + '</div>'
       + (rows ? '<ol style="margin:10px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '')
-      + '<div style="margin-top:12px;font-size:13px;opacity:.85">' + esc(T('النتائج: ', 'Findings: ')) + r.findings.length
-      + ' · ' + esc(T('فحوص مش مطبقة: ', 'Checks skipped: ')) + r.skipped.length + '</div>'
-      + (sk ? '<div style="margin-top:12px"><div style="font-size:13.5px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص مش مطبقة، وليه', 'Checks skipped, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
+      + '<div style="margin-top:12px;font-size:14px;font-weight:600">' + esc(T('النتائج: ', 'Findings: ')) + arN(r.findings.length)
+      + ' · ' + esc(T('فحوص مش مطبقة: ', 'Checks skipped: ')) + arN(r.skipped.length) + '</div>'
+      + (sk ? '<div style="margin-top:12px"><div style="font-size:14px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص مش مطبقة، وليه', 'Checks skipped, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
       + '<div style="margin-top:10px;font-size:12.5px;opacity:.75">' + esc(T('المرجع: ', 'Reference: '))
       + '<a href="' + SRC_PEPPOL + '" target="_blank" rel="noopener">Peppol BIS 3.0</a> · '
       + '<a href="' + SRC_UBL + '" target="_blank" rel="noopener">UBL 2.1</a> · '
