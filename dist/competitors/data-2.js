@@ -133,7 +133,7 @@ MQ_C.push({
   cons_ar:['مؤسسية، والتسعير مش معلن','بتحتاج ربط بأنظمة المشتريات والدفع','مش بتفهم قواعد الفاتورة الإلكترونية في كل بلد لوحدها','اندماجها في Coupa ممكن يخلي المنتج المستقل يختفي'],
   cons_en:['Enterprise, with unpublished pricing','Needs integration with purchasing and payment systems','Does not by itself know each country\u2019s e-invoicing rules','Its absorption into Coupa may make the standalone product disappear'],
   take:[
-    { ar:'قراءة أي صيغة فاتورة من غير قالب، مدقّق بيقرا Excel وCSV وXML وJSON دلوقتي.', en:'Reading any invoice format with no template, Mudaqqiq reads Excel, CSV, XML and JSON today.', st:'quick' },
+    { ar:'قراءة أي صيغة فاتورة من غير قالب، مدقّق بيقرا Excel وCSV وXML وJSON دلوقتي.', en:'Reading any invoice format with no template, Mudaqqiq reads Excel, CSV, XML and JSON today.', st:'have' },
     { ar:'مطابقة الفاتورة بأمر الشراء والاستلام (three-way match).', en:'Three-way match of invoice, purchase order and receipt.', st:'have' }
   ]
 });

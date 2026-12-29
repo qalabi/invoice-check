@@ -72,7 +72,7 @@ MQ_C.push({
   cons_ar:['مش محسّن: بتسجّل وتتابع، مش بتقولك أفضل خطة','الجدولة فيها أساسية','مش مناسبة لمصنع متعدد المواقع ومعقد','واجهة عملية مش جميلة'],
   cons_en:['Not optimised: it records and tracks, it does not tell you the best plan','Scheduling is basic','Not suited to a complex multi-site manufacturer','A practical, not a beautiful, interface'],
   take:[
-    { ar:'سعر معلن وتجربة من غير مكالمة مبيعات.', en:'Published pricing and a trial with no sales call.', st:'quick' }
+    { ar:'سعر معلن وتجربة من غير مكالمة مبيعات.', en:'Published pricing and a trial with no sales call.', st:'have' }
   ]
 });
 
