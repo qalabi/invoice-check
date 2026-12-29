@@ -821,10 +821,28 @@ function refreshLang(){
   try { if (S.autoPick && typeof showAutoNotice === 'function') showAutoNotice(S.autoPick); } catch(e){}
 }
 
+/* كتالوج كل لغة في ملف لوحده. لو اللغة المطلوبة مش محمّلة، نجيبها الأول بعدين نطبّق. */
+function ensureCatalog(l, done){
+  if (!l || l === 'ar' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
+  const s = document.createElement('script');
+  s.src = 'cat.' + l + '.js?v=1';
+  s.onload = function(){ done(); };
+  s.onerror = function(){ done(); };
+  document.head.appendChild(s);
+}
+
 function setLang(l){
   const fixed = window.MQ_I18N && window.MQ_I18N.norm(window.MADQ_FIXED_LANG);
   if (fixed) { location.href = window.MQ_I18N.langHref ? MQ_I18N.langHref(l) : ('/invoice-check/' + (l === 'ar' ? '' : l + '/')); return; }
   const ok = window.MQ_I18N ? MQ_I18N.norm(l) : (l === 'en' ? 'en' : 'ar');
+  if (ok && ok !== 'ar' && !(window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[ok])){
+    ensureCatalog(ok, function(){ applyLang(ok); });
+    return;
+  }
+  applyLang(ok);
+}
+
+function applyLang(ok){
   LANG = ok || 'ar';
   if (window.MQ_I18N) MQ_I18N.set(LANG);
   try { localStorage.setItem(LS_LANG, LANG); } catch(e){}
