@@ -441,7 +441,7 @@ const EN = {
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
   'مقارنة بالسعر المتفق عليه': 'Compared with the agreed rate',
-  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بند بند، وتفصل المؤكد عن اللي محتاج مراجعة. الملفات بتتقرا في المتصفح بس.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
+  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن سطر بسطر، وتفصل المؤكد عن اللي محتاج مراجعة. الملفات بتتقرا في المتصفح بس.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
   'فاتورة الناقل': 'Carrier invoice',
   'ورقة الأسعار المتفق عليها': 'Agreed rate sheet',
   'قارن الفاتورة': 'Compare the invoice',

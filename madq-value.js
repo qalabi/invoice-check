@@ -1081,7 +1081,7 @@
       var naive = 0; w.demand.forEach(function (d, j) { naive += nz(d) * Math.min.apply(null, w.cost.map(function (row) { return nz(row[j]); })); });
       var grid = '';
       for (var i = 0; i < 3; i++) {
-        grid += '<tr><td>' + E(T('مستودع ', 'Warehouse ') + (i + 1)) + '</td>'
+        grid += '<tr><td>' + E(T('مخزن ', 'Warehouse ') + (i + 1)) + '</td>'
           + '<td><input data-w="stock" data-i="' + i + '" type="number" step="any" value="' + E(w.stock[i]) + '"></td>';
         for (var j = 0; j < 3; j++) {
           grid += '<td><input data-w="cost" data-i="' + i + '" data-j="' + j + '" type="number" step="any" value="' + E(w.cost[i][j]) + '"></td>';

@@ -1125,7 +1125,7 @@
       + '<h3 class="pt">' + E(t('قواعد الفحص', 'Check rules')) + '</h3>'
       + '<table class="mini"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('المبلغ', 'Amount')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rulesRows + '</tbody></table>'
       + (findRows ? '<h3 class="pt">' + E(t('ملاحظات الفحص', 'Check findings')) + '</h3><table class="mini"><thead><tr><th>' + E(t('الموضع', 'Where')) + '</th><th>' + E(t('الملاحظة', 'Note')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('التفصيل', 'Detail')) + '</th></tr></thead><tbody>' + findRows + '</tbody></table>' : '')
-      + (lineRows ? '<h3 class="pt">' + E(t('تدقيق السطور', 'Line audit')) + '</h3><table class="mini"><thead><tr><th>#</th><th>' + E(t('الكود', 'Code')) + '</th><th>' + E(t('الوصف', 'Description')) + '</th><th>' + E(t('كمية', 'Qty')) + '</th><th>' + E(t('سعر', 'Price')) + '</th><th>' + E(t('الإجمالي', 'Total')) + '</th><th>' + E(t('الفرق', 'Difference')) + '</th><th>' + E(t('الحكم', 'Verdict')) + '</th></tr></thead><tbody>' + lineRows + '</tbody></table>' : '')
+      + (lineRows ? '<h3 class="pt">' + E(t('فحص السطور', 'Line audit')) + '</h3><table class="mini"><thead><tr><th>#</th><th>' + E(t('الكود', 'Code')) + '</th><th>' + E(t('الوصف', 'Description')) + '</th><th>' + E(t('كمية', 'Qty')) + '</th><th>' + E(t('سعر', 'Price')) + '</th><th>' + E(t('الإجمالي', 'Total')) + '</th><th>' + E(t('الفرق', 'Difference')) + '</th><th>' + E(t('الحكم', 'Verdict')) + '</th></tr></thead><tbody>' + lineRows + '</tbody></table>' : '')
       + '<div class="sign"><div>' + E(t('اسم المراجع', 'Reviewer name')) + ': ______________________</div>'
       + '<div>' + E(t('التاريخ', 'Date')) + ': ______________________</div>'
       + '<div>' + E(t('التوقيع', 'Signature')) + ': ______________________</div></div>'
@@ -1193,7 +1193,7 @@
   /* ---------- الشاشة ---------- */
   var TABS = [
     { k: 'rules', ar: 'قواعد الفحص', en: 'Check rules' },
-    { k: 'lines', ar: 'تدقيق السطور', en: 'Line audit' },
+    { k: 'lines', ar: 'فحص السطور', en: 'Line audit' },
     { k: 'match', ar: 'المطابقة الثلاثية', en: 'Three-way match' },
     { k: 'seq', ar: 'تسلسل الأرقام', en: 'Number sequence' },
     { k: 'ask', ar: 'اسأل فاتورتك', en: 'Ask your invoice' },
@@ -1212,7 +1212,7 @@
     st.flash = '';
     var head = '<div class="mi-head"><div>'
       + '<h2 class="mi-title">' + E(t('الفحص الضريبي', 'Tax check')) + '</h2>'
-      + '<div class="mi-sub">' + E(t('قواعد الفحص، تدقيق السطور، المطابقة الثلاثية، تسلسل الأرقام، سؤال عن الفاتورة، لوحة الشهر، وتقرير للمراجع.',
+      + '<div class="mi-sub">' + E(t('قواعد الفحص، فحص السطور، المطابقة الثلاثية، تسلسل الأرقام، سؤال عن الفاتورة، لوحة الشهر، وتقرير للمراجع.',
         'Check rules, line audit, three-way match, number sequence, a question about the invoice, the month dashboard, and a report for the reviewer.')) + '</div>'
       + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
       + '<label style="font-size:11.5px;color:var(--ink2)">' + E(t('اللينك شغال', 'Link valid')) + ' '
@@ -1230,7 +1230,7 @@
     var pane = '';
     if (!hasInv(i)) {
       pane = emptyBox(t('مفيش فاتورة مفتوحة', 'No invoice open'),
-        t('الشاشة دي بتشتغل على الفاتورة اللي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد الضريبة وتدقيق السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
+        t('الشاشة دي بتشتغل على الفاتورة اللي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد الضريبة وفحص السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
           'This screen works on the invoice you checked. Upload a file, check it, then come back: the tax rules and the line audit need the invoice itself. The month dashboard and the sequence work from the record, even with no invoice open.'), true);
       if (st.tab === 'month') pane = paneMonth();
       if (st.tab === 'seq') pane = paneSeq(i);

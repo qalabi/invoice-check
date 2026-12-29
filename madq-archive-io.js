@@ -1,4 +1,4 @@
-/* مدقّق — تصدير واستيراد الأرشيف (نسخة احتياطية). الأرشيف محفوظ في المتصفح بس، والملف ده بيتحفظ عندك. */
+/* مدقّق — نسخة احتياطية واسترجاع الأرشيف (نسخة احتياطية). الأرشيف محفوظ في المتصفح بس، والملف ده بيتحفظ عندك. */
 (function () {
   'use strict';
   var KEY = 'invoiceCheck.archive.v1', MAX = 800;
@@ -66,7 +66,7 @@
     inp.addEventListener('change', function () { importJson(inp.files[0]); inp.value = ''; });
     box.appendChild(mk(T('تصدير نسخة (JSON)', 'Export backup (JSON)'), exportJson));
     box.appendChild(mk(T('تصدير جدول (CSV)', 'Export table (CSV)'), exportCsv));
-    box.appendChild(mk(T('استيراد نسخة', 'Import backup'), function () { inp.click(); }));
+    box.appendChild(mk(T('استرجاع نسخة', 'Import backup'), function () { inp.click(); }));
     box.appendChild(inp);
     anchor.parentNode.insertBefore(box, anchor);
   }
