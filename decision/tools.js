@@ -15,8 +15,8 @@
       var s = localStorage.getItem(STORE_LANG);
       if (s) return s.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
     } catch (e) {}
-    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'ar';
-    return String(n).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+    /* الموقع عربي: لغة المتصفح لا تقلب الصفحة إنجليزية. التبديل باختيار صريح فقط. */
+    return 'ar';
   }
   function T(ar, en) { return lang === 'ar' ? ar : en; }
   function esc(s) {

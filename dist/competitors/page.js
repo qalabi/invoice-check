@@ -46,8 +46,7 @@
       var s = localStorage.getItem(STORE);
       if (s) return norm(s);
     } catch (e) {}
-    var n = (navigator.languages && navigator.languages[0]) || navigator.language || 'ar';
-    return norm(n);
+    return 'ar';
   }
 
   var lang = pick();

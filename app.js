@@ -7362,7 +7362,19 @@ function renderAging(){
           + '</div>';
         h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
           + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';
-        if (r.kind !== 'image' && miss.missing.length){
+        /* الصورة: الحقول الرأسية هي كل اللي بنقدر نقوله. الشريط لازم يعدّها بصدق. */
+        var imgHave = 0, imgTotal = 5;
+        if (r.kind === 'image'){
+          imgHave = ['invoiceNo','date','seller','total','vat'].filter(function(k){ return String((hf && hf[k]) || '').trim() !== ''; }).length;
+        }
+        if (r.kind === 'image' && imgHave < imgTotal){
+          h += '<div style="margin-top:12px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px;font-size:13.5px">'
+            + esc(T('ظاهر ' + imgHave + ' من ' + imgTotal + ' حقول. أكمل الباقي قبل الفحص — القراءة من صورة تقريبية.',
+                    imgHave + ' of ' + imgTotal + ' fields are visible. Fill the rest before checking — reading a picture is approximate.'))
+            + '</div>';
+        } else if (r.kind === 'image'){
+          h += '<div style="margin-top:12px;color:#1e7b4f;font-weight:600">' + esc(T('الحقول الخمسة ظاهرة — راجعها قبل الفحص.', 'All five fields are visible — review them before checking.')) + '</div>';
+        } else if (miss.missing.length){
           h += '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
             + '<div style="font-weight:700;margin-bottom:6px">' + esc(T('ناقص للتحليل', 'Missing for the analysis')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13.5px">';
           miss.missing.forEach(function(k){
@@ -7371,7 +7383,7 @@ function renderAging(){
             h += '<li style="margin:4px 0"><b>' + esc(T(f.ar, f.en)) + '</b> — ' + esc(T(f.impact_ar, f.impact_en)) + '</li>';
           });
           h += '</ul></div>';
-        } else {
+        } else if (r.kind !== 'image') {
           h += '<div style="margin-top:12px;color:#1e7b4f;font-weight:600">' + esc(T('كل الحقول الأساسية ظاهرة في الملف — جاهز للتحليل.', 'All the core fields are there — ready for analysis.')) + '</div>';
         }
         out.innerHTML = h;
