@@ -7375,8 +7375,27 @@ function renderAging(){
               var m = String(line).match(/\d[\d.,]*/g);
               return m && m.length ? m[m.length - 1] : '';
             };
-            var totLine = lineWith(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)/i);
-            if (totLine && !/(قبل الضريبة|subtotal|before tax)/i.test(totLine)) hf.total = lastNum(totLine);
+            /* «15%» بتتقرا ساعات «9615» وتلزق في المبلغ اللي بعدها (9615397.50).
+               الرقم الملزوق مش مبلغ: مناخدش منه غير آخر مبلغ عشري معقول. */
+            var intLen = function(x){ return String(x || '').replace(/[^\d]/g, '').replace(/\..*$/, '').length; };
+            var cleanNum = function(x){
+              var v = String(x || '');
+              if (intLen(v) <= 6) return v;
+              var m = v.match(/(\d{1,3}(?:,\d{3})*\.\d{2})$/);
+              return m ? m[1] : '';
+            };
+            var pickLine = function(re, neg){
+              var ls = String(t).split(/\r?\n/);
+              for (var i = ls.length - 1; i >= 0; i--){
+                if (re.test(ls[i]) && !(neg && neg.test(ls[i]))) return ls[i];
+              }
+              return '';
+            };
+            /* الإجمالي المستحق هو الإجمالي. لو مفيش، آخر سطر «إجمالي» غير «قبل الضريبة». */
+            var dueLine = pickLine(/(?:المستحق|amount\s*due|total\s*due|balance\s*due)/i);
+            var totLine = dueLine || pickLine(/(?:الإجمالي|الإجمالى|الاجمالي|إجمالي|total)/i,
+              /(قبل الضريبة|subtotal|before\s*tax)/i);
+            if (totLine) hf.total = cleanNum(lastNum(totLine));
             /* «الإجمالي قبل الضريبة» مش سطر ضريبة، ولا «بدون ضريبة». */
             var vatLine = '';
             String(t).split(/\r?\n/).some(function(ln){
@@ -7384,7 +7403,7 @@ function renderAging(){
               if (/(قبل الضريبة|بدون ضريبة|before tax|excl)/i.test(ln)) return false;
               vatLine = ln; return true;
             });
-            if (vatLine) hf.vat = lastNum(vatLine);
+            if (vatLine) hf.vat = cleanNum(lastNum(vatLine));
             /* فحص المعقولية: رقم الإجمالي لازم يكون أكبر من الضريبة، وما يكونش رقم هاتف أو رقم ضريبي. */
             var tv = numOf(hf.total), vv = numOf(hf.vat);
             if (tv != null && (tv <= 0 || tv > 1e7 || /\d{9,}/.test(String(hf.total).replace(/[.,]/g, '')))) { hf.total = ''; tv = null; }
