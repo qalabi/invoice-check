@@ -99,7 +99,7 @@
     }).join('');
     out.innerHTML = '<div style="overflow:auto;margin-top:10px"><table class="tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="muted" style="font-size:11.5px;margin-top:8px">' +
-      esc(t('قيمة البضاعة والرسوم وقيمة البيع تكتبها أنت — تكلفة الشحن بتيجي من سجل الشحنات. الأرقام بتتحفظ على جهازك.',
+      esc(t('قيمة البضاعة والرسوم وقيمة البيع تكتبها أنت — تكلفة الشحن تأتي من سجل الشحنات. والأرقام تُحفظ على جهازك.',
             'Goods value, fees and sale value are yours to enter — the freight cost comes from the shipment log. Everything is saved on your device.')) + '</div>';
     out.querySelectorAll('.lnd-in').forEach(function (inp) {
       inp.addEventListener('change', function () {
