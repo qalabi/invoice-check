@@ -6348,6 +6348,60 @@ function findingsCsv(){
     return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }).join(',')).join('\r\n');
 }
+/* تقرير احترافي للطباعة/الحفظ PDF — يتبني من نفس بيانات الفحص، مفيش سيرفر ومفيش رقم مش من الملف. */
+function printReport(){
+  const invs = S.invoices || [];
+  const all = [];
+  invs.forEach(inv => (inv.findings || []).forEach(f => all.push({inv: inv, f: f})));
+  const bad = all.filter(x => x.f.sev === 'bad');
+  const warn = all.filter(x => x.f.sev !== 'bad');
+  const D = (function(){ try { return verdictInvData(); } catch(e){ return null; } })();
+  const gap = D && D.badGap != null ? D.badGap : null;
+  const money = v => (v == null ? '—' : String(v));
+  const dt = new Date();
+  const stamp = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0')
+    + ' ' + String(dt.getHours()).padStart(2,'0') + ':' + String(dt.getMinutes()).padStart(2,'0');
+  const rowsHtml = all.map(x => {
+    const f = x.f, inv = x.inv;
+    return '<tr><td>' + esc((inv.hdr && inv.hdr.invoiceNo) || '—') + '</td>'
+      + '<td>' + esc(f.scope === 'header' ? T('بيانات الفاتورة','Invoice details') : T('السطر ','Line ') + (f.row == null ? '—' : f.row)) + '</td>'
+      + '<td>' + esc(f.sev === 'bad' ? T('خطأ مؤكد','Confirmed error') : T('ملاحظة','Note')) + '</td>'
+      + '<td>' + esc(f.type || '') + '</td>'
+      + '<td>' + esc(f.why || '') + '</td>'
+      + '<td>' + esc(f.fix || '') + '</td></tr>';
+  }).join('');
+  const doc = '<!doctype html><html lang="' + (isEN() ? 'en' : 'ar') + '" dir="' + (isEN() ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8">'
+    + '<title>' + esc(T('تقرير فحص الفواتير — مدقق', 'Invoice check report — Mudaqqiq')) + '</title><style>'
+    + '@page{size:A4;margin:16mm}body{font:12px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif;color:#15201b;margin:0}'
+    + 'h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:18px 0 6px;border-bottom:1px solid #dfe7e3;padding-bottom:4px}'
+    + '.brand{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #12372a;padding-bottom:10px}'
+    + '.muted{color:#5c6b64;font-size:11px}.kpis{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}'
+    + '.kpi{border:1px solid #dfe7e3;border-radius:8px;padding:8px 12px;min-width:120px}'
+    + '.kpi b{display:block;font-size:16px}.kpi span{font-size:11px;color:#5c6b64}'
+    + 'table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #e3eae6;padding:5px 6px;text-align:start;vertical-align:top}'
+    + 'th{background:#f4f8f6}footer{margin-top:18px;font-size:10.5px;color:#5c6b64;border-top:1px solid #dfe7e3;padding-top:8px}'
+    + '.btn{display:inline-block;margin:14px 0;padding:8px 14px;border:1px solid #12372a;border-radius:8px;background:#12372a;color:#fff;font:inherit;cursor:pointer}'
+    + '@media print{.btn{display:none}}</style></head><body>'
+    + '<div class="brand"><div><h1>' + esc(T('تقرير فحص الفواتير','Invoice check report')) + '</h1>'
+    + '<div class="muted">' + esc(T('مدقق — فحص الملفات قبل الإرسال','Mudaqqiq — check files before you send them')) + '</div></div>'
+    + '<div class="muted">' + esc(stamp) + '</div></div>'
+    + '<button class="btn" onclick="window.print()">' + esc(T('اطبع أو احفظ PDF','Print or save as PDF')) + '</button>'
+    + '<h2>' + esc(T('الملخص','Summary')) + '</h2><div class="kpis">'
+    + '<div class="kpi"><b>' + esc(String(invs.length)) + '</b><span>' + esc(T('ملفات مفحوصة','Files checked')) + '</span></div>'
+    + '<div class="kpi"><b>' + esc(String(bad.length)) + '</b><span>' + esc(T('أخطاء مؤكدة','Confirmed errors')) + '</span></div>'
+    + '<div class="kpi"><b>' + esc(String(warn.length)) + '</b><span>' + esc(T('ملاحظات','Notes')) + '</span></div>'
+    + (gap != null ? '<div class="kpi"><b>' + esc(money0(gap)) + '</b><span>' + esc(T('الفرق المؤكد في الأرقام','Confirmed gap in the figures')) + '</span></div>' : '')
+    + '</div>'
+    + '<h2>' + esc(T('الملاحظات','Findings')) + '</h2>'
+    + (all.length ? '<table><thead><tr><th>' + esc(T('الفاتورة','Invoice')) + '</th><th>' + esc(T('الموضع','Where')) + '</th><th>' + esc(T('النوع','Type')) + '</th><th>' + esc(T('الملاحظة','Finding')) + '</th><th>' + esc(T('السبب','Why')) + '</th><th>' + esc(T('الإجراء','Action')) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
+      : '<p class="muted">' + esc(T('لا توجد ملاحظات في هذا الفحص.','No findings in this check.')) + '</p>')
+    + '<footer>' + esc(T('هذا التقرير مبني على الأرقام الموجودة في ملفاتك أنت. أي فحص لم يُنفَّذ مذكور في شاشة الفحص ولم يُحسب هنا. التقرير ليس شهادة ضريبية ولا رأيًا قانونيًا.', 'This report is built from the numbers in your own files. Any check that was not run is listed on the check screen and is not counted here. It is not a tax certificate or legal opinion.')) + '</footer>'
+    + '</body></html>';
+  const w = window.open('', '_blank');
+  if (!w) return;
+  w.document.open(); w.document.write(doc); w.document.close();
+}
+
 function exportFindings(){
   const csv = '\uFEFF' + findingsCsv();
   const n = (S.invoices || []).reduce((a, i) => a + (i.findings ? i.findings.length : 0), 0);
@@ -6468,6 +6522,7 @@ function renderVerdictInv(){
     + (cols.length ? '<span class="vcols">' + esc(T('عرفت الأعمدة لوحدي: ', 'Columns I worked out myself: ')) + esc(cols.join(' · ')) + '</span>' : '')
     + (cols.length ? '<button class="btn ghost sm" id="btnFixCols" type="button">' + esc(T('غيّر الأعمدة', 'Change columns')) + '</button>' : '')
     + '<button class="btn ghost sm" id="btnExpNotes" type="button">' + esc(T('تنزيل الملاحظات (CSV)', 'Download the notes (CSV)')) + '</button>'
+    + '<button class="btn sm" id="btnPrintReport" type="button">' + esc(T('تقرير احترافي (PDF)', 'Professional report (PDF)')) + '</button>'
     + '<div style="flex:1"></div>'
     + '<span class="vnext">' + esc(T('الخطوة ما عده: ورقة المراجعة تطلع للمحاسب.', 'Next: the review sheet goes to the accountant.')) + '</span>'
     + '</div></div>';
@@ -6476,6 +6531,8 @@ function renderVerdictInv(){
   if (b) b.onclick = () => { S.cur = S.invoices.indexOf(inv0) >= 0 ? S.invoices.indexOf(inv0) : 0; go('map'); };
   const eb = $('btnExpNotes');
   if (eb) eb.onclick = () => { try { exportFindings(); } catch (e) {} };
+  const pb = $('btnPrintReport');
+  if (pb) pb.onclick = () => { try { printReport(); } catch (e) {} };
 }
 
 const _renderIssues = renderIssues;
