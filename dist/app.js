@@ -2911,7 +2911,7 @@ function init(){
   /* وضع من الرابط: /invoice-check/?mode=bud (جدوى) أو ?mode=month (موجز) وغيرهم.
      الوضع التي جاي من الرابط بيفضل ثابت، لا يتمسح بالـauto. */
   const __urlMode = (() => { try { return new URLSearchParams(location.search).get('mode'); } catch (e) { return null; } })();
-  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs','ship','parties','expenses','profit','purchases','inventory','debts','returns','cashier','reports','projects','match'];
+  const __MODES = ['invoice','file','co','bud','any','month','sav','score','freight','hs','ship','parties','expenses','profit','purchases','inventory','debts','docs','returns','cashier','reports','projects','match'];
   if (__urlMode && __MODES.indexOf(__urlMode) >= 0) {
     setMode(__urlMode);
   } else {
@@ -3378,6 +3378,7 @@ function setModeCopy(){
       profit: ['تكلفة وصافي ربح لكل صنف', 'Cost and net profit per item'],
       reports: ['التقارير', 'Reports'],
       debts: ['دفتر الديون', 'Debt ledger'],
+      docs: ['مستندات الشركة والعقود', 'Company documents and contracts'],
       cashier: ['ورق الكاشير', 'Cashier sheets'],
       projects: ['المشاريع', 'Projects'],
       month: ['تقرير مالي شهري', 'Monthly financial report']
@@ -3477,10 +3478,10 @@ function setModeCopy(){
 
 function setMode(m){
   S.modeSet = true;
-  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses' || m === 'profit' || m === 'purchases' || m === 'inventory' || m === 'debts' || m === 'returns' || m === 'cashier' || m === 'reports' || m === 'projects' || m === 'match') ? m : 'auto';
+  S.mode = (m === 'file' || m === 'co' || m === 'bud' || m === 'any' || m === 'auto' || m === 'invoice' || m === 'month' || m === 'sav' || m === 'score' || m === 'freight' || m === 'hs' || m === 'ship' || m === 'parties' || m === 'expenses' || m === 'profit' || m === 'purchases' || m === 'inventory' || m === 'debts' || m === 'docs' || m === 'returns' || m === 'cashier' || m === 'reports' || m === 'projects' || m === 'match') ? m : 'auto';
   setModeCopy();
   setSteps();
-  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses', profit: 'profit', purchases: 'purchases', inventory: 'inventory', debts: 'debts', returns: 'returns', cashier: 'cashier', reports: 'reports', projects: 'projects', match: 'match' };
+  var _screenFor = { sav: 'sav', score: 'score', freight: 'freight', hs: 'hs', ship: 'ship', parties: 'parties', expenses: 'expenses', profit: 'profit', purchases: 'purchases', inventory: 'inventory', debts: 'debts', docs: 'docs', returns: 'returns', cashier: 'cashier', reports: 'reports', projects: 'projects', match: 'match' };
   go(_screenFor[S.mode] || 'upload');
 }
 
