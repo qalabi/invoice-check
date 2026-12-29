@@ -1180,3 +1180,152 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* جدول من صورة → فحص: نصوص المسار الجديد، ١٠ لغات في نفس الدفعة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "لقيت جدول في الصورة": "J'ai trouvé un tableau dans l'image",
+      "سطور: ": "lignes : ",
+      "سطور:": "lignes : ",
+      "أعمدة: ": "colonnes : ",
+      "أعمدة:": "colonnes : ",
+      "سطور محتاجة مراجعة: ": "lignes à vérifier : ",
+      "سطور محتاجة مراجعة:": "lignes à vérifier : ",
+      "كمّل للفحص بالجدول ده": "Continuer la vérification avec ce tableau",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Les lignes qui mêlent arabe et chiffres sont marquées pour vérification ; leur ordre n'est pas deviné.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Ce tableau a été lu depuis une image. Vérifiez les chiffres avant de vous fier à un résultat.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Ce texte ne contient pas de tableau clair (description, quantité, prix). Collez le texte ou importez la feuille elle-même.",
+      "مقدرتش أكمّل بالجدول ده.": "Je n'ai pas pu continuer avec ce tableau."
+    },
+    es: {
+      "لقيت جدول في الصورة": "Encontré una tabla en la imagen",
+      "سطور: ": "filas: ",
+      "سطور:": "filas: ",
+      "أعمدة: ": "columnas: ",
+      "أعمدة:": "columnas: ",
+      "سطور محتاجة مراجعة: ": "filas por revisar: ",
+      "سطور محتاجة مراجعة:": "filas por revisar: ",
+      "كمّل للفحص بالجدول ده": "Continuar la revisión con esta tabla",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Las filas que mezclan árabe y números se marcan para revisión; no se adivina su orden.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabla se leyó de una imagen. Revisa los números antes de fiarte de cualquier resultado.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto no tiene una tabla clara (descripción, cantidad, precio). Pega el texto o sube la hoja.",
+      "مقدرتش أكمّل بالجدول ده.": "No pude continuar con esta tabla."
+    },
+    de: {
+      "لقيت جدول في الصورة": "Ich habe eine Tabelle im Bild gefunden",
+      "سطور: ": "Zeilen: ",
+      "سطور:": "Zeilen: ",
+      "أعمدة: ": "Spalten: ",
+      "أعمدة:": "Spalten: ",
+      "سطور محتاجة مراجعة: ": "zu prüfende Zeilen: ",
+      "سطور محتاجة مراجعة:": "zu prüfende Zeilen: ",
+      "كمّل للفحص بالجدول ده": "Mit dieser Tabelle weiterprüfen",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Zeilen, die Arabisch und Zahlen mischen, werden zur Prüfung markiert; ihre Reihenfolge wird nicht geraten.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Diese Tabelle wurde aus einem Bild gelesen. Prüfen Sie die Zahlen, bevor Sie sich auf ein Ergebnis verlassen.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "In diesem Text ist keine klare Tabelle (Beschreibung, Menge, Preis). Fügen Sie den Text ein oder laden Sie die Tabelle selbst hoch.",
+      "مقدرتش أكمّل بالجدول ده.": "Mit dieser Tabelle konnte ich nicht weitermachen."
+    },
+    pt: {
+      "لقيت جدول في الصورة": "Encontrei uma tabela na imagem",
+      "سطور: ": "linhas: ",
+      "سطور:": "linhas: ",
+      "أعمدة: ": "colunas: ",
+      "أعمدة:": "colunas: ",
+      "سطور محتاجة مراجعة: ": "linhas para revisar: ",
+      "سطور محتاجة مراجعة:": "linhas para revisar: ",
+      "كمّل للفحص بالجدول ده": "Continuar a verificação com esta tabela",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "As linhas que misturam árabe e números são marcadas para revisão; a ordem delas não é adivinhada.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabela foi lida de uma imagem. Confira os números antes de confiar em qualquer resultado.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto não tem uma tabela clara (descrição, quantidade, preço). Cole o texto ou envie a planilha.",
+      "مقدرتش أكمّل بالجدول ده.": "Não consegui continuar com esta tabela."
+    },
+    ru: {
+      "لقيت جدول في الصورة": "Я нашёл таблицу на изображении",
+      "سطور: ": "строк: ",
+      "سطور:": "строк: ",
+      "أعمدة: ": "столбцов: ",
+      "أعمدة:": "столбцов: ",
+      "سطور محتاجة مراجعة: ": "строк на проверку: ",
+      "سطور محتاجة مراجعة:": "строк на проверку: ",
+      "كمّل للفحص بالجدول ده": "Продолжить проверку с этой таблицей",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Строки, где смешаны арабский и цифры, помечаются для проверки; их порядок не угадывается.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Эта таблица прочитана с изображения. Проверьте цифры, прежде чем полагаться на результат.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "В этом тексте нет явной таблицы (описание, количество, цена). Вставьте текст или загрузите саму таблицу.",
+      "مقدرتش أكمّل بالجدول ده.": "С этой таблицей не удалось продолжить."
+    },
+    tr: {
+      "لقيت جدول في الصورة": "Görselde bir tablo buldum",
+      "سطور: ": "satır: ",
+      "سطور:": "satır: ",
+      "أعمدة: ": "sütun: ",
+      "أعمدة:": "sütun: ",
+      "سطور محتاجة مراجعة: ": "incelenecek satır: ",
+      "سطور محتاجة مراجعة:": "incelenecek satır: ",
+      "كمّل للفحص بالجدول ده": "Bu tabloyla denetime devam et",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Arapça ve sayıların karıştığı satırlar inceleme için işaretlenir; sıraları tahmin edilmez.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Bu tablo bir görselden okundu. Herhangi bir sonuca güvenmeden önce sayıları kontrol edin.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Bu metinde net bir tablo yok (açıklama, miktar, fiyat). Metni yapıştırın veya tablonun kendisini yükleyin.",
+      "مقدرتش أكمّل بالجدول ده.": "Bu tabloyla devam edemedim."
+    },
+    zh: {
+      "لقيت جدول في الصورة": "我在图片里找到了一张表",
+      "سطور: ": "行数：",
+      "سطور:": "行数：",
+      "أعمدة: ": "列数：",
+      "أعمدة:": "列数：",
+      "سطور محتاجة مراجعة: ": "需复核的行：",
+      "سطور محتاجة مراجعة:": "需复核的行：",
+      "كمّل للفحص بالجدول ده": "用这张表继续检查",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "阿拉伯文和数字混在一起的行会被标记为需复核，不会去猜它们的顺序。",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "这张表是从图片读取的。依赖任何结果之前，请核对数字。",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "这段文字里没有清晰的表格（描述、数量、价格）。请粘贴文字或直接上传表格。",
+      "مقدرتش أكمّل بالجدول ده.": "无法用这张表继续。"
+    },
+    hi: {
+      "لقيت جدول في الصورة": "तस्वीर में मुझे एक तालिका मिली",
+      "سطور: ": "पंक्तियाँ: ",
+      "سطور:": "पंक्तियाँ: ",
+      "أعمدة: ": "स्तंभ: ",
+      "أعمدة:": "स्तंभ: ",
+      "سطور محتاجة مراجعة: ": "जाँचने वाली पंक्तियाँ: ",
+      "سطور محتاجة مراجعة:": "जाँचने वाली पंक्तियाँ: ",
+      "كمّل للفحص بالجدول ده": "इस तालिका के साथ जाँच आगे बढ़ाएँ",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "जिन पंक्तियों में अरबी और अंक मिले हैं उन्हें जाँच के लिए चिह्नित किया जाता है; उनका क्रम अनुमान से नहीं लगाया जाता।",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "यह तालिका तस्वीर से पढ़ी गई है। किसी भी नतीजे पर भरोसा करने से पहले अंक जाँच लें।",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "इस टेक्स्ट में साफ़ तालिका नहीं है (विवरण, मात्रा, कीमत)। टेक्स्ट पेस्ट करें या शीट खुद अपलोड करें।",
+      "مقدرتش أكمّل بالجدول ده.": "इस तालिका के साथ आगे नहीं बढ़ सका।"
+    },
+    id: {
+      "لقيت جدول في الصورة": "Saya menemukan tabel di gambar",
+      "سطور: ": "baris: ",
+      "سطور:": "baris: ",
+      "أعمدة: ": "kolom: ",
+      "أعمدة:": "kolom: ",
+      "سطور محتاجة مراجعة: ": "baris untuk ditinjau: ",
+      "سطور محتاجة مراجعة:": "baris untuk ditinjau: ",
+      "كمّل للفحص بالجدول ده": "Lanjutkan pemeriksaan dengan tabel ini",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Baris yang mencampur Arab dan angka ditandai untuk ditinjau; urutannya tidak ditebak.",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Tabel ini dibaca dari gambar. Periksa angkanya sebelum mengandalkan hasil apa pun.",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Teks ini tidak memuat tabel yang jelas (deskripsi, jumlah, harga). Tempel teksnya atau unggah spreadsheet-nya.",
+      "مقدرتش أكمّل بالجدول ده.": "Saya tidak bisa melanjutkan dengan tabel ini."
+    },
+    ur: {
+      "لقيت جدول في الصورة": "مجھے تصویر میں ایک جدول ملا",
+      "سطور: ": "سطریں: ",
+      "سطور:": "سطریں: ",
+      "أعمدة: ": "کالم: ",
+      "أعمدة:": "کالم: ",
+      "سطور محتاجة مراجعة: ": "جانچنے والی سطریں: ",
+      "سطور محتاجة مراجعة:": "جانچنے والی سطریں: ",
+      "كمّل للفحص بالجدول ده": "اسی جدول کے ساتھ جانچ آگے بڑھائیں",
+      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "جن سطروں میں عربی اور ہندسے ملے ہیں انہیں جانچ کے لیے نشان زد کیا جاتا ہے؛ ان کی ترتیب کا اندازہ نہیں لگایا جاتا۔",
+      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "یہ جدول تصویر سے پڑھا گیا ہے۔ کسی بھی نتیجے پر بھروسا کرنے سے پہلے ہندسے جانچ لیں۔",
+      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "اس متن میں واضح جدول نہیں ہے (تفصیل، مقدار، قیمت)۔ متن چسپاں کریں یا شیٹ خود اپ لوڈ کریں۔",
+      "مقدرتش أكمّل بالجدول ده.": "اس جدول کے ساتھ آگے نہیں بڑھ سکا۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

@@ -829,6 +829,35 @@ function loadMapping(sig){
   } catch(e){ return null; }
 }
 
+/* ---------- نص (OCR أو PDF) → صفوف ----------
+   بنقسّم السطر على مسافتين أو أكتر أو تاب. لو السطر طلع خلية واحدة، بنجرّب
+   الشكل الشائع في الفواتير: وصف … رقم رقم (كمية وسعر/إجمالي). لو مش واضح
+   بنسيبه صف واحد بعمود واحد، والسطر ده بيتعلّم «راجع السطر ده» بدل التخمين. */
+function textToRows(text){
+  const out = [];
+  const lines = String(text || '').split(/\r?\n/);
+  lines.forEach(function(line){
+    const raw = String(line || '').replace(/\u00a0/g, ' ');
+    if (!raw.trim()) { out.push([]); return; }
+    let cells = raw.split(/\s{2,}|\t|\s*\|\s*/).map(c => c.trim()).filter(c => c !== '');
+    if (cells.length < 2){
+      const m = raw.trim().match(/^(.*?\S)\s+(\d[\d.,]*)\s+(\d[\d.,]*)\s*$/);
+      if (m) cells = [m[1].trim(), m[2], m[3]];
+      else cells = [raw.trim()];
+    }
+    out.push(cells);
+  });
+  return out;
+}
+/* علامة «راجع السطر ده»: خلية فيها عربي ولاتيني وأرقام مخلوطين أو ترتيب مش باين */
+function shakyRow(cells){
+  const joined = (cells || []).join(' ');
+  const hasAr = /[\u0600-\u06FF]/.test(joined);
+  const hasLat = /[A-Za-z]/.test(joined);
+  const nums = (joined.match(/\d[\d.,]*/g) || []).length;
+  return (hasAr && hasLat && nums >= 2);
+}
+
 /* ---------- reading files ---------- */
 async function readWorkbook(file){
   const name = file.name || T('ملف', 'file');
@@ -7145,6 +7174,52 @@ function renderAging(){
           return;
         }
         var miss = window.MQReader.missing(r.text, FIELDS);
+        /* النص ده لازم يودّي لفحص حقيقي، مش يقف عند العرض. */
+        if (r.kind === 'image'){
+          var rows = textToRows(r.text);
+          var tb = null;
+          try { tb = detectTable(rows); } catch (e) { tb = null; }
+          if (tb && tb.data && tb.data.length){
+            var shaky = 0;
+            tb.data.forEach(function(d){ if (shakyRow(d.cells)) shaky++; });
+            h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
+              + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('لقيت جدول في الصورة', 'I found a table in the picture')) + '</div>'
+              + '<div style="font-size:13.5px">' + esc(T('سطور: ', 'rows: ')) + esc(String(tb.data.length))
+              + ' · ' + esc(T('أعمدة: ', 'columns: ')) + esc(String(tb.headers.length))
+              + (shaky ? ' · ' + esc(T('سطور محتاجة مراجعة: ', 'rows to review: ')) + esc(String(shaky)) : '')
+              + '</div>'
+              + '<button type="button" id="mqOcrGo" class="btn primary" style="margin-top:10px">' + esc(T('كمّل للفحص بالجدول ده', 'Continue to the check with this table')) + '</button>'
+              + (shaky ? '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.', 'Rows that mix Arabic and numbers are marked for review; their order is not guessed.')) + '</div>' : '')
+              + '</div>';
+            setTimeout(function(){
+              var btn = document.getElementById('mqOcrGo');
+              if (!btn) return;
+              btn.onclick = function(){
+                try {
+                  tb.rowsAll = rows; tb.rowsOffset = 0;
+                  var inv = makeInvoice(f.name || 'image', 'OCR', tb);
+                  inv.machineRead = true;
+                  inv.ocrConfidence = r.confidence || 0;
+                  inv.shakyRows = shaky;
+                  S.invoices = [inv]; S.cur = 0;
+                  go(inv.needsMap ? 'map' : 'sheet');
+                  var host = document.getElementById(inv.needsMap ? 's-map' : 's-sheet');
+                  if (host && !document.getElementById('mqOcrBanner')){
+                    var bn = document.createElement('div');
+                    bn.id = 'mqOcrBanner';
+                    bn.style.cssText = 'margin:12px 0;padding:11px 13px;border-radius:12px;background:#fff8e6;border:1px solid #f0d9a8;font-size:13.5px';
+                    bn.textContent = T('الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.', 'This table was read from a picture. Check the numbers before you rely on any result.')
+                      + (r.confidence ? ' ' + T('ثقة القراءة: ', 'read confidence: ') + r.confidence + '%' : '');
+                    host.insertBefore(bn, host.firstChild);
+                  }
+                } catch (e) { out.innerHTML += '<div class="muted">' + esc(T('مقدرتش أكمّل بالجدول ده.', 'I could not continue with this table.')) + '</div>'; }
+              };
+            }, 0);
+          } else {
+            h += '<div style="margin-top:12px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">'
+              + esc(T('النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.', 'This text has no clear table (description, quantity, price). Paste the text or upload the sheet itself.')) + '</div>';
+          }
+        }
         h += '<div style="margin-top:10px;font-size:14px">'
           + esc(T('النوع: ', 'Type: ')) + esc(r.kind) + ' · '
           + esc(T('الحجم: ', 'Size: ')) + esc(String(r.bytes)) + ' '
