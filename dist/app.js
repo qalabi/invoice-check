@@ -7257,90 +7257,48 @@ function renderAging(){
           var rows = textToRows(r.text);
           var tb = null;
           try { tb = detectTable(rows); } catch (e) { tb = null; }
-          if (tb && tb.data && tb.data.length){
-            /* سطر مش موثوق = ما بيتحسبش. الأرقام السالبة أو الأعمدة الناقصة أو خلط الاتجاهات = قراءة غلط مش بيانات. */
-            var trusted = [], untrusted = [];
-            tb.data.forEach(function(d){
-              var cells = d.cells || [];
-              var bad = shakyRow(cells);
-              cells.forEach(function(c){ var v = String(c == null ? '' : c).trim(); if (/^-/.test(v) && /\d/.test(v)) bad = true; });
-              if (cells.filter(function(c){ return String(c == null ? '' : c).trim() !== ''; }).length < 3) bad = true;
-              (bad ? untrusted : trusted).push(d);
-            });
-            h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
-              + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('لقيت جدول في الصورة', 'I found a table in the picture')) + '</div>'
-              + '<div style="font-size:13.5px">' + esc(T('سطور موثوقة: ', 'trusted rows: ')) + esc(String(trusted.length))
-              + ' · ' + esc(T('سطور مش متقرّية: ', 'rows not read: ')) + esc(String(untrusted.length))
-              + '</div>';
-            if (untrusted.length){
-              h += '<div style="margin-top:10px;font-size:13px">' + esc(T('السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.', 'These rows are not clear in the picture. Here they are as read: type the quantity and price you are sure of, and leave the rest empty.')) + '</div>';
-              untrusted.forEach(function(d, i){
-                var raw = (d.cells || []).join(' ');
-                h += '<div class="mq-ocr-fix" data-raw="' + esc(raw) + '" style="margin-top:8px;padding:8px 10px;border:1px solid #eee;border-radius:10px;background:#fff">'
-                  + '<div style="font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:6px">' + esc(raw) + '</div>'
-                  + '<input class="mq-q" type="number" inputmode="decimal" placeholder="' + esc(T('الكمية', 'quantity')) + '" style="width:90px;font:inherit;padding:4px 6px;margin-inline-end:6px">'
-                  + '<input class="mq-p" type="number" inputmode="decimal" placeholder="' + esc(T('السعر', 'price')) + '" style="width:110px;font:inherit;padding:4px 6px">'
-                  + '</div>';
+          /* صورة = حقول رأسية بس. سحب جدول كامل من صورة مش دقيق، ومش بنعمله. */
+          var hf = {};
+          (function(){
+            var t = String(r.text || '');
+            var pick = function(re){ var m = t.match(re); return m ? String(m[1] || '').trim() : ''; };
+            hf.invoiceNo = pick(/رقم\s*الفاتور[^\d\n]{0,12}([A-Za-z0-9\-\/]{2,})/i) || pick(/invoice\s*(?:no|number|#)[^A-Za-z0-9\n]{0,8}([A-Za-z0-9\-\/]{2,})/i);
+            hf.date = pick(/(\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4})/);
+            hf.seller = pick(/^(?:من|البائع|المورد|seller|from)\s*[:：]\s*(.+)$/im) || (String(t.split(/\r?\n/)[1] || '')).trim();
+            hf.total = pick(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)\s*[:：]?\s*([\d.,]+)/i);
+            hf.vat = pick(/(?:ضريبة|vat)\s*[^\d\n]{0,20}([\d.,]+)/i);
+          })();
+          var box = function(id, label, val){
+            return '<label style="display:block;margin-top:8px;font-size:13px">' + esc(label)
+              + '<input class="mq-hf" data-k="' + id + '" value="' + esc(val) + '" style="display:block;width:100%;margin-top:3px;padding:6px 8px;font:inherit;border:1px solid #ddd;border-radius:8px"></label>';
+          };
+          h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
+            + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('الحقول اللي قدرت أقراها من الصورة', 'The fields I could read from the picture')) + '</div>'
+            + '<div style="font-size:13px;margin-bottom:6px">' + esc(T('راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.', 'Check and correct them — this is a rough reading, not a full table.')) + '</div>'
+            + box('invoiceNo', T('رقم الفاتورة', 'Invoice number'), hf.invoiceNo)
+            + box('date', T('التاريخ', 'Date'), hf.date)
+            + box('seller', T('اسم البائع', 'Seller'), hf.seller)
+            + box('total', T('الإجمالي', 'Total'), hf.total)
+            + box('vat', T('الضريبة', 'VAT'), hf.vat)
+            + '<button type="button" id="mqHfCopy" class="btn ghost" style="margin-top:10px">' + esc(T('انسخ اللي كتبته', 'Copy what I typed')) + '</button>'
+            + '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('للتحليل الكامل ارفع الـPDF أو ملف الـExcel.', 'For the full check, upload the PDF or the Excel file.')) + '</div>'
+            + '</div>';
+          setTimeout(function(){
+            var b = document.getElementById('mqHfCopy');
+            if (!b) return;
+            b.onclick = function(){
+              var vals = [];
+              out.querySelectorAll('.mq-hf').forEach(function(el){
+                if (String(el.value || '').trim()) vals.push(el.getAttribute('data-k') + ': ' + String(el.value).trim());
               });
-            }
-            h += '<button type="button" id="mqOcrGo" class="btn primary" style="margin-top:10px">' + esc(T('كمّل باللي كتبته', 'Continue with what I typed')) + '</button>'
-              + '</div>';
-            setTimeout(function(){
-              var btn = document.getElementById('mqOcrGo');
-              if (!btn) return;
-              btn.onclick = function(){
-                try {
-                  /* السطور الموثوقة + اللي المستخدم كتبه بنفسه. مفيش تخمين. */
-                  var keep = [];
-                  tb.data.forEach(function(d){ if (trusted.indexOf(d) > -1) keep.push(d); });
-                  var fixes = out.querySelectorAll('.mq-ocr-fix');
-                  for (var i = 0; i < fixes.length; i++){
-                    var el = fixes[i];
-                    var q = Number(String(el.querySelector('.mq-q').value || '').replace(',', '.'));
-                    var pr = Number(String(el.querySelector('.mq-p').value || '').replace(',', '.'));
-                    if (!isFinite(q) || !isFinite(pr) || q < 0 || pr < 0 || (q === 0 && pr === 0)) continue;
-                    var raw = el.getAttribute('data-raw') || '';
-                    var cellsArr = new Array(tb.headers.length).fill('');
-                    cellsArr[0] = '';
-                    cellsArr[1] = raw.slice(0, 80);
-                    cellsArr[2] = String(q);
-                    cellsArr[3] = String(pr);
-                    cellsArr[4] = String(Math.round(q * pr * 100) / 100);
-                    keep.push({ rowNo: 0, cells: cellsArr });
-                  }
-                  if (!keep.length){
-                    out.insertAdjacentHTML('beforeend', '<div style="margin-top:8px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">' + esc(T('مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.', 'No row is trusted yet. Type a quantity and a price for at least one row.')) + '</div>');
-                    return;
-                  }
-                  tb.data = keep;
-                  tb.rowsAll = rows; tb.rowsOffset = 0;
-                  var inv = makeInvoice(f.name || 'image', 'OCR', tb);
-                  inv.machineRead = true;
-                  inv.ocrConfidence = r.confidence || 0;
-                  inv.incompleteRows = untrusted.length - (keep.length - trusted.length);
-                  S.invoices = [inv]; S.cur = 0;
-                  go(inv.needsMap ? 'map' : 'sheet');
-                  var host = document.getElementById(inv.needsMap ? 's-map' : 's-sheet');
-                  if (host && !document.getElementById('mqOcrBanner')){
-                    var bn = document.createElement('div');
-                    bn.id = 'mqOcrBanner';
-                    bn.style.cssText = 'margin:12px 0;padding:11px 13px;border-radius:12px;background:#fff8e6;border:1px solid #f0d9a8;font-size:13.5px';
-                    bn.textContent = T('الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.', 'This table was read from a picture. Check the numbers before you rely on any result.')
-                      + (r.confidence ? ' ' + T('ثقة القراءة: ', 'read confidence: ') + r.confidence + '%' : '');
-                    host.insertBefore(bn, host.firstChild);
-                  }
-                } catch (e) { out.innerHTML += '<div class="muted">' + esc(T('مقدرتش أكمّل بالجدول ده.', 'I could not continue with this table.')) + '</div>'; }
-              };
-            }, 0);
-          } else {
-            /* مفيش جدول = مفيش حكم. الكلمة «ناقص» ممنوعة هنا: إحنا مش متأكدين من أي حاجة. */
-            h = '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
-              + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('قراءة تقريبية', 'Rough reading')) + '</div>'
-              + '<div style="font-size:13.5px">' + esc(T('الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.', 'The table is not clear in the picture, so no result is given. Upload the original PDF and you get the full check.')) + '</div>'
-              + '</div>';
-            out.innerHTML = h + '<div style="margin-top:10px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:120px;overflow:auto;white-space:pre-wrap">' + esc(r.text.slice(0, 600)) + '</div>';
-            return;
-          }
+              var txt = vals.join('\n');
+              try {
+                if (navigator.clipboard) navigator.clipboard.writeText(txt);
+                else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+                b.textContent = T('اتنسخ', 'Copied');
+              } catch (e) { b.textContent = T('مقدرتش أنسخ', 'Could not copy'); }
+            };
+          }, 0);
         }
         h += '<div style="margin-top:10px;font-size:14px">'
           + esc(T('النوع: ', 'Type: ')) + esc(r.kind) + ' · '
@@ -7350,7 +7308,7 @@ function renderAging(){
           + '</div>';
         h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
           + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';
-        if (miss.missing.length){
+        if (r.kind !== 'image' && miss.missing.length){
           h += '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
             + '<div style="font-weight:700;margin-bottom:6px">' + esc(T('ناقص للتحليل', 'Missing for the analysis')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13.5px">';
           miss.missing.forEach(function(k){

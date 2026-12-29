@@ -2052,3 +2052,102 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* دفعة ترجمة ١٤: حقول الصورة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "اسم البائع": "Vendeur",
+      "انسخ اللي كتبته": "Copier ce que j'ai saisi",
+      "اتنسخ": "Copié",
+      "مقدرتش أنسخ": "Copie impossible",
+      "الحقول اللي قدرت أقراها من الصورة": "Les champs que j'ai pu lire sur l'image",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Vérifiez-les et corrigez-les : c'est une lecture approximative, pas un tableau complet.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Pour la vérification complète, importez le PDF ou le fichier Excel."
+    },
+    es: {
+      "اسم البائع": "Vendedor",
+      "انسخ اللي كتبته": "Copiar lo que escribí",
+      "اتنسخ": "Copiado",
+      "مقدرتش أنسخ": "No se pudo copiar",
+      "الحقول اللي قدرت أقراها من الصورة": "Los campos que pude leer en la imagen",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Revísalos y corrígelos: es una lectura aproximada, no una tabla completa.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Para la revisión completa, sube el PDF o el archivo Excel."
+    },
+    de: {
+      "اسم البائع": "Verkäufer",
+      "انسخ اللي كتبته": "Meine Eingaben kopieren",
+      "اتنسخ": "Kopiert",
+      "مقدرتش أنسخ": "Kopieren nicht möglich",
+      "الحقول اللي قدرت أقراها من الصورة": "Die Felder, die ich im Bild lesen konnte",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Prüfen und korrigieren Sie sie: das ist eine ungefähre Lesung, keine vollständige Tabelle.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Für die vollständige Prüfung laden Sie das PDF oder die Excel-Datei hoch."
+    },
+    pt: {
+      "اسم البائع": "Vendedor",
+      "انسخ اللي كتبته": "Copiar o que digitei",
+      "اتنسخ": "Copiado",
+      "مقدرتش أنسخ": "Não consegui copiar",
+      "الحقول اللي قدرت أقراها من الصورة": "Os campos que consegui ler na imagem",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Confira e corrija: é uma leitura aproximada, não uma tabela completa.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Para a verificação completa, envie o PDF ou o arquivo Excel."
+    },
+    ru: {
+      "اسم البائع": "Продавец",
+      "انسخ اللي كتبته": "Скопировать введённое",
+      "اتنسخ": "Скопировано",
+      "مقدرتش أنسخ": "Не удалось скопировать",
+      "الحقول اللي قدرت أقراها من الصورة": "Поля, которые удалось прочитать на изображении",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Проверьте и исправьте: это приблизительное чтение, а не полная таблица.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Для полной проверки загрузите PDF или файл Excel."
+    },
+    tr: {
+      "اسم البائع": "Satıcı",
+      "انسخ اللي كتبته": "Yazdıklarımı kopyala",
+      "اتنسخ": "Kopyalandı",
+      "مقدرتش أنسخ": "Kopyalanamadı",
+      "الحقول اللي قدرت أقراها من الصورة": "Görselde okuyabildiğim alanlar",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Kontrol edip düzeltin: bu yaklaşık bir okuma, tam bir tablo değil.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Tam denetim için PDF'i veya Excel dosyasını yükleyin."
+    },
+    zh: {
+      "اسم البائع": "卖方",
+      "انسخ اللي كتبته": "复制我填写的内容",
+      "اتنسخ": "已复制",
+      "مقدرتش أنسخ": "无法复制",
+      "الحقول اللي قدرت أقراها من الصورة": "我从图片里能读到的字段",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "请核对并改正：这是近似读取，不是完整表格。",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "如需完整检查，请上传 PDF 或 Excel 文件。"
+    },
+    hi: {
+      "اسم البائع": "विक्रेता",
+      "انسخ اللي كتبته": "जो लिखा उसे कॉपी करें",
+      "اتنسخ": "कॉपी हो गया",
+      "مقدرتش أنسخ": "कॉपी नहीं हो सका",
+      "الحقول اللي قدرت أقراها من الصورة": "तस्वीर से जो फ़ील्ड मैं पढ़ सका",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "इन्हें जाँचें और सुधारें: यह अनुमानित पठन है, पूरी तालिका नहीं।",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "पूरी जाँच के लिए PDF या Excel फ़ाइल अपलोड करें।"
+    },
+    id: {
+      "اسم البائع": "Penjual",
+      "انسخ اللي كتبته": "Salin yang saya tulis",
+      "اتنسخ": "Tersalin",
+      "مقدرتش أنسخ": "Tidak bisa menyalin",
+      "الحقول اللي قدرت أقراها من الصورة": "Kolom yang bisa saya baca dari gambar",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Periksa dan perbaiki: ini pembacaan perkiraan, bukan tabel lengkap.",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Untuk pemeriksaan penuh, unggah PDF atau berkas Excel."
+    },
+    ur: {
+      "اسم البائع": "بیچنے والا",
+      "انسخ اللي كتبته": "جو لکھا اسے کاپی کریں",
+      "اتنسخ": "کاپی ہو گیا",
+      "مقدرتش أنسخ": "کاپی نہیں ہو سکا",
+      "الحقول اللي قدرت أقراها من الصورة": "تصویر سے جو فیلڈز میں پڑھ سکا",
+      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "انہیں جانچیں اور درست کریں: یہ تخمینی قراءت ہے، مکمل جدول نہیں۔",
+      "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "مکمل جانچ کے لیے PDF یا Excel فائل اپ لوڈ کریں۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
