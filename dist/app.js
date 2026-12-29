@@ -1930,9 +1930,9 @@ function renderSheet(){
   const sumVat = inv.checked ? (inv.sums.expVat != null ? inv.sums.expVat : inv.sums.vat) : (hasRate ? roundN(sumNet * rateN / 100, dp) : 0);
   const badRows = inv.checked ? inv.lines.filter(l => findingsForRow(inv, l.rowNo).length).length : 0;
   $('totals').innerHTML =
-      '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + money(sumNet, dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
+      '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(T('مش محسوب — فيه {n} سطور مش متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(sumNet, dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة مش محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
-    + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
+    + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(T('مش محسوب — فيه {n} سطور مش متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة مش مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
     + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('مفيش مشاكل', 'No problems') + '</span>') : T('لسه ما اتفحصتش', 'Not checked yet'))
@@ -7225,27 +7225,66 @@ function renderAging(){
           var tb = null;
           try { tb = detectTable(rows); } catch (e) { tb = null; }
           if (tb && tb.data && tb.data.length){
-            var shaky = 0;
-            tb.data.forEach(function(d){ if (shakyRow(d.cells)) shaky++; });
+            /* سطر مش موثوق = ما بيتحسبش. الأرقام السالبة أو الأعمدة الناقصة أو خلط الاتجاهات = قراءة غلط مش بيانات. */
+            var trusted = [], untrusted = [];
+            tb.data.forEach(function(d){
+              var cells = d.cells || [];
+              var bad = shakyRow(cells);
+              cells.forEach(function(c){ var v = String(c == null ? '' : c).trim(); if (/^-/.test(v) && /\d/.test(v)) bad = true; });
+              if (cells.filter(function(c){ return String(c == null ? '' : c).trim() !== ''; }).length < 3) bad = true;
+              (bad ? untrusted : trusted).push(d);
+            });
             h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
               + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('لقيت جدول في الصورة', 'I found a table in the picture')) + '</div>'
-              + '<div style="font-size:13.5px">' + esc(T('سطور: ', 'rows: ')) + esc(String(tb.data.length))
-              + ' · ' + esc(T('أعمدة: ', 'columns: ')) + esc(String(tb.headers.length))
-              + (shaky ? ' · ' + esc(T('سطور محتاجة مراجعة: ', 'rows to review: ')) + esc(String(shaky)) : '')
-              + '</div>'
-              + '<button type="button" id="mqOcrGo" class="btn primary" style="margin-top:10px">' + esc(T('كمّل للفحص بالجدول ده', 'Continue to the check with this table')) + '</button>'
-              + (shaky ? '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.', 'Rows that mix Arabic and numbers are marked for review; their order is not guessed.')) + '</div>' : '')
+              + '<div style="font-size:13.5px">' + esc(T('سطور موثوقة: ', 'trusted rows: ')) + esc(String(trusted.length))
+              + ' · ' + esc(T('سطور مش متقرّية: ', 'rows not read: ')) + esc(String(untrusted.length))
+              + '</div>';
+            if (untrusted.length){
+              h += '<div style="margin-top:10px;font-size:13px">' + esc(T('السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.', 'These rows are not clear in the picture. Here they are as read: type the quantity and price you are sure of, and leave the rest empty.')) + '</div>';
+              untrusted.forEach(function(d, i){
+                var raw = (d.cells || []).join(' ');
+                h += '<div class="mq-ocr-fix" data-raw="' + esc(raw) + '" style="margin-top:8px;padding:8px 10px;border:1px solid #eee;border-radius:10px;background:#fff">'
+                  + '<div style="font-family:ui-monospace,monospace;font-size:12.5px;margin-bottom:6px">' + esc(raw) + '</div>'
+                  + '<input class="mq-q" type="number" inputmode="decimal" placeholder="' + esc(T('الكمية', 'quantity')) + '" style="width:90px;font:inherit;padding:4px 6px;margin-inline-end:6px">'
+                  + '<input class="mq-p" type="number" inputmode="decimal" placeholder="' + esc(T('السعر', 'price')) + '" style="width:110px;font:inherit;padding:4px 6px">'
+                  + '</div>';
+              });
+            }
+            h += '<button type="button" id="mqOcrGo" class="btn primary" style="margin-top:10px">' + esc(T('كمّل باللي كتبته', 'Continue with what I typed')) + '</button>'
               + '</div>';
             setTimeout(function(){
               var btn = document.getElementById('mqOcrGo');
               if (!btn) return;
               btn.onclick = function(){
                 try {
+                  /* السطور الموثوقة + اللي المستخدم كتبه بنفسه. مفيش تخمين. */
+                  var keep = [];
+                  tb.data.forEach(function(d){ if (trusted.indexOf(d) > -1) keep.push(d); });
+                  var fixes = out.querySelectorAll('.mq-ocr-fix');
+                  for (var i = 0; i < fixes.length; i++){
+                    var el = fixes[i];
+                    var q = Number(String(el.querySelector('.mq-q').value || '').replace(',', '.'));
+                    var pr = Number(String(el.querySelector('.mq-p').value || '').replace(',', '.'));
+                    if (!isFinite(q) || !isFinite(pr) || q < 0 || pr < 0 || (q === 0 && pr === 0)) continue;
+                    var raw = el.getAttribute('data-raw') || '';
+                    var cellsArr = new Array(tb.headers.length).fill('');
+                    cellsArr[0] = '';
+                    cellsArr[1] = raw.slice(0, 80);
+                    cellsArr[2] = String(q);
+                    cellsArr[3] = String(pr);
+                    cellsArr[4] = String(Math.round(q * pr * 100) / 100);
+                    keep.push({ rowNo: 0, cells: cellsArr });
+                  }
+                  if (!keep.length){
+                    out.insertAdjacentHTML('beforeend', '<div style="margin-top:8px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">' + esc(T('مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.', 'No row is trusted yet. Type a quantity and a price for at least one row.')) + '</div>');
+                    return;
+                  }
+                  tb.data = keep;
                   tb.rowsAll = rows; tb.rowsOffset = 0;
                   var inv = makeInvoice(f.name || 'image', 'OCR', tb);
                   inv.machineRead = true;
                   inv.ocrConfidence = r.confidence || 0;
-                  inv.shakyRows = shaky;
+                  inv.incompleteRows = untrusted.length - (keep.length - trusted.length);
                   S.invoices = [inv]; S.cur = 0;
                   go(inv.needsMap ? 'map' : 'sheet');
                   var host = document.getElementById(inv.needsMap ? 's-map' : 's-sheet');

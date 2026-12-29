@@ -1467,3 +1467,112 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
+
+/* سطور مش متقرّية: ما بتتحسبش، والمستخدم بيكتب اللي متأكد منه. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "سطور موثوقة: ": "lignes fiables : ",
+      "سطور موثوقة:": "lignes fiables : ",
+      "سطور مش متقرّية: ": "lignes non lues : ",
+      "سطور مش متقرّية:": "lignes non lues : ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Ces lignes ne sont pas nettes sur l'image. Les voici telles quelles : saisissez la quantité et le prix dont vous êtes sûr, et laissez vide le reste.",
+      "كمّل باللي كتبته": "Continuer avec ce que j'ai saisi",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Aucune ligne fiable. Saisissez une quantité et un prix pour au moins une ligne.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "non calculé : {n} lignes n'ont pas été lues"
+    },
+    es: {
+      "سطور موثوقة: ": "filas fiables: ",
+      "سطور موثوقة:": "filas fiables: ",
+      "سطور مش متقرّية: ": "filas no leídas: ",
+      "سطور مش متقرّية:": "filas no leídas: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Estas filas no se ven claras en la imagen. Aquí están tal cual: escribe la cantidad y el precio de los que estés seguro, y deja vacío el resto.",
+      "كمّل باللي كتبته": "Continuar con lo que escribí",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ninguna fila es fiable. Escribe cantidad y precio para al menos una fila.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "no calculado: {n} filas no se leyeron"
+    },
+    de: {
+      "سطور موثوقة: ": "zuverlässige Zeilen: ",
+      "سطور موثوقة:": "zuverlässige Zeilen: ",
+      "سطور مش متقرّية: ": "nicht gelesene Zeilen: ",
+      "سطور مش متقرّية:": "nicht gelesene Zeilen: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Diese Zeilen sind im Bild nicht klar. Hier sind sie wie gelesen: Tragen Sie Menge und Preis ein, derer Sie sicher sind, und lassen Sie den Rest leer.",
+      "كمّل باللي كتبته": "Mit meinen Eingaben weiter",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Keine Zeile ist zuverlässig. Tragen Sie für mindestens eine Zeile Menge und Preis ein.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "nicht berechnet: {n} Zeilen wurden nicht gelesen"
+    },
+    pt: {
+      "سطور موثوقة: ": "linhas confiáveis: ",
+      "سطور موثوقة:": "linhas confiáveis: ",
+      "سطور مش متقرّية: ": "linhas não lidas: ",
+      "سطور مش متقرّية:": "linhas não lidas: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Estas linhas não estão claras na imagem. Aqui estão como foram lidas: digite a quantidade e o preço de que tem certeza, e deixe o resto vazio.",
+      "كمّل باللي كتبته": "Continuar com o que digitei",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Nenhuma linha é confiável. Digite quantidade e preço para pelo menos uma linha.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "não calculado: {n} linhas não foram lidas"
+    },
+    ru: {
+      "سطور موثوقة: ": "надёжные строки: ",
+      "سطور موثوقة:": "надёжные строки: ",
+      "سطور مش متقرّية: ": "непрочитанные строки: ",
+      "سطور مش متقرّية:": "непрочитанные строки: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Эти строки нечёткие на изображении. Вот они как прочитаны: введите количество и цену, в которых уверены, остальное оставьте пустым.",
+      "كمّل باللي كتبته": "Продолжить с введённым",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ни одна строка не надёжна. Введите количество и цену хотя бы для одной строки.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "не рассчитано: {n} строк не прочитано"
+    },
+    tr: {
+      "سطور موثوقة: ": "güvenilir satır: ",
+      "سطور موثوقة:": "güvenilir satır: ",
+      "سطور مش متقرّية: ": "okunamayan satır: ",
+      "سطور مش متقرّية:": "okunamayan satır: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Bu satırlar görselde net değil. Okunduğu gibi buradalar: emin olduğunuz miktar ve fiyatı yazın, emin olmadığınızı boş bırakın.",
+      "كمّل باللي كتبته": "Yazdıklarımla devam et",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Güvenilir satır yok. En az bir satır için miktar ve fiyat yazın.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "hesaplanmadı: {n} satır okunamadı"
+    },
+    zh: {
+      "سطور موثوقة: ": "可信行：",
+      "سطور موثوقة:": "可信行：",
+      "سطور مش متقرّية: ": "未读取的行：",
+      "سطور مش متقرّية:": "未读取的行：",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "这些行在图片里不清晰。下面就是读取到的内容：填写你确定的数量和单价，不确定的留空。",
+      "كمّل باللي كتبته": "用我填写的内容继续",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "没有可信的行。至少为一行填写数量和单价。",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "未计算：有 {n} 行没有读到"
+    },
+    hi: {
+      "سطور موثوقة: ": "भरोसेमंद पंक्तियाँ: ",
+      "سطور موثوقة:": "भरोसेमंद पंक्तियाँ: ",
+      "سطور مش متقرّية: ": "न पढ़ी गई पंक्तियाँ: ",
+      "سطور مش متقرّية:": "न पढ़ी गई पंक्तियाँ: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "ये पंक्तियाँ तस्वीर में साफ़ नहीं हैं। जैसी पढ़ी गईं वैसी यहाँ हैं: जिनकी मात्रा और कीमत पर आप निश्चित हैं वे लिखें, बाकी खाली छोड़ें।",
+      "كمّل باللي كتبته": "जो लिखा उसी से आगे बढ़ें",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "कोई भरोसेमंद पंक्ति नहीं। कम से कम एक पंक्ति के लिए मात्रा और कीमत लिखें।",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "गणना नहीं हुई: {n} पंक्तियाँ नहीं पढ़ी गईं"
+    },
+    id: {
+      "سطور موثوقة: ": "baris tepercaya: ",
+      "سطور موثوقة:": "baris tepercaya: ",
+      "سطور مش متقرّية: ": "baris tidak terbaca: ",
+      "سطور مش متقرّية:": "baris tidak terbaca: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Baris ini tidak jelas di gambar. Ini seperti yang terbaca: tulis jumlah dan harga yang Anda yakini, dan biarkan sisanya kosong.",
+      "كمّل باللي كتبته": "Lanjutkan dengan yang saya tulis",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Tidak ada baris yang tepercaya. Tulis jumlah dan harga untuk setidaknya satu baris.",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "tidak dihitung: {n} baris tidak terbaca"
+    },
+    ur: {
+      "سطور موثوقة: ": "قابلِ اعتماد سطریں: ",
+      "سطور موثوقة:": "قابلِ اعتماد سطریں: ",
+      "سطور مش متقرّية: ": "نہ پڑھی گئی سطریں: ",
+      "سطور مش متقرّية:": "نہ پڑھی گئی سطریں: ",
+      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "یہ سطریں تصویر میں واضح نہیں ہیں۔ جیسی پڑھی گئیں ویسی یہاں ہیں: جن کی مقدار اور قیمت پر آپ کو یقین ہے وہ لکھیں، باقی خالی چھوڑ دیں۔",
+      "كمّل باللي كتبته": "جو لکھا اسی کے ساتھ آگے بڑھیں",
+      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "کوئی قابلِ اعتماد سطر نہیں۔ کم از کم ایک سطر کی مقدار اور قیمت لکھیں۔",
+      "مش محسوب — فيه {n} سطور مش متقرّية": "حساب نہیں ہوا: {n} سطریں نہیں پڑھی گئیں"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
