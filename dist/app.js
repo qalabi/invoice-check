@@ -3309,11 +3309,29 @@ function setModeCopy(){
   $$('#modeSeg .psegbtn').forEach(b => b.classList.toggle('on', b.dataset.m === S.mode));
   const mc = $('modeChip');
   if (mc){
-    mc.textContent = au ? T('تلقائي', 'Automatic')
-      : am ? T('تحليل أي ملف', 'Any file analysis')
-      : bm ? T('التكلفة ودراسة الجدوى', 'Cost and feasibility')
-      : (cm ? T('تحليل ملف شركة', 'Company file analysis')
-      : (fm ? T('فحص ملف مقابل متطلباتك', 'File vs your requirements') : T('فحص فواتير', 'Invoice check')));
+    /* اسم الشريحة من خريطة واحدة لكل الأوضاع — أي وضع جديد يتضاف هنا مرة واحدة. */
+    const CHIP = {
+      auto: ['تلقائي', 'Automatic'],
+      invoice: ['فحص فواتير', 'Invoice check'],
+      file: ['فحص ملف مقابل متطلباتك', 'File vs your requirements'],
+      co: ['تحليل ملف شركة', 'Company file analysis'],
+      bud: ['التكلفة ودراسة الجدوى', 'Cost and feasibility'],
+      any: ['تحليل أي ملف', 'Any file analysis'],
+      inventory: ['المخزون والأصناف', 'Inventory and items'],
+      returns: ['المرتجعات', 'Returns'],
+      purchases: ['المشتريات', 'Purchases'],
+      ship: ['سجل الشحنات', 'Shipments log'],
+      parties: ['العملاء والموردون', 'Customers and suppliers'],
+      expenses: ['المصروفات والإيرادات الأخرى', 'Expenses and other income'],
+      profit: ['تكلفة وصافي ربح لكل صنف', 'Cost and net profit per item'],
+      reports: ['التقارير', 'Reports'],
+      debts: ['دفتر الديون', 'Debt ledger'],
+      cashier: ['ورق الكاشير', 'Cashier sheets'],
+      projects: ['المشاريع', 'Projects'],
+      month: ['تقرير مالي شهري', 'Monthly financial report']
+    };
+    const pair = CHIP[S.mode] || CHIP.invoice;
+    mc.textContent = T(pair[0], pair[1]);
     mc.className = 'chip info';
   }
   if (S.mode === 'freight' || S.mode === 'hs'){
