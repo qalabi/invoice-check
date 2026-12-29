@@ -6206,7 +6206,7 @@ function invValues(inv){
     if (f.sev === 'bad') badSet[f.row] = 1; else warnSet[f.row] = 1;
   });
   const val = l => (l.lt != null ? l.lt : ((l.qty != null && l.price != null) ? l.qty * l.price : null));
-  let total = 0, totalKnown = 0, badVal = 0, badKnown = 0, badNoVal = 0;
+  let total = 0, totalKnown = 0, badVal = 0, badKnown = 0, badNoVal = 0, badGap = 0;
   /* سطر دائن (قيمته سالبة) ما يتحسبش «خسارة» — هو بيقلّل الفاتورة مش بيزوّدها. */
   const lineByNo = {};
   inv.lines.forEach(l => { lineByNo[l.rowNo] = l; });
@@ -6216,6 +6216,10 @@ function invValues(inv){
     if (badSet[l.rowNo]){
       if (v != null && v > 0){ badVal += v; badKnown++; }
       else if (v == null) badNoVal++;
+      /* الفرق المؤكد في الأرقام: المسجل − (الكمية × السعر − الخصم). يتجمع بند بند. */
+      if (l.lt != null && l.qty != null && l.price != null){
+        badGap += Math.abs(l.lt - (l.qty * l.price - (l.disc || 0)));
+      }
     }
   });
   /* السطر المكرر بيضاعف مبلغه: قيمته تدخل الخسارة مرة واحدة (الزيادة). */
@@ -6228,7 +6232,8 @@ function invValues(inv){
   return {
     inv: inv, badRows: Object.keys(badSet).length,
     warnRows: Object.keys(warnSet).filter(r => !badSet[r]).length,
-    total: total, totalKnown: totalKnown, badVal: badVal, badKnown: badKnown, badNoVal: badNoVal
+    total: total, totalKnown: totalKnown, badVal: badVal, badKnown: badKnown, badNoVal: badNoVal,
+    badGap: Math.round(badGap * 100) / 100
   };
 }
 
@@ -6256,6 +6261,7 @@ function verdictInvData(){
     badRows: rows.reduce((a, r) => a + r.badRows, 0),
     warnRows: rows.reduce((a, r) => a + r.warnRows, 0),
     badVal: rows.reduce((a, r) => a + r.badVal, 0),
+    badGap: Math.round(rows.reduce((a, r) => a + (r.badGap || 0), 0) * 100) / 100,
     badKnown: rows.reduce((a, r) => a + r.badKnown, 0),
     totalVal: rows.reduce((a, r) => a + r.total, 0),
     headerBad: headerBad, headerWarn: headerWarn,
@@ -6342,15 +6348,17 @@ function renderVerdictInv(){
         VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
         VW.notesEn(D.headerBad) + (D.headerBad === 1 ? ' in the invoice details needs' : ' in the invoice details need') + ' fixing before you send.');
     }
-    const shareVars = {v: money0(D.badVal), t: money0(D.totalVal), p: budShare(share)};
-    /* مفيش سطور عليها أخطاء؟ مفيش مبلغ خسارة يتقال. */
-    sub = D.badRows > 0 && D.badKnown && share != null
-      ? VS('verdict.badShare', shareVars,
-          fmt('السطور هذه قيمتها {v} من {t} في الملف — أي {p} من قيمة الفواتير.', shareVars),
-          fmt('Those rows carry {v} of {t} in the file — {p} of the invoices value.', shareVars))
-      : VS('verdict.badNoValue', {},
-          'ليست كل السطور المعلَّمة فيها إجمالي أو كمية وسعر، فليست كلها ذات قيمة تُحسب.',
-          'Not every flagged row has a line total or a quantity and price, so not all of them have a value to count.');
+    /* رقم واحد بس: الفرق المؤكد في الأرقام، مجموع بند بند من الملف. مفيش نسبة ومفيش مبلغ تاني. */
+    const gapVars = {v: money0(D.badGap || 0)};
+    sub = D.badRows > 0
+      ? (D.badGap > 0
+        ? VS('verdict.gapOne', gapVars,
+            fmt('الفرق المؤكد في الأرقام: {v} — مفصّل سطر بسطر تحت.', gapVars),
+            fmt('Confirmed gap in the figures: {v} — itemised line by line below.', gapVars))
+        : VS('verdict.gapZero', {},
+            'مفيش فرق رقمي مؤكد. الأخطاء المعلَّمة في البيانات نفسها، مش في الحساب.',
+            'No confirmed numeric gap. The flagged problems are in the data itself, not the arithmetic.'))
+      : '';
   } else if (D.warnRows || D.headerWarn){
     kind = 'warn';
     const w = D.warnRows + D.headerWarn;

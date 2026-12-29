@@ -40,6 +40,20 @@
       var tax = norm(inv.hdr && inv.hdr.taxNo);
       var g = grossOf(inv);
       var hits = [], score = 0;
+      /* ٠) سطر مكرر جوه الفاتورة نفسها — نفس اللي بيقوله فحص السطور، عشان ما يتناقضوش */
+      (function () {
+        var seen = {}, dups = [];
+        (inv.lines || []).forEach(function (l, i) {
+          if (l.code == null || l.qty == null || l.price == null) return;
+          var k = [norm(l.code), nz(l.qty), nz(l.price), nz(l.total != null ? l.total : l.lt)].join('|');
+          if (seen[k] != null) dups.push((seen[k] + 1) + ' و' + (i + 1));
+          else seen[k] = i;
+        });
+        if (dups.length) {
+          hits.push({ w: 40, t: T('سطر مكرر جوه الفاتورة: السطور {r} مطابقة حرفيًا، والمجموع محسوب مرتين.', 'Duplicate line inside the invoice: lines {r} are identical, so the amount is counted twice.', { r: dups.join('، ') }) });
+          score += 40;
+        }
+      })();
       /* ١) رقم فاتورة مكرر جوه نفس الدفعة */
       if (no) {
         var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
