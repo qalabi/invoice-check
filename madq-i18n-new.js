@@ -1943,3 +1943,112 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* دفعة ترجمة ١٣: النسخة الاحتياطية والأكواد. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Sauvegarde téléchargée avec {n} clés de données.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Ce fichier n'est pas une sauvegarde valide (JSON illisible).",
+      "الملف ده مش نسخة من مدقّق.": "Ce fichier n'est pas une sauvegarde Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurer {n} clés de données remplacera ce qui est sur cet appareil. Continuer ?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauration annulée : rien n'a changé.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} clés restaurées. La page va se recharger.",
+      "{n} وحدة بيانات على الجهاز": "{n} clés de données sur cet appareil",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Aucun code lisible dans ce fichier : il faut une colonne code et une colonne description."
+    },
+    es: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Copia descargada con {n} claves de datos.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Ese archivo no es una copia válida (JSON ilegible).",
+      "الملف ده مش نسخة من مدقّق.": "Ese archivo no es una copia de Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurar {n} claves de datos reemplazará lo que hay en este dispositivo. ¿Continuar?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauración cancelada: nada cambió.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "Se restauraron {n} claves. La página se recargará ahora.",
+      "{n} وحدة بيانات على الجهاز": "{n} claves de datos en este dispositivo",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "No hay códigos legibles en ese archivo: necesita una columna de código y otra de descripción."
+    },
+    de: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Sicherung heruntergeladen mit {n} Datenschlüsseln.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Diese Datei ist keine gültige Sicherung (JSON nicht lesbar).",
+      "الملف ده مش نسخة من مدقّق.": "Diese Datei ist keine Mudaqqiq-Sicherung.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Das Wiederherstellen von {n} Datenschlüsseln ersetzt, was jetzt auf diesem Gerät liegt. Fortfahren?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Wiederherstellung abgebrochen – nichts geändert.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} Schlüssel wiederhergestellt. Die Seite wird jetzt neu geladen.",
+      "{n} وحدة بيانات على الجهاز": "{n} Datenschlüssel auf diesem Gerät",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "In dieser Datei sind keine lesbaren Codes: Sie braucht eine Code- und eine Beschreibungsspalte."
+    },
+    pt: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Backup baixado com {n} chaves de dados.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Esse arquivo não é um backup válido (JSON ilegível).",
+      "الملف ده مش نسخة من مدقّق.": "Esse arquivo não é um backup do Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurar {n} chaves de dados substituirá o que está neste dispositivo. Continuar?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauração cancelada: nada mudou.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} chaves restauradas. A página vai recarregar agora.",
+      "{n} وحدة بيانات على الجهاز": "{n} chaves de dados neste dispositivo",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Nenhum código legível nesse arquivo: precisa de uma coluna de código e uma de descrição."
+    },
+    ru: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Резервная копия скачана: {n} ключей данных.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Этот файл не является корректной резервной копией (JSON не читается).",
+      "الملف ده مش نسخة من مدقّق.": "Этот файл не резервная копия Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Восстановление {n} ключей данных заменит то, что сейчас на этом устройстве. Продолжить?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Восстановление отменено — ничего не изменилось.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "Восстановлено {n} ключей. Страница сейчас перезагрузится.",
+      "{n} وحدة بيانات على الجهاز": "{n} ключей данных на этом устройстве",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "В этом файле нет читаемых кодов: нужен столбец кода и столбец описания."
+    },
+    tr: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Yedek indirildi: {n} veri anahtarı.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Bu dosya geçerli bir yedek değil (JSON okunamıyor).",
+      "الملف ده مش نسخة من مدقّق.": "Bu dosya bir Mudaqqiq yedeği değil.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} veri anahtarını geri yüklemek bu cihazdakilerin yerine geçer. Devam?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Geri yükleme iptal edildi — hiçbir şey değişmedi.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} anahtar geri yüklendi. Sayfa şimdi yenilenecek.",
+      "{n} وحدة بيانات على الجهاز": "Bu cihazda {n} veri anahtarı",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Bu dosyada okunabilir kod yok: bir kod sütunu ve bir açıklama sütunu gerekiyor."
+    },
+    zh: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "已下载备份，共 {n} 个数据项。",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "该文件不是有效的备份（JSON 无法读取）。",
+      "الملف ده مش نسخة من مدقّق.": "该文件不是 Mudaqqiq 的备份。",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "恢复 {n} 个数据项将替换此设备上的现有内容。继续吗？",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "已取消恢复，没有任何改动。",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "已恢复 {n} 个数据项。页面即将刷新。",
+      "{n} وحدة بيانات على الجهاز": "此设备上有 {n} 个数据项",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "该文件里没有可读取的编码：需要编码列和描述列。"
+    },
+    hi: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "बैकअप डाउनलोड हुआ: {n} डेटा कुंजियाँ।",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "यह फ़ाइल मान्य बैकअप नहीं है (JSON पढ़ा नहीं जा सकता)।",
+      "الملف ده مش نسخة من مدقّق.": "यह फ़ाइल Mudaqqiq का बैकअप नहीं है।",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} डेटा कुंजियाँ बहाल करने से इस डिवाइस पर मौजूद डेटा बदल जाएगा। जारी रखें?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "बहाली रद्द हुई — कुछ नहीं बदला।",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} कुंजियाँ बहाल हुईं। पेज अब रीलोड होगा।",
+      "{n} وحدة بيانات على الجهاز": "इस डिवाइस पर {n} डेटा कुंजियाँ",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "इस फ़ाइल में कोई पढ़ने योग्य कोड नहीं: कोड कॉलम और विवरण कॉलम चाहिए।"
+    },
+    id: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "Cadangan diunduh dengan {n} kunci data.",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Berkas itu bukan cadangan yang sah (JSON tidak terbaca).",
+      "الملف ده مش نسخة من مدقّق.": "Berkas itu bukan cadangan Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Memulihkan {n} kunci data akan mengganti yang ada di perangkat ini. Lanjutkan?",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Pemulihan dibatalkan — tidak ada yang berubah.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} kunci dipulihkan. Halaman akan dimuat ulang sekarang.",
+      "{n} وحدة بيانات على الجهاز": "{n} kunci data di perangkat ini",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Tidak ada kode yang terbaca di berkas itu: perlu kolom kode dan kolom deskripsi."
+    },
+    ur: {
+      "اتنزلت نسخة فيها {n} وحدة بيانات.": "بیک اپ ڈاؤن لوڈ ہو گیا: {n} ڈیٹا کیز۔",
+      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "یہ فائل درست بیک اپ نہیں ہے (JSON پڑھی نہیں جا سکتی)۔",
+      "الملف ده مش نسخة من مدقّق.": "یہ فائل Mudaqqiq کا بیک اپ نہیں ہے۔",
+      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} ڈیٹا کیز بحال کرنے سے اس ڈیوائس کا موجودہ ڈیٹا بدل جائے گا۔ جاری رکھیں؟",
+      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "بحالی منسوخ — کچھ نہیں بدلا۔",
+      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} کیز بحال ہو گئیں۔ صفحہ ابھی دوبارہ لوڈ ہوگا۔",
+      "{n} وحدة بيانات على الجهاز": "اس ڈیوائس پر {n} ڈیٹا کیز",
+      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "اس فائل میں کوئی پڑھنے کے قابل کوڈ نہیں: کوڈ کالم اور تفصیل کالم چاہیے۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
