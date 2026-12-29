@@ -4,6 +4,17 @@
   'use strict';
   var ADD = {
     fr: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Chiffres de votre navigateur, actualisés à l’ouverture de l’écran. Cliquez sur un module pour l’ouvrir.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Articles et mouvements entrants et sortants ; le solde se calcule à partir des mouvements.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Qui doit quoi, et chaque paiement est déduit du solde.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Retour client et retour fournisseur ; le stock se met à jour tout seul.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Un reçu depuis le navigateur ; la vente sort du stock.",
+      "مشاريع وربحية": "Projets et rentabilité",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Recettes et dépenses par projet, avec bénéfice et marge.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Rapprochement bon de commande, réception et facture",
+      "تقارير متقدمة": "Rapports avancés",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Stock, dettes, retours et ventes sur une seule page.",
+
       "التقارير": "Rapports",
       "المخزون والأصناف": "Stock et articles",
       "أصناف وحركة، والرصيد من الحركة.": "Articles et mouvements ; le solde vient des mouvements.",
@@ -51,6 +62,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artículos y movimientos de entrada y salida; el saldo se calcula con los movimientos.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Quién debe qué, y cada pago se descuenta del saldo.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Devolución de cliente y de proveedor; el stock se actualiza solo.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Un recibo desde el navegador; la venta sale del stock.",
+      "مشاريع وربحية": "Proyectos y rentabilidad",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Ingresos y gastos por proyecto, con beneficio y margen.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Conciliación de orden de compra, recepción y factura",
+      "تقارير متقدمة": "Informes avanzados",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Existencias, deudas, devoluciones y ventas en una sola página.",
+
       "التقارير": "Informes",
       "المخزون والأصناف": "Existencias y artículos",
       "أصناف وحركة، والرصيد من الحركة.": "Artículos y movimientos; el saldo sale de los movimientos.",
@@ -98,6 +120,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artikel und Zu- und Abgänge; der Bestand wird aus den Bewegungen berechnet.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Wer wem was schuldet; jede Zahlung wird vom Saldo abgezogen.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Kunden- und Lieferantenrücksendung; der Bestand aktualisiert sich selbst.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Ein Beleg aus dem Browser; der Verkauf geht vom Lager ab.",
+      "مشاريع وربحية": "Projekte und Rentabilität",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Einnahmen und Ausgaben je Projekt, mit Gewinn und Marge.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Abgleich Bestellung, Wareneingang und Rechnung",
+      "تقارير متقدمة": "Erweiterte Berichte",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Lager, Schulden, Rücksendungen und Verkäufe auf einer Seite.",
+
       "التقارير": "Berichte",
       "المخزون والأصناف": "Lager und Artikel",
       "أصناف وحركة، والرصيد من الحركة.": "Artikel und Bewegungen; der Bestand kommt aus den Bewegungen.",
@@ -145,6 +178,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artigos e movimentos de entrada e saída; o saldo é calculado a partir dos movimentos.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Quem deve o quê, e cada pagamento é deduzido do saldo.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Devolução de cliente e de fornecedor; o stock atualiza-se sozinho.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Um recibo a partir do navegador; a venda sai do stock.",
+      "مشاريع وربحية": "Projetos e rentabilidade",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Receita e despesa por projeto, com lucro e margem.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Conciliação de ordem de compra, receção e fatura",
+      "تقارير متقدمة": "Relatórios avançados",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Stock, dívidas, devoluções e vendas numa só página.",
+
       "التقارير": "Relatórios",
       "المخزون والأصناف": "Stock e artigos",
       "أصناف وحركة، والرصيد من الحركة.": "Artigos e movimentos; o saldo vem dos movimentos.",
@@ -192,6 +236,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Позиции и приход-расход; остаток считается по движениям.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Кто кому сколько должен; каждый платёж вычитается из остатка.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Возврат от клиента и поставщику; склад обновляется сам.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Чек из браузера; продажа списывается со склада.",
+      "مشاريع وربحية": "Проекты и рентабельность",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Доход и расход по каждому проекту, с прибылью и маржой.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Сверка заказа, приёмки и счёта",
+      "تقارير متقدمة": "Расширенные отчёты",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Склад, долги, возвраты и продажи на одной странице.",
+
       "التقارير": "Отчёты",
       "المخزون والأصناف": "Склад и позиции",
       "أصناف وحركة، والرصيد من الحركة.": "Позиции и движения; остаток считается по движениям.",
@@ -239,6 +294,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Kalemler ve giriş-çıkış hareketleri; bakiye hareketlerden hesaplanır.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Kim kime ne borçlu; her ödeme bakiyeden düşülür.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Müşteri ve tedarikçi iadesi; stok kendiliğinden güncellenir.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Tarayıcıdan bir fiş; satış stoktan düşer.",
+      "مشاريع وربحية": "Projeler ve kârlılık",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Her proje için gelir ve gider, kâr ve marj ile.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Sipariş, teslim alma ve fatura eşleştirmesi",
+      "تقارير متقدمة": "Gelişmiş raporlar",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Stok, borçlar, iadeler ve satışlar tek sayfada.",
+
       "التقارير": "Raporlar",
       "المخزون والأصناف": "Stok ve kalemler",
       "أصناف وحركة، والرصيد من الحركة.": "Kalemler ve hareketler; bakiye hareketlerden gelir.",
@@ -286,6 +352,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "品项与出入库；结余按出入库计算。",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "谁欠谁多少；每笔付款都从余额中扣除。",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "客户退货与供应商退货；库存自动更新。",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "在浏览器里开收据；销售从库存扣减。",
+      "مشاريع وربحية": "项目与盈利",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "每个项目的收入与支出，以及利润和利润率。",
+      "مطابقة أمر شراء واستلام وفاتورة": "采购单、收货与发票三方匹配",
+      "تقارير متقدمة": "高级报告",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "库存、债务、退货和销售都在一个页面。",
+
       "التقارير": "报告",
       "المخزون والأصناف": "库存与品项",
       "أصناف وحركة، والرصيد من الحركة.": "品项与出入库；结余由出入库计算。",
@@ -333,6 +410,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "किस पर कितना बाकी; हर भुगतान शेष से घटता है।",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "ग्राहक और आपूर्तिकर्ता वापसी; स्टॉक अपने आप बदलता है।",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "ब्राउज़र से रसीद; बिक्री स्टॉक से घटती है।",
+      "مشاريع وربحية": "परियोजनाएँ और लाभप्रदता",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "हर परियोजना का आय-व्यय, लाभ और मार्जिन।",
+      "مطابقة أمر شراء واستلام وفاتورة": "खरीद आदेश, प्राप्ति और बिल का मिलान",
+      "تقارير متقدمة": "उन्नत रिपोर्ट",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "स्टॉक, उधार, वापसी और बिक्री एक ही पेज पर।",
+
       "التقارير": "रिपोर्ट",
       "المخزون والأصناف": "स्टॉक और मदें",
       "أصناف وحركة، والرصيد من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
@@ -380,6 +468,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Barang dan mutasi masuk-keluar; saldo dihitung dari mutasi.",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "Siapa berutang apa; setiap pembayaran mengurangi saldo.",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "Pengembalian pelanggan dan pemasok; stok diperbarui sendiri.",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "Struk dari peramban; penjualan mengurangi stok.",
+      "مشاريع وربحية": "Proyek dan profitabilitas",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "Pendapatan dan biaya per proyek, dengan laba dan margin.",
+      "مطابقة أمر شراء واستلام وفاتورة": "Pencocokan pesanan beli, penerimaan dan faktur",
+      "تقارير متقدمة": "Laporan lanjutan",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "Stok, utang, pengembalian dan penjualan dalam satu halaman.",
+
       "التقارير": "Laporan",
       "المخزون والأصناف": "Stok dan barang",
       "أصناف وحركة، والرصيد من الحركة.": "Barang dan mutasi; saldo dihitung dari mutasi.",
@@ -427,6 +526,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
+      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
+      "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
+      "مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.": "کس پر کتنا باقی ہے؛ ہر ادائیگی بقیہ سے کم ہوتی ہے۔",
+      "مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.": "گاہک اور سپلائر کی واپسی؛ اسٹاک خود بہ خود بدلتا ہے۔",
+      "إيصال من المتصفح، والبيع بيتخصم من المخزون.": "براؤزر سے رسید؛ فروخت اسٹاک سے کم ہوتی ہے۔",
+      "مشاريع وربحية": "منصوبے اور نفع",
+      "إيراد ومصروف لكل مشروع، والربح والهامش.": "ہر منصوبے کی آمد اور خرچ، نفع اور مارجن کے ساتھ۔",
+      "مطابقة أمر شراء واستلام وفاتورة": "خریداری آرڈر، وصولی اور بل کی مطابقت",
+      "تقارير متقدمة": "اعلیٰ رپورٹس",
+      "المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.": "اسٹاک، قرض، واپسیاں اور فروخت ایک ہی صفحے پر۔",
+
       "التقارير": "رپورٹس",
       "المخزون والأصناف": "اسٹاک اور اشیاء",
       "أصناف وحركة، والرصيد من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
