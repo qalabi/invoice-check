@@ -1004,3 +1004,24 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ٩ — «إعدادات الفحص» و«حسابك في كل المواقع» */
+(function () {
+  'use strict';
+  var ADD = {
+    fr: { "إعدادات الفحص": "Réglages du contrôle", "حسابك في كل المواقع": "Votre compte sur tous les sites" },
+    es: { "إعدادات الفحص": "Ajustes de la comprobación", "حسابك في كل المواقع": "Tu cuenta en todos los sitios" },
+    de: { "إعدادات الفحص": "Prüfeinstellungen", "حسابك في كل المواقع": "Ihr Konto auf allen Seiten" },
+    pt: { "إعدادات الفحص": "Definições da verificação", "حسابك في كل المواقع": "A sua conta em todos os sites" },
+    ru: { "إعدادات الفحص": "Настройки проверки", "حسابك في كل المواقع": "Ваш аккаунт на всех сайтах" },
+    tr: { "إعدادات الفحص": "Denetim ayarları", "حسابك في كل المواقع": "Tüm sitelerdeki hesabınız" },
+    zh: { "إعدادات الفحص": "检查设置", "حسابك في كل المواقع": "你在所有站点上的账号" },
+    hi: { "إعدادات الفحص": "जाँच सेटिंग्स", "حسابك في كل المواقع": "सभी साइटों पर आपका खाता" },
+    id: { "إعدادات الفحص": "Pengaturan pemeriksaan", "حسابك في كل المواقع": "Akun Anda di semua situs" },
+    ur: { "إعدادات الفحص": "جانچ کی ترتیبات", "حسابك في كل المواقع": "تمام سائٹوں پر آپ کا اکاؤنٹ" }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();

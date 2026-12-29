@@ -436,7 +436,7 @@ const EN = {
   'أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد': 'Decision tools: seasonality, monthly report, sign-off log',
   'ذكاء الشركات، ٢٢ شركة نافسناها': 'Company intelligence: 22 competitors we studied',
   'حاسبة عائد الادخار': 'Savings yield calculator',
-  'من مجموعة مسار — حسابك في كل المواقع': 'From the Masar group — your account across all sites',
+  'حسابك في كل المواقع': 'Your account on all sites',
   '© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي. · All rights reserved.': '© 2026 Mudaqqiq — All rights reserved. Copying, redesigning, or republishing this site or its data without written permission is not allowed.',
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
@@ -664,7 +664,7 @@ const EN = {
   'الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، مش هتلاقيه.': 'The archive is stored in this browser only, on this device. If you clear browser data or open the tool on another device, it will not be there.',
   'مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.': 'Mudaqqiq — checks your files before you sign them off: invoices, requirements, or a whole company file.',
   'للتواصل:': 'Contact:',
-  'معايير معايير الفحص': 'Check settings parameters',
+  'إعدادات الفحص': 'Check settings',
   'تم': 'Done',
   'تمام': 'OK',
   'رجّع قيم البلد': 'Reset to profile values',
