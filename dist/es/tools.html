@@ -1368,33 +1368,6 @@ window.loadXLSX = function(){
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=126"></script>
 
-<script src="https://qalabi.github.io/invoice-check/madq-insights.js?v=3"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-invoices.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-tax.js?v=23"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-freight.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-ship.js?v=5"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-parties.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-expenses.js?v=6"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-inventory.js?v=6"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-debts.js?v=6"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-returns.js?v=3"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-cashier.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-reports.js?v=1"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-projects.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-match.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-ocr.js?v=6"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-profit.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-purchases.js?v=5"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-month-core.js"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-month.js?v=21"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-archive-io.js?v=3"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-autofix.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-a11y.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-value.js?v=5"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-decide.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-fraud.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-codes.js?v=1"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-backup.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/counter.js?v=21" defer></script>
 <div class="legal-notice" dir="auto" style="max-width:1100px;margin:10px auto 20px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7"><span data-i18n="© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي."><span class="i18n-ar">© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.</span><span class="i18n-en">© 2026 Mudaqqiq — All rights reserved. Copying the site, its design, its data or republishing it without written permission is not allowed.</span></span></div>
 <script>
@@ -1429,5 +1402,6 @@ window.loadXLSX = function(){
 </script>
 <script>(function(){document.querySelectorAll("[data-sec]").forEach(function(b){b.addEventListener("click",function(){var t=document.querySelector('.psegbtn[data-m="'+b.getAttribute("data-sec")+'"]');if(t){t.click();t.scrollIntoView({block:"center"});}});});})();</script>
 <script>(function(){var K="madq-biz-checklist",box=document.getElementById("bizChecklist");if(!box)return;var st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")||{};}catch(e){st={};}box.querySelectorAll(".bcl").forEach(function(c){var i=c.getAttribute("data-i");c.checked=!!st[i];c.addEventListener("change",function(){st[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});});var r=document.getElementById("bclReset");if(r)r.addEventListener("click",function(){st={};try{localStorage.setItem(K,"{}");}catch(e){}box.querySelectorAll(".bcl").forEach(function(c){c.checked=false;});});document.querySelectorAll('[data-cl="1"]').forEach(function(b){b.addEventListener("click",function(){box.hidden=false;box.scrollIntoView({block:"center"});});});})();</script>
+<script src="https://qalabi.github.io/invoice-check/madq-bundle.js?v=1"></script>
 </body>
 </html>

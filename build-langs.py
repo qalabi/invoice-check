@@ -54,6 +54,32 @@ def catalog_tag(lang):
         return ''  # العربية هي النص الأصلي، مش محتاجة كتالوج
     return '<script src="cat.%s.js?v=1"></script>' % lang
 
+BUNDLE_FROM = 'madq-insights.js'   # من هنا لآخر الصفحة: وحدات تُدمج في ملف واحد
+
+def bundle_sources(html):
+    """قائمة ملفات الوحدات اللي بتتحمّل بعد app.js — بتتدمج في madq-bundle.js."""
+    tags = [t.split('?')[0] for t in re.findall(r'<script src="([^"]+)"', html)]
+    if BUNDLE_FROM not in tags:
+        return []
+    start = tags.index(BUNDLE_FROM)
+    out = []
+    for t in tags[start:]:
+        if t.startswith('http') or t.startswith('//'):
+            continue
+        f = t.split('?')[0]
+        if f.startswith('madq-i18n-catalog') or f.startswith('cat.'):
+            continue
+        if os.path.exists(os.path.join(ROOT, f)):
+            out.append(f)
+    return out
+
+def make_bundle(files):
+    parts = ['/* مدقق — وحدات مجمّعة في ملف واحد: عدد الطلبات من 59 إلى ~15. */']
+    for f in files:
+        parts.append('\n/* ---- %s ---- */\n' % f)
+        parts.append(open(os.path.join(ROOT, f), encoding='utf-8').read())
+    return ''.join(parts)
+
 def localize_attrs(html, lang):
     for ar, table in ATTR_TX.items():
         v = table.get(lang)
@@ -87,6 +113,11 @@ def build_page(src, lang):
     h = src
     # الترجمات: ملف اللغة دي بس. العربي مش محتاج كتالوج.
     h = h.replace(CATALOG_TAG, catalog_tag(lang))
+    # الوحدات: تاج واحد بدل عشرات الطلبات (نفس الترتيب).
+    for f in BUNDLE_FILES:
+        h = re.sub(r'<script src="%s(\?[^"]*)?"></script>\s*' % re.escape(f), '', h)
+    if BUNDLE_FILES:
+        h = h.replace('</body>', '<script src="madq-bundle.js?v=1"></script>\n</body>', 1)
     d = 'rtl' if lang in RTL else 'ltr'
     h = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), h, count=1)
     if lang in META:
@@ -133,7 +164,13 @@ def sitemap():
             + '\n'.join(rows) + '\n</urlset>\n')
 
 
+BUNDLE_FILES = []
+
 def main():
+    global BUNDLE_FILES
+    _src = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
+    BUNDLE_FILES = bundle_sources(_src)
+    print('bundle:', len(BUNDLE_FILES), 'files')
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
@@ -161,6 +198,8 @@ def main():
                 out = os.path.join(DIST, lang, page)
             open(out, 'w', encoding='utf-8').write(html)
             n += 1
+    if BUNDLE_FILES:
+        open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(make_bundle(BUNDLE_FILES))
     open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', len(LANGS))
 
