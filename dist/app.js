@@ -6261,7 +6261,7 @@ function renderVerdictInv(){
   const steps = [];
   D.types.filter(t => t.bad).slice(0, 2).forEach(t => {
     steps.push(VS('verdict.stepBlock', {type: t.type, rows: t.rows},
-      '«' + t.type + '» — ' + VW.rows(t.rows) + '. هذه ما توقف القبول، ابدأ بيها.',
+      '«' + t.type + '» — ' + VW.rows(t.rows) + '. هذه وحدها توقف القبول، فابدأ بها.',
       '"' + t.type + '" — ' + VW.rowsEn(t.rows) + '. These block acceptance, start here.'));
   });
   if (D.headerBad) steps.push(VS('verdict.stepHeader', {notes: D.headerBad},
