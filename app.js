@@ -590,7 +590,7 @@ const EN = {
   'غير متقيّم': 'Not evaluated',
   '— أي متطلب غير قادر أقيّمه بيقولك السبب، وغير يُحسب ناقص.': '— anything that cannot be evaluated says why, and is not counted as missing.',
   'xlsx و xls و csv مدعومين.': 'xlsx, xls and csv are supported.',
-  'PDF غير مدعوم ما زال': 'PDF is not supported',
+  'ملفات PDF غير مدعومة حتى الآن': 'PDF is not supported',
   '— قراءة نص PDF داخل المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.': '— reading PDF text in the browser without a server is not reliable, so we do not fake it.',
   'ما الذي نحلله': 'What gets analysed',
   'العجز والزيادة': 'Shortages and surpluses',
