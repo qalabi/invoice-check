@@ -1644,11 +1644,12 @@ function runChecks(inv){
     inv.lines.forEach(function(l){
       const cells = [l.code, l.qty, l.price, l.disc, l.lt, l.lv].map(function(v){ return v == null ? '' : String(v); }).join('|');
       if (!cells.replace(/\|/g, '').trim()) return;
-      if (seen[cells] == null) { seen[cells] = groups.length; groups.push({rows:[l.row], line:l}); }
-      else groups[seen[cells]].rows.push(l.row);
+      if (seen[cells] == null) { seen[cells] = groups.length; groups.push({rows:[l.rowNo], line:l}); }
+      else groups[seen[cells]].rows.push(l.rowNo);
     });
     groups.forEach(function(g){
       if (g.rows.length < 2) return;
+      inv.hasDupRows = true;
       findings.push({scope:'header', sev:'bad', type: T('سطر مكرر', 'Duplicate row'),
         row: g.rows[1],
         why: T('السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.', 'Row {r} is identical to row {f}: same code, quantity, price and total. The amount is counted twice.', {r: g.rows[1], f: g.rows[0]}),
@@ -5311,7 +5312,7 @@ function renderAny(){
   const findHtml = F.length
     ? F.map(f => '<div class="cofind"><div class="h"><span class="chip ' + (f.sev === 'high' ? 'bad' : (f.sev === 'med' ? 'warn' : 'info')) + '">' + esc(sevLabel(f.sev)) + '</span> ' + esc(f.title) + '</div>'
         + '<div class="b">' + esc(f.body) + '</div><div class="m">' + esc(f.rule) + '</div></div>').join('')
-    : '<div class="note"><div>ℹ</div><div>' + esc(T('لا يوجد شيء غلط في البيانات نفسها: لا يوجد تكرار، لا يوجد سطر إجمالي جوّه البيانات، ولا يوجد قيم شاذة واضحة.', 'Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.')) + '</div></div>';
+    : '<div class="note"><div>ℹ</div><div>' + esc(T('لا يوجد شيء غلط في البيانات نفسها: لا يوجد سطر إجمالي جوّه البيانات، ولا يوجد قيم شاذة واضحة.', 'Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.')) + '</div></div>';
 
   const parts = [];
   parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
@@ -5682,9 +5683,12 @@ function showAutoNotice(pick, name){
 }
 
 function openModePanel(){
+  /* المحدد مخفي في الرئيسية بتصميم المرحلة ١ — الزرار لازم يوريه فعلًا مش يعمل ولا حاجة. */
+  const seg = $('modeSeg');
+  const hidden = !seg || getComputedStyle(seg).display === 'none';
+  if (hidden) document.body.classList.add('show-modes');
   const d = $('morePanel');
   if (d){ d.open = true; }
-  const seg = $('modeSeg');
   if (seg) seg.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 
@@ -6115,12 +6119,23 @@ function invValues(inv){
   });
   const val = l => (l.lt != null ? l.lt : ((l.qty != null && l.price != null) ? l.qty * l.price : null));
   let total = 0, totalKnown = 0, badVal = 0, badKnown = 0, badNoVal = 0;
+  /* سطر دائن (قيمته سالبة) ما يتحسبش «خسارة» — هو بيقلّل الفاتورة مش بيزوّدها. */
+  const lineByNo = {};
+  inv.lines.forEach(l => { lineByNo[l.rowNo] = l; });
   inv.lines.forEach(l => {
     const v = val(l);
     if (v != null){ total += v; totalKnown++; }
     if (badSet[l.rowNo]){
-      if (v != null){ badVal += v; badKnown++; } else badNoVal++;
+      if (v != null && v > 0){ badVal += v; badKnown++; }
+      else if (v == null) badNoVal++;
     }
+  });
+  /* السطر المكرر بيضاعف مبلغه: قيمته تدخل الخسارة مرة واحدة (الزيادة). */
+  inv.findings.forEach(f => {
+    if (f.scope !== 'header' || f.type !== 'سطر مكرر' || f.row == null) return;
+    const l = lineByNo[f.row];
+    const v = l ? val(l) : null;
+    if (v != null && v > 0){ badVal += v; badKnown++; }
   });
   return {
     inv: inv, badRows: Object.keys(badSet).length,
@@ -6227,6 +6242,13 @@ function renderVerdictInv(){
         : VS('verdict.rowsBadOne', {rows: D.badRows},
             arRows + ' قبل الإرسال.',
             enRows + ' fixing before you send it.');
+      /* مع سطور فيها أخطاء، فيه كمان ملاحظات حرجة على بيانات الفاتورة نفسها — تتقال،
+         وإلا الحكم يبان أصغر من المشكلة. */
+      if (D.headerBad){
+        head += ' ' + (isEN()
+          ? (D.headerBad === 1 ? 'There is also one critical note on the invoice details themselves.' : 'There are also ' + D.headerBad + ' critical notes on the invoice details themselves.')
+          : (D.headerBad === 1 ? 'وفيه أيضًا ملاحظة حرجة واحدة على بيانات الفاتورة نفسها.' : 'وفيه أيضًا ' + D.headerBad + ' ملاحظات حرجة على بيانات الفاتورة نفسها.'));
+      }
     } else {
       head = VS('verdict.headerBad', {notes: D.headerBad},
         VW.notes(D.headerBad) + ' في بيانات الفاتورة نفسها لازم تتظبط قبل الإرسال.',
@@ -6339,7 +6361,7 @@ function renderVerdictAny(){
   } else {
     kind = 'ok';
     head = VS('verdict.anyOk', {},
-      'الملف نضيف من ناحية البيانات: لا يوجد تكرار، ولا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.',
+      'الملف نضيف من ناحية البيانات: لا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.',
       'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
     sub = VS('verdict.anyOkSub', {},
       'الخطوة ما عده: قوللي تريد تعرف ماذا منه، وأنا أحسبه من نفس الأرقام.',
@@ -6542,7 +6564,7 @@ function axCleanHTML(){
   return '<div class="axblk">'
     + '<h3 class="pt">' + esc(T('نضّف الملف من غير معادلات', 'Clean the file without formulas')) + '</h3>'
     + (nothing
-      ? '<div class="axsum">' + esc(T('لا يوجد تكرار ولا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف مثل ما هو.', 'No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.')) + '</div>'
+      ? '<div class="axsum">' + esc(T('لا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف مثل ما هو.', 'No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.')) + '</div>'
       : '<ul class="axlist">' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>')
     + '<div class="axrow" style="margin-top:10px">'
     + '<button class="btn" id="axDl" type="button">' + esc(T('نزّل نسخة منضّفة (CSV)', 'Download the cleaned copy (CSV)')) + '</button>'
