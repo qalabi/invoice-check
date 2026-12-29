@@ -7556,9 +7556,11 @@ function renderAging(){
         h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
           + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';
         /* الصورة: الحقول الرأسية هي كل اللي بنقدر نقوله. الشريط لازم يعدّها بصدق. */
-        var imgHave = 0, imgTotal = 5;
+        /* العدّ من الحقول المعروضة نفسها، مش رقم ثابت — أي حقل جديد يدخل العدّ تلقائيًا. */
+        var imgKeys = ['invoiceNo','date','seller','total','vat','taxNo'];
+        var imgHave = 0, imgTotal = imgKeys.length;
         if (r.kind === 'image'){
-          imgHave = ['invoiceNo','date','seller','total','vat'].filter(function(k){ return String((hf && hf[k]) || '').trim() !== ''; }).length;
+          imgHave = imgKeys.filter(function(k){ return String((hf && hf[k]) || '').trim() !== ''; }).length;
         }
         if (r.kind === 'image' && imgHave < imgTotal){
           h += '<div style="margin-top:12px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px;font-size:13.5px">'
@@ -7566,7 +7568,7 @@ function renderAging(){
                     imgHave + ' of ' + imgTotal + ' fields are visible. Fill the rest before checking — reading a picture is approximate.'))
             + '</div>';
         } else if (r.kind === 'image'){
-          h += '<div style="margin-top:12px;color:#1e7b4f;font-weight:600">' + esc(T('الحقول الخمسة ظاهرة — راجعها قبل الفحص.', 'All five fields are visible — review them before checking.')) + '</div>';
+          h += '<div style="margin-top:12px;color:#1e7b4f;font-weight:600">' + esc(T('كل الحقول ظاهرة — راجعها قبل الفحص.', 'All fields are visible — review them before checking.')) + '</div>';
         } else if (miss.missing.length){
           h += '<div style="margin-top:12px;padding:12px 14px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:12px">'
             + '<div style="font-weight:700;margin-bottom:6px">' + esc(T('ناقص للتحليل', 'Missing for the analysis')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13.5px">';
