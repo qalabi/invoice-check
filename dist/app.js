@@ -111,25 +111,25 @@ const PROFILES = [
    note:'إعداد عام: لا يوجد نسبة ضريبة أو طول رقم ضريبي مفروض. اكتب نسبتك وطول الرقم بنفسك، أو اختار بلد من القايمة. أي فحص بيعتمد على خانة فاضية بيتخطى، والأداة تخبرك إنه اتخطى.',
    noteEn:'General profile: no VAT rate or tax-number length is assumed. Enter your own, or pick a country from the list. Any check that depends on an empty field is skipped, and the tool tells you it was skipped.'},
   {key:'sa', name:'السعودية', nameEn:'Saudi Arabia', currency:'SAR', decimals:2, vatRate:'15', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://zatca.gov.sa/', note:'نسبة ضريبة القيمة المضافة القياسية 15%. طول الرقم الضريبي غير مفروض هنا — سيبه فاضي لو غير متأكد.', noteEn:'Standard VAT rate 15%. Tax-number length is not assumed here; leave it empty unless you are sure.'},
+   src:'https://zatca.gov.sa/en/RulesRegulations/VAT/Pages/About-Vat.aspx', note:'نسبة ضريبة القيمة المضافة القياسية 15%. طول الرقم الضريبي غير مفروض هنا — سيبه فاضي لو غير متأكد.', noteEn:'Standard VAT rate 15%. Tax-number length is not assumed here; leave it empty unless you are sure.'},
   {key:'ae', name:'الإمارات', nameEn:'United Arab Emirates', currency:'AED', decimals:2, vatRate:'5', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://tax.gov.ae/', note:'نسبة ضريبة القيمة المضافة القياسية 5%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 5%. Tax-number length is not assumed here.'},
+   src:'https://tax.gov.ae/en/faq.aspx', note:'نسبة ضريبة القيمة المضافة القياسية 5%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 5%. Tax-number length is not assumed here.'},
   {key:'gb', name:'بريطانيا', nameEn:'United Kingdom', currency:'GBP', decimals:2, vatRate:'20', taxNoLen:'9', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.gov.uk/vat-registration', note:'نسبة الضريبة القياسية 20%، ورقم تسجيل الضريبة 9 أرقام.', noteEn:'Standard VAT rate 20%, and a VAT registration number of 9 digits.'},
+   src:'https://www.gov.uk/vat-rates', srcAlt:'https://design.tax.service.gov.uk/hmrc-design-patterns/vat-registration-number', note:'نسبة الضريبة القياسية 20%، ورقم تسجيل الضريبة 9 أرقام.', noteEn:'Standard VAT rate 20%, and a VAT registration number of 9 digits.'},
   {key:'de', name:'ألمانيا', nameEn:'Germany', currency:'EUR', decimals:2, vatRate:'19', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.bzst.de/', note:'نسبة الضريبة القياسية 19%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 19%. Tax-number length is not assumed here.'},
+   src:'https://usth.bundesfinanzministerium.de/usth/2024/A-Umsatzsteuergesetz/IV-Steuer-und-Vorsteuer/Paragraf-12/inhalt.html', note:'نسبة الضريبة القياسية 19%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 19%. Tax-number length is not assumed here.'},
   {key:'fr', name:'فرنسا', nameEn:'France', currency:'EUR', decimals:2, vatRate:'20', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.impots.gouv.fr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
+   src:'https://bofip.impots.gouv.fr/bofip/1376-PGP.html/identifiant%3DBOI-TVA-LIQ-20-20140919', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
   {key:'tr', name:'تركيا', nameEn:'Turkey', currency:'TRY', decimals:2, vatRate:'20', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.gib.gov.tr/', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
+   src:'https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf', note:'نسبة الضريبة القياسية 20%. طول الرقم الضريبي غير مفروض هنا.', noteEn:'Standard VAT rate 20%. Tax-number length is not assumed here.'},
   {key:'it', name:'إيطاليا', nameEn:'Italy', currency:'EUR', decimals:2, vatRate:'22', taxNoLen:'11', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.agenziaentrate.gov.it/', note:'نسبة الضريبة القياسية 22%، ورقم ضريبة القيمة المضافة 11 رقم.', noteEn:'Standard VAT rate 22%, and an 11-digit VAT number.'},
+   src:'https://www.agenziaentrate.gov.it/portale/iva-regole-generali-aliquote-esenzioni-pagamento/norme-generali-e-aliquote', srcAlt:'https://www.agenziaentrate.gov.it/portale/agenzia/amministrazione-trasparente/servizi-erogati/carta-servizi/i-nostri-servizi/area-identificazione-del-contribuente/partita-iva', note:'نسبة الضريبة القياسية 22%، ورقم ضريبة القيمة المضافة 11 رقم.', noteEn:'Standard VAT rate 22%, and an 11-digit VAT number.'},
   {key:'es', name:'إسبانيا', nameEn:'Spain', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://sede.agenciatributaria.gob.es/', note:'نسبة الضريبة القياسية 21%. الرقم الضريبي 9 خانات فيها حروف، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The tax number is 9 characters and includes letters, so no digit length is assumed here.'},
+   src:'https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html', note:'نسبة الضريبة القياسية 21%. الرقم الضريبي 9 خانات فيها حروف، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The tax number is 9 characters and includes letters, so no digit length is assumed here.'},
   {key:'nl', name:'هولندا', nameEn:'Netherlands', currency:'EUR', decimals:2, vatRate:'21', taxNoLen:'', taxNoShape:'any', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.belastingdienst.nl/', note:'نسبة الضريبة القياسية 21%. رقم الضريبة الهولندي فيه حرف B جوه، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The Dutch VAT number contains a B, so no digit length is assumed here.'},
+   src:'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/btw_berekenen/btw_tarief/btw_tarief', note:'نسبة الضريبة القياسية 21%. رقم الضريبة الهولندي فيه حرف B جوه، فطول الأرقام غير مفروض هنا.', noteEn:'Standard VAT rate 21%. The Dutch VAT number contains a B, so no digit length is assumed here.'},
   {key:'pl', name:'بولندا', nameEn:'Poland', currency:'PLN', decimals:2, vatRate:'23', taxNoLen:'10', taxNoShape:'digits', taxNoPrefix:'', taxNoSuffix:'', codeLen:'', codeNumeric:false, checkScheme:'none',
-   src:'https://www.podatki.gov.pl/', note:'نسبة الضريبة القياسية 23%، والرقم الضريبي 10 أرقام.', noteEn:'Standard VAT rate 23%, and a 10-digit tax number.'}
+   src:'https://podatki.gov.pl/en/value-added-tax/general-vat-rules-and-rates', srcAlt:'https://www.biznes.gov.pl/pl/portal/001406', note:'نسبة الضريبة القياسية 23%، والرقم الضريبي 10 أرقام.', noteEn:'Standard VAT rate 23%, and a 10-digit tax number.'}
 ];
 function profClone(p){ return JSON.parse(JSON.stringify(p)); }
 function profMerge(p){
@@ -144,6 +144,11 @@ function profFind(key){
 function profName(p){ return (isEN() ? ((p && p.nameEn) || (p && p.name)) : (p && p.name)) || T('مخصص', 'Custom'); }
 function profNote(p){ return (isEN() ? ((p && p.noteEn) || (p && p.note)) : (p && p.note)) || ''; }
 function profSrc(p){ return (isEN() ? ((p && p.srcEn) || (p && p.src)) : (p && p.src)) || ''; }
+/* المصدر الرسمي اللي جواه الرقم، ومصدر تاني لو الرقم التاني (طول الرقم الضريبي) من صفحة تانية */
+function profSources(p){
+  const a = profSrc(p), b = (p && p.srcAlt) || '';
+  return b ? (a ? a + ' · ' + b : b) : a;
+}
 function profLabel(p){ return profName(p) + (p && p.edited ? T(' (معدّل)', ' (edited)') : ''); }
 function profBlank(p){
   return !(Number(p && p.vatRate) > 0) && !Number(p && p.taxNoLen) && !Number(p && p.codeLen)
@@ -2180,7 +2185,7 @@ function profReportBlock(list){
         ? '<div class="skipped"><b>' + esc(T('فحوص اتخطت لكي معايير الفحص:', 'Checks skipped because of the country profile:')) + '</b><ul>' + g.skipped.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>'
         : '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('كل الفحوص اشتغلت — معايير الفحص فيه كل القيم التي محتاجاها.', 'All checks ran — the country profile has every value they need.')) + '</div>')
     + (profNote(g.p) ? '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(profNote(g.p)) + '</div>' : '')
-    + (profSrc(g.p) ? '<div class="muted" style="font-size:11.5px;margin-top:3px">' + esc(profSrc(g.p)) + '</div>' : '')
+    + (profSources(g.p) ? '<div class="muted" style="font-size:11.5px;margin-top:3px">' + esc(profSources(g.p)) + '</div>' : '')
     + '</div>').join('');
 }
 
@@ -2359,7 +2364,7 @@ function renderPaper(){
    <div class="profbox">
      <b>${esc(T('معايير الفحص:', 'Check settings:'))}</b> ${esc(profLabel(inv.profile))} — ${esc(profShort(inv.profile))}
      ${(inv.skipped && inv.skipped.length) ? '<div style="margin-top:4px"><b>' + esc(T('فحوص اتخطت:', 'Checks skipped:')) + '</b> ' + inv.skipped.map(s => esc(s)).join(' ') + '</div>' : ''}
-     ${profSrc(inv.profile) ? '<div style="margin-top:4px;font-size:10.5px">' + esc(profSrc(inv.profile)) + '</div>' : ''}
+     ${profSources(inv.profile) ? '<div style="margin-top:4px;font-size:10.5px">' + esc(profSources(inv.profile)) + '</div>' : ''}
    </div>
    <div class="sign">
      <div class="s"><div class="line"></div><div class="k">${esc(T('اسم المراجع', 'Reviewer name'))}</div></div>
@@ -2620,7 +2625,7 @@ function profSyncUI(rebuild){
   if (chip){ chip.textContent = profLabel(p) + (profBlank(p) ? T(' · قواعد عامة', ' · general rules') : ''); chip.className = 'chip ' + (profBlank(p) ? 'info' : 'info'); }
   const sum = $('profSum'); if (sum) sum.textContent = profShort(p);
   const nt = $('profNoteTxt'); if (nt) nt.textContent = profNote(p);
-  const mn = $('profModalNote'); if (mn) mn.textContent = profNote(p) + (profSrc(p) ? ' ' + profSrc(p) : '');
+  const mn = $('profModalNote'); if (mn) mn.textContent = profNote(p) + (profSources(p) ? ' ' + profSources(p) : '');
   if (typeof renderDetect === 'function') renderDetect();
   if (rebuild) renderProfFields();
 }
