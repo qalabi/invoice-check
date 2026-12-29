@@ -183,6 +183,7 @@ def sitemap():
 
 
 BUNDLE_FILES = []
+BUNDLE_VER = '1'
 
 def main():
     global BUNDLE_FILES
@@ -217,7 +218,22 @@ def main():
             open(out, 'w', encoding='utf-8').write(html)
             n += 1
     if BUNDLE_FILES:
-        open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(make_bundle(BUNDLE_FILES))
+        body = make_bundle(BUNDLE_FILES)
+        open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(body)
+        # بصمة المحتوى: أي تغيير في أي وحدة يغيّر الرابط، فما حدش ياخد نسخة قديمة من الكاش
+        global BUNDLE_VER
+        import hashlib
+        BUNDLE_VER = hashlib.md5(body.encode('utf-8')).hexdigest()[:8]
+        for root_dir, _dirs, files in os.walk(DIST):
+            for fn in files:
+                if fn.endswith('.html'):
+                    fp = os.path.join(root_dir, fn)
+                    h = open(fp, encoding='utf-8').read()
+                    if 'madq-bundle.js?v=' in h:
+                        import re as _re
+                        h = _re.sub(r'madq-bundle\.js\?v=[^"]*', 'madq-bundle.js?v=' + BUNDLE_VER, h)
+                        open(fp, 'w', encoding='utf-8').write(h)
+        print('bundle version:', BUNDLE_VER)
     # الخريطة الكاملة (٢٨ رابط) جاية من sitemap-source.xml — بتغلب المولَّد
     src_map = os.path.join(ROOT, 'sitemap-source.xml')
     if os.path.exists(src_map):
