@@ -156,10 +156,10 @@
   function currentInv() {
     try {
       /* S معرّفة كـconst في app.js: موجودة كاسم عام لكن مش خاصية على window */
-      var S = (typeof window.S !== 'undefined' && window.S) ? window.S : (typeof S !== 'undefined' ? S : null);
-      if (!S || !S.invoices || !S.invoices.length) return null;
-      if (S.invoices.length === 1) return S.invoices[0];
-      return S.invoices.filter(function (i) { return i.checked; })[0] || S.invoices[0];
+      var st = (typeof window.S !== 'undefined' && window.S) ? window.S : (typeof S !== 'undefined' ? S : null);
+      if (!st || !st.invoices || !st.invoices.length) return null;
+      if (st.invoices.length === 1) return st.invoices[0];
+      return st.invoices.filter(function (i) { return i.checked; })[0] || st.invoices[0];
     } catch (e) { return null; }
   }
 
