@@ -6081,7 +6081,8 @@ function autoFillMapping(inv){
     if (inv.mapping.price !== '' && li !== '' && li != null && Number(li) !== Number(inv.mapping.price)){
       let same = 0, both = 0;
       inv.data.forEach(r => {
-        const a = toNum(r[inv.mapping.price]), b = toNum(r[li]);
+        const cells = (r && r.cells) || [];
+        const a = toNum(cells[inv.mapping.price]), b = toNum(cells[li]);
         if (a == null || b == null) return;
         both++;
         if (Math.abs(a - b) < 0.005) same++;
