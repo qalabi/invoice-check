@@ -78,7 +78,7 @@ MQ_C.push({
 MQ_C.push({
   id:'routific', g:'g4', name:'Routific',
   ar:'Routific', en:'Routific',
-  exc_ar:'تسعير بالطلب لا المستخدم، ومسارات توصيل بتتحسب في دقايق.',
+  exc_ar:'تسعير بالطلب لا المستخدم، ومسارات توصيل بتتحسب في دقائق.',
   exc_en:'Pricing per order, not per user, and delivery routes computed in minutes.',
   facts:[
     { ar:'مجاني لحد ١٠٠ طلب في الشهر، و١٥٠ دولار شهريًا لحد ١٠٠٠ طلب، وبعدها سنتات للطلب، وكل المميزات مفتوحة.', en:'Free up to 100 orders a month, $150 a month up to 1,000 orders, then cents per order, with every feature open.',
@@ -86,7 +86,7 @@ MQ_C.push({
     { ar:'تقول إن عملاءها شافوا مسافة ووقت قيادة أقل ١٥٪ لـ٤٠٪ مقارنة بالتخطيط اليدوي.', en:'It says its customers saw 15%–40% less mileage and drive time than manual planning.',
       mark:'wn', src:'https://routific.com/pricing', lbl:'Routific pricing' }
   ],
-  pros_ar:['أنضف نموذج تسعير في القايمة: بيدفع على قد شغله','نتيجة فورية: مسارات في دقايق','تتبع للعميل وإثبات تسليم بالصورة والتوقيع','API يدخل جوه أي نظام'],
+  pros_ar:['أنضف نموذج تسعير في القايمة: يدفع بقدر استعماله','نتيجة فورية: مسارات في دقائق','تتبع للعميل وإثبات تسليم بالصورة والتوقيع','API يدخل جوه أي نظام'],
   pros_en:['The cleanest pricing model on the list: pay for the work','Immediate results: routes in minutes','Customer tracking and proof of delivery with photo and signature','An API that fits into any system'],
   cons_ar:['توزيع وتوصيل فقط، لا يوجد تصنيع ولا مخزون','سقفها صغير، بتبدأ تخنق عند الأحجام الكبيرة','لا يوجد تخطيط متعدد الأيام ولا قيود مصنع'],
   cons_en:['Delivery and routing only, with no manufacturing or inventory','Its ceiling is low; it starts to strain at large volumes','No multi-day planning and no plant constraints'],

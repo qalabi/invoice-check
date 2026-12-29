@@ -55,7 +55,7 @@ MQ_C.push({
   ],
   pros_ar:['بيانات وسياق المنطقة، وهذا التي الكبار لا يعملوه','تعمل من غير فريق داتا عند العميل','تغطي تجزئة ولوجستيات وموارد بشرية في منصة واحدة','تمويل قوي وظهر إقليمي، والدعم بالعربي'],
   pros_en:['Regional data and context, which the big players do not do','Runs without a data team at the customer','Covers retail, logistics and HR in one platform','Strong funding and regional backing, with Arabic support'],
-  cons_ar:['صغيرة: ١٠ عملاء وقت الجولة','كل النتايج من تجربة واحدة في قطاع واحد','بتنافس o9 وPalantir على نفس الميزانيات، وهذا صعب','لا يوجد أسعار معلنة ولا منتج تقدر تجربه لوحدك'],
+  cons_ar:['صغيرة: ١٠ عملاء وقت الجولة','كل النتايج من تجربة واحدة في قطاع واحد','بتنافس o9 وPalantir على نفس الميزانيات، وهذا صعب','لا يوجد أسعار معلنة ولا منتج يمكن تجربته لوحدك'],
   cons_en:['Small: 10 customers at the time of the round','All results come from one pilot in one sector','Competes with o9 and Palantir for the same budgets, which is hard','No published pricing and no product you can try alone'],
   take:[
     { ar:'عربي وإنجليزي وسياق محلي من أول شاشة.', en:'Arabic, English and local context from the first screen.', st:'have' },

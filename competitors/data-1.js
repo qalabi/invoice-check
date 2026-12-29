@@ -19,7 +19,7 @@ window.MQ_META = {
   strengths: [
     { ar:'محرك تحسين رياضي حقيقي: بيبيعوا أفضل حل تحت القيود، غير تحذير.', en:'A real mathematical optimisation engine: they sell the best feasible plan, not a warning.',
       who:'Makkook, Optessa, River Logic, ToolsGroup, Kinaxis, Routific' },
-    { ar:'سيناريوهات ومقارنة بدائل في دقايق.', en:'Scenarios and side-by-side alternatives in minutes.',
+    { ar:'سيناريوهات ومقارنة بدائل في دقائق.', en:'Scenarios and side-by-side alternatives in minutes.',
       who:'Kinaxis, River Logic, o9, ToolsGroup' },
     { ar:'ربط القرار بالأموال، لا الوحدات.', en:'Tying the decision to money, not to units.',
       who:'River Logic, Makkook, ToolsGroup' },
@@ -83,9 +83,9 @@ MQ_C.push({
     { ar:'داتا العميل بتفضل على سيرفراته، كلام الشركة.', en:'Client data stays on the client\u2019s own servers, the company\u2019s claim.',
       mark:'wn', src:'https://shark-tank-egypt.directory/en/makkook-ai/', lbl:'دليل برنامج ريادة أعمال تلفزيوني' }
   ],
-  pros_ar:['جوهر رياضي يعطي أفضل حل تحت القيود، غير اقتراح يتناقش فيه','أهداف متعددة في نموذج واحد: إنتاج وتأخير وتكلفة','بتحسّن الشركة كلها غير المصنع فقط','تقيس جودة الحل وبتشرح البدائل والمقايضات','بتنشر على سيرفر العميل، فالداتا ما بتخرجش','تكلفتها لمصنع مصري أقل بكتير من منصة عالمية'],
+  pros_ar:['جوهر رياضي يعطي أفضل حل تحت القيود، غير اقتراح يتناقش فيه','أهداف متعددة في نموذج واحد: إنتاج وتأخير وتكلفة','بتحسّن الشركة كلها غير المصنع فقط','تقيس جودة الحل وبتشرح البدائل والمقايضات','تُنشر على سيرفر العميل، فالداتا لا تخرج','تكلفتها لمصنع محلي أقل بكثير من منصة عالمية'],
   pros_en:['A mathematical core that returns the best feasible plan, not a suggestion to debate','Several objectives in one model: output, lateness, cost','Optimises the whole company, not just the plant','Scores the quality of the solution and explains alternatives and trade-offs','Deploys on the customer\u2019s server, so data does not leave','Far cheaper than a global platform for a local factory'],
-  cons_ar:['صغيرة: ٦ عملاء وعمر قصير، فمخاطرة استمرارية حقيقية','كل عميل محتاج نمذجة مخصصة، فالبيع ما بيتوسعش لوحده','تغطية جغرافية ضيقة','لا يوجد منتج تقدر تجربه لوحدك، كله ديمو ومكالمات مبيعات','التسعير غير معلن، فالمقارنة صعبة'],
+  cons_ar:['صغيرة: ٦ عملاء وعمر قصير، فمخاطرة استمرارية حقيقية','كل عميل محتاج نمذجة مخصصة، فالبيع لا يتوسّع لوحده','تغطية جغرافية ضيقة','لا يوجد منتج يمكن تجربته لوحدك، كله ديمو ومكالمات مبيعات','التسعير غير معلن، فالمقارنة صعبة'],
   cons_en:['Small: six clients and a short history, so real continuity risk','Every client needs bespoke modelling, so sales do not scale on their own','Narrow geography','No product you can try alone; it is all demos and sales calls','Pricing is not published, so comparison is hard'],
   take:[
     { ar:'حساب العائد قبل التعاقد: العميل يشوف الفايدة بالأرقام قبل ما يدفع.', en:'Return computed before the contract: the customer sees the benefit in numbers before paying.', st:'have' },
