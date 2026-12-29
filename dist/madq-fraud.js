@@ -92,6 +92,29 @@
           if (sd > 0 && g > mean + 2 * sd) { hits.push({ w: 20, t: T('المبلغ أعلى بكتير من تاريخ نفس العميل: متوسط {m} وأعلى مبلغ معتاد {h}، والفاتورة هذه {g}.', 'Much higher than this customer\u2019s history: average {m}, usual ceiling {h}, this invoice {g}.', { m: money(mean, ''), h: money(mean + 2 * sd, ''), g: money(g, '') }) }); score += 20; }
         }
       }
+      /* ٦) مورد/عميل جديد: الاسم مش في الأرشيف ولا في الدفعة — أول تعامل. */
+      if (cust) {
+        var seenBefore = arch.some(function (r) { return norm(r.customer) === cust && !isThisBatch(r); })
+          || ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.customer) === cust; }).length > 0;
+        if (!seenBefore) {
+          hits.push({ w: 15, t: T('أول تعامل مع هذا الاسم: مش موجود في الأرشيف ولا في باقي الدفعة. مش خطر بحد ذاته — بس أول مرة يبقى فيها تغيير بيانات بنكية خطر أكبر.', 'First time with this name: not in the archive and not elsewhere in this batch. Not a risk by itself — but a bank-detail change is riskier on a first payment.') });
+          score += 15;
+        }
+      }
+      /* ٧) تاريخ في آخر الأسبوع: الجمعة أو السبت — يُذكر كملاحظة، والنهاية الأسبوعية تختلف بين الجهات. */
+      (function () {
+        var raw = String((inv.hdr && inv.hdr.date) || '');
+        var m = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/) || raw.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);
+        if (!m) return;
+        var d = raw.match(/^\d{4}-/) ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]))
+                                    : new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+        if (isNaN(d.getTime())) return;
+        var day = d.getDay(); /* 5 = الجمعة، 6 = السبت */
+        if (day === 5 || day === 6) {
+          hits.push({ w: 10, t: T('تاريخ الفاتورة يوم {d}. عادي جدًا في أعمال كتير — بس لو الجهة عندك ما بتصدرش في اليوم ده، يستاهل سؤال.', 'The invoice date falls on {d}. Perfectly normal for many businesses — but if the issuer never works that day, it is worth a question.', { d: day === 5 ? T('الجمعة', 'Friday') : T('السبت', 'Saturday') }) });
+          score += 10;
+        }
+      })();
       if (hits.length) rows.push({ inv: inv, hits: hits, score: Math.min(100, score), g: g, cur: (inv.hdr && inv.hdr.currency) || '' });
     });
     rows.sort(function (a, b) { return b.score - a.score; });
