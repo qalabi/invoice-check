@@ -6466,9 +6466,7 @@ function buildReportHtml(fullDoc){
       : '<p class="muted">' + esc(T('لا توجد ملاحظات في هذا الفحص.','No findings in this check.')) + '</p>')
     + '<footer>' + esc(T('هذا التقرير مبني على الأرقام الموجودة في ملفاتك أنت. أي فحص لم يُنفَّذ مذكور في شاشة الفحص ولم يُحسب هنا. التقرير ليس شهادة ضريبية ولا رأيًا قانونيًا.', 'This report is built from the numbers in your own files. Any check that was not run is listed on the check screen and is not counted here. It is not a tax certificate or legal opinion.')) + '</footer>'
     + '</body></html>';
-  const w = window.open('', '_blank');
-  if (!w) return;
-  w.document.open(); w.document.write(doc); w.document.close();
+  return doc;
 }
 
 /* ملف PDF حقيقي: المتصفح بيرسم التقرير (فالعربي بيتشكّل صح)، وبعدها الصورة
@@ -6493,9 +6491,12 @@ async function reportPdf(){
     await loadScriptOnce('vendor/jspdf.umd.min.js?v=1');
     if (!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) throw new Error('lib-missing');
     const html = buildReportHtml();
+    const css = (html.match(/<style>([\s\S]*?)<\/style>/) || ['',''])[1];
+    const body = (html.match(/<body>([\s\S]*)<\/body>/) || ['',''])[1].replace(/<button[\s\S]*?<\/button>/, '');
     const holder = document.createElement('div');
-    holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;padding:0;';
-    holder.innerHTML = html;
+    holder.setAttribute('dir', isEN() ? 'ltr' : 'rtl');
+    holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;padding:24px;box-sizing:border-box;';
+    holder.innerHTML = '<style>' + css + '</style>' + body;
     document.body.appendChild(holder);
     const canvas = await window.html2canvas(holder, {scale: 2, backgroundColor: '#ffffff', useCORS: false});
     document.body.removeChild(holder);
