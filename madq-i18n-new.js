@@ -2151,3 +2151,52 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* مدخل فحص فاتورة الضرائب الإلكترونية. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Vérificateur de facture électronique (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Importez un fichier ETA JSON et voyez chaque erreur avec sa règle et sa source."
+    },
+    es: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Validador de factura electrónica (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Sube un archivo ETA JSON y ve cada error con su regla y su fuente."
+    },
+    de: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Prüfer für elektronische Rechnungen (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Laden Sie eine ETA-JSON-Datei hoch und sehen Sie jeden Fehler mit Regel und Quelle."
+    },
+    pt: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Validador de fatura eletrónica (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Envie um arquivo ETA JSON e veja cada erro com sua regra e fonte."
+    },
+    ru: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Проверка электронного счёта (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Загрузите файл ETA JSON и увидите каждую ошибку с правилом и источником."
+    },
+    tr: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Elektronik fatura doğrulayıcı (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Bir ETA JSON dosyası yükleyin; her hatayı kuralı ve kaynağıyla görün."
+    },
+    zh: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "电子发票校验器（JSON）",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "上传 ETA JSON 文件，查看每个错误及其规则和来源。"
+    },
+    hi: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "ई-इनवॉइस सत्यापक (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "ETA JSON फ़ाइल अपलोड करें और हर त्रुटि उसके नियम और स्रोत के साथ देखें।"
+    },
+    id: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "Validator faktur elektronik (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "Unggah berkas ETA JSON dan lihat setiap kesalahan dengan aturan dan sumbernya."
+    },
+    ur: {
+      "فحص فاتورة الضرائب الإلكترونية (JSON)": "الیکٹرانک انوائس جانچ (JSON)",
+      "ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.": "ETA JSON فائل اپ لوڈ کریں اور ہر خرابی اپنے قاعدے اور ماخذ کے ساتھ دیکھیں۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

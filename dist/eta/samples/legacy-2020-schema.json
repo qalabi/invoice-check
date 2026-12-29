@@ -1,0 +1,67 @@
+{
+  "issuer": {
+    "branchAddress": {
+      "branchID": "BID0",
+      "country": "EG",
+      "addressLine1": "Address 2-0 line 1",
+      "regionCity": "Cairo",
+      "postalCode": "098607"
+    },
+    "type": "B",
+    "id": "232232",
+    "name": "Issuer Name 0"
+  },
+  "receiver": {
+    "address": {
+      "addressLine1": "Address 1-0 line 1",
+      "regionCity": "Cairo",
+      "postalCode": "098607",
+      "country": "EGY"
+    },
+    "type": "B",
+    "id": "100449093",
+    "name": "Receiver name 0"
+  },
+  "documentType": "i",
+  "documentTypeVersion": "1.0",
+  "dateTimeIssued": "2026-12-29T09:15:00Z",
+  "taxActivityCode": "4620",
+  "internalID": "IID0",
+  "poReference": "1230",
+  "invoiceLines": [
+    {
+      "description": "Invoice line description 0",
+      "itemType": "GPC",
+      "itemCode": "123abc10",
+      "unitType": "Kg",
+      "quantity": 10.5,
+      "unitValue": {
+        "currencySold": "EUR",
+        "currencyEGP": 10,
+        "currencyExchangeRate": 10
+      },
+      "factoryUnitValue": {
+        "currencySold": "EUR",
+        "currencyEGP": 10.5,
+        "currencyExchangeRate": 10.5
+      },
+      "total": 10.5,
+      "discount": { "rate": 100, "amount": 10.8 },
+      "taxableItems": [
+        { "taxType": "VAT", "amount": 10.5, "reason": "tax 1", "rate": 100 }
+      ],
+      "internalCode": "IC0"
+    }
+  ],
+  "totalSales": 0,
+  "totalDiscount": 10,
+  "netAmount": -10,
+  "taxTotals": [{ "taxType": "VAT", "amount": 10.5 }],
+  "totalAmount": 23,
+  "signatures": [
+    {
+      "signatureType": "I",
+      "value": "U0FNUExFLU5PVC1BLVJFQUwtU0lHTkFUVVJFLTIwMjYtMTItMjk="
+    }
+  ]
+}

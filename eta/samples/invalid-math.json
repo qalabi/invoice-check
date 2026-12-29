@@ -1,0 +1,84 @@
+{
+  "issuer": {
+    "type": "B",
+    "id": "102010201",
+    "name": "شركة النور للتجارة",
+    "address": {
+      "branchID": "0",
+      "country": "EG",
+      "governate": "القاهرة",
+      "regionCity": "مدينة نصر",
+      "street": "17 شارع نبيل الوقاد",
+      "buildingNumber": "17"
+    }
+  },
+  "receiver": {
+    "type": "B",
+    "id": "313717919",
+    "name": "مؤسسة الأمل",
+    "address": {
+      "country": "EG",
+      "governate": "الجيزة",
+      "regionCity": "الدقي",
+      "street": "5 شارع التحرير",
+      "buildingNumber": "5"
+    }
+  },
+  "documentType": "i",
+  "documentTypeVersion": "1.0",
+  "dateTimeIssued": "2026-12-29T09:30:00Z",
+  "taxpayerActivityCode": "4620",
+  "internalID": "INV-2026-0002",
+  "invoiceLines": [
+    {
+      "description": "خدمات استشارية",
+      "itemType": "EGS",
+      "itemCode": "EG-100001",
+      "unitType": "EA",
+      "quantity": 2,
+      "unitValue": { "currencySold": "EGP", "amountEGP": 100 },
+      "salesTotal": 210,
+      "total": 240,
+      "valueDifference": 0,
+      "totalTaxableFees": 0,
+      "netTotal": 200,
+      "itemsDiscount": 0,
+      "taxableItems": [
+        { "taxType": "T1", "amount": 28, "subType": "V009", "rate": 14 }
+      ]
+    },
+    {
+      "description": "قطع غيار",
+      "itemType": "GS1",
+      "itemCode": "10003752",
+      "unitType": "EA",
+      "quantity": 1,
+      "unitValue": { "currencySold": "EGP", "amountEGP": 50 },
+      "salesTotal": 50,
+      "total": 57,
+      "valueDifference": 0,
+      "totalTaxableFees": 0,
+      "netTotal": 50,
+      "itemsDiscount": 0,
+      "discount": { "rate": 10, "amount": 3 },
+      "taxableItems": [
+        { "taxType": "T1", "amount": 7, "subType": "V009", "rate": 14 }
+      ]
+    }
+  ],
+  "totalSalesAmount": 250,
+  "totalDiscountAmount": 0,
+  "netAmount": 250,
+  "taxTotals": [
+    { "taxType": "T1", "amount": 30 }
+  ],
+  "extraDiscountAmount": 0,
+  "totalItemsDiscountAmount": 0,
+  "totalAmount": 290,
+  "signatures": [
+    {
+      "signatureType": "I",
+      "value": "U0FNUExFLU5PVC1BLVJFQUwtU0lHTkFUVVJFLTIwMjYtMTItMjk="
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "valid-invoice.json": {
+    "errors": 0,
+    "warnings": 0,
+    "rule_ids": []
+  },
+  "valid-credit-note.json": {
+    "errors": 0,
+    "warnings": 1,
+    "rule_ids": [
+      "ETA-REF-03"
+    ]
+  },
+  "invalid-math.json": {
+    "errors": 9,
+    "warnings": 1,
+    "rule_ids": [
+      "ETA-INV-01",
+      "ETA-INV-02",
+      "ETA-INV-05",
+      "ETA-INV-06",
+      "ETA-INV-07",
+      "ETA-LINE-05",
+      "ETA-LINE-06",
+      "ETA-LINE-07",
+      "ETA-LINE-15"
+    ]
+  },
+  "invalid-structure.json": {
+    "errors": 13,
+    "warnings": 1,
+    "rule_ids": [
+      "ETA-CORE-03",
+      "ETA-CORE-05",
+      "ETA-CORE-08",
+      "ETA-CUR-01",
+      "ETA-CUR-02",
+      "ETA-LINE-03",
+      "ETA-LINE-04",
+      "ETA-LINE-16",
+      "ETA-SIG-01",
+      "ETA-STR-03",
+      "ETA-STR-04",
+      "ETA-STR-05"
+    ]
+  },
+  "legacy-2020-schema.json": {
+    "errors": 20,
+    "warnings": 8,
+    "rule_ids": [
+      "ETA-CORE-01",
+      "ETA-CORE-02",
+      "ETA-CORE-04",
+      "ETA-CUR-01",
+      "ETA-CUR-02",
+      "ETA-INV-03",
+      "ETA-INV-05",
+      "ETA-INV-06",
+      "ETA-LINE-01",
+      "ETA-LINE-02",
+      "ETA-LINE-03",
+      "ETA-LINE-16",
+      "ETA-STR-04",
+      "ETA-STR-05"
+    ]
+  },
+  "_notes": {
+    "generated": "2026-12-29T11:54:44.874Z",
+    "meaning": "rule_ids lists every rule the engine reports on the sample. The invalid samples are meant to trigger the listed rules plus any cascading ones.",
+    "valid_samples": "valid-invoice.json and valid-credit-note.json carry a fake Base64 signature string, not a real CAdES-BES value. Everything except the signature cryptography should pass."
+  }
+}
