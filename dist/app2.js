@@ -215,8 +215,8 @@
         'We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.')) + '</div>'
       + (rows ? '<ol style="margin:10px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '')
       + '<div style="margin-top:12px;font-size:14px;font-weight:600">' + esc(T('النتائج: ', 'Findings: ')) + arN(r.findings.length)
-      + ' · ' + esc(T('فحوص مش مطبقة: ', 'Checks skipped: ')) + arN(r.skipped.length) + '</div>'
-      + (sk ? '<div style="margin-top:12px"><div style="font-size:14px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص مش مطبقة، وليه', 'Checks skipped, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
+      + ' · ' + esc(T('فحوص ما اتنفذتش: ', 'Checks not run: ')) + arN(r.skipped.length) + '</div>'
+      + (sk ? '<div style="margin-top:12px"><div style="font-size:14px;font-weight:700;margin-bottom:4px">' + esc(T('فحوص ما اتنفذتش، وليه', 'Checks not run, and why')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:13px">' + sk + '</ul></div>' : '')
       + '<div style="margin-top:10px;font-size:12.5px;opacity:.75">' + esc(T('المرجع: ', 'Reference: '))
       + '<a href="' + SRC_PEPPOL + '" target="_blank" rel="noopener">Peppol BIS 3.0</a> · '
       + '<a href="' + SRC_UBL + '" target="_blank" rel="noopener">UBL 2.1</a> · '

@@ -1596,3 +1596,62 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
+
+/* «ما اتنفذتش» بدل «مش مطبقة» — الصيغة القديمة كانت بتتقري غلط كـ«مش مطابقة». */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "فحوص ما اتنفذتش: ": "contrôles non exécutés : ",
+      "فحوص ما اتنفذتش:": "contrôles non exécutés : ",
+      "فحوص ما اتنفذتش، وليه": "contrôles non exécutés, et pourquoi"
+    },
+    es: {
+      "فحوص ما اتنفذتش: ": "comprobaciones no ejecutadas: ",
+      "فحوص ما اتنفذتش:": "comprobaciones no ejecutadas: ",
+      "فحوص ما اتنفذتش، وليه": "comprobaciones no ejecutadas, y por qué"
+    },
+    de: {
+      "فحوص ما اتنفذتش: ": "nicht durchgeführte Prüfungen: ",
+      "فحوص ما اتنفذتش:": "nicht durchgeführte Prüfungen: ",
+      "فحوص ما اتنفذتش، وليه": "nicht durchgeführte Prüfungen, und warum"
+    },
+    pt: {
+      "فحوص ما اتنفذتش: ": "verificações não executadas: ",
+      "فحوص ما اتنفذتش:": "verificações não executadas: ",
+      "فحوص ما اتنفذتش، وليه": "verificações não executadas, e por quê"
+    },
+    ru: {
+      "فحوص ما اتنفذتش: ": "проверки не выполнены: ",
+      "فحوص ما اتنفذتش:": "проверки не выполнены: ",
+      "فحوص ما اتنفذتش، وليه": "проверки не выполнены, и почему"
+    },
+    tr: {
+      "فحوص ما اتنفذتش: ": "çalıştırılmayan denetimler: ",
+      "فحوص ما اتنفذتش:": "çalıştırılmayan denetimler: ",
+      "فحوص ما اتنفذتش، وليه": "çalıştırılmayan denetimler, ve neden"
+    },
+    zh: {
+      "فحوص ما اتنفذتش: ": "未执行的检查：",
+      "فحوص ما اتنفذتش:": "未执行的检查：",
+      "فحوص ما اتنفذتش، وليه": "未执行的检查，以及原因"
+    },
+    hi: {
+      "فحوص ما اتنفذتش: ": "न चलाई गई जाँचें: ",
+      "فحوص ما اتنفذتش:": "न चलाई गई जाँचें: ",
+      "فحوص ما اتنفذتش، وليه": "न चलाई गई जाँचें, और क्यों"
+    },
+    id: {
+      "فحوص ما اتنفذتش: ": "pemeriksaan yang tidak dijalankan: ",
+      "فحوص ما اتنفذتش:": "pemeriksaan yang tidak dijalankan: ",
+      "فحوص ما اتنفذتش، وليه": "pemeriksaan yang tidak dijalankan, dan alasannya"
+    },
+    ur: {
+      "فحوص ما اتنفذتش: ": "نہ چلائی گئی جانچیں: ",
+      "فحوص ما اتنفذتش:": "نہ چلائی گئی جانچیں: ",
+      "فحوص ما اتنفذتش، وليه": "نہ چلائی گئی جانچیں، اور کیوں"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
