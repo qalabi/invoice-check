@@ -8029,7 +8029,7 @@
       });
       h += '</ul>';
     }
-    h += '<p class="dnote">' + E(T('التي الأداة غير قادرة تفحصه من غير بيانات أكتر: تغيّر حساب بنكي للمورد، وتحويلات دفع مشبوهة — محتاجة كشف حساب أو بيانات دفع.', 'What the tool cannot check without more data: a changed supplier bank account, and suspicious payment changes — those need a bank statement or payment data.')) + '</p>';
+    h += '<p class="dnote">' + E(T('تغيّر الحساب البنكي بيتفحص لما رقم الحساب يبقى مكتوب في الملف. التحويلات المشبوهة وكشف الحساب محتاجين بيانات دفع منك — مش موجودة في الفاتورة.', 'A changed bank account is checked when the account number is written in the file. Suspicious transfers and bank statements need payment data from you — they are not in the invoice.')) + '</p>';
     host.innerHTML = h;
     host.hidden = false;
   }
