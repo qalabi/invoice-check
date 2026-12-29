@@ -557,7 +557,7 @@ const EN = {
   'تغيير الدولة أو المعايير': 'Change country or parameters',
   'من ملف مصنع': 'From a factory file',
   'التكاليف التي غير في الملف': 'Costs that are not in the file',
-  'الملف بيديك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.': 'The file gives you items, quantities, prices and unit cost. Rent and fixed salaries go here.',
+  'الملف يعطيك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.': 'The file gives you items, quantities, prices and unit cost. Rent and fixed salaries go here.',
   'تكاليف شهرية ثابتة': 'Fixed monthly costs',
   'إيجار ومرتبات وأي شيء بتدفعها كل شهر وغير بتتغير مع الكمية.': 'Rent, salaries and anything you pay every month that does not change with volume.',
   'تكاليف مرة واحدة': 'One-off costs',
@@ -589,7 +589,7 @@ const EN = {
   '— قراءة نص PDF داخل المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.': '— reading PDF text in the browser without a server is not reliable, so we do not fake it.',
   'ماذا ما يتحلل': 'What gets analysed',
   'العجز والزيادة': 'Shortages and surpluses',
-  '— (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالفلوس، ومن أول جرد لآخر جرد.': '— recorded minus counted per item per count, in units and in money, from the first count to the last.',
+  '— (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالأموال، ومن أول جرد لآخر جرد.': '— recorded minus counted per item per count, in units and in money, from the first count to the last.',
   'الأصناف المتكررة': 'Repeat offenders',
   '— التي عجزها طلع في أكتر من جرد، مرتبة بعدد الجردات وبالقيمة.': '— items short in more than one count, ranked by count and by value.',
   'التركيز': 'Concentration',
@@ -3380,7 +3380,7 @@ const CO_ROLES = [
   {k:'date',   label:'تاريخ الجرد',        en:'Count date',       hint:'من غيره لا يوجد تتبع من جرد للتاني', enHint:'without it there is no count-to-count trend'},
   {k:'rec',    label:'الكمية المسجلة',     en:'Recorded qty',     hint:'رصيد الدفاتر / النظام', enHint:'book / system balance'},
   {k:'cnt',    label:'الكمية المعدودة',    en:'Counted qty',      hint:'التي اتعدّ في الجرد الفعلي', enHint:'what the physical count found'},
-  {k:'cost',   label:'تكلفة الوحدة',       en:'Unit cost',        hint:'بتحوّل العجز لفلوس', enHint:'turns the shortage into money'},
+  {k:'cost',   label:'تكلفة الوحدة',       en:'Unit cost',        hint:'بتحوّل العجز لأموال', enHint:'turns the shortage into money'},
   {k:'price',  label:'سعر البيع',          en:'Selling price',    hint:'لفحص البيع تحت التكلفة', enHint:'to check selling below cost'},
   {k:'budget', label:'الموازنة (المخطط)',  en:'Budget (plan)',    hint:'للقسم التي جنبه الفعلي', enHint:'paired with actual'},
   {k:'actual', label:'الفعلي (المصروف)',   en:'Actual (spent)',   hint:'للفرق عن الموازنة', enHint:'for the gap against budget'},
@@ -3586,7 +3586,7 @@ function coCheckMap(){
   }
   if (!has('name') && !has('code')) notes.push(T('حدد عمود اسم الصنف أو كوده — من غيرهم لا يوجد تحليل أصناف.', 'Pick the item name or code column — without one there is no item analysis.'));
   if (!has('rec') || !has('cnt')) notes.push(T('محتاج الكمية المسجلة والمعدودة لكي العجز والزيادة. من غيرهم هيفحص التسعير والموازنة فقط.', 'Recorded and counted quantities are needed for shortages. Without them only pricing and budget are checked.'));
-  if (!has('cost') && !has('price')) notes.push(T('لا يوجد تكلفة ولا سعر — العجز سيُحسب بالوحدات فقط من غير فلوس.', 'No cost and no price — the shortage will be counted in units only, without money.'));
+  if (!has('cost') && !has('price')) notes.push(T('لا يوجد تكلفة ولا سعر — العجز سيُحسب بالوحدات فقط من غير أموال.', 'No cost and no price — the shortage will be counted in units only, without money.'));
   if (!has('date')) notes.push(T('لا يوجد تاريخ جرد — لا يوجد تتبع من جرد للتاني.', 'No count date — no count-to-count trend.'));
   const err = $('coMapErr');
   err.textContent = notes.join(' ');
@@ -3809,7 +3809,7 @@ function coAnalyze(){
   /* التي ماتحسبش */
   if (!canQty) R.notes.push(T('قسم العجز والزيادة ماتحسبش: لازم عمود الكمية المسجلة وعمود الكمية المعدودة.', 'The shortage section was not computed: it needs both the recorded and the counted quantity columns.'));
   if (canQty && !has('date')) R.notes.push(T('لا يوجد عمود تاريخ جرد، فلا يوجد تتبع من أول جرد لآخره ولا مقارنة بين الجردات.', 'There is no count date column, so there is no trend from the first count to the last, and no comparison between counts.'));
-  if (canQty && R.basis === 'none') R.notes.push(T('العجز اتعدّ بالوحدات فقط: لا يوجد عمود تكلفة ولا سعر يتحوّل بيه لفلوس.', 'The shortage is counted in units only: there is no cost or price column to turn it into money.'));
+  if (canQty && R.basis === 'none') R.notes.push(T('العجز اتعدّ بالوحدات فقط: لا يوجد عمود تكلفة ولا سعر يتحوّل بيه لأموال.', 'The shortage is counted in units only: there is no cost or price column to turn it into money.'));
   if (canQty && R.basis === 'price') R.notes.push(T('قيمة العجز اتحسبت بسعر البيع (لا يوجد عمود تكلفة) — هذه قيمة بيع غير تكلفة.', 'The shortage value used the selling price (no cost column) — that is a sales value, not a cost.'));
   if (!R.canPrice) R.notes.push(T('فحص التسعير ماتحسبش: لا يوجد عمود سعر بيع.', 'Pricing was not checked: there is no selling price column.'));
   if (R.canPrice && !has('cost')) R.notes.push(T('الهامش والبيع تحت التكلفة ماتحسبوش: لا يوجد عمود تكلفة.', 'Margin and selling below cost were not computed: there is no cost column.'));
@@ -4504,7 +4504,7 @@ function budCalc(inp){
     R.months12 = rows;
   }
 
-  /* أين الفلوس بتروح */
+  /* أين الأموال بتروح */
   const buckets = [];
   BUD_MON.forEach(f => { const v = budNum(s.mon[f.k]); if (v) buckets.push({ar: f.ar, en: f.en, v, part: null}); });
   if (varM) buckets.push({ar:'تكلفة متغيرة (مواد/تشغيل لكل وحدة)', en:'Variable cost per unit', v: varM, part: null});
@@ -4811,7 +4811,7 @@ function renderBudRep(){
       + '<div class="bsum">' + esc(T('الكاش في آخر السنة {a}، والفرق عن البداية {d}.', 'Cash at the end of the year {a}, a change of {d} from the start.', {a: money(R.months12[11].end), d: money(R.months12[11].end - (R.cashAfterStart == null ? 0 : R.cashAfterStart))})) + '</div></div>');
   }
   if (R.buckets && R.buckets.length){
-    charts.push('<div class="budchartbox"><h4>' + esc(T('أين الفلوس بتروح كل شهر', 'Where the money goes each month')) + '</h4>'
+    charts.push('<div class="budchartbox"><h4>' + esc(T('أين الأموال بتروح كل شهر', 'Where the money goes each month')) + '</h4>'
       + budBars(R.buckets.slice(0, 6).map(x => ({n:isEN() ? x.en : x.ar, t:budShare(x.part), v:x.v})), {labelW:110})
       + '<div class="bsum">' + esc(T('أكبر بند {n} ({p})، وإجمالي ما يتصرف شهرياً {t}.', 'The biggest line is {n} ({p}), and the total spent a month is {t}.', {n: isEN() ? R.buckets[0].en : R.buckets[0].ar, p: budShare(R.buckets[0].part), t: money(R.bucketTotal)})) + '</div></div>');
   }
@@ -5267,7 +5267,7 @@ function anTable(rows, head){
 }
 
 function anTypeLabel(c){
-  if (c.type === 'num') return c.role === 'money' ? T('أرقام (فلوس)', 'Numbers (money)') : (c.role === 'qty' ? T('أرقام (كمية)', 'Numbers (quantity)') : T('أرقام', 'Numbers'));
+  if (c.type === 'num') return c.role === 'money' ? T('أرقام (أموال)', 'Numbers (money)') : (c.role === 'qty' ? T('أرقام (كمية)', 'Numbers (quantity)') : T('أرقام', 'Numbers'));
   if (c.type === 'date') return T('تواريخ', 'Dates');
   if (c.type === 'text') return T('نص', 'Text');
   return T('فاضي', 'Empty');
@@ -6299,7 +6299,8 @@ function renderVerdictInv(){
         VW.notesEn(D.headerBad) + (D.headerBad === 1 ? ' in the invoice details needs' : ' in the invoice details need') + ' fixing before you send.');
     }
     const shareVars = {v: money0(D.badVal), t: money0(D.totalVal), p: budShare(share)};
-    sub = D.badKnown && share != null
+    /* مفيش سطور عليها أخطاء؟ مفيش مبلغ خسارة يتقال. */
+    sub = D.badRows > 0 && D.badKnown && share != null
       ? VS('verdict.badShare', shareVars,
           fmt('السطور هذه قيمتها {v} من {t} في الملف — أي {p} من قيمة الفواتير.', shareVars),
           fmt('Those rows carry {v} of {t} in the file — {p} of the invoices value.', shareVars))
@@ -7149,7 +7150,7 @@ function renderAging(){
     var sec = document.createElement('div');
     sec.className = 'abc-sec';
     var h = '<h3 class="pt">' + esc(T('تصنيف الأصناف بقيمة المخزون (A / B / C)', 'Items ranked by stock value (A / B / C)')) + '</h3>';
-    h += '<p class="cosum">' + esc(T('الطريقة: قيمة كل صنف = الكمية المسجلة × سعره، مرتّبة من الأعلى. أول ٨٠٪ من قيمة المخزون = A، ما عده لحد ٩٥٪ = B، والباقي = C. التصنيف بيقولك أين فلوسك واقفة لكي تراقبها الأول.', 'Method: each item value = recorded quantity × its price, sorted high to low. The first 80% of stock value is A, the next up to 95% is B, the rest is C. The class tells you where your money sits, so you watch it first.')) + '</p>';
+    h += '<p class="cosum">' + esc(T('الطريقة: قيمة كل صنف = الكمية المسجلة × سعره، مرتّبة من الأعلى. أول ٨٠٪ من قيمة المخزون = A، ما عده لحد ٩٥٪ = B، والباقي = C. التصنيف بيقولك أين أموالك واقفة لكي تراقبها الأول.', 'Method: each item value = recorded quantity × its price, sorted high to low. The first 80% of stock value is A, the next up to 95% is B, the rest is C. The class tells you where your money sits, so you watch it first.')) + '</p>';
     h += '<div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0">'
       + ['A', 'B', 'C'].map(function(k){
           return '<div class="box" style="padding:10px 14px;border:1px solid #e4e4e4;border-radius:12px"><div style="font-size:12px;opacity:.7">' + esc(T('فئة ', 'Class ') + k) + '</div><div style="font-weight:700;font-size:18px">' + a.counts[k] + '</div><div style="font-size:12px">' + esc(f(a.vals[k])) + '</div></div>';

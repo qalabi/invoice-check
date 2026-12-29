@@ -1,6 +1,6 @@
 /* ==========================================================================
    مدقق · طبقة القيمة
-   1) فلوس على كل ملاحظة + سطر واحد في أول التقرير بالمبلغ التي على المحك
+   1) أموال على كل ملاحظة + سطر واحد في أول التقرير بالمبلغ التي على المحك
    2) ملف مصحّح جاهز لإعادة الرفع (xlsx)
    3) بدائل للمقارنة بالأرقام
    4) توقع من تاريخ المبيعات مع الموسمية
@@ -72,7 +72,7 @@
     return r2(base * rate / 100);
   }
 
-  /* ---------- 1) فلوس على كل ملاحظة ---------- */
+  /* ---------- 1) أموال على كل ملاحظة ---------- */
   var RULES = [
     { re: /رقم الفاتورة ناقص|Invoice number missing/, g: 'invoice' },
     { re: /تاريخ الفاتورة ناقص|Invoice date missing/, g: 'invoice' },
@@ -367,7 +367,7 @@
     }
     if (F.worst && F.worst.m.amt > 0) {
       var w = F.worst;
-      parts.push(T('أكبر بند فلوس هو «{t}» على {where} بمبلغ {amt}.',
+      parts.push(T('أكبر بند أموال هو «{t}» على {where} بمبلغ {amt}.',
         'The biggest money item is "{t}" on {where}, at {amt}.',
         {
           t: w.f.type,
@@ -753,7 +753,7 @@
       + '</div>'
       + '<h2>' + E(T('في دقيقة', 'In one minute')) + '</h2><ul>' + bullets.map(function (b) { return '<li>' + E(b) + '</li>'; }).join('') + '</ul>'
       + '<h2>' + E(T('الاتجاه', 'Trend')) + '</h2><div>' + E(trend) + '</div>'
-      + '<h2>' + E(T('أكبر 3 بنود بالفلوس', 'Top 3 money items')) + '</h2>'
+      + '<h2>' + E(T('أكبر 3 بنود بالأموال', 'Top 3 money items')) + '</h2>'
       + '<table><thead><tr><th>' + E(T('الملاحظة', 'Note')) + '</th><th>' + E(T('المكان', 'Where')) + '</th><th>' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';

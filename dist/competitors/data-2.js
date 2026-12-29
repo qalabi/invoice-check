@@ -128,7 +128,7 @@ MQ_C.push({
     { ar:'تقول إنها بتستخرج البيانات بدقة من غير أي صيانة قوالب، وبتغطي الفاتورة من الاستلام للمطابقة للدفع.', en:'It says it extracts data accurately with zero template maintenance, covering the invoice from capture through matching to payment.',
       mark:'wn', src:'https://www.rossum.ai/', lbl:'Rossum' }
   ],
-  pros_ar:['تقرأ أي صيغة، لا س Excel وCSV','صفر صيانة قوالب، وهذا أكبر وجع في أتمتة الفواتير','مطابقة أمر الشراء والاستلام والفاتورة في نفس المسار','بقت جوه منصة إنفاق كبيرة، فالتوزيع أوسع'],
+  pros_ar:['تقرأ أي صيغة، لا س Excel وCSV','صفر صيانة قوالب، وهذا أكبر وجع في أتمتة الفواتير','مطابقة أمر الشراء والاستلام والفاتورة في نفس المسار','أصبحت داخل منصة إنفاق كبيرة، فالتوزيع أوسع'],
   pros_en:['Reads any format, not just Excel and CSV','Zero template maintenance, the biggest pain in invoice automation','PO, receipt and invoice matching in the same flow','Now inside a large spend platform, so wider distribution'],
   cons_ar:['مؤسسية، والتسعير غير معلن','بتحتاج ربط بأنظمة المشتريات والدفع','لا تفهم قواعد الفاتورة الإلكترونية في كل بلد لوحدها','اندماجها في Coupa ممكن يخلي المنتج المستقل يختفي'],
   cons_en:['Enterprise, with unpublished pricing','Needs integration with purchasing and payment systems','Does not by itself know each country\u2019s e-invoicing rules','Its absorption into Coupa may make the standalone product disappear'],

@@ -43,13 +43,13 @@ MQ_C.push({
 MQ_C.push({
   id:'apex', g:'g2', name:'APEX Analytix', country_ar:'أمريكا', country_en:'US',
   ar:'APEX Analytix', en:'APEX Analytix',
-  exc_ar:'منع واسترجاع المدفوعات الزائدة على مستوى الموردين: بتفحص تاريخ المدفوعات كلها وتلاقي الفلوس التي اتدفعت زيادة أو مرتين.',
+  exc_ar:'منع واسترجاع المدفوعات الزائدة على مستوى الموردين: بتفحص تاريخ المدفوعات كلها وتلاقي الأموال التي اتدفعت زيادة أو مرتين.',
   exc_en:'Preventing and recovering overpayments across the supplier base: it scans payment history and finds money paid twice or too much.',
   facts:[
     { ar:'تقول إنها بتمنع أو بترجّع ٩ مليار دولار مدفوعات زائدة سنويًا.', en:'It says it prevents or recovers $9 billion in overpayments every year.',
       mark:'wn', src:'https://www.apexanalytix.com/', lbl:'APEX Analytix' }
   ],
-  pros_ar:['تعمل على فلوس اتدفعت خلاص، فالعائد فوري وواضح','بتفحص المورد نفسه غير الفاتورة فقط','سجل تدقيق قوي لكل عملية','تعمل مع أنظمة ERP الكبيرة'],
+  pros_ar:['تعمل على أموال دُفعت بالفعل، فالعائد فوري وواضح','بتفحص المورد نفسه غير الفاتورة فقط','سجل تدقيق قوي لكل عملية','تعمل مع أنظمة ERP الكبيرة'],
   pros_en:['Works on money already paid, so the return is immediate and clear','Checks the supplier itself, not only the invoice','A strong audit trail for every action','Works with large ERP systems'],
   cons_ar:['مؤسسية، ومحتاجة تاريخ مدفوعات كبير علشان تبقى مفيدة','بتحلل بعد الدفع، غير قبله','لا يوجد نسخة عربية ولا تسعير معلن','أرقامها التسويقية غير متحققة مستقلة'],
   cons_en:['Enterprise, and it needs a long payment history to be useful','Analyzes after payment, not before','No Arabic version and no published pricing','Its marketing figures are not independently verified'],

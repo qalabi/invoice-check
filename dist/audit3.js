@@ -300,7 +300,7 @@
     if (!rec && (tax || vName)) {
       out.push({ family: 'V', rule: 'V5', sev: 'note', amount: amountOf(inv), currency: cur,
         type: T('مورّد أول مرة', 'First-time vendor'),
-        why: T('لا يوجد فاتورة سابقة بنفس الرقم الضريبي أو الاسم على جهازك. غير غلط، فقط أول مرة يتحوّل له فلوس.',
+        why: T('لا يوجد فاتورة سابقة بنفس الرقم الضريبي أو الاسم على جهازك. غير غلط، فقط أول مرة يتحوّل له أموال.',
                'No earlier invoice with this tax number or name on your device. Not an error, but the first time money goes to them.'),
         fix: T('اتأكد من بيانات البنك بطريقة مستقلة قبل أول تحويل.', 'Confirm the bank details independently before the first transfer.') });
     }

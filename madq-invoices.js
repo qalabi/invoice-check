@@ -1,7 +1,7 @@
 /* ==========================================================================
    مدقق — إنشاء الفواتير ومتابعتها والتذكير بها
    الفاتورة بتتحفظ في المتصفح، ولو فيه حساب متزامن، بتتحفظ أيضًا في جدول
-   madq_invoices على Supabase. مدقق لا يبعت بريد وغير بيحصّل فلوس:
+   madq_invoices على Supabase. مدقق لا يبعت بريد وغير بيحصّل أموال:
    يفعل الفاتورة، وبيتابع حالتها، وبيجهّز التذكير، والإرسال من بريدك إنت.
    ========================================================================== */
 (function () {
@@ -254,7 +254,7 @@
         'Build an invoice, download it as a file, check it with the tool, and track it until it is paid.')) + '</div>'
       + '</div><button class="btn primary" type="button" data-act="new">' + esc(T('فاتورة جديدة', 'New invoice')) + '</button></div>';
 
-    var note = '<div class="mv-note">' + esc(T('مدقق يفعل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو لا يبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل غير موجود هنا.',
+    var note = '<div class="mv-note">' + esc(T('مدقق يفعل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو لا يبعت بريد ولا بيحصّل أموال: الإرسال من بريدك، والتحصيل غير موجود هنا.',
       'Mudaqqiq builds the invoice, tracks its state and prepares the reminder. It does not send mail or collect money: you send from your own mail, and collection is not part of this.')) + '</div>';
 
     if (flash) note += '<div class="mv-flash">' + esc(flash) + '</div>';
@@ -295,7 +295,7 @@
   }
 
   function moneyNote() {
-    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود غير موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدقق لا يلمس فلوس.',
+    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود غير موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدقق لا يلمس أموال.',
       'Online payment, collection and pay-by-code are not here: each needs a payment provider and a licence. Mudaqqiq does not touch money.')) + '</div>';
   }
 

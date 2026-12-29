@@ -53,7 +53,7 @@
       'المنافسون': "Concurrents",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Vérifiez votre facture avant que le portail ne la rejette',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.',
       'ارفع فاتورتك': 'Importer votre facture',
       'اجذب نموذج': 'Télécharger un exemple',
       'ملف ما يُخرج من جهازك.': 'Votre fichier ne quitte jamais votre appareil.',
@@ -111,7 +111,7 @@
       'المنافسون': "Competidores",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Revisa tu factura antes de que el portal la rechace',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Sube la factura y la herramienta te muestra los errores y el dinero en riesgo antes de enviarla.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Sube la factura y la herramienta te muestra los errores y el dinero en riesgo antes de enviarla.',
       'ارفع فاتورتك': 'Sube tu factura',
       'اجذب نموذج': 'Descargar un ejemplo',
       'ملف ما يُخرج من جهازك.': 'Tu archivo nunca sale de tu dispositivo.',
@@ -169,7 +169,7 @@
       'المنافسون': "Wettbewerber",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Prüfen Sie Ihre Rechnung, bevor das Portal sie ablehnt',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Laden Sie die Rechnung hoch: Das Werkzeug zeigt Fehler und gefährdetes Geld vor dem Versand.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Laden Sie die Rechnung hoch: Das Werkzeug zeigt Fehler und gefährdetes Geld vor dem Versand.',
       'ارفع فاتورتك': 'Rechnung hochladen',
       'اجذب نموذج': 'Beispiel laden',
       'ملف ما يُخرج من جهازك.': 'Ihre Datei verlässt Ihr Gerät nie.',
@@ -227,7 +227,7 @@
       'المنافسون': "Concorrentes",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Verifique a sua fatura antes de o portal a rejeitar',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Carregue a fatura e a ferramenta mostra os erros e o dinheiro em risco antes do envio.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Carregue a fatura e a ferramenta mostra os erros e o dinheiro em risco antes do envio.',
       'ارفع فاتورتك': 'Carregar a fatura',
       'اجذب نموذج': 'Baixar um exemplo',
       'ملف ما يُخرج من جهازك.': 'O seu ficheiro nunca sai do seu dispositivo.',
@@ -285,7 +285,7 @@
       'المنافسون': "Конкуренты",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Проверьте счёт до того, как портал его отклонит',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Загрузите счёт — инструмент покажет ошибки и сумму под угрозой до отправки.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Загрузите счёт — инструмент покажет ошибки и сумму под угрозой до отправки.',
       'ارفع فاتورتك': 'Загрузить счёт',
       'اجذب نموذج': 'Скачать образец',
       'ملف ما يُخرج من جهازك.': 'Ваш файл не покидает устройство.',
@@ -343,7 +343,7 @@
       'المنافسون': "Rakipler",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Portal reddetmeden faturanızı kontrol edin',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Faturayı yükleyin; araç göndermeden önce hataları ve risk altındaki tutarı gösterir.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Faturayı yükleyin; araç göndermeden önce hataları ve risk altındaki tutarı gösterir.',
       'ارفع فاتورتك': 'Faturanızı yükleyin',
       'اجذب نموذج': 'Örnek indir',
       'ملف ما يُخرج من جهازك.': 'Dosyanız cihazınızdan çıkmaz.',
@@ -401,7 +401,7 @@
       'المنافسون': "竞争对手",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': '在门户拒绝之前检查你的发票',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': '上传发票，工具会在发送前告诉你错误和受影响的金额。',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': '上传发票，工具会在发送前告诉你错误和受影响的金额。',
       'ارفع فاتورتك': '上传发票',
       'اجذب نموذج': '下载示例',
       'ملف ما يُخرج من جهازك.': '你的文件不会离开你的设备。',
@@ -459,7 +459,7 @@
       'المنافسون': "प्रतिस्पर्धी",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'पोर्टल के मना करने से पहले अपना बिल जाँचें',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'बिल अपलोड करें; भेजने से पहले टूल गलतियाँ और दाँव पर लगी रकम दिखाता है।',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'बिल अपलोड करें; भेजने से पहले टूल गलतियाँ और दाँव पर लगी रकम दिखाता है।',
       'ارفع فاتورتك': 'अपना बिल अपलोड करें',
       'اجذب نموذج': 'नमूना डाउनलोड करें',
       'ملف ما يُخرج من جهازك.': 'आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।',
@@ -517,7 +517,7 @@
       'المنافسون': "Pesaing",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'Periksa faktur Anda sebelum portal menolaknya',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'Unggah faktur; alat ini menunjukkan kesalahan dan uang yang berisiko sebelum dikirim.',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'Unggah faktur; alat ini menunjukkan kesalahan dan uang yang berisiko sebelum dikirim.',
       'ارفع فاتورتك': 'Unggah faktur Anda',
       'اجذب نموذج': 'Unduh contoh',
       'ملف ما يُخرج من جهازك.': 'Berkas Anda tidak pernah keluar dari perangkat.',
@@ -575,7 +575,7 @@
       'المنافسون': "حریف",
 
       'افحص فاتورتك قبل أن ترفضها البوابة': 'پورٹل کے مسترد کرنے سے پہلے اپنا بل جانچیں',
-      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.': 'بل اپ لوڈ کریں؛ بھیجنے سے پہلے اوزار غلطیاں اور داؤ پر لگی رقم دکھاتا ہے۔',
+      'ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.': 'بل اپ لوڈ کریں؛ بھیجنے سے پہلے اوزار غلطیاں اور داؤ پر لگی رقم دکھاتا ہے۔',
       'ارفع فاتورتك': 'اپنا بل اپ لوڈ کریں',
       'اجذب نموذج': 'نمونہ ڈاؤن لوڈ کریں',
       'ملف ما يُخرج من جهازك.': 'آپ کی فائل آپ کے آلے سے باہر نہیں جاتی۔',
@@ -2452,7 +2452,7 @@
   var T = {
     fr: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Vérifiez votre facture avant que le portail ne la rejette",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.",
       "ارفع فاتورتك": "Importez votre facture",
       "نزّل نموذج": "Télécharger un modèle",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratuit · sans compte · votre fichier ne quitte pas votre appareil",
@@ -2464,7 +2464,7 @@
     },
     es: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Revise su factura antes de que el portal la rechace",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Suba la factura: la herramienta le muestra los errores y el dinero en juego antes de enviarla.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Suba la factura: la herramienta le muestra los errores y el dinero en juego antes de enviarla.",
       "ارفع فاتورتك": "Suba su factura",
       "نزّل نموذج": "Descargar una plantilla",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratis · sin cuenta · su archivo no sale de su dispositivo",
@@ -2476,7 +2476,7 @@
     },
     de: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Prüfen Sie Ihre Rechnung, bevor das Portal sie ablehnt",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Laden Sie die Rechnung hoch: Das Werkzeug zeigt Ihnen die Fehler und das Geld, um das es geht, vor dem Versand.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Laden Sie die Rechnung hoch: Das Werkzeug zeigt Ihnen die Fehler und das Geld, um das es geht, vor dem Versand.",
       "ارفع فاتورتك": "Rechnung hochladen",
       "نزّل نموذج": "Vorlage herunterladen",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Kostenlos · ohne Konto · Ihre Datei verlässt Ihr Gerät nicht",
@@ -2488,7 +2488,7 @@
     },
     pt: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Verifique a sua fatura antes de o portal a rejeitar",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Envie a fatura: a ferramenta mostra os erros e o dinheiro em jogo antes do envio.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Envie a fatura: a ferramenta mostra os erros e o dinheiro em jogo antes do envio.",
       "ارفع فاتورتك": "Envie a sua fatura",
       "نزّل نموذج": "Descarregar um modelo",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Grátis · sem conta · o seu ficheiro não sai do seu dispositivo",
@@ -2500,7 +2500,7 @@
     },
     ru: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Проверьте счёт до того, как портал его отклонит",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Загрузите счёт: инструмент покажет ошибки и сумму на кону до отправки.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Загрузите счёт: инструмент покажет ошибки и сумму на кону до отправки.",
       "ارفع فاتورتك": "Загрузить счёт",
       "نزّل نموذج": "Скачать шаблон",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Бесплатно · без аккаунта · файл не покидает устройство",
@@ -2512,7 +2512,7 @@
     },
     tr: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Portal reddetmeden önce faturanızı denetleyin",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Faturayı yükleyin: araç hataları ve göndermeden önce tehlikedeki tutarı gösterir.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Faturayı yükleyin: araç hataları ve göndermeden önce tehlikedeki tutarı gösterir.",
       "ارفع فاتورتك": "Faturanızı yükleyin",
       "نزّل نموذج": "Şablon indir",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Ücretsiz · hesapsız · dosyanız cihazınızdan çıkmaz",
@@ -2524,7 +2524,7 @@
     },
     zh: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "在门户拒绝之前检查您的发票",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "上传发票：工具会在发送前显示错误和涉及金额。",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "上传发票：工具会在发送前显示错误和涉及金额。",
       "ارفع فاتورتك": "上传您的发票",
       "نزّل نموذج": "下载模板",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "免费 · 无需账户 · 文件不离开您的设备",
@@ -2536,7 +2536,7 @@
     },
     hi: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "पोर्टल द्वारा अस्वीकार होने से पहले अपना इनवॉइस जाँचें",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "इनवॉइस अपलोड करें: उपकरण भेजने से पहले त्रुटियाँ और दाँव पर लगी राशि दिखाता है।",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "इनवॉइस अपलोड करें: उपकरण भेजने से पहले त्रुटियाँ और दाँव पर लगी राशि दिखाता है।",
       "ارفع فاتورتك": "अपना इनवॉइस अपलोड करें",
       "نزّل نموذج": "टेम्पलेट डाउनलोड करें",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "मुफ़्त · बिना खाते के · आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती",
@@ -2548,7 +2548,7 @@
     },
     id: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "Periksa faktur Anda sebelum portal menolaknya",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "Unggah faktur: alat ini menunjukkan kesalahan dan nilai yang dipertaruhkan sebelum dikirim.",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "Unggah faktur: alat ini menunjukkan kesalahan dan nilai yang dipertaruhkan sebelum dikirim.",
       "ارفع فاتورتك": "Unggah faktur Anda",
       "نزّل نموذج": "Unduh templat",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "Gratis · tanpa akun · berkas Anda tidak keluar dari perangkat",
@@ -2560,7 +2560,7 @@
     },
     ur: {
       "افحص فاتورتك قبل أن ترفضها البوابة": "پورٹل کے مسترد کرنے سے پہلے اپنی انوائس جانچیں",
-      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والفلوس على المحك قبل أن ترسلها.": "انوائس اپ لوڈ کریں: آلہ بھیجنے سے پہلے خرابیاں اور داؤ پر لگی رقم دکھاتا ہے۔",
+      "ارفع الفاتورة، والأداة تخبرك بالأخطاء والأموال على المحك قبل أن ترسلها.": "انوائس اپ لوڈ کریں: آلہ بھیجنے سے پہلے خرابیاں اور داؤ پر لگی رقم دکھاتا ہے۔",
       "ارفع فاتورتك": "اپنی انوائس اپ لوڈ کریں",
       "نزّل نموذج": "ٹیمپلیٹ ڈاؤن لوڈ کریں",
       "مجاني · بدون حساب · ملفك لا يخرج من جهازك": "مفت · بغیر اکاؤنٹ · آپ کی فائل آپ کے آلے سے باہر نہیں جاتی",
