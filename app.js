@@ -957,6 +957,9 @@ async function loadFiles(fileList){
   if (!files.length) return;
   const zips = files.filter(f => /\.zip$/i.test(f.name));
   if (zips.length) return loadZipFile(zips[0]);
+  /* صورة = قراءة بصرية، مش شيت. بنوديها لمسار القارئ بدل ما نرفضها. */
+  const imgs = files.filter(f => /^image\//.test(f.type || '') || /\.(png|jpe?g|webp|gif|bmp|tiff?|heic)$/i.test(f.name || ''));
+  if (imgs.length && typeof window.MQ_readImage === 'function') return window.MQ_readImage(imgs[0]);
   if (S.mode === 'auto') return autoLoad(files);
   if (S.mode === 'file') return loadFileForReqs(files);
   if (S.mode === 'any') return loadAnyFile(files);
@@ -7096,6 +7099,15 @@ function renderAging(){
     document.getElementById('mqReaderFile').onchange = function(){
       var f = this.files && this.files[0];
       if (!f) return;
+      runRead(f);
+    };
+  }
+
+  /* القراءة نفسها — مسار واحد للكارت ولزر الهيرو. */
+  function runRead(f){
+    if (!f) return;
+    card();
+    {
       var out = document.getElementById('mqReaderOut');
       out.innerHTML = '<div class="muted" style="margin-top:10px">' + esc(T('بقرا…', 'Reading…')) + '</div>';
       var t0 = Date.now(), lastP = 0, tick = null;
@@ -7155,7 +7167,7 @@ function renderAging(){
         }
         out.innerHTML = h;
       });
-    };
+    }
   }
   function watch(){
     card();
@@ -7163,6 +7175,13 @@ function renderAging(){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
   window.MQ_readerCard = card;
+  /* زر الهيرو: صورة تختار من نفس المكان، والقراءة تظهر في الكارت اللي تحته. */
+  window.MQ_readImage = function (file) {
+    card();
+    var c = document.getElementById('mqReaderCard');
+    if (c) { try { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { c.scrollIntoView(); } }
+    runRead(file);
+  };
 })();
 
 /* لوحة الوحدات: أرقام حيّة من التخزين المحلي، وضغطة تفتح الوحدة. */
