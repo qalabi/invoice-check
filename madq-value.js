@@ -168,11 +168,12 @@
     (inv.findings || []).forEach(function (f) {
       var m = moneyOfFinding(inv, f);
       res.perFinding.push({ f: f, amt: m.amt, group: m.group, basis: m.basis || '' });
+      /* المبلغ المعرّض للخطر من الأخطاء المؤكدة فقط. الملاحظات (تنبيه) مش فلوس على المحك. */
       if (m.group === 'invoice') { res.blocked = true; }
-      else if (m.group === 'line') { if (!seenLine[f.row]) { seenLine[f.row] = 1; res.exposure += m.amt; } }
+      else if (m.group === 'line') { if (f.sev === 'bad' && !seenLine[f.row]) { seenLine[f.row] = 1; res.exposure += m.amt; } }
       else if (m.group === 'vatline') { res.arith += m.amt; }
-      else if (m.group === 'vat') { if (!seenVat) { seenVat = true; res.vat = m.amt; } }
-      else if (m.group === 'arith') { res.arith += m.amt; }
+      else if (m.group === 'vat') { if (f.sev === 'bad' && !seenVat) { seenVat = true; res.vat = m.amt; } }
+      else if (m.group === 'arith') { if (f.sev === 'bad') res.arith += m.amt; }
     });
     if (res.blocked) { res.exposure = grossOf(inv); res.vat = 0; }
     else { res.exposure += res.vat; }
