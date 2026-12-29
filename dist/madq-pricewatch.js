@@ -239,14 +239,15 @@
     var lb = g('mqLang');
     if (lb) lb.addEventListener('change', function () { setTimeout(render, 60); });
   }
-  window.MQ_PRICE.render = render;
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { mount(); } catch (e) {} });
+  else { try { mount(); } catch (e) {} }
 
   window.MQ_PRICE = {
     parseCsv: parseCsv, agreedMap: agreedMap, compare: compare,
     loadHist: loadHist, saveHist: saveHist, remember: remember, histFor: histFor,
     num: num, keyOf: keyOf, TOL_AGREED: TOL_AGREED, TOL_HISTORY: TOL_HISTORY
   };
+  window.MQ_PRICE.render = render;
+  window.MQ_PRICE.mount = mount;
 })();
