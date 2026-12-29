@@ -1764,3 +1764,23 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
+
+/* تنبيه التكرار في نفس الجلسة. */
+(function () {
+  'use strict';
+  var K = "الفاتورة دي اترفعت قبل كده في نفس الجلسة — رقم";
+  var T = {
+    fr: "Cette facture a déjà été importée dans cette session : n° ",
+    es: "Esta factura ya se subió en esta sesión: n.º ",
+    de: "Diese Rechnung wurde in dieser Sitzung schon hochgeladen: Nr. ",
+    pt: "Esta fatura já foi enviada nesta sessão: n.º ",
+    ru: "Этот счёт уже загружали в этой сессии: № ",
+    tr: "Bu fatura bu oturumda zaten yüklendi: no. ",
+    zh: "这张发票本次会话已上传：编号 ",
+    hi: "यह इनवॉइस इस सत्र में पहले ही अपलोड हो चुका: संख्या ",
+    id: "Faktur ini sudah diunggah di sesi ini: no. ",
+    ur: "یہ انوائس اس سیشن میں پہلے اپ لوڈ ہو چکا: نمبر "
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();
