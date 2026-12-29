@@ -742,3 +742,134 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ٧ — رسائل حالة + أسماء مواقع */
+(function () {
+  'use strict';
+  var ADD = {
+   "fr": {
+    "(معدّل)": "(modifié)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Règles générales — les contrôles de base s’exécutent ; pour les règles d’un pays précis, choisissez-les dans « Changer de pays ou de normes ».",
+    "معيار الفاتورة:": "norme de facture : ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "enregistré depuis un fichier précédent avec les mêmes colonnes, pas par détection.",
+    "مش من التعرّف.": "pas par détection.",
+    "اتعرّفت على:": "Détecté : ",
+    "اتخطى:": "Ignoré : ",
+    "منتدى": "Forum",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "es": {
+    "(معدّل)": "(editado)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Reglas generales: las comprobaciones básicas se ejecutan; si quieres las reglas de un país concreto, elígelas en «Cambiar país o normas».",
+    "معيار الفاتورة:": "norma de factura: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "guardado de un archivo anterior con las mismas columnas, no por detección.",
+    "مش من التعرّف.": "no por detección.",
+    "اتعرّفت على:": "Detectado: ",
+    "اتخطى:": "Omitido: ",
+    "منتدى": "Foro",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "de": {
+    "(معدّل)": "(bearbeitet)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Allgemeine Regeln — die Grundprüfungen laufen; für die Regeln eines bestimmten Landes wählen Sie sie unter „Land oder Standards ändern“.",
+    "معيار الفاتورة:": "Rechnungsstandard: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "aus einer früheren Datei mit denselben Spalten gespeichert, nicht durch Erkennung.",
+    "مش من التعرّف.": "nicht durch Erkennung.",
+    "اتعرّفت على:": "Erkannt: ",
+    "اتخطى:": "Übersprungen: ",
+    "منتدى": "Forum",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "pt": {
+    "(معدّل)": "(editado)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Regras gerais — as verificações básicas correm; para as regras de um país específico, escolha-as em «Mudar país ou normas».",
+    "معيار الفاتورة:": "norma da fatura: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "guardado de um ficheiro anterior com as mesmas colunas, não por deteção.",
+    "مش من التعرّف.": "não por deteção.",
+    "اتعرّفت على:": "Detetado: ",
+    "اتخطى:": "Ignorado: ",
+    "منتدى": "Fórum",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "ru": {
+    "(معدّل)": "(изменено)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Общие правила — базовые проверки работают; правила конкретной страны выберите в разделе «Сменить страну или стандарты».",
+    "معيار الفاتورة:": "стандарт счёта: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "сохранено из прошлого файла с теми же колонками, не из распознавания.",
+    "مش من التعرّف.": "не из распознавания.",
+    "اتعرّفت على:": "Распознано: ",
+    "اتخطى:": "Пропущено: ",
+    "منتدى": "Форум",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "tr": {
+    "(معدّل)": "(düzenlendi)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Genel kurallar — temel kontroller çalışıyor; belirli bir ülkenin kuralları için «Ülke veya standartları değiştir» bölümünden seçin.",
+    "معيار الفاتورة:": "fatura standardı: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "aynı sütunlara sahip önceki bir dosyadan kaydedildi, tanımadan değil.",
+    "مش من التعرّف.": "tanımadan değil.",
+    "اتعرّفت على:": "Tanınan: ",
+    "اتخطى:": "Atlanan: ",
+    "منتدى": "Forum",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "zh": {
+    "(معدّل)": "(已修改)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "通用规则 — 基础检查已运行；如需某个国家的规则，请在「更改国家或标准」中选择。",
+    "معيار الفاتورة:": "发票标准：",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "来自之前同列文件的保存设置，不是自动识别。",
+    "مش من التعرّف.": "不是自动识别。",
+    "اتعرّفت على:": "已识别：",
+    "اتخطى:": "已跳过：",
+    "منتدى": "论坛",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "hi": {
+    "(معدّل)": "(संपादित)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "सामान्य नियम — बुनियादी जाँचें चल रही हैं; किसी देश के नियम चाहिए तो «देश या मानक बदलें» से चुनें।",
+    "معيار الفاتورة:": "बिल मानक: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "पहले की उसी कॉलम वाली फ़ाइल से सहेजा गया, पहचान से नहीं।",
+    "مش من التعرّف.": "पहचान से नहीं।",
+    "اتعرّفت على:": "पहचाना गया: ",
+    "اتخطى:": "छोड़ा गया: ",
+    "منتدى": "फ़ोरम",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "id": {
+    "(معدّل)": "(diedit)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Aturan umum — pemeriksaan dasar berjalan; untuk aturan negara tertentu, pilih di «Ubah negara atau standar».",
+    "معيار الفاتورة:": "standar faktur: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "disimpan dari berkas sebelumnya dengan kolom yang sama, bukan dari pengenalan.",
+    "مش من التعرّف.": "bukan dari pengenalan.",
+    "اتعرّفت على:": "Terdeteksi: ",
+    "اتخطى:": "Dilewati: ",
+    "منتدى": "Forum",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   },
+   "ur": {
+    "(معدّل)": "(ترمیم شدہ)",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "عام قواعد — بنیادی جانچیں چل رہی ہیں؛ کسی ملک کے قواعد چاہیں تو «ملک یا معیار بدلیں» سے منتخب کریں۔",
+    "معيار الفاتورة:": "بل کا معیار: ",
+    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "پچھلی اسی کالم والی فائل سے محفوظ، شناخت سے نہیں۔",
+    "مش من التعرّف.": "شناخت سے نہیں۔",
+    "اتعرّفت على:": "شناخت ہوا: ",
+    "اتخطى:": "چھوڑا گیا: ",
+    "منتدى": "فورم",
+    "رِفقة": "Rifqa",
+    "طبقة": "Tabaqa"
+   }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();
