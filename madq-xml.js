@@ -1,9 +1,9 @@
-/* مدقّق — قراءة فواتير XML (UBL وCII زي ZATCA وZUGFeRD) وJSON بصيغ الفواتير الإلكترونية، وتحويلها لنفس شكل جدول الإكسل.
-   كل حاجة بتتقرا في المتصفح. اللي الأداة مش قادرة تعرّفه مش بتخمّنه: بيظهر في شاشة تعيين الأعمدة. */
+/* مدقّق — قراءة فواتير XML (UBL وCII مثل ZATCA وZUGFeRD) وJSON بصيغ الفواتير الإلكترونية، وتحويلها لنفس شكل جدول الإكسل.
+   كل شيء بتتقرا في المتصفح. التي الأداة غير قادرة تعرّفه لا تخمّنه: يظهر في شاشة تعيين الأعمدة. */
 (function () {
   'use strict';
   var H = { code: 'كود الصنف', desc: 'وصف الصنف', unit: 'الوحدة', qty: 'الكمية', price: 'سعر الوحدة', disc: 'الخصم', lineTotal: 'إجمالي السطر', lineVat: 'ضريبة السطر' };
-  /* أسماء الأعمدة دي بتظهر للزائر في جدول المعاينة، فلازم تتنقل زي أي نص تاني */
+  /* أسماء الأعمدة هذه تظهر للزائر في جدول المعاينة، فلازم تتنقل مثل أي نص تاني */
   var EN = {
     'كود الصنف': 'Item code', 'وصف الصنف': 'Item description', 'الوحدة': 'Unit', 'الكمية': 'Quantity',
     'سعر الوحدة': 'Unit price', 'الخصم': 'Discount', 'إجمالي السطر': 'Line total', 'ضريبة السطر': 'Line VAT',
@@ -84,7 +84,7 @@
       }
       var lines = lineEls.map(function (le) {
         var o = {}; flatXml(le, '', o);
-        /* تبسيط مسارات UBL: بنشيل اسم العنصر الجذر عشان الأنماط تمسكها */
+        /* تبسيط مسارات UBL: بنشيل اسم العنصر الجذر لكي الأنماط تمسكها */
         var s = {}; Object.keys(o).forEach(function (k) { s[k] = o[k]; });
         var ac = find(le, 'AllowanceCharge').filter(function (a) { return lc(txt(direct(a, 'ChargeIndicator')[0])) === 'false'; });
         if (ac.length) s['AllowanceCharge.Amount'] = String(ac.reduce(function (t, a) { return t + (parseFloat(txt(direct(a, 'Amount')[0])) || 0); }, 0));

@@ -1,8 +1,8 @@
 /* ============================================================
    مدقّق — طبقة اللغات المشتركة
-   بتشتغل على كل المواقع: بتكتشف لغة الزائر، بتحفظ اختياره،
+   تعمل على كل المواقع: بتكتشف لغة الزائر، بتحفظ اختياره،
    وبتعرض مبدّل لغة ظاهر. النص العربي هو المفتاح، والإنجليزي
-   هو الاحتياطي لأي لغة لسه مترجمة.
+   هو الاحتياطي لأي لغة ما زال مترجمة.
    ============================================================ */
 (function () {
   'use strict';
@@ -75,7 +75,7 @@
     if (ar != null && Object.prototype.hasOwnProperty.call(c, ar)) return c[ar];
     return en == null ? ar : en;
   }
-  /* نص ثابت في الصفحة: لو اللغة مش عربي والإنجليزي موجود، بنستعمل الإنجليزي كاحتياطي */
+  /* نص ثابت في الصفحة: لو اللغة غير عربي والإنجليزي موجود، بنستعمل الإنجليزي كاحتياطي */
   function staticText(ar, key, lang, enDict) {
     var L = lang || current;
     if (L === 'ar') return ar;
@@ -85,14 +85,14 @@
     if (Object.prototype.hasOwnProperty.call(c, key)) return ar.replace(key, c[key]);
     return base;
   }
-  /* نسبة التغطية: كام نص من النصوص اللي على الصفحة متترجم فعلًا */
+  /* نسبة التغطية: كام نص من النصوص التي على الصفحة متترجم فعلًا */
   function coverage(lang) {
     var c = catalog(lang), keys = Object.keys(window.MQ_I18N_EN || {}), have = 0;
     for (var i = 0; i < keys.length; i++) if (Object.prototype.hasOwnProperty.call(c, keys[i])) have++;
     return keys.length ? Math.round(have * 100 / keys.length) : 0;
   }
 
-  /* أسماء معدودة: كل لغة بصيغ الجمع اللي Intl.PluralRules بيحددها */
+  /* أسماء معدودة: كل لغة بصيغ الجمع التي Intl.PluralRules بيحددها */
   var NOUNS = {
   "en": {
     "month": {

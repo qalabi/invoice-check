@@ -1,5 +1,5 @@
 /* مدقّق: أداة القرار. توزيع كمية على مخازن، مزيج شراء بميزانية، توزيع شيفتات.
-   كل رقم من مدخلات الزائر. مفيش رقم مقدّر. */
+   كل رقم من مدخلات الزائر. لا يوجد رقم مقدّر. */
 (function () {
   'use strict';
   function langNow() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0 ? 'ar' : 'en'; }
@@ -76,10 +76,10 @@
     if (!isFinite(qty) || qty <= 0) { out.innerHTML = '<div class="alert bad">' + esc(T('اكتب الكمية المطلوبة.', 'Enter the quantity needed.')) + '</div>'; return; }
     var r = allocate(items, qty);
     var h = '<div class="kpis">' + kpi(num(r.placed), T('اتوزّع', 'allocated')) + kpi(num(r.total), T('التكلفة الكلية', 'total cost')) + kpi(num(r.capacity), T('السعة المتاحة', 'capacity available')) + kpi(num(r.shortage), T('ناقص', 'shortfall')) + '</div>';
-    if (r.shortage > 0) h += '<div class="alert warn">' + esc(T('السعة مش كفاية: ناقص ' + num(r.shortage) + ' وحدة. لازم مصدر تاني أو سعة أكبر.', 'Capacity is not enough: ' + num(r.shortage) + ' units short. You need another source or more capacity.')) + '</div>';
+    if (r.shortage > 0) h += '<div class="alert warn">' + esc(T('السعة غير كفاية: ناقص ' + num(r.shortage) + ' وحدة. لازم مصدر تاني أو سعة أكبر.', 'Capacity is not enough: ' + num(r.shortage) + ' units short. You need another source or more capacity.')) + '</div>';
     h += table([T('المخزن', 'Warehouse'), T('الكمية', 'Quantity'), T('تكلفة الوحدة', 'Unit cost'), T('تكلفة السطر', 'Line cost'), T('السعة', 'Capacity')],
       r.rows.map(function (x) { return [x.name, x.take, x.cost, x.take * x.cost, x.capacity]; }));
-    h += '<p class="line">' + esc(T('الترتيب بالأرخص أولًا، وده الحل الأقل تكلفة لما التكلفة خطية لكل وحدة. متوسط تكلفة الوحدة في الخطة: ' + num(r.placed ? r.total / r.placed : 0) + '.',
+    h += '<p class="line">' + esc(T('الترتيب بالأرخص أولًا، وهذا الحل الأقل تكلفة لما التكلفة خطية لكل وحدة. متوسط تكلفة الوحدة في الخطة: ' + num(r.placed ? r.total / r.placed : 0) + '.',
       'Cheapest first, which is the least-cost plan when cost is linear per unit. Average unit cost in this plan: ' + num(r.placed ? r.total / r.placed : 0) + '.')) + '</p>';
     out.innerHTML = h;
   }
@@ -118,7 +118,7 @@
     var h = '<div class="kpis">' + kpi(num(r.spend), T('المصروف', 'spent')) + kpi(num(r.profit), T('الربح المتوقع', 'expected profit')) + kpi(num(r.left), T('ميزانية فاضلة', 'budget left')) + kpi(num(r.spend ? (r.profit / r.spend) * 100 : 0) + '٪', T('الربح على المصروف', 'profit on spend')) + '</div>';
     h += table([T('الصنف', 'Item'), T('الكمية', 'Quantity'), T('التكلفة', 'Cost'), T('الربح/وحدة', 'Profit/unit'), T('ربح على التكلفة', 'Profit per cost'), T('المصروف', 'Spend')],
       r.rows.map(function (x) { return [x.name, x.qty, x.cost, x.profit, num(Math.round(x.ratio * 1000) / 10) + '٪', x.spend]; }));
-    h += '<p class="line">' + esc(T('الترتيب بالأعلى ربح لكل وحدة تكلفة، وده الأفضل لما الكميات تقدر تكون كسرية. لو الكميات لازم أعداد صحيحة، قرّب لتحت وزوّد الفرق بنفسك.',
+    h += '<p class="line">' + esc(T('الترتيب بالأعلى ربح لكل وحدة تكلفة، وهذا الأفضل لما الكميات تقدر تكون كسرية. لو الكميات لازم أعداد صحيحة، قرّب لتحت وزوّد الفرق بنفسك.',
       'Ordered by profit per unit of cost, which is optimal when quantities can be fractional. If quantities must be whole numbers, round down and adjust the difference yourself.')) + '</p>';
     out.innerHTML = h;
   }
@@ -178,8 +178,8 @@
     });
     var r2 = maxFlow(people, days, avail);
     var need = 0; days.forEach(function (d) { need += d.need; });
-    var h = '<div class="kpis">' + kpi(num(r2.flow), T('شيفتات اتغطت', 'shifts covered')) + kpi(num(need), T('مطلوب', 'needed')) + kpi(num(Math.max(0, need - r2.flow)), T('مش مغطى', 'uncovered')) + kpi(num(need ? Math.round((r2.flow / need) * 1000) / 10 : 0) + '٪', T('نسبة التغطية', 'coverage')) + '</div>';
-    if (bad) h += '<div class="alert warn">' + esc(T('فيه ' + bad + ' سطر في قايمة التوفر اسم الشخص أو اليوم فيه مش مطابق للأسماء اللي فوق، واتجاهل.', bad + ' lines in the availability list did not match the names above and were ignored.')) + '</div>';
+    var h = '<div class="kpis">' + kpi(num(r2.flow), T('شيفتات اتغطت', 'shifts covered')) + kpi(num(need), T('مطلوب', 'needed')) + kpi(num(Math.max(0, need - r2.flow)), T('غير مغطى', 'uncovered')) + kpi(num(need ? Math.round((r2.flow / need) * 1000) / 10 : 0) + '٪', T('نسبة التغطية', 'coverage')) + '</div>';
+    if (bad) h += '<div class="alert warn">' + esc(T('فيه ' + bad + ' سطر في قايمة التوفر اسم الشخص أو اليوم فيه غير مطابق للأسماء التي فوق، واتجاهل.', bad + ' lines in the availability list did not match the names above and were ignored.')) + '</div>';
     var head = [T('الشخص', 'Person')].concat(days.map(function (d) { return d.name; })).concat([T('المجموع', 'Total'), T('الحد', 'Max')]);
     var rows = people.map(function (p, i) {
       var cells = [p.name];
@@ -195,9 +195,9 @@
       if (got < d.need) unc.push(d.name + ': ' + (d.need - got));
     });
     h += '<p class="line">' + (unc.length
-      ? esc(T('أيام ناقصة: ' + unc.join('، ') + '. زوّد شخص متاح أو قلل المطلوب في اليوم ده.', 'Uncovered days: ' + unc.join(', ') + '. Add an available person or lower the need for that day.'))
+      ? esc(T('أيام ناقصة: ' + unc.join('، ') + '. زوّد شخص متاح أو قلل المطلوب في اليوم هذا.', 'Uncovered days: ' + unc.join(', ') + '. Add an available person or lower the need for that day.'))
       : esc(T('كل الشيفتات المطلوبة اتغطت.', 'Every required shift is covered.'))) + '</p>';
-    h += '<p class="line">' + esc(T('✓ متوزّع · فاضي والشخص متاح · × الشخص مش متاح في اليوم ده. التوزيع بيغطي أكبر عدد شيفت ممكن في حدود الحد الأقصى لكل شخص.',
+    h += '<p class="line">' + esc(T('✓ متوزّع · فاضي والشخص متاح · × الشخص غير متاح في اليوم هذا. التوزيع بيغطي أكبر عدد شيفت ممكن في حدود الحد الأقصى لكل شخص.',
       '✓ assigned · blank and available · × not available that day. The allocation covers as many shifts as possible within each person\u2019s maximum.')) + '</p>';
     out.innerHTML = h;
   }

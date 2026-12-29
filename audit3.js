@@ -264,13 +264,13 @@
           fix: T('راجع الآيبان حرف بحرف مع المورّد قبل التحويل.', 'Check the IBAN character by character with the vendor before transferring.') });
         if (want && iban.length !== want) out.push({ family: 'V', rule: 'V1', sev: 'warn', amount: amountOf(inv), currency: cur,
           type: T('طول الآيبان مش مطابق للبلد', 'IBAN length does not match the country'),
-          why: T('آيبان {cc} طوله {want} حرف، واللي عندك {got}.', 'An IBAN for {cc} is {want} characters, yours is {got}.', { cc: cc, want: want, got: iban.length }),
+          why: T('آيبان {cc} طوله {want} حرف، والتي عندك {got}.', 'An IBAN for {cc} is {want} characters, yours is {got}.', { cc: cc, want: want, got: iban.length }),
           fix: T('اتأكد من البلد والآيبان مع المورّد.', 'Confirm the country and the IBAN with the vendor.') });
       }
       if (rec && rec.iban && ibanClean(rec.iban) !== iban) {
         out.push({ family: 'V', rule: 'V2', sev: 'bad', amount: amountOf(inv), currency: cur,
           type: T('الآيبان اتغيّر عن المسجّل', 'The IBAN changed from the one on record'),
-          why: T('المحفوظ للمورّد {old}، واللي في الفاتورة {new}. تغيير بيانات البنك من أشهر طرق الاحتيال.',
+          why: T('المحفوظ للمورّد {old}، والتي في الفاتورة {new}. تغيير بيانات البنك من أشهر طرق الاحتيال.',
                  'On record: {old}. On this invoice: {new}. A changed bank account is one of the most common fraud routes.',
                  { old: rec.iban, new: iban }),
           fix: T('اتصل بالمورّد على رقمه القديم المعروف قبل أي تحويل، مش على رقم في نفس الفاتورة.', 'Call the vendor on the number you already had, not one printed on this invoice, before transferring.') });

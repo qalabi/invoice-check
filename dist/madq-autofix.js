@@ -1,5 +1,5 @@
 /* مدقّق — نسخة مصلّحة: بتنضّف الحروف المخفية والمسافات الغريبة وأخطاء الكود البديهية، وبتكتب كل تغيير في شيت «التغييرات».
-   مش بتغيّر أي رقم أو سعر أو ضريبة. الأصل عندك ما بيتلمسش. */
+   لا تغيّر أي رقم أو سعر أو ضريبة. الأصل عندك ما بيتلمسش. */
 (function () {
   'use strict';
   function en() { return document.documentElement.getAttribute('lang') === 'en'; }
@@ -24,7 +24,7 @@
     if (r !== s) { rules.push(T('مسافات في الأطراف', 'edge spaces')); s = r; }
     return { v: s, rules: rules };
   }
-  /* الكود: O بدل صفر، ومسافات/شرط جوّاه — بس لو الناتج كله أرقام (4 خانات أو أكتر) */
+  /* الكود: O بدل صفر، ومسافات/شرط جوّاه — فقط لو الناتج كله أرقام (4 خانات أو أكتر) */
   function fixCode(s) {
     if (!s) return null;
     var c = s.replace(/[\s\-_.]/g, '').replace(/[Oo]/g, '0');
@@ -61,9 +61,9 @@
       XLSX.utils.book_append_sheet(wb, ws, nm);
     });
     var head = [T('الملف', 'File'), T('الشيت', 'Sheet'), T('رقم الصف', 'Row'), T('العمود', 'Column'), T('قبل', 'Before'), T('بعد', 'After'), T('السبب', 'Rule')];
-    var note = [[T('ملاحظة: الأرقام في أعمدة الكمية والسعر والإجمالي اتحفظت كأرقام، وباقي الخانات كنص زي ما اتقرت من الملف. مفيش رقم اتغيّر.',
+    var note = [[T('ملاحظة: الأرقام في أعمدة الكمية والسعر والإجمالي اتحفظت كأرقام، وباقي الخانات كنص مثل ما اتقرت من الملف. لا يوجد رقم اتغيّر.',
                    'Note: quantity, price and total columns are saved as numbers; other cells are text as read. No amount was changed.')], []];
-    var wsl = XLSX.utils.aoa_to_sheet(note.concat([head], log.length ? log : [[T('مفيش تغييرات', 'No changes')]]));
+    var wsl = XLSX.utils.aoa_to_sheet(note.concat([head], log.length ? log : [[T('لا يوجد تغييرات', 'No changes')]]));
     XLSX.utils.book_append_sheet(wb, wsl, T('التغييرات', 'Changes'));
     return { wb: wb, changes: log.length, skipped: skipped, sheets: wb.SheetNames.length - 1 };
   }
@@ -75,8 +75,8 @@
     try {
       await loadXLSX();
       var out = build(invs);
-      if (!out.sheets) { alert(T('الملف ده اتقرا من غير نسخة الصفوف الأصلية. ارفعه تاني وجرّب.', 'The original rows were not kept for this file. Upload it again and retry.')); return; }
-      if (!out.changes) { alert(T('مفيش حاجة محتاجة تصليح تلقائي. الملاحظات الباقية لازم تتصلّح يدويًا.', 'Nothing to fix automatically. Remaining findings need a manual fix.')); return; }
+      if (!out.sheets) { alert(T('الملف هذا اتقرا من غير نسخة الصفوف الأصلية. ارفعه تاني وجرّب.', 'The original rows were not kept for this file. Upload it again and retry.')); return; }
+      if (!out.changes) { alert(T('لا يوجد شيء محتاجة تصليح تلقائي. الملاحظات الباقية لازم تتصلّح يدويًا.', 'Nothing to fix automatically. Remaining findings need a manual fix.')); return; }
       var buf = XLSX.write(out.wb, { bookType: 'xlsx', type: 'array' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
@@ -95,7 +95,7 @@
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'madqAutofix'; b.className = 'btn';
     b.textContent = T('نزّل نسخة مصلّحة', 'Download fixed copy');
-    b.title = T('بتنضّف الحروف المخفية والمسافات وأخطاء الكود البديهية، وبتسجّل كل تغيير. مش بتغيّر أي مبلغ.', 'Cleans hidden characters, odd spaces and obvious code slips, and logs every change. Never changes an amount.');
+    b.title = T('بتنضّف الحروف المخفية والمسافات وأخطاء الكود البديهية، وبتسجّل كل تغيير. لا تغيّر أي مبلغ.', 'Cleans hidden characters, odd spaces and obvious code slips, and logs every change. Never changes an amount.');
     b.addEventListener('click', function () { run(b); });
     anchor.parentNode.insertBefore(b, anchor.nextSibling);
   }

@@ -1,5 +1,5 @@
 /* مدقّق — ترجمات النصوص الجديدة (الهيرو وصفحة الأدوات الإضافية) لكل لغة.
-   بتتدمج في الكتالوج بعد تحميله، والمفتاح هو النص العربي زي باقي الكتالوج. */
+   بتتدمج في الكتالوج بعد تحميله، والمفتاح هو النص العربي مثل باقي الكتالوج. */
 (function () {
   'use strict';
   var ADD = {
@@ -18,7 +18,7 @@
       "التقارير": "Rapports",
       "المخزون والأصناف": "Stock et articles",
       "أصناف وحركة، والرصيد من الحركة.": "Articles et mouvements ; le solde vient des mouvements.",
-      "مين عليه ومين ليه.": "Qui doit quoi.",
+      "مين عليه ومين لماذا.": "Qui doit quoi.",
       "إيصال، والبيع بيتخصم من المخزون.": "Un reçu ; la vente sort du stock.",
       "بحري وجوي وبري بوليصة وتتبع.": "Maritime, aérien, routier : connaissement et suivi.",
       "مرتجع مسجّل بحالته.": "Un retour avec son statut.",
@@ -53,13 +53,13 @@
       'المنافسون': "Concurrents",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Vérifiez votre facture avant que le portail ne la rejette',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.',
       'ارفع فاتورتك': 'Importer votre facture',
       'اجذب نموذج': 'Télécharger un exemple',
-      'ملف ما بيطلع من جهازك.': 'Votre fichier ne quitte jamais votre appareil.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Entièrement gratuit — sans abonnement, sans carte, sans inscription.',
+      'ملف ما يُخرج من جهازك.': 'Votre fichier ne quitte jamais votre appareil.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Entièrement gratuit — sans abonnement, sans carte, sans inscription.',
       'أدوات إضافية': 'Outils supplémentaires',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
@@ -76,7 +76,7 @@
       "التقارير": "Informes",
       "المخزون والأصناف": "Existencias y artículos",
       "أصناف وحركة، والرصيد من الحركة.": "Artículos y movimientos; el saldo sale de los movimientos.",
-      "مين عليه ومين ليه.": "Quién debe qué.",
+      "مين عليه ومين لماذا.": "Quién debe qué.",
       "إيصال، والبيع بيتخصم من المخزون.": "Un recibo; la venta sale del stock.",
       "بحري وجوي وبري بوليصة وتتبع.": "Marítimo, aéreo y terrestre: conocimiento de embarque y seguimiento.",
       "مرتجع مسجّل بحالته.": "Una devolución con su estado.",
@@ -111,13 +111,13 @@
       'المنافسون': "Competidores",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Revisa tu factura antes de que el portal la rechace',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Sube la factura y la herramienta te muestra los errores y el dinero en riesgo antes de enviarla.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Sube la factura y la herramienta te muestra los errores y el dinero en riesgo antes de enviarla.',
       'ارفع فاتورتك': 'Sube tu factura',
       'اجذب نموذج': 'Descargar un ejemplo',
-      'ملف ما بيطلع من جهازك.': 'Tu archivo nunca sale de tu dispositivo.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente gratis: sin suscripción, sin tarjeta y sin registro.',
+      'ملف ما يُخرج من جهازك.': 'Tu archivo nunca sale de tu dispositivo.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente gratis: sin suscripción, sin tarjeta y sin registro.',
       'أدوات إضافية': 'Herramientas adicionales',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
@@ -134,7 +134,7 @@
       "التقارير": "Berichte",
       "المخزون والأصناف": "Lager und Artikel",
       "أصناف وحركة، والرصيد من الحركة.": "Artikel und Bewegungen; der Bestand kommt aus den Bewegungen.",
-      "مين عليه ومين ليه.": "Wer wem was schuldet.",
+      "مين عليه ومين لماذا.": "Wer wem was schuldet.",
       "إيصال، والبيع بيتخصم من المخزون.": "Ein Beleg; der Verkauf geht vom Lager ab.",
       "بحري وجوي وبري بوليصة وتتبع.": "See, Luft, Straße: Frachtbrief und Sendungsverfolgung.",
       "مرتجع مسجّل بحالته.": "Eine Rücksendung mit Status.",
@@ -169,13 +169,13 @@
       'المنافسون': "Wettbewerber",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Prüfen Sie Ihre Rechnung, bevor das Portal sie ablehnt',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Laden Sie die Rechnung hoch: Das Werkzeug zeigt Fehler und gefährdetes Geld vor dem Versand.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Laden Sie die Rechnung hoch: Das Werkzeug zeigt Fehler und gefährdetes Geld vor dem Versand.',
       'ارفع فاتورتك': 'Rechnung hochladen',
       'اجذب نموذج': 'Beispiel laden',
-      'ملف ما بيطلع من جهازك.': 'Ihre Datei verlässt Ihr Gerät nie.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Völlig kostenlos — kein Abo, keine Karte, keine Anmeldung.',
+      'ملف ما يُخرج من جهازك.': 'Ihre Datei verlässt Ihr Gerät nie.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Völlig kostenlos — kein Abo, keine Karte, keine Anmeldung.',
       'أدوات إضافية': 'Weitere Werkzeuge',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
@@ -192,7 +192,7 @@
       "التقارير": "Relatórios",
       "المخزون والأصناف": "Stock e artigos",
       "أصناف وحركة، والرصيد من الحركة.": "Artigos e movimentos; o saldo vem dos movimentos.",
-      "مين عليه ومين ليه.": "Quem deve o quê.",
+      "مين عليه ومين لماذا.": "Quem deve o quê.",
       "إيصال، والبيع بيتخصم من المخزون.": "Um recibo; a venda sai do stock.",
       "بحري وجوي وبري بوليصة وتتبع.": "Marítimo, aéreo e rodoviário: conhecimento de embarque e seguimento.",
       "مرتجع مسجّل بحالته.": "Uma devolução com o seu estado.",
@@ -227,13 +227,13 @@
       'المنافسون': "Concorrentes",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Verifique a sua fatura antes de o portal a rejeitar',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Carregue a fatura e a ferramenta mostra os erros e o dinheiro em risco antes do envio.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Carregue a fatura e a ferramenta mostra os erros e o dinheiro em risco antes do envio.',
       'ارفع فاتورتك': 'Carregar a fatura',
       'اجذب نموذج': 'Baixar um exemplo',
-      'ملف ما بيطلع من جهازك.': 'O seu ficheiro nunca sai do seu dispositivo.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente grátis — sem assinatura, sem cartão e sem registo.',
+      'ملف ما يُخرج من جهازك.': 'O seu ficheiro nunca sai do seu dispositivo.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente grátis — sem assinatura, sem cartão e sem registo.',
       'أدوات إضافية': 'Ferramentas adicionais',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
@@ -250,7 +250,7 @@
       "التقارير": "Отчёты",
       "المخزون والأصناف": "Склад и позиции",
       "أصناف وحركة، والرصيد من الحركة.": "Позиции и движения; остаток считается по движениям.",
-      "مين عليه ومين ليه.": "Кто кому сколько должен.",
+      "مين عليه ومين لماذا.": "Кто кому сколько должен.",
       "إيصال، والبيع بيتخصم من المخزون.": "Чек; продажа списывается со склада.",
       "بحري وجوي وبري بوليصة وتتبع.": "Море, авиа, авто: накладная и отслеживание.",
       "مرتجع مسجّل بحالته.": "Возврат с его статусом.",
@@ -285,13 +285,13 @@
       'المنافسون': "Конкуренты",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Проверьте счёт до того, как портал его отклонит',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Загрузите счёт — инструмент покажет ошибки и сумму под угрозой до отправки.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Загрузите счёт — инструмент покажет ошибки и сумму под угрозой до отправки.',
       'ارفع فاتورتك': 'Загрузить счёт',
       'اجذب نموذج': 'Скачать образец',
-      'ملف ما بيطلع من جهازك.': 'Ваш файл не покидает устройство.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Полностью бесплатно — без подписки, карты и регистрации.',
+      'ملف ما يُخرج من جهازك.': 'Ваш файл не покидает устройство.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Полностью бесплатно — без подписки, карты и регистрации.',
       'أدوات إضافية': 'Дополнительные инструменты',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
@@ -308,7 +308,7 @@
       "التقارير": "Raporlar",
       "المخزون والأصناف": "Stok ve kalemler",
       "أصناف وحركة، والرصيد من الحركة.": "Kalemler ve hareketler; bakiye hareketlerden gelir.",
-      "مين عليه ومين ليه.": "Kim kime ne borçlu.",
+      "مين عليه ومين لماذا.": "Kim kime ne borçlu.",
       "إيصال، والبيع بيتخصم من المخزون.": "Fiş; satış stoktan düşer.",
       "بحري وجوي وبري بوليصة وتتبع.": "Deniz, hava, kara: konşimento ve takip.",
       "مرتجع مسجّل بحالته.": "Durumuyla kayıtlı bir iade.",
@@ -343,13 +343,13 @@
       'المنافسون': "Rakipler",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Portal reddetmeden faturanızı kontrol edin',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Faturayı yükleyin; araç göndermeden önce hataları ve risk altındaki tutarı gösterir.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Faturayı yükleyin; araç göndermeden önce hataları ve risk altındaki tutarı gösterir.',
       'ارفع فاتورتك': 'Faturanızı yükleyin',
       'اجذب نموذج': 'Örnek indir',
-      'ملف ما بيطلع من جهازك.': 'Dosyanız cihazınızdan çıkmaz.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Tamamen ücretsiz — abonelik, kart ve kayıt yok.',
+      'ملف ما يُخرج من جهازك.': 'Dosyanız cihazınızdan çıkmaz.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Tamamen ücretsiz — abonelik, kart ve kayıt yok.',
       'أدوات إضافية': 'Ek araçlar',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
@@ -366,7 +366,7 @@
       "التقارير": "报告",
       "المخزون والأصناف": "库存与品项",
       "أصناف وحركة، والرصيد من الحركة.": "品项与出入库；结余由出入库计算。",
-      "مين عليه ومين ليه.": "谁欠谁多少。",
+      "مين عليه ومين لماذا.": "谁欠谁多少。",
       "إيصال، والبيع بيتخصم من المخزون.": "一张收据；销售从库存中扣减。",
       "بحري وجوي وبري بوليصة وتتبع.": "海运、空运、陆运：提单与跟踪。",
       "مرتجع مسجّل بحالته.": "带状态的退货记录。",
@@ -401,13 +401,13 @@
       'المنافسون': "竞争对手",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': '在门户拒绝之前检查你的发票',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': '上传发票，工具会在发送前告诉你错误和受影响的金额。',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': '上传发票，工具会在发送前告诉你错误和受影响的金额。',
       'ارفع فاتورتك': '上传发票',
       'اجذب نموذج': '下载示例',
-      'ملف ما بيطلع من جهازك.': '你的文件不会离开你的设备。',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': '完全免费——无需订阅、无需银行卡、无需登录。',
+      'ملف ما يُخرج من جهازك.': '你的文件不会离开你的设备。',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': '完全免费——无需订阅、无需银行卡、无需登录。',
       'أدوات إضافية': '附加工具',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
@@ -424,7 +424,7 @@
       "التقارير": "रिपोर्ट",
       "المخزون والأصناف": "स्टॉक और मदें",
       "أصناف وحركة، والرصيد من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
-      "مين عليه ومين ليه.": "किस पर कितना बाकी।",
+      "مين عليه ومين لماذا.": "किस पर कितना बाकी।",
       "إيصال، والبيع بيتخصم من المخزون.": "एक रसीद; बिक्री स्टॉक से घटती है।",
       "بحري وجوي وبري بوليصة وتتبع.": "समुद्री, हवाई, सड़क: बिल ऑफ़ लेडिंग और ट्रैकिंग।",
       "مرتجع مسجّل بحالته.": "स्थिति के साथ दर्ज वापसी।",
@@ -459,13 +459,13 @@
       'المنافسون': "प्रतिस्पर्धी",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'पोर्टल के मना करने से पहले अपना बिल जाँचें',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'बिल अपलोड करें; भेजने से पहले टूल गलतियाँ और दाँव पर लगी रकम दिखाता है।',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'बिल अपलोड करें; भेजने से पहले टूल गलतियाँ और दाँव पर लगी रकम दिखाता है।',
       'ارفع فاتورتك': 'अपना बिल अपलोड करें',
       'اجذب نموذج': 'नमूना डाउनलोड करें',
-      'ملف ما بيطلع من جهازك.': 'आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'पूरी तरह मुफ़्त — कोई सदस्यता नहीं, कोई कार्ड नहीं, कोई लॉगिन नहीं।',
+      'ملف ما يُخرج من جهازك.': 'आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'पूरी तरह मुफ़्त — कोई सदस्यता नहीं, कोई कार्ड नहीं, कोई लॉगिन नहीं।',
       'أدوات إضافية': 'अतिरिक्त टूल',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
@@ -482,7 +482,7 @@
       "التقارير": "Laporan",
       "المخزون والأصناف": "Stok dan barang",
       "أصناف وحركة، والرصيد من الحركة.": "Barang dan mutasi; saldo dihitung dari mutasi.",
-      "مين عليه ومين ليه.": "Siapa berutang apa.",
+      "مين عليه ومين لماذا.": "Siapa berutang apa.",
       "إيصال، والبيع بيتخصم من المخزون.": "Struk; penjualan mengurangi stok.",
       "بحري وجوي وبري بوليصة وتتبع.": "Laut, udara, darat: konosemen dan pelacakan.",
       "مرتجع مسجّل بحالته.": "Pengembalian dengan statusnya.",
@@ -517,13 +517,13 @@
       'المنافسون': "Pesaing",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Periksa faktur Anda sebelum portal menolaknya',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Unggah faktur; alat ini menunjukkan kesalahan dan uang yang berisiko sebelum dikirim.',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Unggah faktur; alat ini menunjukkan kesalahan dan uang yang berisiko sebelum dikirim.',
       'ارفع فاتورتك': 'Unggah faktur Anda',
       'اجذب نموذج': 'Unduh contoh',
-      'ملف ما بيطلع من جهازك.': 'Berkas Anda tidak pernah keluar dari perangkat.',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'Sepenuhnya gratis — tanpa langganan, tanpa kartu, tanpa masuk.',
+      'ملف ما يُخرج من جهازك.': 'Berkas Anda tidak pernah keluar dari perangkat.',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Sepenuhnya gratis — tanpa langganan, tanpa kartu, tanpa masuk.',
       'أدوات إضافية': 'Alat tambahan',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
@@ -540,7 +540,7 @@
       "التقارير": "رپورٹس",
       "المخزون والأصناف": "اسٹاک اور اشیاء",
       "أصناف وحركة، والرصيد من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
-      "مين عليه ومين ليه.": "کس پر کتنا باقی ہے۔",
+      "مين عليه ومين لماذا.": "کس پر کتنا باقی ہے۔",
       "إيصال، والبيع بيتخصم من المخزون.": "ایک رسید؛ فروخت اسٹاک سے کم ہوتی ہے۔",
       "بحري وجوي وبري بوليصة وتتبع.": "سمندری، ہوائی، سڑک: بل آف لیڈنگ اور ٹریکنگ۔",
       "مرتجع مسجّل بحالته.": "حالت کے ساتھ درج واپسی۔",
@@ -575,13 +575,13 @@
       'المنافسون': "حریف",
 
       'افحص فاتورتك قبل ما البوابة ترفضها': 'پورٹل کے مسترد کرنے سے پہلے اپنا بل جانچیں',
-      'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'بل اپ لوڈ کریں؛ بھیجنے سے پہلے اوزار غلطیاں اور داؤ پر لگی رقم دکھاتا ہے۔',
+      'ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'بل اپ لوڈ کریں؛ بھیجنے سے پہلے اوزار غلطیاں اور داؤ پر لگی رقم دکھاتا ہے۔',
       'ارفع فاتورتك': 'اپنا بل اپ لوڈ کریں',
       'اجذب نموذج': 'نمونہ ڈاؤن لوڈ کریں',
-      'ملف ما بيطلع من جهازك.': 'آپ کی فائل آپ کے آلے سے باہر نہیں جاتی۔',
-      'مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.': 'مکمل مفت — کوئی سبسکرپشن، کوئی کارڈ، کوئی لاگ اِن نہیں۔',
+      'ملف ما يُخرج من جهازك.': 'آپ کی فائل آپ کے آلے سے باہر نہیں جاتی۔',
+      'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'مکمل مفت — کوئی سبسکرپشن، کوئی کارڈ، کوئی لاگ اِن نہیں۔',
       'أدوات إضافية': 'اضافی اوزار',
-      'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'بل جانچ کے علاوہ سب کچھ ایک جگہ۔ جانچ کا اپنا صفحہ اوپر ہے۔'
+      'كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'بل جانچ کے علاوہ سب کچھ ایک جگہ۔ جانچ کا اپنا صفحہ اوپر ہے۔'
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -595,121 +595,121 @@
   'use strict';
   var ADD = {
    "fr": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Un fichier avec une colonne code et une colonne description. L’outil vous dit quel code de la facture n’est pas enregistré ou a une description différente — et la liste reste sur votre appareil.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Trois documents, et l’écart de quantité et de prix se calcule tout seul.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Un fichier avec une colonne code et une colonne description. L’outil vous dit quel code de la facture n’est pas enregistré ou a une description différente — et la liste reste sur votre appareil.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Trois documents, et l’écart de quantité et de prix se calcule tout seul.",
     "صفحة الأرشيف كاملة": "Page d’archive complète",
     "حساب الدرجة والتقدير.": "Calcul de la note et de la mention.",
     "عائد الادخار": "Rendement de l’épargne",
     "عائد شهري على مبلغ بتدخره.": "Rendement mensuel sur un montant que vous épargnez.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Un seul fichier avec toutes vos données de ce navigateur (stock, dettes, factures, codes, bons de commande). La restauration remplace ce qui est sur l’appareil.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Un seul fichier avec toutes vos données de ce navigateur (stock, dettes, factures, codes, bons de commande). La restauration remplace ce qui est sur l’appareil.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Veille concurrentielle, 47 entreprises analysées",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "es": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Un archivo con una columna de código y otra de descripción. La herramienta te dice qué código de la factura no está registrado o tiene otra descripción, y la lista se queda en tu dispositivo.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Tres documentos, y la diferencia de cantidad y precio se calcula sola.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Un archivo con una columna de código y otra de descripción. La herramienta te dice qué código de la factura no está registrado o tiene otra descripción, y la lista se queda en tu dispositivo.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Tres documentos, y la diferencia de cantidad y precio se calcula sola.",
     "صفحة الأرشيف كاملة": "Página de archivo completa",
     "حساب الدرجة والتقدير.": "Cálculo de la nota y la calificación.",
     "عائد الادخار": "Rendimiento del ahorro",
     "عائد شهري على مبلغ بتدخره.": "Rendimiento mensual sobre un importe que ahorras.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Un solo archivo con todos tus datos de este navegador (inventario, deudas, facturas, códigos, órdenes de compra). La restauración sustituye lo que hay en el dispositivo.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Un solo archivo con todos tus datos de este navegador (inventario, deudas, facturas, códigos, órdenes de compra). La restauración sustituye lo que hay en el dispositivo.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Inteligencia de empresas, 47 empresas comparadas",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "de": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Eine Datei mit einer Code-Spalte und einer Beschreibungsspalte. Das Werkzeug sagt Ihnen, welcher Code auf der Rechnung nicht erfasst ist oder eine andere Beschreibung hat — die Liste bleibt auf Ihrem Gerät.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Drei Belege, und die Abweichung bei Menge und Preis ergibt sich von selbst.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Eine Datei mit einer Code-Spalte und einer Beschreibungsspalte. Das Werkzeug sagt Ihnen, welcher Code auf der Rechnung nicht erfasst ist oder eine andere Beschreibung hat — die Liste bleibt auf Ihrem Gerät.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Drei Belege, und die Abweichung bei Menge und Preis ergibt sich von selbst.",
     "صفحة الأرشيف كاملة": "Vollständige Archivseite",
     "حساب الدرجة والتقدير.": "Noten- und Zeugnisberechnung.",
     "عائد الادخار": "Sparrendite",
     "عائد شهري على مبلغ بتدخره.": "Monatliche Rendite auf einen Betrag, den Sie sparen.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Eine Datei mit allen Ihren Daten aus diesem Browser (Bestand, Schulden, Rechnungen, Codes, Bestellungen). Die Wiederherstellung ersetzt, was auf dem Gerät liegt.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Eine Datei mit allen Ihren Daten aus diesem Browser (Bestand, Schulden, Rechnungen, Codes, Bestellungen). Die Wiederherstellung ersetzt, was auf dem Gerät liegt.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Unternehmensanalyse, 47 verglichene Unternehmen",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "pt": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Um arquivo com uma coluna de código e outra de descrição. A ferramenta diz qual código da fatura não está registado ou tem descrição diferente — e a lista fica no seu dispositivo.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Três documentos, e a diferença de quantidade e preço é calculada sozinha.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Um arquivo com uma coluna de código e outra de descrição. A ferramenta diz qual código da fatura não está registado ou tem descrição diferente — e a lista fica no seu dispositivo.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Três documentos, e a diferença de quantidade e preço é calculada sozinha.",
     "صفحة الأرشيف كاملة": "Página de arquivo completa",
     "حساب الدرجة والتقدير.": "Cálculo da nota e da classificação.",
     "عائد الادخار": "Rendimento da poupança",
     "عائد شهري على مبلغ بتدخره.": "Rendimento mensal sobre um valor que poupa.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Um único arquivo com todos os seus dados deste navegador (inventário, dívidas, faturas, códigos, ordens de compra). O restauro substitui o que está no dispositivo.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Um único arquivo com todos os seus dados deste navegador (inventário, dívidas, faturas, códigos, ordens de compra). O restauro substitui o que está no dispositivo.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Inteligência de empresas, 47 empresas comparadas",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "ru": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Файл с колонкой кода и колонкой описания. Инструмент скажет, какой код в счёте не зарегистрирован или описание отличается, — список остаётся на вашем устройстве.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Три документа, и расхождение в количестве и цене определяется само.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Файл с колонкой кода и колонкой описания. Инструмент скажет, какой код в счёте не зарегистрирован или описание отличается, — список остаётся на вашем устройстве.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Три документа, и расхождение в количестве и цене определяется само.",
     "صفحة الأرشيف كاملة": "Полная страница архива",
     "حساب الدرجة والتقدير.": "Расчёт оценки и балла.",
     "عائد الادخار": "Доходность накоплений",
     "عائد شهري على مبلغ بتدخره.": "Месячная доходность на сумму, которую вы откладываете.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Один файл со всеми вашими данными из этого браузера (склад, долги, счета, коды, заказы). Восстановление заменяет то, что на устройстве.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Один файл со всеми вашими данными из этого браузера (склад, долги, счета, коды, заказы). Восстановление заменяет то, что на устройстве.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Аналитика компаний, 47 компаний сравнили",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "tr": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Bir kod sütunu ve bir açıklama sütunu olan dosya. Araç, faturadaki hangi kodun kayıtlı olmadığını veya açıklamasının farklı olduğunu söyler; liste yalnızca cihazınızda kalır.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Üç belge; miktar ve fiyat farkı kendiliğinden çıkar.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Bir kod sütunu ve bir açıklama sütunu olan dosya. Araç, faturadaki hangi kodun kayıtlı olmadığını veya açıklamasının farklı olduğunu söyler; liste yalnızca cihazınızda kalır.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Üç belge; miktar ve fiyat farkı kendiliğinden çıkar.",
     "صفحة الأرشيف كاملة": "Tam arşiv sayfası",
     "حساب الدرجة والتقدير.": "Not ve derece hesaplama.",
     "عائد الادخار": "Birikim getirisi",
     "عائد شهري على مبلغ بتدخره.": "Biriktirdiğiniz tutar üzerinden aylık getiri.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Bu tarayıcıdaki tüm verileriniz tek dosyada (stok, borçlar, faturalar, kodlar, satın alma emirleri). Geri yükleme cihazdakini değiştirir.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Bu tarayıcıdaki tüm verileriniz tek dosyada (stok, borçlar, faturalar, kodlar, satın alma emirleri). Geri yükleme cihazdakini değiştirir.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Şirket zekâsı, 47 şirket karşılaştırıldı",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "zh": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "一个含代码列和描述列的文件。工具会告诉你发票上哪个代码未登记或描述不同，清单只保存在你的设备上。",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "三份单据，数量与价格差异自动算出。",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "一个含代码列和描述列的文件。工具会告诉你发票上哪个代码未登记或描述不同，清单只保存在你的设备上。",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "三份单据，数量与价格差异自动算出。",
     "صفحة الأرشيف كاملة": "完整归档页",
     "حساب الدرجة والتقدير.": "成绩与评级计算。",
     "عائد الادخار": "储蓄收益",
     "عائد شهري على مبلغ بتدخره.": "你存入金额的月度收益。",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "一个文件包含此浏览器中的全部数据（库存、债务、发票、代码、采购订单）。恢复会替换设备上的内容。",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "一个文件包含此浏览器中的全部数据（库存、债务、发票、代码、采购订单）。恢复会替换设备上的内容。",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "企业情报，已对比 47 家公司",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "hi": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "एक फ़ाइल जिसमें कोड कॉलम और विवरण कॉलम है। टूल बताता है कि बिल का कौन सा कोड दर्ज नहीं है या उसका विवरण अलग है — और सूची सिर्फ़ आपके डिवाइस पर रहती है।",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "तीन दस्तावेज़, और मात्रा व कीमत का अंतर अपने आप निकलता है।",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "एक फ़ाइल जिसमें कोड कॉलम और विवरण कॉलम है। टूल बताता है कि बिल का कौन सा कोड दर्ज नहीं है या उसका विवरण अलग है — और सूची सिर्फ़ आपके डिवाइस पर रहती है।",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "तीन दस्तावेज़, और मात्रा व कीमत का अंतर अपने आप निकलता है।",
     "صفحة الأرشيف كاملة": "पूरा संग्रह पृष्ठ",
     "حساب الدرجة والتقدير.": "ग्रेड और रेटिंग की गणना।",
     "عائد الادخار": "बचत पर प्रतिफल",
     "عائد شهري على مبلغ بتدخره.": "जो रकम आप बचाते हैं उस पर मासिक प्रतिफल।",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "इस ब्राउज़र का आपका सारा डेटा एक ही फ़ाइल में (स्टॉक, कर्ज़, बिल, कोड, खरीद आदेश)। पुनर्स्थापना डिवाइस पर मौजूद डेटा बदल देती है।",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "इस ब्राउज़र का आपका सारा डेटा एक ही फ़ाइल में (स्टॉक, कर्ज़, बिल, कोड, खरीद आदेश)। पुनर्स्थापना डिवाइस पर मौजूद डेटा बदल देती है।",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "कंपनी इंटेलिजेंस, 47 कंपनियों की तुलना",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "id": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Satu berkas dengan kolom kode dan kolom deskripsi. Alat memberi tahu kode mana di faktur yang belum terdaftar atau deskripsinya berbeda — dan daftarnya hanya tersimpan di perangkat Anda.",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Tiga dokumen, dan selisih jumlah serta harga dihitung sendiri.",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "Satu berkas dengan kolom kode dan kolom deskripsi. Alat memberi tahu kode mana di faktur yang belum terdaftar atau deskripsinya berbeda — dan daftarnya hanya tersimpan di perangkat Anda.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "Tiga dokumen, dan selisih jumlah serta harga dihitung sendiri.",
     "صفحة الأرشيف كاملة": "Halaman arsip lengkap",
     "حساب الدرجة والتقدير.": "Perhitungan nilai dan predikat.",
     "عائد الادخار": "Imbal hasil tabungan",
     "عائد شهري على مبلغ بتدخره.": "Imbal hasil bulanan atas jumlah yang Anda tabung.",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Satu berkas berisi semua data Anda dari peramban ini (stok, utang, faktur, kode, pesanan pembelian). Pemulihan menggantikan data di perangkat.",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "Satu berkas berisi semua data Anda dari peramban ini (stok, utang, faktur, kode, pesanan pembelian). Pemulihan menggantikan data di perangkat.",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "Intelijen perusahaan, 47 perusahaan dibandingkan",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
    },
    "ur": {
-    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "ایک فائل جس میں کوڈ کا کالم اور تفصیل کا کالم ہے۔ اوزار بتاتا ہے کہ بل کا کون سا کوڈ درج نہیں یا اس کی تفصیل مختلف ہے — اور فہرست صرف آپ کے آلے پر رہتی ہے۔",
-    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "تین دستاویزات، اور مقدار و قیمت کا فرق خود بخود نکلتا ہے۔",
+    "ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.": "ایک فائل جس میں کوڈ کا کالم اور تفصیل کا کالم ہے۔ اوزار بتاتا ہے کہ بل کا کون سا کوڈ درج نہیں یا اس کی تفصیل مختلف ہے — اور فہرست صرف آپ کے آلے پر رہتی ہے۔",
+    "ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.": "تین دستاویزات، اور مقدار و قیمت کا فرق خود بخود نکلتا ہے۔",
     "صفحة الأرشيف كاملة": "مکمل آرکائیو صفحہ",
     "حساب الدرجة والتقدير.": "گریڈ اور درجہ بندی کا حساب۔",
     "عائد الادخار": "بچت پر منافع",
     "عائد شهري على مبلغ بتدخره.": "جس رقم کو آپ بچاتے ہیں اس پر ماہانہ منافع۔",
-    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "اس براؤزر کا آپ کا سارا ڈیٹا ایک ہی فائل میں (اسٹاک، قرض، بل، کوڈ، خریداری کے آرڈر)۔ بحالی آلے پر موجود ڈیٹا بدل دیتی ہے۔",
+    "ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.": "اس براؤزر کا آپ کا سارا ڈیٹا ایک ہی فائل میں (اسٹاک، قرض، بل، کوڈ، خریداری کے آرڈر)۔ بحالی آلے پر موجود ڈیٹا بدل دیتی ہے۔",
     "ذكاء الشركات، ٤٧ شركة نافسناها": "کمپنی انٹیلیجنس، 47 کمپنیوں کا موازنہ",
     "سكينة": "Sakina",
     "نَسيج": "Naseej"
@@ -748,10 +748,10 @@
   var ADD = {
    "fr": {
     "(معدّل)": "(modifié)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Règles générales — les contrôles de base s’exécutent ; pour les règles d’un pays précis, choisissez-les dans « Changer de pays ou de normes ».",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Règles générales — les contrôles de base s’exécutent ; pour les règles d’un pays précis, choisissez-les dans « Changer de pays ou de normes ».",
     "معيار الفاتورة:": "norme de facture : ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "enregistré depuis un fichier précédent avec les mêmes colonnes, pas par détection.",
-    "مش من التعرّف.": "pas par détection.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "enregistré depuis un fichier précédent avec les mêmes colonnes, pas par détection.",
+    "غير من التعرّف.": "pas par détection.",
     "اتعرّفت على:": "Détecté : ",
     "اتخطى:": "Ignoré : ",
     "منتدى": "Forum",
@@ -760,10 +760,10 @@
    },
    "es": {
     "(معدّل)": "(editado)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Reglas generales: las comprobaciones básicas se ejecutan; si quieres las reglas de un país concreto, elígelas en «Cambiar país o normas».",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Reglas generales: las comprobaciones básicas se ejecutan; si quieres las reglas de un país concreto, elígelas en «Cambiar país o normas».",
     "معيار الفاتورة:": "norma de factura: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "guardado de un archivo anterior con las mismas columnas, no por detección.",
-    "مش من التعرّف.": "no por detección.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "guardado de un archivo anterior con las mismas columnas, no por detección.",
+    "غير من التعرّف.": "no por detección.",
     "اتعرّفت على:": "Detectado: ",
     "اتخطى:": "Omitido: ",
     "منتدى": "Foro",
@@ -772,10 +772,10 @@
    },
    "de": {
     "(معدّل)": "(bearbeitet)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Allgemeine Regeln — die Grundprüfungen laufen; für die Regeln eines bestimmten Landes wählen Sie sie unter „Land oder Standards ändern“.",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Allgemeine Regeln — die Grundprüfungen laufen; für die Regeln eines bestimmten Landes wählen Sie sie unter „Land oder Standards ändern“.",
     "معيار الفاتورة:": "Rechnungsstandard: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "aus einer früheren Datei mit denselben Spalten gespeichert, nicht durch Erkennung.",
-    "مش من التعرّف.": "nicht durch Erkennung.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "aus einer früheren Datei mit denselben Spalten gespeichert, nicht durch Erkennung.",
+    "غير من التعرّف.": "nicht durch Erkennung.",
     "اتعرّفت على:": "Erkannt: ",
     "اتخطى:": "Übersprungen: ",
     "منتدى": "Forum",
@@ -784,10 +784,10 @@
    },
    "pt": {
     "(معدّل)": "(editado)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Regras gerais — as verificações básicas correm; para as regras de um país específico, escolha-as em «Mudar país ou normas».",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Regras gerais — as verificações básicas correm; para as regras de um país específico, escolha-as em «Mudar país ou normas».",
     "معيار الفاتورة:": "norma da fatura: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "guardado de um ficheiro anterior com as mesmas colunas, não por deteção.",
-    "مش من التعرّف.": "não por deteção.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "guardado de um ficheiro anterior com as mesmas colunas, não por deteção.",
+    "غير من التعرّف.": "não por deteção.",
     "اتعرّفت على:": "Detetado: ",
     "اتخطى:": "Ignorado: ",
     "منتدى": "Fórum",
@@ -796,10 +796,10 @@
    },
    "ru": {
     "(معدّل)": "(изменено)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Общие правила — базовые проверки работают; правила конкретной страны выберите в разделе «Сменить страну или стандарты».",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Общие правила — базовые проверки работают; правила конкретной страны выберите в разделе «Сменить страну или стандарты».",
     "معيار الفاتورة:": "стандарт счёта: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "сохранено из прошлого файла с теми же колонками, не из распознавания.",
-    "مش من التعرّف.": "не из распознавания.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "сохранено из прошлого файла с теми же колонками, не из распознавания.",
+    "غير من التعرّف.": "не из распознавания.",
     "اتعرّفت على:": "Распознано: ",
     "اتخطى:": "Пропущено: ",
     "منتدى": "Форум",
@@ -808,10 +808,10 @@
    },
    "tr": {
     "(معدّل)": "(düzenlendi)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Genel kurallar — temel kontroller çalışıyor; belirli bir ülkenin kuralları için «Ülke veya standartları değiştir» bölümünden seçin.",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Genel kurallar — temel kontroller çalışıyor; belirli bir ülkenin kuralları için «Ülke veya standartları değiştir» bölümünden seçin.",
     "معيار الفاتورة:": "fatura standardı: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "aynı sütunlara sahip önceki bir dosyadan kaydedildi, tanımadan değil.",
-    "مش من التعرّف.": "tanımadan değil.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "aynı sütunlara sahip önceki bir dosyadan kaydedildi, tanımadan değil.",
+    "غير من التعرّف.": "tanımadan değil.",
     "اتعرّفت على:": "Tanınan: ",
     "اتخطى:": "Atlanan: ",
     "منتدى": "Forum",
@@ -820,10 +820,10 @@
    },
    "zh": {
     "(معدّل)": "(已修改)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "通用规则 — 基础检查已运行；如需某个国家的规则，请在「更改国家或标准」中选择。",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "通用规则 — 基础检查已运行；如需某个国家的规则，请在「更改国家或标准」中选择。",
     "معيار الفاتورة:": "发票标准：",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "来自之前同列文件的保存设置，不是自动识别。",
-    "مش من التعرّف.": "不是自动识别。",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "来自之前同列文件的保存设置，不是自动识别。",
+    "غير من التعرّف.": "不是自动识别。",
     "اتعرّفت على:": "已识别：",
     "اتخطى:": "已跳过：",
     "منتدى": "论坛",
@@ -832,10 +832,10 @@
    },
    "hi": {
     "(معدّل)": "(संपादित)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "सामान्य नियम — बुनियादी जाँचें चल रही हैं; किसी देश के नियम चाहिए तो «देश या मानक बदलें» से चुनें।",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "सामान्य नियम — बुनियादी जाँचें चल रही हैं; किसी देश के नियम चाहिए तो «देश या मानक बदलें» से चुनें।",
     "معيار الفاتورة:": "बिल मानक: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "पहले की उसी कॉलम वाली फ़ाइल से सहेजा गया, पहचान से नहीं।",
-    "مش من التعرّف.": "पहचान से नहीं।",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "पहले की उसी कॉलम वाली फ़ाइल से सहेजा गया, पहचान से नहीं।",
+    "غير من التعرّف.": "पहचान से नहीं।",
     "اتعرّفت على:": "पहचाना गया: ",
     "اتخطى:": "छोड़ा गया: ",
     "منتدى": "फ़ोरम",
@@ -844,10 +844,10 @@
    },
    "id": {
     "(معدّل)": "(diedit)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Aturan umum — pemeriksaan dasar berjalan; untuk aturan negara tertentu, pilih di «Ubah negara atau standar».",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "Aturan umum — pemeriksaan dasar berjalan; untuk aturan negara tertentu, pilih di «Ubah negara atau standar».",
     "معيار الفاتورة:": "standar faktur: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "disimpan dari berkas sebelumnya dengan kolom yang sama, bukan dari pengenalan.",
-    "مش من التعرّف.": "bukan dari pengenalan.",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "disimpan dari berkas sebelumnya dengan kolom yang sama, bukan dari pengenalan.",
+    "غير من التعرّف.": "bukan dari pengenalan.",
     "اتعرّفت على:": "Terdeteksi: ",
     "اتخطى:": "Dilewati: ",
     "منتدى": "Forum",
@@ -856,10 +856,10 @@
    },
    "ur": {
     "(معدّل)": "(ترمیم شدہ)",
-    "قواعد عامة — الفحوص الأساسية شغالة، ولو عايز قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "عام قواعد — بنیادی جانچیں چل رہی ہیں؛ کسی ملک کے قواعد چاہیں تو «ملک یا معیار بدلیں» سے منتخب کریں۔",
+    "قواعد عامة — الفحوص الأساسية شغالة، ولو تريد قواعد بلد معيّنة اختارها من «تغيير الدولة أو المعايير».": "عام قواعد — بنیادی جانچیں چل رہی ہیں؛ کسی ملک کے قواعد چاہیں تو «ملک یا معیار بدلیں» سے منتخب کریں۔",
     "معيار الفاتورة:": "بل کا معیار: ",
-    "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف.": "پچھلی اسی کالم والی فائل سے محفوظ، شناخت سے نہیں۔",
-    "مش من التعرّف.": "شناخت سے نہیں۔",
+    "محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف.": "پچھلی اسی کالم والی فائل سے محفوظ، شناخت سے نہیں۔",
+    "غير من التعرّف.": "شناخت سے نہیں۔",
     "اتعرّفت على:": "شناخت ہوا: ",
     "اتخطى:": "چھوڑا گیا: ",
     "منتدى": "فورم",
@@ -879,7 +879,7 @@
   var ADD = {
    "fr": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Ces factures ont le même client et les mêmes lignes par code, quantité et prix, même si le nom du fichier ou le numéro de facture diffèrent :",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Ces factures ont le même client et les mêmes lignes par code, quantité et prix, même si le nom du fichier ou le numéro de facture diffèrent :",
     "عدد مرات ظهور الكود:": "Nombre d’apparitions du code :",
     "حسب ملف:": "par profil :",
     "اتفحص بملف:": "Vérifié avec le profil :",
@@ -887,11 +887,11 @@
     "اتطبع في": "imprimé le",
     "· قواعد عامة": " · règles générales",
     "— {n} سطر فيهم مشاكل.": " — {n} lignes posent problème.",
-    "— مفيش مشاكل.": " — aucun problème."
+    "— لا توجد مشاكل.": " — aucun problème."
    },
    "es": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas facturas tienen el mismo cliente y las mismas líneas por código, cantidad y precio, aunque el nombre del archivo o el número de factura cambien:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas facturas tienen el mismo cliente y las mismas líneas por código, cantidad y precio, aunque el nombre del archivo o el número de factura cambien:",
     "عدد مرات ظهور الكود:": "Veces que aparece el código:",
     "حسب ملف:": "por perfil:",
     "اتفحص بملف:": "Comprobado con el perfil:",
@@ -899,11 +899,11 @@
     "اتطبع في": "impreso el",
     "· قواعد عامة": " · reglas generales",
     "— {n} سطر فيهم مشاكل.": " — {n} filas con problemas.",
-    "— مفيش مشاكل.": " — sin problemas."
+    "— لا توجد مشاكل.": " — sin problemas."
    },
    "de": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Diese Rechnungen haben denselben Kunden und dieselben Zeilen nach Code, Menge und Preis, auch wenn Dateiname oder Rechnungsnummer abweichen:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Diese Rechnungen haben denselben Kunden und dieselben Zeilen nach Code, Menge und Preis, auch wenn Dateiname oder Rechnungsnummer abweichen:",
     "عدد مرات ظهور الكود:": "Wie oft der Code vorkommt:",
     "حسب ملف:": "pro Profil:",
     "اتفحص بملف:": "Geprüft mit Profil:",
@@ -911,11 +911,11 @@
     "اتطبع في": "gedruckt am",
     "· قواعد عامة": " · allgemeine Regeln",
     "— {n} سطر فيهم مشاكل.": " — {n} Zeilen mit Problemen.",
-    "— مفيش مشاكل.": " — keine Probleme."
+    "— لا توجد مشاكل.": " — keine Probleme."
    },
    "pt": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas faturas têm o mesmo cliente e as mesmas linhas por código, quantidade e preço, mesmo que o nome do ficheiro ou o número da fatura sejam diferentes:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas faturas têm o mesmo cliente e as mesmas linhas por código, quantidade e preço, mesmo que o nome do ficheiro ou o número da fatura sejam diferentes:",
     "عدد مرات ظهور الكود:": "Quantas vezes o código aparece:",
     "حسب ملف:": "por perfil:",
     "اتفحص بملف:": "Verificado com o perfil:",
@@ -923,11 +923,11 @@
     "اتطبع في": "impresso em",
     "· قواعد عامة": " · regras gerais",
     "— {n} سطر فيهم مشاكل.": " — {n} linhas com problemas.",
-    "— مفيش مشاكل.": " — sem problemas."
+    "— لا توجد مشاكل.": " — sem problemas."
    },
    "ru": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "У этих счетов тот же клиент и те же строки по коду, количеству и цене, даже если имя файла или номер счёта отличаются:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "У этих счетов тот же клиент и те же строки по коду, количеству и цене, даже если имя файла или номер счёта отличаются:",
     "عدد مرات ظهور الكود:": "Сколько раз встречается код:",
     "حسب ملف:": "по профилю:",
     "اتفحص بملف:": "Проверено по профилю:",
@@ -935,11 +935,11 @@
     "اتطبع في": "напечатано",
     "· قواعد عامة": " · общие правила",
     "— {n} سطر فيهم مشاكل.": " — {n} строк с проблемами.",
-    "— مفيش مشاكل.": " — проблем нет."
+    "— لا توجد مشاكل.": " — проблем нет."
    },
    "tr": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Bu faturalar aynı müşteriye ve kod, miktar ve fiyat bazında aynı satırlara sahip; dosya adı veya fatura numarası farklı olsa bile:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Bu faturalar aynı müşteriye ve kod, miktar ve fiyat bazında aynı satırlara sahip; dosya adı veya fatura numarası farklı olsa bile:",
     "عدد مرات ظهور الكود:": "Kodun görünme sayısı:",
     "حسب ملف:": "profile göre:",
     "اتفحص بملف:": "Şu profille denetlendi:",
@@ -947,11 +947,11 @@
     "اتطبع في": "yazdırma:",
     "· قواعد عامة": " · genel kurallar",
     "— {n} سطر فيهم مشاكل.": " — {n} satırda sorun var.",
-    "— مفيش مشاكل.": " — sorun yok."
+    "— لا توجد مشاكل.": " — sorun yok."
    },
    "zh": {
     "،": "，",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "这些发票的客户相同，按代码、数量和价格的明细行也相同，即使文件名或发票号码不同：",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "这些发票的客户相同，按代码、数量和价格的明细行也相同，即使文件名或发票号码不同：",
     "عدد مرات ظهور الكود:": "代码出现次数：",
     "حسب ملف:": "按配置：",
     "اتفحص بملف:": "使用配置检查：",
@@ -959,11 +959,11 @@
     "اتطبع في": "打印于",
     "· قواعد عامة": " · 通用规则",
     "— {n} سطر فيهم مشاكل.": " — {n} 行有问题。",
-    "— مفيش مشاكل.": " — 没有问题。"
+    "— لا توجد مشاكل.": " — 没有问题。"
    },
    "hi": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "इन बिलों का ग्राहक एक ही है और कोड, मात्रा व कीमत के हिसाब से पंक्तियाँ भी एक जैसी हैं, चाहे फ़ाइल का नाम या बिल नंबर अलग हो:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "इन बिलों का ग्राहक एक ही है और कोड, मात्रा व कीमत के हिसाब से पंक्तियाँ भी एक जैसी हैं, चाहे फ़ाइल का नाम या बिल नंबर अलग हो:",
     "عدد مرات ظهور الكود:": "कोड कितनी बार आया:",
     "حسب ملف:": "प्रोफ़ाइल के अनुसार:",
     "اتفحص بملف:": "इस प्रोफ़ाइल से जाँचा:",
@@ -971,11 +971,11 @@
     "اتطبع في": "प्रिंट हुआ",
     "· قواعد عامة": " · सामान्य नियम",
     "— {n} سطر فيهم مشاكل.": " — {n} पंक्तियों में समस्या है।",
-    "— مفيش مشاكل.": " — कोई समस्या नहीं।"
+    "— لا توجد مشاكل.": " — कोई समस्या नहीं।"
    },
    "id": {
     "،": ",",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Faktur-faktur ini punya pelanggan yang sama dan baris yang sama menurut kode, jumlah, dan harga, meski nama berkas atau nomor faktur berbeda:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Faktur-faktur ini punya pelanggan yang sama dan baris yang sama menurut kode, jumlah, dan harga, meski nama berkas atau nomor faktur berbeda:",
     "عدد مرات ظهور الكود:": "Berapa kali kode muncul:",
     "حسب ملف:": "per profil:",
     "اتفحص بملف:": "Diperiksa dengan profil:",
@@ -983,11 +983,11 @@
     "اتطبع في": "dicetak pada",
     "· قواعد عامة": " · aturan umum",
     "— {n} سطر فيهم مشاكل.": " — {n} baris bermasalah.",
-    "— مفيش مشاكل.": " — tidak ada masalah."
+    "— لا توجد مشاكل.": " — tidak ada masalah."
    },
    "ur": {
     "،": "،",
-    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "ان بلوں کا گاہک ایک ہی ہے اور کوڈ، مقدار اور قیمت کے لحاظ سے سطریں بھی یکساں ہیں، چاہے فائل کا نام یا بل نمبر مختلف ہو:",
+    "الفواتير هذه ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "ان بلوں کا گاہک ایک ہی ہے اور کوڈ، مقدار اور قیمت کے لحاظ سے سطریں بھی یکساں ہیں، چاہے فائل کا نام یا بل نمبر مختلف ہو:",
     "عدد مرات ظهور الكود:": "کوڈ کتنی بار آیا:",
     "حسب ملف:": "پروفائل کے مطابق:",
     "اتفحص بملف:": "اس پروفائل سے جانچا:",
@@ -995,7 +995,7 @@
     "اتطبع في": "پرنٹ ہوا",
     "· قواعد عامة": " · عام قواعد",
     "— {n} سطر فيهم مشاكل.": " — {n} سطروں میں مسئلہ ہے۔",
-    "— مفيش مشاكل.": " — کوئی مسئلہ نہیں۔"
+    "— لا توجد مشاكل.": " — کوئی مسئلہ نہیں۔"
    }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -1049,10 +1049,10 @@
 /* دفعة ١١ — نصوص الهيرو بعد التنضيف + سطر «كل الأدوات» */
 (function () {
   'use strict';
-  var A = "إنْتَ المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح.";
+  var A = "إنْتَ المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ولا يوجد ملف يُخرج من المتصفح.";
   var B = "ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.";
   var C = "نزّل نموذج";
-  var D = "مش لاقي وضعك؟ كل الأدوات →";
+  var D = "لم تجد وضعك؟ كل الأدوات →";
   var ADD = {
     fr: { [A]: "Gérant, comptable et magasinier à la fois ? Chargez votre fichier — factures, stock et dettes sur un seul écran. Tous les calculs tournent sur votre appareil, et rien ne quitte le navigateur.", [B]: "Déposez n’importe quel fichier : l’outil reconnaît ce que c’est et l’analyse tout de suite.", [C]: "Télécharger un exemple", [D]: "Vous ne trouvez pas votre cas ? Tous les outils →" },
     es: { [A]: "¿Gerente, contable y almacenista a la vez? Sube tu archivo: facturas, stock y deudas en una sola pantalla. Todos los cálculos se hacen en tu dispositivo y nada sale del navegador.", [B]: "Suelta cualquier archivo: la herramienta reconoce qué es y lo analiza al momento.", [C]: "Descargar un ejemplo", [D]: "¿No encuentras tu caso? Todas las herramientas →" },
@@ -1098,80 +1098,80 @@
   var T = {
     fr: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Importez n'importe quel fichier : tableur, PDF ou image",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Tout est lu ici dans le navigateur. On affiche le texte qu'il contient et on dit ce qui manque avant toute analyse. Rien n'est envoyé.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "C'est une image, je la lis visuellement. La première fois prend un moment, le temps que le lecteur se charge ; ensuite c'est rapide.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Tout est lu ici dans le navigateur. On affiche le texte qu'il contient et on dit ce qui manque avant toute analyse. Rien n'est envoyé.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "C'est une image, je la lis visuellement. La première fois prend un moment, le temps que le lecteur se charge ; ensuite c'est rapide.",
       "ثانية": "s",
       "ثقة القراءة: ": "confiance de lecture : ",
       "ثقة القراءة:": "confiance de lecture : "
     },
     es: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Sube cualquier archivo: hoja de cálculo, PDF o imagen",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Se lee aquí en el navegador. Mostramos el texto que contiene y decimos qué falta antes de cualquier análisis. No se sube nada.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Es una imagen, la leo visualmente. La primera vez tarda un poco mientras se descarga el lector; después es rápido.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Se lee aquí en el navegador. Mostramos el texto que contiene y decimos qué falta antes de cualquier análisis. No se sube nada.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "Es una imagen, la leo visualmente. La primera vez tarda un poco mientras se descarga el lector; después es rápido.",
       "ثانية": "s",
       "ثقة القراءة: ": "confianza de lectura: ",
       "ثقة القراءة:": "confianza de lectura: "
     },
     de: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Beliebige Datei hochladen: Tabelle, PDF oder Bild",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Alles wird hier im Browser gelesen. Wir zeigen den enthaltenen Text und sagen, was vor jeder Auswertung fehlt. Nichts wird hochgeladen.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Das ist ein Bild, ich lese es visuell. Beim ersten Mal dauert es etwas, während der Leser geladen wird; danach geht es schnell.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Alles wird hier im Browser gelesen. Wir zeigen den enthaltenen Text und sagen, was vor jeder Auswertung fehlt. Nichts wird hochgeladen.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "Das ist ein Bild, ich lese es visuell. Beim ersten Mal dauert es etwas, während der Leser geladen wird; danach geht es schnell.",
       "ثانية": "s",
       "ثقة القراءة: ": "Lese-Konfidenz: ",
       "ثقة القراءة:": "Lese-Konfidenz: "
     },
     pt: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Envie qualquer arquivo: planilha, PDF ou imagem",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Tudo é lido aqui no navegador. Mostramos o texto que está dentro e dizemos o que falta antes de qualquer análise. Nada é enviado.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "É uma imagem, eu a leio visualmente. Na primeira vez demora um pouco enquanto o leitor baixa; depois fica rápido.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Tudo é lido aqui no navegador. Mostramos o texto que está dentro e dizemos o que falta antes de qualquer análise. Nada é enviado.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "É uma imagem, eu a leio visualmente. Na primeira vez demora um pouco enquanto o leitor baixa; depois fica rápido.",
       "ثانية": "s",
       "ثقة القراءة: ": "confiança da leitura: ",
       "ثقة القراءة:": "confiança da leitura: "
     },
     ru: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Загрузите любой файл: таблицу, PDF или изображение",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Всё читается здесь, в браузере. Мы показываем текст внутри и говорим, чего не хватает до любого разбора. Ничего не отправляется.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Это изображение, я читаю его визуально. В первый раз это займёт время, пока загружается движок; потом быстро.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Всё читается здесь, в браузере. Мы показываем текст внутри и говорим, чего не хватает до любого разбора. Ничего не отправляется.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "Это изображение, я читаю его визуально. В первый раз это займёт время, пока загружается движок; потом быстро.",
       "ثانية": "с",
       "ثقة القراءة: ": "уверенность чтения: ",
       "ثقة القراءة:": "уверенность чтения: "
     },
     tr: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Herhangi bir dosya yükleyin: tablo, PDF veya görsel",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Her şey burada, tarayıcıda okunur. İçindeki metni gösteririz ve herhangi bir analizden önce neyin eksik olduğunu söyleriz. Hiçbir şey yüklenmez.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Bu bir görsel, onu görerek okuyorum. İlk seferde okuyucu indirilirken biraz sürer; sonrasında hızlı olur.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Her şey burada, tarayıcıda okunur. İçindeki metni gösteririz ve herhangi bir analizden önce neyin eksik olduğunu söyleriz. Hiçbir şey yüklenmez.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "Bu bir görsel, onu görerek okuyorum. İlk seferde okuyucu indirilirken biraz sürer; sonrasında hızlı olur.",
       "ثانية": "sn",
       "ثقة القراءة: ": "okuma güveni: ",
       "ثقة القراءة:": "okuma güveni: "
     },
     zh: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "上传任何文件：表格、PDF 或图片",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "全部在浏览器里读取。我们显示里面的文字，并在分析前告诉你缺什么。不会上传任何内容。",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "这是图片，我会用视觉方式读取。第一次需要一点时间加载识别引擎，之后会很快。",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "全部在浏览器里读取。我们显示里面的文字，并在分析前告诉你缺什么。不会上传任何内容。",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "这是图片，我会用视觉方式读取。第一次需要一点时间加载识别引擎，之后会很快。",
       "ثانية": "秒",
       "ثقة القراءة: ": "识别置信度：",
       "ثقة القراءة:": "识别置信度："
     },
     hi: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "कोई भी फ़ाइल अपलोड करें: शीट, PDF या तस्वीर",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "सब कुछ यहीं ब्राउज़र में पढ़ा जाता है। हम अंदर का टेक्स्ट दिखाते हैं और किसी भी विश्लेषण से पहले बताते हैं कि क्या गायब है। कुछ भी अपलोड नहीं होता।",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "यह तस्वीर है, मैं इसे देखकर पढ़ता हूँ। पहली बार थोड़ा समय लगता है क्योंकि पढ़ने का इंजन डाउनलोड होता है; उसके बाद तेज़ हो जाता है।",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "सब कुछ यहीं ब्राउज़र में पढ़ा जाता है। हम अंदर का टेक्स्ट दिखाते हैं और किसी भी विश्लेषण से पहले बताते हैं कि क्या गायब है। कुछ भी अपलोड नहीं होता।",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "यह तस्वीर है, मैं इसे देखकर पढ़ता हूँ। पहली बार थोड़ा समय लगता है क्योंकि पढ़ने का इंजन डाउनलोड होता है; उसके बाद तेज़ हो जाता है।",
       "ثانية": "सेकंड",
       "ثقة القراءة: ": "पढ़ने का भरोसा: ",
       "ثقة القراءة:": "पढ़ने का भरोसा: "
     },
     id: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "Unggah berkas apa pun: spreadsheet, PDF, atau gambar",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Semua dibaca di sini, di browser. Kami menampilkan teks di dalamnya dan menyebut apa yang kurang sebelum analisis apa pun. Tidak ada yang diunggah.",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Ini gambar, saya membacanya secara visual. Pertama kali perlu waktu karena pembaca sedang diunduh; setelah itu cepat.",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "Semua dibaca di sini, di browser. Kami menampilkan teks di dalamnya dan menyebut apa yang kurang sebelum analisis apa pun. Tidak ada yang diunggah.",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "Ini gambar, saya membacanya secara visual. Pertama kali perlu waktu karena pembaca sedang diunduh; setelah itu cepat.",
       "ثانية": "d",
       "ثقة القراءة: ": "keyakinan baca: ",
       "ثقة القراءة:": "keyakinan baca: "
     },
     ur: {
       "ارفع أي ملف — شيت أو PDF أو صورة": "کوئی بھی فائل اپ لوڈ کریں: شیٹ، PDF یا تصویر",
-      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "سب کچھ یہیں براؤزر میں پڑھا جاتا ہے۔ ہم اندر کا متن دکھاتے ہیں اور کسی بھی تجزیے سے پہلے بتاتے ہیں کہ کیا کمی ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا۔",
-      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "یہ تصویر ہے، میں اسے دیکھ کر پڑھتا ہوں۔ پہلی بار تھوڑا وقت لگتا ہے کیونکہ پڑھنے کا انجن ڈاؤن لوڈ ہوتا ہے؛ اس کے بعد تیز ہو جاتا ہے۔",
+      "بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.": "سب کچھ یہیں براؤزر میں پڑھا جاتا ہے۔ ہم اندر کا متن دکھاتے ہیں اور کسی بھی تجزیے سے پہلے بتاتے ہیں کہ کیا کمی ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا۔",
+      "هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.": "یہ تصویر ہے، میں اسے دیکھ کر پڑھتا ہوں۔ پہلی بار تھوڑا وقت لگتا ہے کیونکہ پڑھنے کا انجن ڈاؤن لوڈ ہوتا ہے؛ اس کے بعد تیز ہو جاتا ہے۔",
       "ثانية": "سیکنڈ",
       "ثقة القراءة: ": "پڑھنے کا اعتماد: ",
       "ثقة القراءة:": "پڑھنے کا اعتماد: "
@@ -1193,11 +1193,11 @@
       "أعمدة:": "colonnes : ",
       "سطور محتاجة مراجعة: ": "lignes à vérifier : ",
       "سطور محتاجة مراجعة:": "lignes à vérifier : ",
-      "كمّل للفحص بالجدول ده": "Continuer la vérification avec ce tableau",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Les lignes qui mêlent arabe et chiffres sont marquées pour vérification ; leur ordre n'est pas deviné.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Ce tableau a été lu depuis une image. Vérifiez les chiffres avant de vous fier à un résultat.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Ce texte ne contient pas de tableau clair (description, quantité, prix). Collez le texte ou importez la feuille elle-même.",
-      "مقدرتش أكمّل بالجدول ده.": "Je n'ai pas pu continuer avec ce tableau."
+      "كمّل للفحص بالجدول هذا": "Continuer la vérification avec ce tableau",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Les lignes qui mêlent arabe et chiffres sont marquées pour vérification ; leur ordre n'est pas deviné.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Ce tableau a été lu depuis une image. Vérifiez les chiffres avant de vous fier à un résultat.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Ce texte ne contient pas de tableau clair (description, quantité, prix). Collez le texte ou importez la feuille elle-même.",
+      "مقدرتش أكمّل بالجدول هذا.": "Je n'ai pas pu continuer avec ce tableau."
     },
     es: {
       "لقيت جدول في الصورة": "Encontré una tabla en la imagen",
@@ -1207,11 +1207,11 @@
       "أعمدة:": "columnas: ",
       "سطور محتاجة مراجعة: ": "filas por revisar: ",
       "سطور محتاجة مراجعة:": "filas por revisar: ",
-      "كمّل للفحص بالجدول ده": "Continuar la revisión con esta tabla",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Las filas que mezclan árabe y números se marcan para revisión; no se adivina su orden.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabla se leyó de una imagen. Revisa los números antes de fiarte de cualquier resultado.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto no tiene una tabla clara (descripción, cantidad, precio). Pega el texto o sube la hoja.",
-      "مقدرتش أكمّل بالجدول ده.": "No pude continuar con esta tabla."
+      "كمّل للفحص بالجدول هذا": "Continuar la revisión con esta tabla",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Las filas que mezclan árabe y números se marcan para revisión; no se adivina su orden.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabla se leyó de una imagen. Revisa los números antes de fiarte de cualquier resultado.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto no tiene una tabla clara (descripción, cantidad, precio). Pega el texto o sube la hoja.",
+      "مقدرتش أكمّل بالجدول هذا.": "No pude continuar con esta tabla."
     },
     de: {
       "لقيت جدول في الصورة": "Ich habe eine Tabelle im Bild gefunden",
@@ -1221,11 +1221,11 @@
       "أعمدة:": "Spalten: ",
       "سطور محتاجة مراجعة: ": "zu prüfende Zeilen: ",
       "سطور محتاجة مراجعة:": "zu prüfende Zeilen: ",
-      "كمّل للفحص بالجدول ده": "Mit dieser Tabelle weiterprüfen",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Zeilen, die Arabisch und Zahlen mischen, werden zur Prüfung markiert; ihre Reihenfolge wird nicht geraten.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Diese Tabelle wurde aus einem Bild gelesen. Prüfen Sie die Zahlen, bevor Sie sich auf ein Ergebnis verlassen.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "In diesem Text ist keine klare Tabelle (Beschreibung, Menge, Preis). Fügen Sie den Text ein oder laden Sie die Tabelle selbst hoch.",
-      "مقدرتش أكمّل بالجدول ده.": "Mit dieser Tabelle konnte ich nicht weitermachen."
+      "كمّل للفحص بالجدول هذا": "Mit dieser Tabelle weiterprüfen",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Zeilen, die Arabisch und Zahlen mischen, werden zur Prüfung markiert; ihre Reihenfolge wird nicht geraten.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Diese Tabelle wurde aus einem Bild gelesen. Prüfen Sie die Zahlen, bevor Sie sich auf ein Ergebnis verlassen.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "In diesem Text ist keine klare Tabelle (Beschreibung, Menge, Preis). Fügen Sie den Text ein oder laden Sie die Tabelle selbst hoch.",
+      "مقدرتش أكمّل بالجدول هذا.": "Mit dieser Tabelle konnte ich nicht weitermachen."
     },
     pt: {
       "لقيت جدول في الصورة": "Encontrei uma tabela na imagem",
@@ -1235,11 +1235,11 @@
       "أعمدة:": "colunas: ",
       "سطور محتاجة مراجعة: ": "linhas para revisar: ",
       "سطور محتاجة مراجعة:": "linhas para revisar: ",
-      "كمّل للفحص بالجدول ده": "Continuar a verificação com esta tabela",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "As linhas que misturam árabe e números são marcadas para revisão; a ordem delas não é adivinhada.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabela foi lida de uma imagem. Confira os números antes de confiar em qualquer resultado.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto não tem uma tabela clara (descrição, quantidade, preço). Cole o texto ou envie a planilha.",
-      "مقدرتش أكمّل بالجدول ده.": "Não consegui continuar com esta tabela."
+      "كمّل للفحص بالجدول هذا": "Continuar a verificação com esta tabela",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "As linhas que misturam árabe e números são marcadas para revisão; a ordem delas não é adivinhada.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Esta tabela foi lida de uma imagem. Confira os números antes de confiar em qualquer resultado.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Este texto não tem uma tabela clara (descrição, quantidade, preço). Cole o texto ou envie a planilha.",
+      "مقدرتش أكمّل بالجدول هذا.": "Não consegui continuar com esta tabela."
     },
     ru: {
       "لقيت جدول في الصورة": "Я нашёл таблицу на изображении",
@@ -1249,11 +1249,11 @@
       "أعمدة:": "столбцов: ",
       "سطور محتاجة مراجعة: ": "строк на проверку: ",
       "سطور محتاجة مراجعة:": "строк на проверку: ",
-      "كمّل للفحص بالجدول ده": "Продолжить проверку с этой таблицей",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Строки, где смешаны арабский и цифры, помечаются для проверки; их порядок не угадывается.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Эта таблица прочитана с изображения. Проверьте цифры, прежде чем полагаться на результат.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "В этом тексте нет явной таблицы (описание, количество, цена). Вставьте текст или загрузите саму таблицу.",
-      "مقدرتش أكمّل بالجدول ده.": "С этой таблицей не удалось продолжить."
+      "كمّل للفحص بالجدول هذا": "Продолжить проверку с этой таблицей",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Строки, где смешаны арабский и цифры, помечаются для проверки; их порядок не угадывается.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Эта таблица прочитана с изображения. Проверьте цифры, прежде чем полагаться на результат.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "В этом тексте нет явной таблицы (описание, количество, цена). Вставьте текст или загрузите саму таблицу.",
+      "مقدرتش أكمّل بالجدول هذا.": "С этой таблицей не удалось продолжить."
     },
     tr: {
       "لقيت جدول في الصورة": "Görselde bir tablo buldum",
@@ -1263,11 +1263,11 @@
       "أعمدة:": "sütun: ",
       "سطور محتاجة مراجعة: ": "incelenecek satır: ",
       "سطور محتاجة مراجعة:": "incelenecek satır: ",
-      "كمّل للفحص بالجدول ده": "Bu tabloyla denetime devam et",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Arapça ve sayıların karıştığı satırlar inceleme için işaretlenir; sıraları tahmin edilmez.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Bu tablo bir görselden okundu. Herhangi bir sonuca güvenmeden önce sayıları kontrol edin.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Bu metinde net bir tablo yok (açıklama, miktar, fiyat). Metni yapıştırın veya tablonun kendisini yükleyin.",
-      "مقدرتش أكمّل بالجدول ده.": "Bu tabloyla devam edemedim."
+      "كمّل للفحص بالجدول هذا": "Bu tabloyla denetime devam et",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Arapça ve sayıların karıştığı satırlar inceleme için işaretlenir; sıraları tahmin edilmez.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Bu tablo bir görselden okundu. Herhangi bir sonuca güvenmeden önce sayıları kontrol edin.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Bu metinde net bir tablo yok (açıklama, miktar, fiyat). Metni yapıştırın veya tablonun kendisini yükleyin.",
+      "مقدرتش أكمّل بالجدول هذا.": "Bu tabloyla devam edemedim."
     },
     zh: {
       "لقيت جدول في الصورة": "我在图片里找到了一张表",
@@ -1277,11 +1277,11 @@
       "أعمدة:": "列数：",
       "سطور محتاجة مراجعة: ": "需复核的行：",
       "سطور محتاجة مراجعة:": "需复核的行：",
-      "كمّل للفحص بالجدول ده": "用这张表继续检查",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "阿拉伯文和数字混在一起的行会被标记为需复核，不会去猜它们的顺序。",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "这张表是从图片读取的。依赖任何结果之前，请核对数字。",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "这段文字里没有清晰的表格（描述、数量、价格）。请粘贴文字或直接上传表格。",
-      "مقدرتش أكمّل بالجدول ده.": "无法用这张表继续。"
+      "كمّل للفحص بالجدول هذا": "用这张表继续检查",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "阿拉伯文和数字混在一起的行会被标记为需复核，不会去猜它们的顺序。",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "这张表是从图片读取的。依赖任何结果之前，请核对数字。",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "这段文字里没有清晰的表格（描述、数量、价格）。请粘贴文字或直接上传表格。",
+      "مقدرتش أكمّل بالجدول هذا.": "无法用这张表继续。"
     },
     hi: {
       "لقيت جدول في الصورة": "तस्वीर में मुझे एक तालिका मिली",
@@ -1291,11 +1291,11 @@
       "أعمدة:": "स्तंभ: ",
       "سطور محتاجة مراجعة: ": "जाँचने वाली पंक्तियाँ: ",
       "سطور محتاجة مراجعة:": "जाँचने वाली पंक्तियाँ: ",
-      "كمّل للفحص بالجدول ده": "इस तालिका के साथ जाँच आगे बढ़ाएँ",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "जिन पंक्तियों में अरबी और अंक मिले हैं उन्हें जाँच के लिए चिह्नित किया जाता है; उनका क्रम अनुमान से नहीं लगाया जाता।",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "यह तालिका तस्वीर से पढ़ी गई है। किसी भी नतीजे पर भरोसा करने से पहले अंक जाँच लें।",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "इस टेक्स्ट में साफ़ तालिका नहीं है (विवरण, मात्रा, कीमत)। टेक्स्ट पेस्ट करें या शीट खुद अपलोड करें।",
-      "مقدرتش أكمّل بالجدول ده.": "इस तालिका के साथ आगे नहीं बढ़ सका।"
+      "كمّل للفحص بالجدول هذا": "इस तालिका के साथ जाँच आगे बढ़ाएँ",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "जिन पंक्तियों में अरबी और अंक मिले हैं उन्हें जाँच के लिए चिह्नित किया जाता है; उनका क्रम अनुमान से नहीं लगाया जाता।",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "यह तालिका तस्वीर से पढ़ी गई है। किसी भी नतीजे पर भरोसा करने से पहले अंक जाँच लें।",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "इस टेक्स्ट में साफ़ तालिका नहीं है (विवरण, मात्रा, कीमत)। टेक्स्ट पेस्ट करें या शीट खुद अपलोड करें।",
+      "مقدرتش أكمّل بالجدول هذا.": "इस तालिका के साथ आगे नहीं बढ़ सका।"
     },
     id: {
       "لقيت جدول في الصورة": "Saya menemukan tabel di gambar",
@@ -1305,11 +1305,11 @@
       "أعمدة:": "kolom: ",
       "سطور محتاجة مراجعة: ": "baris untuk ditinjau: ",
       "سطور محتاجة مراجعة:": "baris untuk ditinjau: ",
-      "كمّل للفحص بالجدول ده": "Lanjutkan pemeriksaan dengan tabel ini",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "Baris yang mencampur Arab dan angka ditandai untuk ditinjau; urutannya tidak ditebak.",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Tabel ini dibaca dari gambar. Periksa angkanya sebelum mengandalkan hasil apa pun.",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Teks ini tidak memuat tabel yang jelas (deskripsi, jumlah, harga). Tempel teksnya atau unggah spreadsheet-nya.",
-      "مقدرتش أكمّل بالجدول ده.": "Saya tidak bisa melanjutkan dengan tabel ini."
+      "كمّل للفحص بالجدول هذا": "Lanjutkan pemeriksaan dengan tabel ini",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "Baris yang mencampur Arab dan angka ditandai untuk ditinjau; urutannya tidak ditebak.",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "Tabel ini dibaca dari gambar. Periksa angkanya sebelum mengandalkan hasil apa pun.",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "Teks ini tidak memuat tabel yang jelas (deskripsi, jumlah, harga). Tempel teksnya atau unggah spreadsheet-nya.",
+      "مقدرتش أكمّل بالجدول هذا.": "Saya tidak bisa melanjutkan dengan tabel ini."
     },
     ur: {
       "لقيت جدول في الصورة": "مجھے تصویر میں ایک جدول ملا",
@@ -1319,11 +1319,11 @@
       "أعمدة:": "کالم: ",
       "سطور محتاجة مراجعة: ": "جانچنے والی سطریں: ",
       "سطور محتاجة مراجعة:": "جانچنے والی سطریں: ",
-      "كمّل للفحص بالجدول ده": "اسی جدول کے ساتھ جانچ آگے بڑھائیں",
-      "السطور اللي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، مش بنخمّن ترتيبها.": "جن سطروں میں عربی اور ہندسے ملے ہیں انہیں جانچ کے لیے نشان زد کیا جاتا ہے؛ ان کی ترتیب کا اندازہ نہیں لگایا جاتا۔",
-      "الجدول ده متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "یہ جدول تصویر سے پڑھا گیا ہے۔ کسی بھی نتیجے پر بھروسا کرنے سے پہلے ہندسے جانچ لیں۔",
-      "النص ده مش فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "اس متن میں واضح جدول نہیں ہے (تفصیل، مقدار، قیمت)۔ متن چسپاں کریں یا شیٹ خود اپ لوڈ کریں۔",
-      "مقدرتش أكمّل بالجدول ده.": "اس جدول کے ساتھ آگے نہیں بڑھ سکا۔"
+      "كمّل للفحص بالجدول هذا": "اسی جدول کے ساتھ جانچ آگے بڑھائیں",
+      "السطور التي فيها عربي وأرقام مع بعض بنعلّمها للمراجعة، لا نخمّن ترتيبها.": "جن سطروں میں عربی اور ہندسے ملے ہیں انہیں جانچ کے لیے نشان زد کیا جاتا ہے؛ ان کی ترتیب کا اندازہ نہیں لگایا جاتا۔",
+      "الجدول هذا متقرّي من صورة — راجع الأرقام قبل ما تعتمد أي نتيجة.": "یہ جدول تصویر سے پڑھا گیا ہے۔ کسی بھی نتیجے پر بھروسا کرنے سے پہلے ہندسے جانچ لیں۔",
+      "النص هذا غير فيه جدول واضح (أعمدة وصف وكمية وسعر). الصق النص في الخانة أو ارفع الشيت نفسه.": "اس متن میں واضح جدول نہیں ہے (تفصیل، مقدار، قیمت)۔ متن چسپاں کریں یا شیٹ خود اپ لوڈ کریں۔",
+      "مقدرتش أكمّل بالجدول هذا.": "اس جدول کے ساتھ آگے نہیں بڑھ سکا۔"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -1333,7 +1333,7 @@
 /* سطر الهيرو الموحّد تحت الزرار — ١٠ لغات. */
 (function () {
   'use strict';
-  var K = "مجاني · بدون حساب · ملفك ما بيطلعش من جهازك";
+  var K = "مجاني · بدون حساب · ملفك لا يخرج من جهازك";
   var T = {
     fr: "Gratuit · sans compte · votre fichier reste sur votre appareil",
     es: "Gratis · sin cuenta · tu archivo se queda en tu dispositivo",
@@ -1350,98 +1350,98 @@
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
 
-/* حالة «قراءة تقريبية»: مفيش جدول = مفيش حكم. */
+/* حالة «قراءة تقريبية»: لا يوجد جدول = لا يوجد حكم. */
 (function () {
   'use strict';
   var T = {
     fr: {
       "قراءة تقريبية": "Lecture approximative",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Le tableau n'est pas net sur l'image, donc aucun résultat n'est donné. Importez le PDF d'origine pour obtenir la vérification complète."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Le tableau n'est pas net sur l'image, donc aucun résultat n'est donné. Importez le PDF d'origine pour obtenir la vérification complète."
     },
     es: {
       "قراءة تقريبية": "Lectura aproximada",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "La tabla no se ve clara en la imagen, así que no se da ningún resultado. Sube el PDF original y tendrás la revisión completa."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "La tabla no se ve clara en la imagen, así que no se da ningún resultado. Sube el PDF original y tendrás la revisión completa."
     },
     de: {
       "قراءة تقريبية": "Ungefähre Lesung",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Die Tabelle ist im Bild nicht klar, deshalb gibt es kein Ergebnis. Laden Sie das Original-PDF hoch, dann bekommen Sie die vollständige Prüfung."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Die Tabelle ist im Bild nicht klar, deshalb gibt es kein Ergebnis. Laden Sie das Original-PDF hoch, dann bekommen Sie die vollständige Prüfung."
     },
     pt: {
       "قراءة تقريبية": "Leitura aproximada",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "A tabela não está clara na imagem, então nenhum resultado é dado. Envie o PDF original e você recebe a verificação completa."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "A tabela não está clara na imagem, então nenhum resultado é dado. Envie o PDF original e você recebe a verificação completa."
     },
     ru: {
       "قراءة تقريبية": "Приблизительное чтение",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Таблица на изображении нечёткая, поэтому результат не выдаётся. Загрузите исходный PDF, и вы получите полную проверку."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Таблица на изображении нечёткая, поэтому результат не выдаётся. Загрузите исходный PDF, и вы получите полную проверку."
     },
     tr: {
       "قراءة تقريبية": "Yaklaşık okuma",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Görselde tablo net değil, bu yüzden sonuç verilmiyor. Orijinal PDF'i yükleyin, tam denetimi alın."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Görselde tablo net değil, bu yüzden sonuç verilmiyor. Orijinal PDF'i yükleyin, tam denetimi alın."
     },
     zh: {
       "قراءة تقريبية": "近似读取",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "图片里的表格不清晰，所以不给出结果。上传原始 PDF，即可获得完整检查。"
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "图片里的表格不清晰，所以不给出结果。上传原始 PDF，即可获得完整检查。"
     },
     hi: {
       "قراءة تقريبية": "अनुमानित पठन",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "तस्वीर में तालिका साफ़ नहीं है, इसलिए कोई नतीजा नहीं दिया जाता। मूल PDF अपलोड करें और पूरी जाँच पाएँ।"
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "तस्वीर में तालिका साफ़ नहीं है, इसलिए कोई नतीजा नहीं दिया जाता। मूल PDF अपलोड करें और पूरी जाँच पाएँ।"
     },
     id: {
       "قراءة تقريبية": "Pembacaan perkiraan",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Tabelnya tidak jelas di gambar, jadi tidak ada hasil yang diberikan. Unggah PDF aslinya dan Anda mendapat pemeriksaan penuh."
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "Tabelnya tidak jelas di gambar, jadi tidak ada hasil yang diberikan. Unggah PDF aslinya dan Anda mendapat pemeriksaan penuh."
     },
     ur: {
       "قراءة تقريبية": "تخمینی قراءت",
-      "الجدول مش واضح في الصورة، فمش بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "تصویر میں جدول واضح نہیں ہے، اس لیے کوئی نتیجہ نہیں دیا جاتا۔ اصل PDF اپ لوڈ کریں اور مکمل جانچ حاصل کریں۔"
+      "الجدول غير واضح في الصورة، فغير بنطلع نتيجة. ارفع الـPDF الأصلي ونديك فحص كامل.": "تصویر میں جدول واضح نہیں ہے، اس لیے کوئی نتیجہ نہیں دیا جاتا۔ اصل PDF اپ لوڈ کریں اور مکمل جانچ حاصل کریں۔"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
 
-/* مفيش عملة مكتوبة = مفيش رمز. */
+/* لا يوجد عملة مكتوبة = لا يوجد رمز. */
 (function () {
   'use strict';
   var T = {
     fr: {
-      "العملة مش مكتوبة في الفاتورة": "La devise n'est pas indiquée sur la facture",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Les nombres sont affichés sans symbole de devise : nous lisons ce qui est écrit, nous ne supposons rien."
+      "العملة غير مكتوبة في الفاتورة": "La devise n'est pas indiquée sur la facture",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Les nombres sont affichés sans symbole de devise : nous lisons ce qui est écrit, nous ne supposons rien."
     },
     es: {
-      "العملة مش مكتوبة في الفاتورة": "La moneda no está escrita en la factura",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Los números se muestran sin símbolo de moneda: leemos lo que está escrito, no suponemos."
+      "العملة غير مكتوبة في الفاتورة": "La moneda no está escrita en la factura",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Los números se muestran sin símbolo de moneda: leemos lo que está escrito, no suponemos."
     },
     de: {
-      "العملة مش مكتوبة في الفاتورة": "Die Währung steht nicht auf der Rechnung",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Die Zahlen werden ohne Währungssymbol angezeigt: Wir lesen, was geschrieben steht, und nehmen nichts an."
+      "العملة غير مكتوبة في الفاتورة": "Die Währung steht nicht auf der Rechnung",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Die Zahlen werden ohne Währungssymbol angezeigt: Wir lesen, was geschrieben steht, und nehmen nichts an."
     },
     pt: {
-      "العملة مش مكتوبة في الفاتورة": "A moeda não está escrita na fatura",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Os números aparecem sem símbolo de moeda: lemos o que está escrito, não presumimos."
+      "العملة غير مكتوبة في الفاتورة": "A moeda não está escrita na fatura",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Os números aparecem sem símbolo de moeda: lemos o que está escrito, não presumimos."
     },
     ru: {
-      "العملة مش مكتوبة في الفاتورة": "Валюта не указана в счёте",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Числа показаны без символа валюты: мы читаем то, что написано, и ничего не предполагаем."
+      "العملة غير مكتوبة في الفاتورة": "Валюта не указана в счёте",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Числа показаны без символа валюты: мы читаем то, что написано, и ничего не предполагаем."
     },
     tr: {
-      "العملة مش مكتوبة في الفاتورة": "Para birimi faturada yazılı değil",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Sayılar para birimi simgesi olmadan gösteriliyor: yazılanı okuruz, varsaymayız."
+      "العملة غير مكتوبة في الفاتورة": "Para birimi faturada yazılı değil",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Sayılar para birimi simgesi olmadan gösteriliyor: yazılanı okuruz, varsaymayız."
     },
     zh: {
-      "العملة مش مكتوبة في الفاتورة": "发票上没有写货币",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "数字不带货币符号显示：我们只读上面写的内容，不做假设。"
+      "العملة غير مكتوبة في الفاتورة": "发票上没有写货币",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "数字不带货币符号显示：我们只读上面写的内容，不做假设。"
     },
     hi: {
-      "العملة مش مكتوبة في الفاتورة": "बिल पर मुद्रा नहीं लिखी है",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "संख्याएँ बिना मुद्रा चिह्न के दिखाई जा रही हैं: हम वही पढ़ते हैं जो लिखा है, अनुमान नहीं लगाते।"
+      "العملة غير مكتوبة في الفاتورة": "बिल पर मुद्रा नहीं लिखी है",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "संख्याएँ बिना मुद्रा चिह्न के दिखाई जा रही हैं: हम वही पढ़ते हैं जो लिखा है, अनुमान नहीं लगाते।"
     },
     id: {
-      "العملة مش مكتوبة في الفاتورة": "Mata uangnya tidak tertulis di faktur",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Angkanya ditampilkan tanpa simbol mata uang: kami membaca yang tertulis, bukan mengira-ngira."
+      "العملة غير مكتوبة في الفاتورة": "Mata uangnya tidak tertulis di faktur",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "Angkanya ditampilkan tanpa simbol mata uang: kami membaca yang tertulis, bukan mengira-ngira."
     },
     ur: {
-      "العملة مش مكتوبة في الفاتورة": "بل پر کرنسی نہیں لکھی ہے",
-      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "اعداد کرنسی کی علامت کے بغیر دکھائے جا رہے ہیں: ہم وہی پڑھتے ہیں جو لکھا ہے، اندازہ نہیں لگاتے۔"
+      "العملة غير مكتوبة في الفاتورة": "بل پر کرنسی نہیں لکھی ہے",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا التي مكتوب، لا نفترض.": "اعداد کرنسی کی علامت کے بغیر دکھائے جا رہے ہیں: ہم وہی پڑھتے ہیں جو لکھا ہے، اندازہ نہیں لگاتے۔"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -1468,119 +1468,119 @@
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
 
-/* سطور مش متقرّية: ما بتتحسبش، والمستخدم بيكتب اللي متأكد منه. */
+/* سطور غير متقرّية: ما تُحسبش، والمستخدم بيكتب التي متأكد منه. */
 (function () {
   'use strict';
   var T = {
     fr: {
       "سطور موثوقة: ": "lignes fiables : ",
       "سطور موثوقة:": "lignes fiables : ",
-      "سطور مش متقرّية: ": "lignes non lues : ",
-      "سطور مش متقرّية:": "lignes non lues : ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Ces lignes ne sont pas nettes sur l'image. Les voici telles quelles : saisissez la quantité et le prix dont vous êtes sûr, et laissez vide le reste.",
+      "سطور غير متقرّية: ": "lignes non lues : ",
+      "سطور غير متقرّية:": "lignes non lues : ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Ces lignes ne sont pas nettes sur l'image. Les voici telles quelles : saisissez la quantité et le prix dont vous êtes sûr, et laissez vide le reste.",
       "كمّل باللي كتبته": "Continuer avec ce que j'ai saisi",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Aucune ligne fiable. Saisissez une quantité et un prix pour au moins une ligne.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "non calculé : {n} lignes n'ont pas été lues"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Aucune ligne fiable. Saisissez une quantité et un prix pour au moins une ligne.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "non calculé : {n} lignes n'ont pas été lues"
     },
     es: {
       "سطور موثوقة: ": "filas fiables: ",
       "سطور موثوقة:": "filas fiables: ",
-      "سطور مش متقرّية: ": "filas no leídas: ",
-      "سطور مش متقرّية:": "filas no leídas: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Estas filas no se ven claras en la imagen. Aquí están tal cual: escribe la cantidad y el precio de los que estés seguro, y deja vacío el resto.",
+      "سطور غير متقرّية: ": "filas no leídas: ",
+      "سطور غير متقرّية:": "filas no leídas: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Estas filas no se ven claras en la imagen. Aquí están tal cual: escribe la cantidad y el precio de los que estés seguro, y deja vacío el resto.",
       "كمّل باللي كتبته": "Continuar con lo que escribí",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ninguna fila es fiable. Escribe cantidad y precio para al menos una fila.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "no calculado: {n} filas no se leyeron"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ninguna fila es fiable. Escribe cantidad y precio para al menos una fila.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "no calculado: {n} filas no se leyeron"
     },
     de: {
       "سطور موثوقة: ": "zuverlässige Zeilen: ",
       "سطور موثوقة:": "zuverlässige Zeilen: ",
-      "سطور مش متقرّية: ": "nicht gelesene Zeilen: ",
-      "سطور مش متقرّية:": "nicht gelesene Zeilen: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Diese Zeilen sind im Bild nicht klar. Hier sind sie wie gelesen: Tragen Sie Menge und Preis ein, derer Sie sicher sind, und lassen Sie den Rest leer.",
+      "سطور غير متقرّية: ": "nicht gelesene Zeilen: ",
+      "سطور غير متقرّية:": "nicht gelesene Zeilen: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Diese Zeilen sind im Bild nicht klar. Hier sind sie wie gelesen: Tragen Sie Menge und Preis ein, derer Sie sicher sind, und lassen Sie den Rest leer.",
       "كمّل باللي كتبته": "Mit meinen Eingaben weiter",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Keine Zeile ist zuverlässig. Tragen Sie für mindestens eine Zeile Menge und Preis ein.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "nicht berechnet: {n} Zeilen wurden nicht gelesen"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Keine Zeile ist zuverlässig. Tragen Sie für mindestens eine Zeile Menge und Preis ein.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "nicht berechnet: {n} Zeilen wurden nicht gelesen"
     },
     pt: {
       "سطور موثوقة: ": "linhas confiáveis: ",
       "سطور موثوقة:": "linhas confiáveis: ",
-      "سطور مش متقرّية: ": "linhas não lidas: ",
-      "سطور مش متقرّية:": "linhas não lidas: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Estas linhas não estão claras na imagem. Aqui estão como foram lidas: digite a quantidade e o preço de que tem certeza, e deixe o resto vazio.",
+      "سطور غير متقرّية: ": "linhas não lidas: ",
+      "سطور غير متقرّية:": "linhas não lidas: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Estas linhas não estão claras na imagem. Aqui estão como foram lidas: digite a quantidade e o preço de que tem certeza, e deixe o resto vazio.",
       "كمّل باللي كتبته": "Continuar com o que digitei",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Nenhuma linha é confiável. Digite quantidade e preço para pelo menos uma linha.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "não calculado: {n} linhas não foram lidas"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Nenhuma linha é confiável. Digite quantidade e preço para pelo menos uma linha.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "não calculado: {n} linhas não foram lidas"
     },
     ru: {
       "سطور موثوقة: ": "надёжные строки: ",
       "سطور موثوقة:": "надёжные строки: ",
-      "سطور مش متقرّية: ": "непрочитанные строки: ",
-      "سطور مش متقرّية:": "непрочитанные строки: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Эти строки нечёткие на изображении. Вот они как прочитаны: введите количество и цену, в которых уверены, остальное оставьте пустым.",
+      "سطور غير متقرّية: ": "непрочитанные строки: ",
+      "سطور غير متقرّية:": "непрочитанные строки: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Эти строки нечёткие на изображении. Вот они как прочитаны: введите количество и цену, в которых уверены, остальное оставьте пустым.",
       "كمّل باللي كتبته": "Продолжить с введённым",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ни одна строка не надёжна. Введите количество и цену хотя бы для одной строки.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "не рассчитано: {n} строк не прочитано"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Ни одна строка не надёжна. Введите количество и цену хотя бы для одной строки.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "не рассчитано: {n} строк не прочитано"
     },
     tr: {
       "سطور موثوقة: ": "güvenilir satır: ",
       "سطور موثوقة:": "güvenilir satır: ",
-      "سطور مش متقرّية: ": "okunamayan satır: ",
-      "سطور مش متقرّية:": "okunamayan satır: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Bu satırlar görselde net değil. Okunduğu gibi buradalar: emin olduğunuz miktar ve fiyatı yazın, emin olmadığınızı boş bırakın.",
+      "سطور غير متقرّية: ": "okunamayan satır: ",
+      "سطور غير متقرّية:": "okunamayan satır: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Bu satırlar görselde net değil. Okunduğu gibi buradalar: emin olduğunuz miktar ve fiyatı yazın, emin olmadığınızı boş bırakın.",
       "كمّل باللي كتبته": "Yazdıklarımla devam et",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Güvenilir satır yok. En az bir satır için miktar ve fiyat yazın.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "hesaplanmadı: {n} satır okunamadı"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Güvenilir satır yok. En az bir satır için miktar ve fiyat yazın.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "hesaplanmadı: {n} satır okunamadı"
     },
     zh: {
       "سطور موثوقة: ": "可信行：",
       "سطور موثوقة:": "可信行：",
-      "سطور مش متقرّية: ": "未读取的行：",
-      "سطور مش متقرّية:": "未读取的行：",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "这些行在图片里不清晰。下面就是读取到的内容：填写你确定的数量和单价，不确定的留空。",
+      "سطور غير متقرّية: ": "未读取的行：",
+      "سطور غير متقرّية:": "未读取的行：",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "这些行在图片里不清晰。下面就是读取到的内容：填写你确定的数量和单价，不确定的留空。",
       "كمّل باللي كتبته": "用我填写的内容继续",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "没有可信的行。至少为一行填写数量和单价。",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "未计算：有 {n} 行没有读到"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "没有可信的行。至少为一行填写数量和单价。",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "未计算：有 {n} 行没有读到"
     },
     hi: {
       "سطور موثوقة: ": "भरोसेमंद पंक्तियाँ: ",
       "سطور موثوقة:": "भरोसेमंद पंक्तियाँ: ",
-      "سطور مش متقرّية: ": "न पढ़ी गई पंक्तियाँ: ",
-      "سطور مش متقرّية:": "न पढ़ी गई पंक्तियाँ: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "ये पंक्तियाँ तस्वीर में साफ़ नहीं हैं। जैसी पढ़ी गईं वैसी यहाँ हैं: जिनकी मात्रा और कीमत पर आप निश्चित हैं वे लिखें, बाकी खाली छोड़ें।",
+      "سطور غير متقرّية: ": "न पढ़ी गई पंक्तियाँ: ",
+      "سطور غير متقرّية:": "न पढ़ी गई पंक्तियाँ: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "ये पंक्तियाँ तस्वीर में साफ़ नहीं हैं। जैसी पढ़ी गईं वैसी यहाँ हैं: जिनकी मात्रा और कीमत पर आप निश्चित हैं वे लिखें, बाकी खाली छोड़ें।",
       "كمّل باللي كتبته": "जो लिखा उसी से आगे बढ़ें",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "कोई भरोसेमंद पंक्ति नहीं। कम से कम एक पंक्ति के लिए मात्रा और कीमत लिखें।",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "गणना नहीं हुई: {n} पंक्तियाँ नहीं पढ़ी गईं"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "कोई भरोसेमंद पंक्ति नहीं। कम से कम एक पंक्ति के लिए मात्रा और कीमत लिखें।",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "गणना नहीं हुई: {n} पंक्तियाँ नहीं पढ़ी गईं"
     },
     id: {
       "سطور موثوقة: ": "baris tepercaya: ",
       "سطور موثوقة:": "baris tepercaya: ",
-      "سطور مش متقرّية: ": "baris tidak terbaca: ",
-      "سطور مش متقرّية:": "baris tidak terbaca: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "Baris ini tidak jelas di gambar. Ini seperti yang terbaca: tulis jumlah dan harga yang Anda yakini, dan biarkan sisanya kosong.",
+      "سطور غير متقرّية: ": "baris tidak terbaca: ",
+      "سطور غير متقرّية:": "baris tidak terbaca: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "Baris ini tidak jelas di gambar. Ini seperti yang terbaca: tulis jumlah dan harga yang Anda yakini, dan biarkan sisanya kosong.",
       "كمّل باللي كتبته": "Lanjutkan dengan yang saya tulis",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Tidak ada baris yang tepercaya. Tulis jumlah dan harga untuk setidaknya satu baris.",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "tidak dihitung: {n} baris tidak terbaca"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "Tidak ada baris yang tepercaya. Tulis jumlah dan harga untuk setidaknya satu baris.",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "tidak dihitung: {n} baris tidak terbaca"
     },
     ur: {
       "سطور موثوقة: ": "قابلِ اعتماد سطریں: ",
       "سطور موثوقة:": "قابلِ اعتماد سطریں: ",
-      "سطور مش متقرّية: ": "نہ پڑھی گئی سطریں: ",
-      "سطور مش متقرّية:": "نہ پڑھی گئی سطریں: ",
-      "السطور دي مش واضحة في الصورة. دي زي ما طلعت — اكتب الكمية والسعر اللي انت متأكد منهم، وسيب اللي مش متأكد منه فاضي.": "یہ سطریں تصویر میں واضح نہیں ہیں۔ جیسی پڑھی گئیں ویسی یہاں ہیں: جن کی مقدار اور قیمت پر آپ کو یقین ہے وہ لکھیں، باقی خالی چھوڑ دیں۔",
+      "سطور غير متقرّية: ": "نہ پڑھی گئی سطریں: ",
+      "سطور غير متقرّية:": "نہ پڑھی گئی سطریں: ",
+      "السطور هذه غير واضحة في الصورة. هذه مثل ما طلعت — اكتب الكمية والسعر التي انت متأكد منهم، وسيب التي غير متأكد منه فاضي.": "یہ سطریں تصویر میں واضح نہیں ہیں۔ جیسی پڑھی گئیں ویسی یہاں ہیں: جن کی مقدار اور قیمت پر آپ کو یقین ہے وہ لکھیں، باقی خالی چھوڑ دیں۔",
       "كمّل باللي كتبته": "جو لکھا اسی کے ساتھ آگے بڑھیں",
-      "مفيش سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "کوئی قابلِ اعتماد سطر نہیں۔ کم از کم ایک سطر کی مقدار اور قیمت لکھیں۔",
-      "مش محسوب — فيه {n} سطور مش متقرّية": "حساب نہیں ہوا: {n} سطریں نہیں پڑھی گئیں"
+      "لا يوجد سطر واحد موثوق. اكتب كمية وسعر لسطر واحد على الأقل.": "کوئی قابلِ اعتماد سطر نہیں۔ کم از کم ایک سطر کی مقدار اور قیمت لکھیں۔",
+      "غير محسوب — فيه {n} سطور غير متقرّية": "حساب نہیں ہوا: {n} سطریں نہیں پڑھی گئیں"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
 
-/* صيغة المفرد لسطر واحد مش متقرّي. */
+/* صيغة المفرد لسطر واحد غير متقرّي. */
 (function () {
   'use strict';
-  var K = "مش محسوب — فيه سطر واحد مش متقرّي";
+  var K = "غير محسوب — فيه سطر واحد غير متقرّي";
   var T = {
     fr: "non calculé : une ligne n'a pas été lue",
     es: "no calculado: una fila no se leyó",
@@ -1597,7 +1597,7 @@
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
 
-/* «ما اتنفذتش» بدل «مش مطبقة» — الصيغة القديمة كانت بتتقري غلط كـ«مش مطابقة». */
+/* «ما اتنفذتش» بدل «غير مطبقة» — الصيغة القديمة كانت بتتقري غلط كـ«غير مطابقة». */
 (function () {
   'use strict';
   var T = {
@@ -1728,7 +1728,7 @@
 /* تكرار في نفس الجلسة. */
 (function () {
   'use strict';
-  var K = "مرفوعة قبل كده في نفس الجلسة — رقم ";
+  var K = "مرفوعة قبل كذلك في نفس الجلسة — رقم ";
   var T = {
     fr: "Déjà importée dans cette session : n° ",
     es: "Ya subida en esta sesión: n.º ",
@@ -1745,10 +1745,10 @@
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
 
-/* نسخة trimmed للمفتاح اللي في آخره مسافة. */
+/* نسخة trimmed للمفتاح التي في آخره مسافة. */
 (function () {
   'use strict';
-  var K = "مرفوعة قبل كده في نفس الجلسة — رقم";
+  var K = "مرفوعة قبل كذلك في نفس الجلسة — رقم";
   var T = {
     fr: "Déjà importée dans cette session : n° ",
     es: "Ya subida en esta sesión: n.º ",
@@ -1768,7 +1768,7 @@
 /* تنبيه التكرار في نفس الجلسة. */
 (function () {
   'use strict';
-  var K = "الفاتورة دي اترفعت قبل كده في نفس الجلسة — رقم";
+  var K = "الفاتورة هذه اترفعت قبل كذلك في نفس الجلسة — رقم";
   var T = {
     fr: "Cette facture a déjà été importée dans cette session : n° ",
     es: "Esta factura ya se subió en esta sesión: n.º ",
@@ -1950,103 +1950,103 @@
   var T = {
     fr: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Sauvegarde téléchargée avec {n} clés de données.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Ce fichier n'est pas une sauvegarde valide (JSON illisible).",
-      "الملف ده مش نسخة من مدقّق.": "Ce fichier n'est pas une sauvegarde Mudaqqiq.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurer {n} clés de données remplacera ce qui est sur cet appareil. Continuer ?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauration annulée : rien n'a changé.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} clés restaurées. La page va se recharger.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Ce fichier n'est pas une sauvegarde valide (JSON illisible).",
+      "الملف هذا غير نسخة من مدقّق.": "Ce fichier n'est pas une sauvegarde Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Restaurer {n} clés de données remplacera ce qui est sur cet appareil. Continuer ?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Restauration annulée : rien n'a changé.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} clés restaurées. La page va se recharger.",
       "{n} وحدة بيانات على الجهاز": "{n} clés de données sur cet appareil",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Aucun code lisible dans ce fichier : il faut une colonne code et une colonne description."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "Aucun code lisible dans ce fichier : il faut une colonne code et une colonne description."
     },
     es: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Copia descargada con {n} claves de datos.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Ese archivo no es una copia válida (JSON ilegible).",
-      "الملف ده مش نسخة من مدقّق.": "Ese archivo no es una copia de Mudaqqiq.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurar {n} claves de datos reemplazará lo que hay en este dispositivo. ¿Continuar?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauración cancelada: nada cambió.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "Se restauraron {n} claves. La página se recargará ahora.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Ese archivo no es una copia válida (JSON ilegible).",
+      "الملف هذا غير نسخة من مدقّق.": "Ese archivo no es una copia de Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Restaurar {n} claves de datos reemplazará lo que hay en este dispositivo. ¿Continuar?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Restauración cancelada: nada cambió.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "Se restauraron {n} claves. La página se recargará ahora.",
       "{n} وحدة بيانات على الجهاز": "{n} claves de datos en este dispositivo",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "No hay códigos legibles en ese archivo: necesita una columna de código y otra de descripción."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "No hay códigos legibles en ese archivo: necesita una columna de código y otra de descripción."
     },
     de: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Sicherung heruntergeladen mit {n} Datenschlüsseln.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Diese Datei ist keine gültige Sicherung (JSON nicht lesbar).",
-      "الملف ده مش نسخة من مدقّق.": "Diese Datei ist keine Mudaqqiq-Sicherung.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Das Wiederherstellen von {n} Datenschlüsseln ersetzt, was jetzt auf diesem Gerät liegt. Fortfahren?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Wiederherstellung abgebrochen – nichts geändert.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} Schlüssel wiederhergestellt. Die Seite wird jetzt neu geladen.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Diese Datei ist keine gültige Sicherung (JSON nicht lesbar).",
+      "الملف هذا غير نسخة من مدقّق.": "Diese Datei ist keine Mudaqqiq-Sicherung.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Das Wiederherstellen von {n} Datenschlüsseln ersetzt, was jetzt auf diesem Gerät liegt. Fortfahren?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Wiederherstellung abgebrochen – nichts geändert.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} Schlüssel wiederhergestellt. Die Seite wird jetzt neu geladen.",
       "{n} وحدة بيانات على الجهاز": "{n} Datenschlüssel auf diesem Gerät",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "In dieser Datei sind keine lesbaren Codes: Sie braucht eine Code- und eine Beschreibungsspalte."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "In dieser Datei sind keine lesbaren Codes: Sie braucht eine Code- und eine Beschreibungsspalte."
     },
     pt: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Backup baixado com {n} chaves de dados.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Esse arquivo não é um backup válido (JSON ilegível).",
-      "الملف ده مش نسخة من مدقّق.": "Esse arquivo não é um backup do Mudaqqiq.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Restaurar {n} chaves de dados substituirá o que está neste dispositivo. Continuar?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Restauração cancelada: nada mudou.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} chaves restauradas. A página vai recarregar agora.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Esse arquivo não é um backup válido (JSON ilegível).",
+      "الملف هذا غير نسخة من مدقّق.": "Esse arquivo não é um backup do Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Restaurar {n} chaves de dados substituirá o que está neste dispositivo. Continuar?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Restauração cancelada: nada mudou.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} chaves restauradas. A página vai recarregar agora.",
       "{n} وحدة بيانات على الجهاز": "{n} chaves de dados neste dispositivo",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Nenhum código legível nesse arquivo: precisa de uma coluna de código e uma de descrição."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "Nenhum código legível nesse arquivo: precisa de uma coluna de código e uma de descrição."
     },
     ru: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Резервная копия скачана: {n} ключей данных.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Этот файл не является корректной резервной копией (JSON не читается).",
-      "الملف ده مش نسخة من مدقّق.": "Этот файл не резервная копия Mudaqqiq.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Восстановление {n} ключей данных заменит то, что сейчас на этом устройстве. Продолжить?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Восстановление отменено — ничего не изменилось.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "Восстановлено {n} ключей. Страница сейчас перезагрузится.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Этот файл не является корректной резервной копией (JSON не читается).",
+      "الملف هذا غير نسخة من مدقّق.": "Этот файл не резервная копия Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Восстановление {n} ключей данных заменит то, что сейчас на этом устройстве. Продолжить?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Восстановление отменено — ничего не изменилось.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "Восстановлено {n} ключей. Страница сейчас перезагрузится.",
       "{n} وحدة بيانات على الجهاز": "{n} ключей данных на этом устройстве",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "В этом файле нет читаемых кодов: нужен столбец кода и столбец описания."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "В этом файле нет читаемых кодов: нужен столбец кода и столбец описания."
     },
     tr: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Yedek indirildi: {n} veri anahtarı.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Bu dosya geçerli bir yedek değil (JSON okunamıyor).",
-      "الملف ده مش نسخة من مدقّق.": "Bu dosya bir Mudaqqiq yedeği değil.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} veri anahtarını geri yüklemek bu cihazdakilerin yerine geçer. Devam?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Geri yükleme iptal edildi — hiçbir şey değişmedi.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} anahtar geri yüklendi. Sayfa şimdi yenilenecek.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Bu dosya geçerli bir yedek değil (JSON okunamıyor).",
+      "الملف هذا غير نسخة من مدقّق.": "Bu dosya bir Mudaqqiq yedeği değil.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "{n} veri anahtarını geri yüklemek bu cihazdakilerin yerine geçer. Devam?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Geri yükleme iptal edildi — hiçbir şey değişmedi.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} anahtar geri yüklendi. Sayfa şimdi yenilenecek.",
       "{n} وحدة بيانات على الجهاز": "Bu cihazda {n} veri anahtarı",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Bu dosyada okunabilir kod yok: bir kod sütunu ve bir açıklama sütunu gerekiyor."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "Bu dosyada okunabilir kod yok: bir kod sütunu ve bir açıklama sütunu gerekiyor."
     },
     zh: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "已下载备份，共 {n} 个数据项。",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "该文件不是有效的备份（JSON 无法读取）。",
-      "الملف ده مش نسخة من مدقّق.": "该文件不是 Mudaqqiq 的备份。",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "恢复 {n} 个数据项将替换此设备上的现有内容。继续吗？",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "已取消恢复，没有任何改动。",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "已恢复 {n} 个数据项。页面即将刷新。",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "该文件不是有效的备份（JSON 无法读取）。",
+      "الملف هذا غير نسخة من مدقّق.": "该文件不是 Mudaqqiq 的备份。",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "恢复 {n} 个数据项将替换此设备上的现有内容。继续吗？",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "已取消恢复，没有任何改动。",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "已恢复 {n} 个数据项。页面即将刷新。",
       "{n} وحدة بيانات على الجهاز": "此设备上有 {n} 个数据项",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "该文件里没有可读取的编码：需要编码列和描述列。"
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "该文件里没有可读取的编码：需要编码列和描述列。"
     },
     hi: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "बैकअप डाउनलोड हुआ: {n} डेटा कुंजियाँ।",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "यह फ़ाइल मान्य बैकअप नहीं है (JSON पढ़ा नहीं जा सकता)।",
-      "الملف ده مش نسخة من مدقّق.": "यह फ़ाइल Mudaqqiq का बैकअप नहीं है।",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} डेटा कुंजियाँ बहाल करने से इस डिवाइस पर मौजूद डेटा बदल जाएगा। जारी रखें?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "बहाली रद्द हुई — कुछ नहीं बदला।",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} कुंजियाँ बहाल हुईं। पेज अब रीलोड होगा।",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "यह फ़ाइल मान्य बैकअप नहीं है (JSON पढ़ा नहीं जा सकता)।",
+      "الملف هذا غير نسخة من مدقّق.": "यह फ़ाइल Mudaqqiq का बैकअप नहीं है।",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "{n} डेटा कुंजियाँ बहाल करने से इस डिवाइस पर मौजूद डेटा बदल जाएगा। जारी रखें?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "बहाली रद्द हुई — कुछ नहीं बदला।",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} कुंजियाँ बहाल हुईं। पेज अब रीलोड होगा।",
       "{n} وحدة بيانات على الجهاز": "इस डिवाइस पर {n} डेटा कुंजियाँ",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "इस फ़ाइल में कोई पढ़ने योग्य कोड नहीं: कोड कॉलम और विवरण कॉलम चाहिए।"
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "इस फ़ाइल में कोई पढ़ने योग्य कोड नहीं: कोड कॉलम और विवरण कॉलम चाहिए।"
     },
     id: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "Cadangan diunduh dengan {n} kunci data.",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "Berkas itu bukan cadangan yang sah (JSON tidak terbaca).",
-      "الملف ده مش نسخة من مدقّق.": "Berkas itu bukan cadangan Mudaqqiq.",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "Memulihkan {n} kunci data akan mengganti yang ada di perangkat ini. Lanjutkan?",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "Pemulihan dibatalkan — tidak ada yang berubah.",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} kunci dipulihkan. Halaman akan dimuat ulang sekarang.",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "Berkas itu bukan cadangan yang sah (JSON tidak terbaca).",
+      "الملف هذا غير نسخة من مدقّق.": "Berkas itu bukan cadangan Mudaqqiq.",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "Memulihkan {n} kunci data akan mengganti yang ada di perangkat ini. Lanjutkan?",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "Pemulihan dibatalkan — tidak ada yang berubah.",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} kunci dipulihkan. Halaman akan dimuat ulang sekarang.",
       "{n} وحدة بيانات على الجهاز": "{n} kunci data di perangkat ini",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "Tidak ada kode yang terbaca di berkas itu: perlu kolom kode dan kolom deskripsi."
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "Tidak ada kode yang terbaca di berkas itu: perlu kolom kode dan kolom deskripsi."
     },
     ur: {
       "اتنزلت نسخة فيها {n} وحدة بيانات.": "بیک اپ ڈاؤن لوڈ ہو گیا: {n} ڈیٹا کیز۔",
-      "الملف مش نسخة احتياطية صالحة (JSON مش مقروء).": "یہ فائل درست بیک اپ نہیں ہے (JSON پڑھی نہیں جا سکتی)۔",
-      "الملف ده مش نسخة من مدقّق.": "یہ فائل Mudaqqiq کا بیک اپ نہیں ہے۔",
-      "استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟": "{n} ڈیٹا کیز بحال کرنے سے اس ڈیوائس کا موجودہ ڈیٹا بدل جائے گا۔ جاری رکھیں؟",
-      "اتلغى الاسترجاع — مفيش حاجة اتغيّرت.": "بحالی منسوخ — کچھ نہیں بدلا۔",
-      "اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.": "{n} کیز بحال ہو گئیں۔ صفحہ ابھی دوبارہ لوڈ ہوگا۔",
+      "الملف غير نسخة احتياطية صالحة (JSON غير مقروء).": "یہ فائل درست بیک اپ نہیں ہے (JSON پڑھی نہیں جا سکتی)۔",
+      "الملف هذا غير نسخة من مدقّق.": "یہ فائل Mudaqqiq کا بیک اپ نہیں ہے۔",
+      "استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟": "{n} ڈیٹا کیز بحال کرنے سے اس ڈیوائس کا موجودہ ڈیٹا بدل جائے گا۔ جاری رکھیں؟",
+      "اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.": "بحالی منسوخ — کچھ نہیں بدلا۔",
+      "اترجع {n} وحدة. الصفحة هتتحدّث الآن.": "{n} کیز بحال ہو گئیں۔ صفحہ ابھی دوبارہ لوڈ ہوگا۔",
       "{n} وحدة بيانات على الجهاز": "اس ڈیوائس پر {n} ڈیٹا کیز",
-      "مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.": "اس فائل میں کوئی پڑھنے کے قابل کوڈ نہیں: کوڈ کالم اور تفصیل کالم چاہیے۔"
+      "لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.": "اس فائل میں کوئی پڑھنے کے قابل کوڈ نہیں: کوڈ کالم اور تفصیل کالم چاہیے۔"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
@@ -2059,92 +2059,92 @@
   var T = {
     fr: {
       "اسم البائع": "Vendeur",
-      "انسخ اللي كتبته": "Copier ce que j'ai saisi",
+      "انسخ التي كتبته": "Copier ce que j'ai saisi",
       "اتنسخ": "Copié",
       "مقدرتش أنسخ": "Copie impossible",
-      "الحقول اللي قدرت أقراها من الصورة": "Les champs que j'ai pu lire sur l'image",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Vérifiez-les et corrigez-les : c'est une lecture approximative, pas un tableau complet.",
+      "الحقول التي قدرت أقراها من الصورة": "Les champs que j'ai pu lire sur l'image",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Vérifiez-les et corrigez-les : c'est une lecture approximative, pas un tableau complet.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Pour la vérification complète, importez le PDF ou le fichier Excel."
     },
     es: {
       "اسم البائع": "Vendedor",
-      "انسخ اللي كتبته": "Copiar lo que escribí",
+      "انسخ التي كتبته": "Copiar lo que escribí",
       "اتنسخ": "Copiado",
       "مقدرتش أنسخ": "No se pudo copiar",
-      "الحقول اللي قدرت أقراها من الصورة": "Los campos que pude leer en la imagen",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Revísalos y corrígelos: es una lectura aproximada, no una tabla completa.",
+      "الحقول التي قدرت أقراها من الصورة": "Los campos que pude leer en la imagen",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Revísalos y corrígelos: es una lectura aproximada, no una tabla completa.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Para la revisión completa, sube el PDF o el archivo Excel."
     },
     de: {
       "اسم البائع": "Verkäufer",
-      "انسخ اللي كتبته": "Meine Eingaben kopieren",
+      "انسخ التي كتبته": "Meine Eingaben kopieren",
       "اتنسخ": "Kopiert",
       "مقدرتش أنسخ": "Kopieren nicht möglich",
-      "الحقول اللي قدرت أقراها من الصورة": "Die Felder, die ich im Bild lesen konnte",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Prüfen und korrigieren Sie sie: das ist eine ungefähre Lesung, keine vollständige Tabelle.",
+      "الحقول التي قدرت أقراها من الصورة": "Die Felder, die ich im Bild lesen konnte",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Prüfen und korrigieren Sie sie: das ist eine ungefähre Lesung, keine vollständige Tabelle.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Für die vollständige Prüfung laden Sie das PDF oder die Excel-Datei hoch."
     },
     pt: {
       "اسم البائع": "Vendedor",
-      "انسخ اللي كتبته": "Copiar o que digitei",
+      "انسخ التي كتبته": "Copiar o que digitei",
       "اتنسخ": "Copiado",
       "مقدرتش أنسخ": "Não consegui copiar",
-      "الحقول اللي قدرت أقراها من الصورة": "Os campos que consegui ler na imagem",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Confira e corrija: é uma leitura aproximada, não uma tabela completa.",
+      "الحقول التي قدرت أقراها من الصورة": "Os campos que consegui ler na imagem",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Confira e corrija: é uma leitura aproximada, não uma tabela completa.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Para a verificação completa, envie o PDF ou o arquivo Excel."
     },
     ru: {
       "اسم البائع": "Продавец",
-      "انسخ اللي كتبته": "Скопировать введённое",
+      "انسخ التي كتبته": "Скопировать введённое",
       "اتنسخ": "Скопировано",
       "مقدرتش أنسخ": "Не удалось скопировать",
-      "الحقول اللي قدرت أقراها من الصورة": "Поля, которые удалось прочитать на изображении",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Проверьте и исправьте: это приблизительное чтение, а не полная таблица.",
+      "الحقول التي قدرت أقراها من الصورة": "Поля, которые удалось прочитать на изображении",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Проверьте и исправьте: это приблизительное чтение, а не полная таблица.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Для полной проверки загрузите PDF или файл Excel."
     },
     tr: {
       "اسم البائع": "Satıcı",
-      "انسخ اللي كتبته": "Yazdıklarımı kopyala",
+      "انسخ التي كتبته": "Yazdıklarımı kopyala",
       "اتنسخ": "Kopyalandı",
       "مقدرتش أنسخ": "Kopyalanamadı",
-      "الحقول اللي قدرت أقراها من الصورة": "Görselde okuyabildiğim alanlar",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Kontrol edip düzeltin: bu yaklaşık bir okuma, tam bir tablo değil.",
+      "الحقول التي قدرت أقراها من الصورة": "Görselde okuyabildiğim alanlar",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Kontrol edip düzeltin: bu yaklaşık bir okuma, tam bir tablo değil.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Tam denetim için PDF'i veya Excel dosyasını yükleyin."
     },
     zh: {
       "اسم البائع": "卖方",
-      "انسخ اللي كتبته": "复制我填写的内容",
+      "انسخ التي كتبته": "复制我填写的内容",
       "اتنسخ": "已复制",
       "مقدرتش أنسخ": "无法复制",
-      "الحقول اللي قدرت أقراها من الصورة": "我从图片里能读到的字段",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "请核对并改正：这是近似读取，不是完整表格。",
+      "الحقول التي قدرت أقراها من الصورة": "我从图片里能读到的字段",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "请核对并改正：这是近似读取，不是完整表格。",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "如需完整检查，请上传 PDF 或 Excel 文件。"
     },
     hi: {
       "اسم البائع": "विक्रेता",
-      "انسخ اللي كتبته": "जो लिखा उसे कॉपी करें",
+      "انسخ التي كتبته": "जो लिखा उसे कॉपी करें",
       "اتنسخ": "कॉपी हो गया",
       "مقدرتش أنسخ": "कॉपी नहीं हो सका",
-      "الحقول اللي قدرت أقراها من الصورة": "तस्वीर से जो फ़ील्ड मैं पढ़ सका",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "इन्हें जाँचें और सुधारें: यह अनुमानित पठन है, पूरी तालिका नहीं।",
+      "الحقول التي قدرت أقراها من الصورة": "तस्वीर से जो फ़ील्ड मैं पढ़ सका",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "इन्हें जाँचें और सुधारें: यह अनुमानित पठन है, पूरी तालिका नहीं।",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "पूरी जाँच के लिए PDF या Excel फ़ाइल अपलोड करें।"
     },
     id: {
       "اسم البائع": "Penjual",
-      "انسخ اللي كتبته": "Salin yang saya tulis",
+      "انسخ التي كتبته": "Salin yang saya tulis",
       "اتنسخ": "Tersalin",
       "مقدرتش أنسخ": "Tidak bisa menyalin",
-      "الحقول اللي قدرت أقراها من الصورة": "Kolom yang bisa saya baca dari gambar",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "Periksa dan perbaiki: ini pembacaan perkiraan, bukan tabel lengkap.",
+      "الحقول التي قدرت أقراها من الصورة": "Kolom yang bisa saya baca dari gambar",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "Periksa dan perbaiki: ini pembacaan perkiraan, bukan tabel lengkap.",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "Untuk pemeriksaan penuh, unggah PDF atau berkas Excel."
     },
     ur: {
       "اسم البائع": "بیچنے والا",
-      "انسخ اللي كتبته": "جو لکھا اسے کاپی کریں",
+      "انسخ التي كتبته": "جو لکھا اسے کاپی کریں",
       "اتنسخ": "کاپی ہو گیا",
       "مقدرتش أنسخ": "کاپی نہیں ہو سکا",
-      "الحقول اللي قدرت أقراها من الصورة": "تصویر سے جو فیلڈز میں پڑھ سکا",
-      "راجعها وصحّحها — دي قراءة تقريبية، مش جدول كامل.": "انہیں جانچیں اور درست کریں: یہ تخمینی قراءت ہے، مکمل جدول نہیں۔",
+      "الحقول التي قدرت أقراها من الصورة": "تصویر سے جو فیلڈز میں پڑھ سکا",
+      "راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.": "انہیں جانچیں اور درست کریں: یہ تخمینی قراءت ہے، مکمل جدول نہیں۔",
       "للتحليل الكامل ارفع الـPDF أو ملف الـExcel.": "مکمل جانچ کے لیے PDF یا Excel فائل اپ لوڈ کریں۔"
     }
   };
@@ -2234,6 +2234,65 @@
     },
     ur: {
       "عندك أمر شراء؟ طابقه": "خریداری آرڈر ہے؟ اسے ملائیں"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
+
+/* وحدة فحص الفاتورة الإلكترونية Peppol/UBL — مكان محجوز. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Vérification de facture électronique (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Module dédié aux fichiers de factures électroniques au standard Peppol UBL. Pas encore publié.",
+      "قريبًا": "Bientôt"
+    },
+    es: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Verificación de factura electrónica (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Módulo para archivos de facturas electrónicas en el estándar Peppol UBL. Aún no publicado.",
+      "قريبًا": "Próximamente"
+    },
+    de: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Prüfung elektronischer Rechnungen (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Modul für elektronische Rechnungsdateien nach dem Peppol-UBL-Standard. Noch nicht veröffentlicht.",
+      "قريبًا": "Bald"
+    },
+    pt: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Verificação de fatura eletrónica (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Módulo para arquivos de faturas eletrónicas no padrão Peppol UBL. Ainda não publicado.",
+      "قريبًا": "Em breve"
+    },
+    ru: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Проверка электронного счёта (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Модуль для файлов электронных счетов по стандарту Peppol UBL. Ещё не опубликован.",
+      "قريبًا": "Скоро"
+    },
+    tr: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Elektronik fatura kontrolü (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Peppol UBL standardındaki elektronik fatura dosyaları için modül. Henüz yayınlanmadı.",
+      "قريبًا": "Yakında"
+    },
+    zh: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "电子发票检查（Peppol / UBL）",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "用于 Peppol UBL 标准电子发票文件的模块。尚未发布。",
+      "قريبًا": "即将推出"
+    },
+    hi: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "ई-इनवॉइस जाँच (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Peppol UBL मानक की ई-इनवॉइस फ़ाइलों के लिए मॉड्यूल। अभी प्रकाशित नहीं।",
+      "قريبًا": "जल्द"
+    },
+    id: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "Pemeriksaan faktur elektronik (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Modul untuk berkas faktur elektronik standar Peppol UBL. Belum diterbitkan.",
+      "قريبًا": "Segera"
+    },
+    ur: {
+      "فحص الفاتورة الإلكترونية (Peppol / UBL)": "الیکٹرانک انوائس جانچ (Peppol / UBL)",
+      "وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.": "Peppol UBL معیار کی الیکٹرانک انوائس فائلوں کے لیے ماڈیول۔ ابھی شائع نہیں ہوا۔",
+      "قريبًا": "جلد"
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});

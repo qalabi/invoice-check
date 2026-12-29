@@ -1,5 +1,5 @@
 /* مدقّق — قائمة الأكواد المسجّلة: العميل يرفع قائمة أكواده، والأداة تقول أي كود في الفاتورة
-   مش مسجّل، أو وصفه مختلف عن المسجّل. القائمة بتتخزن على الجهاز بس (localStorage). */
+   غير مسجّل، أو وصفه مختلف عن المسجّل. القائمة بتتخزن على الجهاز فقط (localStorage). */
 (function () {
   'use strict';
   var KEY = 'madq:codes:v1';
@@ -52,12 +52,12 @@
       var f = inp.files && inp.files[0];
       if (!f) return;
       parseFile(f).then(function (list) {
-        if (!list.length) { setMsg(T('مفيش أكواد مقروءة في الملف ده — لازم عمود كود وعمود وصف.', 'No codes found in that file — it needs a code column and a description column.')); return; }
+        if (!list.length) { setMsg(T('لا يوجد أكواد مقروءة في الملف هذا — لازم عمود كود وعمود وصف.', 'No codes found in that file — it needs a code column and a description column.')); return; }
         save(list);
         setMsg(T('اتحفظت {n} كود من {f}.', 'Saved {n} codes from {f}.', { n: list.length, f: f.name }));
         paint();
       }).catch(function (e) {
-        setMsg(T('مش قادر أقرا الملف ده. جرّب CSV أو Excel بعمود كود وعمود وصف.', 'Could not read that file. Try CSV or Excel with a code column and a description column.'));
+        setMsg(T('غير قادر أقرا الملف هذا. جرّب CSV أو Excel بعمود كود وعمود وصف.', 'Could not read that file. Try CSV or Excel with a code column and a description column.'));
       });
       inp.value = '';
     });
@@ -69,7 +69,7 @@
   function paint() {
     var n = load().length;
     var chip = document.getElementById('codesChip');
-    if (chip) chip.textContent = n ? T('{n} كود محفوظ', '{n} codes saved', { n: n }) : T('مفيش قائمة محفوظة', 'No list saved');
+    if (chip) chip.textContent = n ? T('{n} كود محفوظ', '{n} codes saved', { n: n }) : T('لا توجد قائمة محفوظة', 'No list saved');
     renderResults();
   }
 
@@ -104,7 +104,7 @@
     h += '<div class="di"><span>' + E(T('أكواد مطابقة', 'Matching codes')) + '</span><b>' + okN + '</b></div>';
     h += '</div>';
     if (unreg.length) {
-      h += '<div class="dsec"><b>' + E(T('أكواد في الفاتورة مش في قائمتك', 'Codes on the invoice that are not in your list')) + '</b><ul class="flist">';
+      h += '<div class="dsec"><b>' + E(T('أكواد في الفاتورة غير في قائمتك', 'Codes on the invoice that are not in your list')) + '</b><ul class="flist">';
       unreg.slice(0, 10).forEach(function (u) { h += '<li><b>' + E(u.code) + '</b>' + (u.desc ? ' — ' + E(u.desc) : '') + (u.no ? ' · ' + E(T('فاتورة ', 'invoice ')) + E(u.no) : '') + '</li>'; });
       h += '</ul></div>';
     }

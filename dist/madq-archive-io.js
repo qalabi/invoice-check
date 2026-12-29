@@ -1,4 +1,4 @@
-/* مدقّق — نسخة احتياطية واسترجاع الأرشيف (نسخة احتياطية). الأرشيف محفوظ في المتصفح بس، والملف ده بيتحفظ عندك. */
+/* مدقّق — نسخة احتياطية واسترجاع الأرشيف (نسخة احتياطية). الأرشيف محفوظ في المتصفح بس، والملف هذا يُحفَظ عندك. */
 (function () {
   'use strict';
   var KEY = 'invoiceCheck.archive.v1', MAX = 800;
@@ -41,9 +41,9 @@
     var fr = new FileReader();
     fr.onload = function () {
       var j;
-      try { j = JSON.parse(String(fr.result).replace(/^\uFEFF/, '')); } catch (e) { alert(T('الملف مش JSON سليم.', 'Not a valid JSON file.')); return; }
+      try { j = JSON.parse(String(fr.result).replace(/^\uFEFF/, '')); } catch (e) { alert(T('الملف غير JSON سليم.', 'Not a valid JSON file.')); return; }
       var items = Array.isArray(j) ? j : (j && j.app === 'mudaqqiq' && Array.isArray(j.items) ? j.items : null);
-      if (!items) { alert(T('الملف ده مش نسخة أرشيف من مدقّق.', 'This is not a Mudaqqiq archive backup.')); return; }
+      if (!items) { alert(T('الملف هذا غير نسخة أرشيف من مدقّق.', 'This is not a Mudaqqiq archive backup.')); return; }
       var cur = load(), seen = {}, added = 0;
       cur.forEach(function (r) { seen[sig(r)] = 1; });
       items.forEach(function (r) { r = clean(r); if (r && r.ts && !seen[sig(r)]) { seen[sig(r)] = 1; cur.push(r); added++; } });

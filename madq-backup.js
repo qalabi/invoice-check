@@ -1,5 +1,5 @@
 /* مدقّق — نسخة احتياطية واسترجاع بملف واحد. كل البيانات محفوظة في متصفحك،
-   فالملف ده هو الطريقة تنقلها لجهاز تاني أو ترجّعها بعد مسح بيانات المتصفح. */
+   فالملف هذا هو الطريقة تنقلها لجهاز تاني أو ترجّعها بعد مسح بيانات المتصفح. */
 (function () {
   'use strict';
   var PREFIXES = ['invoiceCheck.', 'madq:', 'mudaqqiq.'];
@@ -30,17 +30,17 @@
     var fr = new FileReader();
     fr.onload = function () {
       var obj = null;
-      try { obj = JSON.parse(String(fr.result)); } catch (e) { msg(T('الملف مش نسخة احتياطية صالحة (JSON مش مقروء).', 'That file is not a valid backup (unreadable JSON).')); return; }
-      if (!obj || obj.app !== 'mudaqqiq' || !obj.keys) { msg(T('الملف ده مش نسخة من مدقّق.', 'That file is not a Mudaqqiq backup.')); return; }
+      try { obj = JSON.parse(String(fr.result)); } catch (e) { msg(T('الملف غير نسخة احتياطية صالحة (JSON غير مقروء).', 'That file is not a valid backup (unreadable JSON).')); return; }
+      if (!obj || obj.app !== 'mudaqqiq' || !obj.keys) { msg(T('الملف هذا غير نسخة من مدقّق.', 'That file is not a Mudaqqiq backup.')); return; }
       var n = Object.keys(obj.keys).length;
-      var ok = window.confirm(T('استرجاع {n} وحدة بيانات هيستبدل اللي على الجهاز دلوقتي. تكمل؟', 'Restoring {n} data keys will replace what is on this device now. Continue?', { n: n }));
-      if (!ok) { msg(T('اتلغى الاسترجاع — مفيش حاجة اتغيّرت.', 'Restore cancelled — nothing changed.')); return; }
+      var ok = window.confirm(T('استرجاع {n} وحدة بيانات هيستبدل التي على الجهاز الآن. تكمل؟', 'Restoring {n} data keys will replace what is on this device now. Continue?', { n: n }));
+      if (!ok) { msg(T('اتلغى الاسترجاع — لا يوجد شيء اتغيّرت.', 'Restore cancelled — nothing changed.')); return; }
       var done = 0;
       Object.keys(obj.keys).forEach(function (k) {
         if (!mine(k)) return;
         try { localStorage.setItem(k, obj.keys[k]); done++; } catch (e) {}
       });
-      msg(T('اترجع {n} وحدة. الصفحة هتتحدّث دلوقتي.', 'Restored {n} keys. The page will reload now.', { n: done }));
+      msg(T('اترجع {n} وحدة. الصفحة هتتحدّث الآن.', 'Restored {n} keys. The page will reload now.', { n: done }));
       setTimeout(function () { location.reload(); }, 900);
     };
     fr.readAsText(file);

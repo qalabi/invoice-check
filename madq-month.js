@@ -73,7 +73,7 @@
     if (!m || !m.ok) {
       sec.hidden = true;
       var why = m && m.reason === 'no_columns'
-        ? T('مش لاقي في الملف أعمدة تاريخ ومبلغ. لازم عمود تاريخ وعمود مبلغ على الأقل.', 'I could not find a date column and an amount column in the file.')
+        ? T('لم يجد في الملف أعمدة تاريخ ومبلغ. لازم عمود تاريخ وعمود مبلغ على الأقل.', 'I could not find a date column and an amount column in the file.')
         : T('الملف مفيهوش صفوف أرقام أعرف أقراها.', 'The file has no rows of numbers I can read.');
       if (window.__mdqMonthErr) window.__mdqMonthErr(why);
       return;
@@ -96,19 +96,19 @@
       '</div>';
 
     var s = [];
-    s.push(T('الشهر ده: دخل {i}، مصروف {e}، صافي {n}.', 'This month: income {i}, expenses {e}, net {n}.', { i: money(m.totals.income), e: money(m.totals.expense), n: money(m.totals.net) }));
+    s.push(T('الشهر هذا: دخل {i}، مصروف {e}، صافي {n}.', 'This month: income {i}, expenses {e}, net {n}.', { i: money(m.totals.income), e: money(m.totals.expense), n: money(m.totals.net) }));
     if (m.totals.net < 0) s.push(T('الصافي سالب بـ {g} — المصروفات أكتر من الدخل.', 'Net is negative by {g}: expenses are higher than income.', { g: money(Math.abs(m.totals.net)) }));
     if (m.prev) {
       var pe = m.prev.expense > 0 ? ((m.totals.expense - m.prev.expense) / m.prev.expense) * 100 : null;
       var pi = m.prev.income > 0 ? ((m.totals.income - m.prev.income) / m.prev.income) * 100 : null;
       if (pi != null) s.push(Math.abs(pi) < 0.5
-        ? T('الدخل زي {p} تقريبًا.', 'Income is about level with {p}.', { p: monthLabel(m.prev.month) })
+        ? T('الدخل مثل {p} تقريبًا.', 'Income is about level with {p}.', { p: monthLabel(m.prev.month) })
         : T(pi > 0 ? 'الدخل زاد {x} عن {p}.' : 'الدخل قلّ {x} عن {p}.', pi > 0 ? 'Income rose {x} on {p}.' : 'Income fell {x} on {p}.', { x: pct(Math.abs(pi)), p: monthLabel(m.prev.month) }));
       if (pe != null) s.push(Math.abs(pe) < 0.5
-        ? T('المصروفات زي {p} تقريبًا.', 'Spending is about level with {p}.', { p: monthLabel(m.prev.month) })
+        ? T('المصروفات مثل {p} تقريبًا.', 'Spending is about level with {p}.', { p: monthLabel(m.prev.month) })
         : T(pe > 0 ? 'المصروفات زادت {x} عن {p}.' : 'المصروفات قلّت {x} عن {p}.', pe > 0 ? 'Spending rose {x} on {p}.' : 'Spending fell {x} on {p}.', { x: pct(Math.abs(pe)), p: monthLabel(m.prev.month) }));
     } else {
-      s.push(T('مفيش شهر سابق في الملف، فمفيش مقارنة. لو عندك ملف الشهر اللي فات ارفعه معاه.', 'There is no earlier month in the file, so there is no comparison. Drop last month\'s file with it if you have it.'));
+      s.push(T('لا يوجد شهر سابق في الملف، فلا يوجد مقارنة. لو عندك ملف الشهر التي فات ارفعه معاه.', 'There is no earlier month in the file, so there is no comparison. Drop last month\'s file with it if you have it.'));
     }
     if (top) s.push(T('أكبر بند مصروف: {n} بـ {a} ({p} من المصروفات).', 'Largest expense line: {n} at {a} ({p} of spending).', { n: top.name, a: money(top.amount), p: pct(top.share) }));
     html += '<ul class="mm-list">' + s.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
@@ -145,7 +145,7 @@
     }
 
     if (m.unclassified && m.unclassified.count > 0) {
-      html += '<div class="mm-note">' + esc(T('{n} حركة من غير بند محسوب ({a}). دخلوا في الإجمالي بس مش في جدول البنود.', '{n} entries had no line I could classify ({a}). They are in the totals but not in the line tables.', { n: m.unclassified.count, a: money(m.unclassified.amount) })) + '</div>';
+      html += '<div class="mm-note">' + esc(T('{n} حركة من غير بند محسوب ({a}). دخلوا في الإجمالي فقط غير في جدول البنود.', '{n} entries had no line I could classify ({a}). They are in the totals but not in the line tables.', { n: m.unclassified.count, a: money(m.unclassified.amount) })) + '</div>';
     }
     html += '<div class="mm-tools"><button type="button" class="pbtn primary" id="mmPrint">' + esc(T('طباعة / PDF', 'Print / PDF')) + '</button>' +
       '<button type="button" class="pbtn" id="mmCsv">' + esc(T('تنزيل الأرقام CSV', 'Download the numbers as CSV')) + '</button>' +

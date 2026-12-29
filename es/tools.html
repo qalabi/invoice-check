@@ -98,7 +98,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 .dtsel{font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit}
 </style>
 <style id="pg-split">
-/* صفحة واحدة مقسومة: الرئيسية = الرفع والحكم، والأدوات في صفحتها. مفيش حذف — كل الأقسام موجودة في الاتنين. */
+/* صفحة واحدة مقسومة: الرئيسية = الرفع والحكم، والأدوات في صفحتها. لا يوجد حذف — كل الأقسام موجودة في الاتنين. */
 body.pg-home #modeSeg, body.pg-home #morePanel, body.pg-home #proofStrip, body.pg-home #modeNote, body.pg-home .mq-today {display:none !important}
 body.pg-home #qnav{display:none !important}
 body.pg-home.has-qnav{padding-bottom:0 !important}
@@ -150,7 +150,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <div class="step hidden" data-go="score" data-mode="score">الحساب</div>
         <div class="step" data-go="more">أدوات إضافية</div>
       </nav>
-      <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
+      <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح فقط</div>
     </div>
   </header>
 
@@ -158,19 +158,19 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 
   <!-- ================= 1. الملف ================= -->
     <section id="s-upload" class="screen on">
-      <a class="card" href="https://qalabi.github.io/invoice-check/eta/index.html" style="display:block;margin:14px 0;padding:14px 16px;text-decoration:none;color:inherit;border:1px solid #d7e3dd;border-radius:14px;background:#fff">
-      <div style="font-weight:700;font-size:15px"><span class="i18n-ar">فحص فاتورة الضرائب الإلكترونية (JSON)</span><span class="i18n-en">E-invoice (JSON) validator</span></div>
-      <div class="muted" style="font-size:13px;margin-top:3px"><span class="i18n-ar">ارفع ملف ETA JSON وتشوف الأخطاء بقاعدة كل واحدة ومصدرها.</span><span class="i18n-en">Upload an ETA JSON file and see each error with its rule and source.</span></div>
-    </a>
-<!-- ===== الهيرو: شغلة واحدة بس فوق ===== -->
+    <div class="card" id="peppolCard" aria-disabled="true" style="display:block;margin:14px 0;padding:14px 16px;border:1px dashed #cfd8d3;border-radius:14px;background:#fbfcfb">
+      <div style="font-weight:700;font-size:15px"><span class="i18n-ar">فحص الفاتورة الإلكترونية (Peppol / UBL)</span><span class="i18n-en">E-invoice check (Peppol / UBL)</span> <span class="chip info" style="font-size:11px"><span class="i18n-ar">قريبًا</span><span class="i18n-en">Soon</span></span></div>
+      <div class="muted" style="font-size:13px;margin-top:3px"><span class="i18n-ar">وحدة مخصصة لفحص ملفات الفواتير الإلكترونية بمعيار Peppol UBL. لم تُنشر بعد.</span><span class="i18n-en">A module for e-invoice files in the Peppol UBL standard. Not published yet.</span></div>
+    </div>
+  <!-- ===== الهيرو: شغلة واحدة فقط فوق ===== -->
   <div class="hero-top" id="heroTop">
     <h1 class="hero-h1" id="heroTitle"><span class="i18n-ar">افحص فاتورتك قبل ما البوابة ترفضها</span><span class="i18n-en">Check your invoice before the portal rejects it</span></h1>
-    <p class="hero-sub" id="heroSub"><span class="i18n-ar">ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.</span><span class="i18n-en">Upload the invoice and see the errors and the money at risk before you send it.</span></p>
+    <p class="hero-sub" id="heroSub"><span class="i18n-ar">ارفع الفاتورة، والأداة تخبرك الأخطاء والفلوس على المحك قبل ما تبعتها.</span><span class="i18n-en">Upload the invoice and see the errors and the money at risk before you send it.</span></p>
     <div class="hero-acts">
       <button class="btn primary hero-btn" id="heroPick" type="button"><span class="i18n-ar">ارفع فاتورتك</span><span class="i18n-en">Upload your invoice</span></button>
       <button class="btn ghost hero-btn" id="heroSample" type="button"><span class="i18n-ar">نزّل نموذج</span><span class="i18n-en">Download a sample</span></button>
     </div>
-    <p class="hero-note" id="heroNote"><span class="i18n-ar">مجاني · بدون حساب · ملفك ما بيطلعش من جهازك</span><span class="i18n-en">Free · no account · your file stays on your device</span></p><p class="hero-more" style="margin:6px 0 0;font-size:13.5px"><a href="https://qalabi.github.io/invoice-check/index.html" style="color:inherit;font-weight:600;text-decoration:underline"><span class="i18n-ar">رجوع لفحص الفاتورة →</span><span class="i18n-en">Back to the invoice check →</span></a></p>
+    <p class="hero-note" id="heroNote"><span class="i18n-ar">مجاني · بدون حساب · ملفك لا يخرج من جهازك</span><span class="i18n-en">Free · no account · your file stays on your device</span></p><p class="hero-more" style="margin:6px 0 0;font-size:13.5px"><a href="https://qalabi.github.io/invoice-check/index.html" style="color:inherit;font-weight:600;text-decoration:underline"><span class="i18n-ar">رجوع لفحص الفاتورة →</span><span class="i18n-en">Back to the invoice check →</span></a></p>
   </div>
 
     <div class="card sheet hero" style="padding:26px 20px 22px">
@@ -195,7 +195,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button class="btn sm" data-role="fac" type="button">قالب مصنع</button>
       </div>
       <div class="samples hidden" id="coSampleRow">
-        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
+        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، غير شركة حقيقية:</span>
         <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
       </div>
       <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
@@ -210,14 +210,14 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <input type="file" id="codesFile" accept=".xlsx,.xls,.csv" hidden>
         <button class="btn ghost sm" id="codesClear" type="button"><span class="i18n-ar">امسح القائمة</span><span class="i18n-en">Clear the list</span></button>
       </div>
-      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
+      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
     </div>
 
-  <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
+  <!-- لماذا مدقق: أرقام من الأداة نفسها، لا يوجد رقم مقدّر -->
   <div class="proof" id="proofStrip">
     <div class="proof-i"><b id="proofModes">22</b><span class="t-ar">أوضاع فحص</span><span class="t-en">check modes</span></div>
     <div class="proof-i"><b id="proofProfiles">7</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
-    <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
+    <div class="proof-i"><b>0</b><span class="t-ar">ملف يُخرج من جهازك</span><span class="t-en">files sent to a server</span></div>
     <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
   </div>
   <div class="dash" id="dash">
@@ -245,18 +245,18 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <div class="pseg modecards" id="modeSeg">
         <span class="msep"><b class="i18n-ar">فحص الملفات</b><b class="i18n-en">File checks</b></span>
         <button type="button" class="psegbtn on" data-m="invoice"><b>فحص فواتير</b><i>فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.</i></button>
-        <button type="button" class="psegbtn" data-m="file"><b>متطلباتك</b><i>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</i></button>
+        <button type="button" class="psegbtn" data-m="file"><b>متطلباتك</b><i>تكتب التي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</i></button>
         <button type="button" class="psegbtn" data-m="co"><b>تحليل شركة</b><i>جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.</i></button>
         <button type="button" class="psegbtn" data-m="bud"><b>التكلفة ودراسة الجدوى</b><i>تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.</i></button>
-        <button type="button" class="psegbtn" data-m="any"><b>أي ملف</b><i>أي جدول، والأداة تقولك فيه إيه وتطلع خطة من أرقامه.</i></button>
-        <button type="button" class="psegbtn" data-m="month"><b><span class="i18n-ar">تقرير مالي شهري</span><span class="i18n-en">Monthly financial report</span></b><i><span class="i18n-ar">ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</span><span class="i18n-en">The month's file, and the report compared with last month.</span></i></button>
+        <button type="button" class="psegbtn" data-m="any"><b>أي ملف</b><i>أي جدول، والأداة تخبرك فيه ماذا وتطلع خطة من أرقامه.</i></button>
+        <button type="button" class="psegbtn" data-m="month"><b><span class="i18n-ar">تقرير مالي شهري</span><span class="i18n-en">Monthly financial report</span></b><i><span class="i18n-ar">ملف الشهر، والتقرير مع مقارنة بالشهر التي فات.</span><span class="i18n-en">The month's file, and the report compared with last month.</span></i></button>
         <span class="msep"><b class="i18n-ar">الشراء والشحن</b><b class="i18n-en">Purchasing and shipping</b></span>
         <button type="button" class="psegbtn" data-m="purchases"><b><span class="i18n-ar">المشتريات</span><span class="i18n-en">Purchases</span></b><i><span class="i18n-ar">فواتير الموردين بحالتها وضريبتها، والإجمالي يتحسب لوحده.</span><span class="i18n-en">Supplier invoices with their status and tax, and the total computed for you.</span></i></button>
         <button type="button" class="psegbtn" data-m="freight"><b><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></b><i><span class="i18n-ar">فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</span><span class="i18n-en">The carrier's invoice against the agreed price sheet, in any currency.</span></i></button>
         <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
         <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
         <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
-        <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
+        <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة غير فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
         <button type="button" class="psegbtn" data-m="profit"><b><span class="i18n-ar">تكلفة وصافي ربح لكل صنف</span><span class="i18n-en">Cost and net profit per item</span></b><i><span class="i18n-ar">تكلفة الوحدة وسعر البيع والكمية، والربح والهامش لكل صنف.</span><span class="i18n-en">Unit cost, selling price and quantity, with profit and margin per item.</span></i></button>
         <span class="msep moved-extra"><b class="i18n-ar">التشغيل اليومي</b><b class="i18n-en">Daily operations</b></span>
         <button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
@@ -264,58 +264,58 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
         <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
         <button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
-        <button type="button" class="psegbtn" data-m="match"><b><span class="i18n-ar">مطابقة أمر شراء واستلام وفاتورة</span><span class="i18n-en">Match PO, receipt and invoice</span></b><i><span class="i18n-ar">ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.</span><span class="i18n-en">Three documents; the quantity and price gaps are pinned down for you.</span></i></button>
+        <button type="button" class="psegbtn" data-m="match"><b><span class="i18n-ar">مطابقة أمر شراء واستلام وفاتورة</span><span class="i18n-en">Match PO, receipt and invoice</span></b><i><span class="i18n-ar">ثلاثة مستندات، والفرق في الكمية والسعر يُحدَّد لوحده.</span><span class="i18n-en">Three documents; the quantity and price gaps are pinned down for you.</span></i></button>
         <button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
         <span class="msep moved-extra"><b class="i18n-ar">أدوات</b><b class="i18n-en">Tools</b></span>
         <button type="button" class="psegbtn" data-m="sav"><b><span class="i18n-ar">حصيلة — عائد الادخار</span><span class="i18n-en">Hassila — savings return</span></b><i><span class="i18n-ar">المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</span><span class="i18n-en">Amount, rate and term, and you see the return monthly, quarterly and yearly.</span></i></button>
-        <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
+        <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — غير تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
       </div>
       <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.</div>
     </div>
     <details class="morePanel" id="morePanel">
-      <summary>كل الأوضاع وإيه اللي بيتحقق منه</summary>
+      <summary>كل الأوضاع وإيه ما يتحقق منه</summary>
       <div class="moreBody">
     <div class="card" style="margin-bottom:14px;padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec">إيه اللي تقدر تعمله هنا</h2>
+        <h2 class="sec">ماذا التي تقدر تعمله هنا</h2>
         <span class="chip info" id="modeChip">فحص فواتير</span>
       </div>
       <div class="whatgrid" id="whatGrid">
         <div class="what"><b>فحص فواتير</b><span>ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.</span></div>
-        <div class="what"><b>متطلباتك</b><span>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</span></div>
+        <div class="what"><b>متطلباتك</b><span>تكتب التي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</span></div>
         <div class="what"><b>تحليل شركة</b><span>ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.</span></div>
         <div class="what"><b>تحليل مصنع</b><span>ترفع ملف الإنتاج وتعرف تكلفة الوحدة وربحها ونقطة التعادل لكل منتج.</span></div>
         <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
-        <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
-        <div class="what"><b>أي ملف</b><span>ترفع أي جدول بأي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.</span></div>
+        <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه التي يوقفه.</span></div>
+        <div class="what"><b>أي ملف</b><span>ترفع أي جدول بأي أعمدة، والأداة تخبرك فيه ماذا وتطلعلك خطة من أرقامه.</span></div>
         <div class="what"><b>حصيلة — عائد الادخار</b><span>تكتب المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي وإجمالي المدة، بأي عملة.</span></div>
-        <div class="what"><b>تقدير — حاسبة نسبة</b><span>حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. مش تحليل مالي.</span></div>
+        <div class="what"><b>تقدير — حاسبة نسبة</b><span>حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. غير تحليل مالي.</span></div>
       </div>
     </div>
 
     <div class="card hidden" id="reqCard" style="margin-bottom:14px;padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec">متطلباتك</h2>
-        <span class="chip info">سطر لكل حاجة</span>
+        <span class="chip info">سطر لكل شيء</span>
         <div style="flex:1"></div>
         <button class="btn sm" id="btnReqRun" type="button">افحص المتطلبات</button>
       </div>
-      <div class="muted" style="font-size:12.5px;margin:6px 0 8px">اكتب اللي بتدور عليه بكلامك، سطر لكل حاجة: اسم عمود، خانة، إجمالي، تاريخ، أو شرط زي «الكمية أكبر من 0».</div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 8px">اكتب ما تدور عليه بكلامك، سطر لكل شيء: اسم عمود، خانة، إجمالي، تاريخ، أو شرط مثل «الكمية أكبر من 0».</div>
       <textarea id="reqBox" placeholder="Código de artículo&#10;Descripción del artículo&#10;Total de la línea&#10;NIF del cliente&#10;Cantidad mayor que 0"></textarea>
     </div>
 
     <div class="card hidden" id="fileHelpCard" style="margin-bottom:14px;padding:16px 18px">
-      <h2 class="sec">إيه اللي بيتحقق منه</h2>
+      <h2 class="sec">ماذا ما يتحقق منه</h2>
       <ul class="checks">
-        <li><span class="n">1</span><span><b>الملف ده إيه</b> — نوعه، شيتاته، سطوره، أعمدته، وجملة بتقول شكله إيه.</span></li>
-        <li><span class="n">2</span><span><b>كل متطلب</b> — موجود ولا ناقص، وفين بالظبط، والقيم اللي لقيتها.</span></li>
-        <li><span class="n">3</span><span><b>ليه ناقص</b> — مفيش عمود بالاسم ده، العمود موجود بس فاضي، موجود في جزء من السطور بس، أو القيم برا الشرط اللي كتبته.</span></li>
-        <li><span class="n">4</span><span><b>مطابقة تقريبية</b> — لو الاسم قريب من عمود موجود، بيقولك العمود اللي طابقه ونسبة التشابه.</span></li>
-        <li><span class="n">5</span><span><b>مش متقيّم</b> — أي متطلب مش قادر أقيّمه بيقولك السبب، ومش بيتحسب ناقص.</span></li>
+        <li><span class="n">1</span><span><b>الملف هذا ماذا</b> — نوعه، شيتاته، سطوره، أعمدته، وجملة تقول شكله ماذا.</span></li>
+        <li><span class="n">2</span><span><b>كل متطلب</b> — موجود ولا ناقص، وفين بالظبط، والقيم التي لقيتها.</span></li>
+        <li><span class="n">3</span><span><b>لماذا ناقص</b> — لا يوجد عمود بالاسم ده، العمود موجود فقط فاضي، موجود في جزء من السطور بس، أو القيم برا الشرط التي كتبته.</span></li>
+        <li><span class="n">4</span><span><b>مطابقة تقريبية</b> — لو الاسم قريب من عمود موجود، بيقولك العمود التي طابقه ونسبة التشابه.</span></li>
+        <li><span class="n">5</span><span><b>غير متقيّم</b> — أي متطلب غير قادر أقيّمه بيقولك السبب، وغير يُحسب ناقص.</span></li>
       </ul>
       <div class="note" style="margin-top:12px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
-        <div>xlsx و xls و csv مدعومين. <b>PDF مش مدعوم لسه</b> — قراءة نص PDF جوه المتصفح من غير سيرفر مش موثوقة، فمش بنعملها نصّها.</div>
+        <div>xlsx و xls و csv مدعومين. <b>PDF غير مدعوم ما زال</b> — قراءة نص PDF جوه المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.</div>
       </div>
     </div>
 
@@ -324,21 +324,21 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button type="button" class="psegbtn on" data-cot="file">من ملف مصنع</button>
         <button type="button" class="psegbtn" data-cot="manual">من غير ملف — أرقام قليلة</button>
       </div>
-      <div class="muted" style="font-size:12.5px;margin-top:8px">عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.</div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. غير عندك؟ اكتب الأرقام التي تعرفها والتقرير يُخرج مثل ما هو.</div>
     </div>
     <div class="card hidden" id="coHelpCard" style="margin-bottom:14px;padding:16px 18px">
-      <h2 class="sec">إيه اللي بيتحلل</h2>
+      <h2 class="sec">ماذا ما يتحلل</h2>
       <ul class="checks">
         <li><span class="n">1</span><span><b>العجز والزيادة</b> — (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالفلوس، ومن أول جرد لآخر جرد.</span></li>
-        <li><span class="n">2</span><span><b>الأصناف المتكررة</b> — اللي عجزها طلع في أكتر من جرد، مرتبة بعدد الجردات وبالقيمة.</span></li>
+        <li><span class="n">2</span><span><b>الأصناف المتكررة</b> — التي عجزها طلع في أكتر من جرد، مرتبة بعدد الجردات وبالقيمة.</span></li>
         <li><span class="n">3</span><span><b>التركيز</b> — العجز متجمّع في أي تصنيف أو مخزن، ونسبته من الإجمالي.</span></li>
         <li><span class="n">4</span><span><b>التسعير</b> — أصناف بتتباع تحت التكلفة، أسعار اتغيرت بشكل حاد، والهامش لكل صنف.</span></li>
-        <li><span class="n">5</span><span><b>الموازنة</b> — الفعلي مقابل المخطط، وإجمالي العجز، والبنود اللي عليها أكبر فرق.</span></li>
-        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ مش مفهومة، وكود بأكتر من اسم.</span></li>
+        <li><span class="n">5</span><span><b>الموازنة</b> — الفعلي مقابل المخطط، وإجمالي العجز، والبنود التي عليها أكبر فرق.</span></li>
+        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ غير مفهومة، وكود بأكتر من اسم.</span></li>
       </ul>
       <div class="note" style="margin-top:12px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
-        <div>كل حكم مكتوب جنبه الحساب اللي اتاخد منه والسطور اللي وراه. مفيش متوسط صناعة ولا مقارنة بشركات تانية، واللي الملف مافيهوش بياناته بيتكتب إنه مش متحسب. الملف بتاعك هو مصدر كل رقم في التقرير.</div>
+        <div>كل حكم مكتوب جنبه الحساب التي اتاخد منه والسطور التي وراه. لا يوجد متوسط صناعة ولا مقارنة بشركات تانية، والتي الملف مافيهوش بياناته بيتكتب إنه غير متحسب. الملف بتاعك هو مصدر كل رقم في التقرير.</div>
       </div>
     </div>
 
@@ -357,27 +357,27 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       </div>
     </div>
     <div class="card" id="checksCard" style="margin-top:14px;padding:16px 18px">
-      <h2 class="sec">إيه اللي بيتفحص</h2>
+      <h2 class="sec">ماذا ما يتفحص</h2>
       <ul class="checks">
         <li><span class="n">1</span><span><b>كود الصنف ناقص</b> — خانة الكود فاضية.</span></li>
         <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكتر من سطر في نفس الفاتورة.</span></li>
-        <li><span class="n">3</span><span><b>طول الكود</b> — مش مطابق لطول كود الصنف في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
-        <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة مش مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">3</span><span><b>طول الكود</b> — غير مطابق لطول كود الصنف في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة غير مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
         <li><span class="n">5</span><span><b>حروف أو رموز في الكود</b> — حرف O بدل صفر، مسافة، شرطة.</span></li>
         <li><span class="n">6</span><span><b>بيانات السطر</b> — وصف فاضي، وحدة فاضية، كمية صفر أو سالبة، سعر فاضي، إجمالي أو ضريبة سطر فاضية.</span></li>
-        <li><span class="n">7</span><span><b>إجمالي السطر</b> — مش مطابق للكمية × السعر − الخصم.</span></li>
-        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — مش نسبة الضريبة في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">7</span><span><b>إجمالي السطر</b> — غير مطابق للكمية × السعر − الخصم.</span></li>
+        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — غير نسبة الضريبة في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
         <li><span class="n">9</span><span><b>بيانات الفاتورة</b> — رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب معايير الفحص).</span></li>
-        <li><span class="n">10</span><span><b>إجماليات الفاتورة</b> — مش مطابقة لمجموع السطور.</span></li>
+        <li><span class="n">10</span><span><b>إجماليات الفاتورة</b> — غير مطابقة لمجموع السطور.</span></li>
         <li><span class="n">11</span><span><b>حروف ومسافات غير طبيعية</b> — حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.</span></li>
       </ul>
       <div class="note">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
-        <div>الأداة <b>مش</b> بتتأكد إن الكود بتاع الصنف الصح. ده محتاج دليل الأصناف الرسمي للجهة اللي بتتعامل معاها، ولسه معندناش.</div>
+        <div>الأداة <b>غير</b> بتتأكد إن الكود الخاص الصنف الصح. هذا محتاج دليل الأصناف الرسمي للجهة ما تتعامل معاها، ولسه معندناش.</div>
       </div>
       <div class="note" style="margin-top:8px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></div>
-        <div>الملفات بتتقرا جوه المتصفح بس. مفيش حاجة بتترفع على أي سيرفر، والبيانات مش بتسيب جهازك.</div>
+        <div>الملفات بتتقرا جوه المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.</div>
       </div>
     </div>
       </div>
@@ -412,7 +412,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 
       <div class="subsec" style="border-top:1px solid var(--line);padding-top:14px">
         <h2 class="sec">بيانات الفاتورة</h2>
-        <div class="muted" style="font-size:12px">اللي جبته من الملف علّمت عليه «من الملف». عدّل اللي محتاج تعديل.</div>
+        <div class="muted" style="font-size:12px">التي جبته من الملف علّمت عليه «من الملف». عدّل التي محتاج تعديل.</div>
       </div>
       <div class="hgrid" data-dyn id="hdrGrid"></div>
       <div class="dtstrip" id="dtMap"></div>
@@ -462,7 +462,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" id="cmpCard" style="margin-top:14px">
       <div class="toolbar"><h2 class="sec" id="cmpTitle">قارن بين فاتورتين</h2><div class="grow"></div></div>
       <div style="padding:12px 16px">
-        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت مفيش مشكلة.</div>
+        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود لا الترتيب، فلو الصفوف اتبدلت لا يوجد مشكلة.</div>
         <div class="toolbar" style="flex-wrap:wrap;gap:8px">
           <select id="cmpA"></select><select id="cmpB"></select>
           <button class="btn primary" id="cmpGo" type="button">قارن</button>
@@ -477,7 +477,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
   <section id="s-sheet" class="screen">
     <div class="note hidden" id="rememberNote" style="margin:0 0 12px">
       <div class="ni ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8 7.2-8"/></svg></div>
-      <div>استخدمت تعيين الأعمدة اللي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، دوس «تعديل الأعمدة».</div>
+      <div>استخدمت تعيين الأعمدة التي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، اضغط «تعديل الأعمدة».</div>
     </div>
     <div class="card invhead">
       <div class="row1">
@@ -522,12 +522,12 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 
     <div class="checkbar" id="checkbar">
       <div class="txt">
-        <b>الفحص بيدور على 11 حاجة:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
+        <b>الفحص بيدور على 11 شيء:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
         <div class="bar" id="bar"><i></i></div>
       </div>
       <button class="btn primary" id="btnCheck2" type="button">افحص الفاتورة</button>
     </div>
-    <div class="muted" style="font-size:11.5px;margin:8px 4px 0">أرقام السطور دي هي أرقام الصفوف في ملفك بالظبط، عشان تلاقيها بسرعة في Excel.</div>
+    <div class="muted" style="font-size:11.5px;margin:8px 4px 0">أرقام السطور هذه هي أرقام الصفوف في ملفك بالظبط، لكي تلاقيها بسرعة في Excel.</div>
   </section>
 
   <!-- ================= 5. النتائج ================= -->
@@ -553,7 +553,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 
     <div class="note">
       <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
-      <div>الأداة بتفحص <b>شكل البيانات والحسابات</b> بس. التحقق من إن الكود بتاع الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — دول على المحاسب وعلى بوابة الضرائب.</div>
+      <div>الأداة بتفحص <b>شكل البيانات والحسابات</b> فقط. التحقق من إن الكود الخاص الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — هذه على المحاسب وعلى بوابة الضرائب.</div>
     </div>
 
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
@@ -583,7 +583,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="stats" data-dyn id="fileStats"></div>
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2 class="sec">الملف ده إيه</h2>
+        <h2 class="sec">الملف هذا ماذا</h2>
         <span class="chip info" data-dyn id="fileKind">—</span>
         <div style="flex:1"></div>
         <button class="btn sm" id="btnFileOther" type="button">ملف تاني</button>
@@ -601,7 +601,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     </div>
     <div class="note">
       <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
-      <div>الأداة بتقرا الملف في المتصفح بس. كل حكم بيتاخد من الخلايا نفسها، ومفيش قاعدة بتتضاف من عندنا. الحكم بيتقال بالاسم اللي لقيناه في الملف.</div>
+      <div>الأداة تقرأ الملف في المتصفح فقط. كل حكم يُؤخذ من الخلايا نفسها، ولا يوجد قاعدة تُضاف من عندنا. الحكم بيتقال بالاسم التي لقيناه في الملف.</div>
     </div>
   </section>
 
@@ -627,12 +627,12 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       </div>
       <div class="mapgrid" data-dyn id="coMapGrid"></div>
       <div id="budFileExtra" class="hidden" style="margin-top:14px">
-        <h2 class="sec">التكاليف اللي مش في الملف</h2>
+        <h2 class="sec">التكاليف التي غير في الملف</h2>
         <div class="muted" style="font-size:12px">الملف بيديك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.</div>
         <div class="budgrid" style="margin-top:8px">
-          <div class="mapf"><label for="bf_fixed">تكاليف شهرية ثابتة</label><input id="bf_fixed" type="number" step="any" min="0" inputmode="decimal"><div class="hint">إيجار ومرتبات وأي حاجة بتدفعها كل شهر ومش بتتغير مع الكمية.</div></div>
+          <div class="mapf"><label for="bf_fixed">تكاليف شهرية ثابتة</label><input id="bf_fixed" type="number" step="any" min="0" inputmode="decimal"><div class="hint">إيجار ومرتبات وأي شيء بتدفعها كل شهر وغير بتتغير مع الكمية.</div></div>
           <div class="mapf"><label for="bf_one">تكاليف مرة واحدة</label><input id="bf_one" type="number" step="any" min="0" inputmode="decimal"><div class="hint">تأسيس ومعدات وتراخيص.</div></div>
-          <div class="mapf"><label for="bf_cash">الكاش اللي معاك</label><input id="bf_cash" type="number" step="any" min="0" inputmode="decimal"></div>
+          <div class="mapf"><label for="bf_cash">الكاش التي معاك</label><input id="bf_cash" type="number" step="any" min="0" inputmode="decimal"></div>
           <div class="mapf"><label for="bf_goal">هدف الربح السنوي</label><input id="bf_goal" type="number" step="any" min="0" inputmode="decimal"></div>
         </div>
       </div>
@@ -663,9 +663,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec">تقدير — حاسبة النسبة المئوية</h2>
         <span class="chip info">من غير ملف</span>
-        <span class="chip note-chip">مش تحليل مالي</span>
+        <span class="chip note-chip">غير تحليل مالي</span>
       </div>
-      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">حاسبة نسبة عامة لأي درجات: اكتب مجموعك والنهاية العظمى، وتعرف نسبتك وكام درجة ناقصة لنسبة معينة. مش أداة تحليل مالي، وملهاش علاقة بالفواتير.</div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">حاسبة نسبة عامة لأي درجات: اكتب مجموعك والنهاية العظمى، وتعرف نسبتك وكام درجة ناقصة لنسبة معينة. غير أداة تحليل مالي، وملهاش علاقة بالفواتير.</div>
       <div class="savgrid two">
         <div class="mapf"><label for="scMax">النهاية العظمى (المجموع الكلي)</label><input id="scMax" type="number" min="1" step="any" inputmode="decimal" value="200"></div>
         <div class="mapf"><label for="scTot">مجموعك</label><input id="scTot" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
@@ -675,7 +675,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <div class="mapf"><label for="scWant">النسبة المطلوبة (%)</label><input id="scWant" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="95"></div>
       </div>
       <div id="scOut2" data-dyn aria-live="polite"></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">إزاي بتتحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.</div>
+      <div class="muted" style="font-size:12px;margin-top:12px">كيف تُحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.</div>
     </div>
   </section>
 
@@ -691,7 +691,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     </div>
     <div class="note noprint" style="margin:0 0 12px">
       <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></div>
-      <div>الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، مش هتلاقيه.</div>
+      <div>الأرشيف محفوظ في المتصفح هذا بس، على الجهاز هذا. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، لن تلاقيه.</div>
     </div>
     <div class="review-wrap"><div class="paper" id="archivePaper"></div></div>
   </section>
@@ -720,7 +720,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <div style="flex:1"></div>
         <button class="btn sm primary" id="btnBudRun" type="button">احسب</button>
       </div>
-      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">اكتب اللي تعرفه بس. الباقي سيبه فاضي والأداة تقولك ناقص إيه.</div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">اكتب التي تعرفه فقط. الباقي سيبه فاضي والأداة تخبرك ناقص ماذا.</div>
       <div id="budForm"></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px">
@@ -770,7 +770,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button class="btn primary" id="btnSavRun" type="button">احسب العائد</button>
       </div>
       <div id="svOut" data-dyn aria-live="polite"></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">إزاي بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي بيرجع في نهاية المدة ومش بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.</div>
+      <div class="muted" style="font-size:12px;margin-top:12px">كيف بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي يُعيد في نهاية المدة وغير بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.</div>
     </div>
   </section>
 
@@ -781,7 +781,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <h2 class="sec">فواتير الشحن</h2>
         <span class="chip info">مقارنة بالسعر المتفق عليه</span>
       </div>
-      <div class="muted" style="font-size:12.5px;margin:6px 0 12px">ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بند بند، وتفصل المؤكد عن اللي محتاج مراجعة. الملفات بتتقرا في المتصفح بس.</div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 12px">ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بند بند، وتفصل المؤكد عن التي محتاج مراجعة. الملفات بتتقرا في المتصفح فقط.</div>
       <div class="frgrid">
         <div class="frfield"><label for="frInv">فاتورة الناقل</label><input type="file" id="frInv" accept=".csv,.xlsx,.xls,text/csv"></div>
         <div class="frfield"><label for="frRate">ورقة الأسعار المتفق عليها</label><input type="file" id="frRate" accept=".csv,.xlsx,.xls,text/csv"></div>
@@ -791,7 +791,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button class="btn ghost" id="frSample" type="button">جرّب على عيّنة وهمية</button>
         <button class="btn ghost" id="frTpl" type="button">نزّل العيّنة CSV</button>
       </div>
-      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة بتتحسب لوحدها.</div>
+      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة تُحسب لوحدها.</div>
       <div id="frOut" aria-live="polite"></div>
     </div>
   </section>
@@ -801,9 +801,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="puTitle">المشتريات</h2>
-        <span class="chip info" id="puChip">في متصفحك بس</span>
+        <span class="chip info" id="puChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="puIntro" style="font-size:12.5px;margin:6px 0 12px">كل فاتورة جاية من مورد: رقمها وتاريخها وقيمتها وضريبتها، وحالتها مدفوعة ولا لسه.</div>
+      <div class="muted" id="puIntro" style="font-size:12.5px;margin:6px 0 12px">كل فاتورة جاية من مورد: رقمها وتاريخها وقيمتها وضريبتها، وحالتها مدفوعة ولا ما زال.</div>
       <form id="puForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="puDate" id="puLblDate">التاريخ</label><input id="puDate" type="date"></div>
         <div class="frfield"><label for="puKind" id="puLblKind">الحالة</label><select id="puKind"><option value="expense">غير مدفوعة</option><option value="income">مدفوعة</option></select></div>
@@ -827,9 +827,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="pfTitle">تكلفة وصافي ربح لكل صنف</h2>
-        <span class="chip info" id="pfChip">في متصفحك بس</span>
+        <span class="chip info" id="pfChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="pfIntro" style="font-size:12.5px;margin:6px 0 12px">الصنف وتكلفته وسعر بيعه والكمية اللي بعتها — والربح والهامش يطلعوا لوحدهم.</div>
+      <div class="muted" id="pfIntro" style="font-size:12.5px;margin:6px 0 12px">الصنف وتكلفته وسعر بيعه والكمية ما عتها — والربح والهامش يطلعوا لوحدهم.</div>
       <form id="pfForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="pfName" id="pfLblName">الصنف</label><input id="pfName" placeholder="Cargador de 20 W"></div>
         <div class="frfield"><label for="pfCost" id="pfLblCost">تكلفة الوحدة</label><input id="pfCost" inputmode="decimal" placeholder="120"></div>
@@ -851,9 +851,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="exTitle">المصروفات والإيرادات الأخرى</h2>
-        <span class="chip info" id="exChip">في متصفحك بس</span>
+        <span class="chip info" id="exChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="exIntro" style="font-size:12.5px;margin:6px 0 12px">كل حركة مش فاتورة: إيجار، كهربا، شحن، مرتب، أو إيراد متنوع.</div>
+      <div class="muted" id="exIntro" style="font-size:12.5px;margin:6px 0 12px">كل حركة غير فاتورة: إيجار، كهربا، شحن، مرتب، أو إيراد متنوع.</div>
       <form id="exForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="exDate" id="exLblDate">التاريخ</label><input id="exDate" type="date"></div>
         <div class="frfield"><label for="exKind" id="exLblKind">النوع</label><select id="exKind"><option value="expense">مصروف</option><option value="income">إيراد آخر</option></select></div>
@@ -882,9 +882,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="prjTitle">مشاريع وربحية</h2>
-        <span class="chip info" id="prjChip">في متصفحك بس</span>
+        <span class="chip info" id="prjChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="prjIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل المشروع مرة واحدة، وبعدها كل إيراد وكل مصروف بيتحسب عليه.</div>
+      <div class="muted" id="prjIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل المشروع مرة واحدة، وبعدها كل إيراد وكل مصروف يُحسب عليه.</div>
       <h3 class="sec" id="prjProjHead" style="font-size:14px;margin:6px 0 8px">مشروع جديد</h3>
       <form id="prjProjForm" class="frgrid">
         <div class="frfield"><label for="prjName" id="prjLblName">اسم المشروع</label><input id="prjName" placeholder=""></div>
@@ -919,9 +919,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="matTitle">مطابقة: أمر شراء ↔ استلام ↔ فاتورة</h2>
-        <span class="chip info" id="matChip">في متصفحك بس</span>
+        <span class="chip info" id="matChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="matIntro" style="font-size:12.5px;margin:6px 0 12px">الصق بنود كل مستند في خانته (من Excel مباشرة: كود، كمية، سعر). الأداة تطابق بالكود وتقولك الفرق في الكمية والسعر، والبند اللي في مستند ومش في التاني — من غير ما ترفع أي حاجة لأي سيرفر.</div>
+      <div class="muted" id="matIntro" style="font-size:12.5px;margin:6px 0 12px">الصق بنود كل مستند في خانته (من Excel مباشرة: كود، كمية، سعر). الأداة تطابق بالكود وتقولك الفرق في الكمية والسعر، والبند التي في مستند وغير في التاني — من غير ما ترفع أي شيء لأي سيرفر.</div>
       <div class="frgrid" id="matGrid">
         <div class="frfield"><label for="matPO" id="matLblPO">أمر الشراء (كود · كمية · سعر)</label><textarea id="matPO" rows="6" dir="ltr" placeholder="A-100&#9;10&#9;25.00&#10;B-200&#9;5&#9;40.00"></textarea></div>
         <div class="frfield"><label for="matGRN" id="matLblGRN">إيصال الاستلام (كود · كمية)</label><textarea id="matGRN" rows="6" dir="ltr" placeholder="A-100&#9;10&#10;B-200&#9;3"></textarea></div>
@@ -940,10 +940,10 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <div class="frfield"><label for="poList" id="matLblPoList">أوامر الشراء المحفوظة</label><select id="poList"><option value="">—</option></select></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
-        <button class="btn ghost" id="poSave" type="button">احفظ أمر الشراء ده</button>
+        <button class="btn ghost" id="poSave" type="button">احفظ أمر الشراء هذا</button>
         <button class="btn ghost" id="poLoad" type="button">حمّل المحدد</button>
         <button class="btn ghost" id="poDel" type="button">امسح المحدد</button>
-        <span class="muted" id="poMsg" style="font-size:12px" aria-live="polite">المحفوظ على جهازك بس، ومش بيطلع لأي سيرفر.</span>
+        <span class="muted" id="poMsg" style="font-size:12px" aria-live="polite">المحفوظ على جهازك بس، وغير يُخرج لأي سيرفر.</span>
       </div>
       <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
         <button class="btn primary" id="matRun" type="button">طابق الملفات</button>
@@ -959,10 +959,10 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
   <section id="s-more" class="screen">
     <div class="card sheet" style="padding:22px 18px">
       <h2 class="cardtitle"><span class="i18n-ar">أدوات إضافية</span><span class="i18n-en">Extra tools</span></h2>
-      <p class="muted" style="font-size:13px;margin:6px 0 16px"><span class="i18n-ar">كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.</span><span class="i18n-en">Everything that is not an invoice check, in one place. The check has its own page above.</span></p>
+      <p class="muted" style="font-size:13px;margin:6px 0 16px"><span class="i18n-ar">كل التي غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.</span><span class="i18n-en">Everything that is not an invoice check, in one place. The check has its own page above.</span></p>
       <div class="more-grid">
         <button type="button" class="more-c" data-go="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة، والرصيد من الحركة.</span><span class="i18n-en">Items and movement; the balance comes from it.</span></i></button>
-        <button type="button" class="more-c" data-go="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه.</span><span class="i18n-en">Who owes what.</span></i></button>
+        <button type="button" class="more-c" data-go="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين لماذا.</span><span class="i18n-en">Who owes what.</span></i></button>
         <button type="button" class="more-c" data-go="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></b><i><span class="i18n-ar">إيصال، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt; the sale comes out of stock.</span></i></button>
         <button type="button" class="more-c" data-go="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري بوليصة وتتبع.</span><span class="i18n-en">Sea, air, road; bill of lading and tracking.</span></i></button>
         <button type="button" class="more-c" data-go="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع مسجّل بحالته.</span><span class="i18n-en">Returns with their status.</span></i></button>
@@ -979,7 +979,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
           <label class="btn ghost" for="bkFile" style="cursor:pointer"><span class="i18n-ar">استرجع من ملف</span><span class="i18n-en">Restore from a file</span></label>
           <input type="file" id="bkFile" accept=".json,application/json" hidden>
         </div>
-        <div class="muted" id="bkMsg" style="font-size:12.5px;margin-top:8px"><span class="i18n-ar">ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.</span><span class="i18n-en">One file with all your data from this browser (stock, debts, invoices, codes, purchase orders). Restoring replaces what is on the device.</span></div>
+        <div class="muted" id="bkMsg" style="font-size:12.5px;margin-top:8px"><span class="i18n-ar">ملف واحد فيه كل بياناتك من المتصفح هذا (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل التي على الجهاز.</span><span class="i18n-en">One file with all your data from this browser (stock, debts, invoices, codes, purchase orders). Restoring replaces what is on the device.</span></div>
       </div>
 
     </div>
@@ -991,7 +991,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <h2 class="sec" id="repTitle">تقارير متقدمة</h2>
         <span class="chip info" id="repChip">من بياناتك إنت</span>
       </div>
-      <div class="muted" id="repIntro" style="font-size:12.5px;margin:6px 0 12px">كل رقم محسوب من الحركات اللي سجلتها.</div>
+      <div class="muted" id="repIntro" style="font-size:12.5px;margin:6px 0 12px">كل رقم محسوب من الحركات التي سجلتها.</div>
       <div class="frgrid">
         <div class="frfield"><label for="repFrom" id="repLblFrom">من تاريخ</label><input id="repFrom" type="date"></div>
         <div class="frfield"><label for="repTo" id="repLblTo">إلى تاريخ</label><input id="repTo" type="date"></div>
@@ -1011,7 +1011,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 
       <h3 class="sec" id="repDebtsHead" style="font-size:14px;margin:16px 0 6px">الديون</h3>
       <div class="frgrid">
-        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblOwedMe">ليه عندي</span></div><div><b id="repOwedMe">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblOwedMe">لماذا عندي</span></div><div><b id="repOwedMe">0</b></div></div>
         <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblIOwe">عليّا</span></div><div><b id="repIOwe">0</b></div></div>
       </div>
       <div class="muted" style="font-size:12px;margin-top:8px" id="repLblTop">أكبر ٥ أطراف</div>
@@ -1053,7 +1053,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="cshTitle">ورق الكاشير</h2>
-        <span class="chip info" id="cshChip">في متصفحك بس</span>
+        <span class="chip info" id="cshChip">في متصفحك فقط</span>
       </div>
       <div class="muted" id="cshIntro" style="font-size:12.5px;margin:6px 0 12px">جهّز الإيصال من أصناف المخزون، اطبعه من المتصفح، والبيع بيتسجل ويخصم من المخزون.</div>
       <h3 class="sec" id="cshLineHead" style="font-size:14px;margin:6px 0 8px">أضف صنف للإيصال</h3>
@@ -1094,7 +1094,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="retTitle">مرتجعات البيع والشراء</h2>
-        <span class="chip info" id="retChip">في متصفحك بس</span>
+        <span class="chip info" id="retChip">في متصفحك فقط</span>
       </div>
       <div class="muted" id="retIntro" style="font-size:12.5px;margin:6px 0 12px">مرتجع من عميل بيرجّع الكمية للمخزون، ومرتجع لمورد بيطلّعها منه.</div>
       <h3 class="sec" id="retFormHead" style="font-size:14px;margin:6px 0 8px">مرتجع جديد</h3>
@@ -1125,14 +1125,14 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="dbtTitle">دفتر الديون</h2>
-        <span class="chip info" id="dbtChip">في متصفحك بس</span>
+        <span class="chip info" id="dbtChip">في متصفحك فقط</span>
       </div>
       <div class="muted" id="dbtIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل دين مرة واحدة، وكل سداد بيتخصم من الرصيد.</div>
       <h3 class="sec" id="dbtFormHead" style="font-size:14px;margin:6px 0 8px">حركة جديدة</h3>
       <form id="dbtForm" class="frgrid">
         <div class="frfield"><label for="dbtDate" id="dbtLblDate">التاريخ</label><input id="dbtDate" type="date"></div>
         <div class="frfield"><label for="dbtParty" id="dbtLblParty">الطرف</label><input id="dbtParty" placeholder=""></div>
-        <div class="frfield"><label for="dbtDir" id="dbtLblDir">الاتجاه</label><select id="dbtDir"><option value="owed_to_me">ليه عندي</option><option value="i_owe">عليّا</option></select></div>
+        <div class="frfield"><label for="dbtDir" id="dbtLblDir">الاتجاه</label><select id="dbtDir"><option value="owed_to_me">لماذا عندي</option><option value="i_owe">عليّا</option></select></div>
         <div class="frfield"><label for="dbtKind" id="dbtLblKind">النوع</label><select id="dbtKind"><option value="charge">دين</option><option value="payment">سداد</option></select></div>
         <div class="frfield"><label for="dbtAmount" id="dbtLblAmount">المبلغ</label><input id="dbtAmount" inputmode="decimal" placeholder="0"></div>
         <div class="frfield"><label for="dbtCur" id="dbtLblCur">العملة</label><input id="dbtCur" placeholder="USD" maxlength="3" dir="ltr"></div>
@@ -1154,7 +1154,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="invTitle">المخزون والأصناف</h2>
-        <span class="chip info" id="invChip">في متصفحك بس</span>
+        <span class="chip info" id="invChip">في متصفحك فقط</span>
       </div>
       <div class="muted" id="invIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل صنف مرة واحدة، وبعدها كل حركة داخلة أو خارجة.</div>
 
@@ -1197,7 +1197,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="ptTitle">العملاء والموردون</h2>
-        <span class="chip info" id="ptChip">في متصفحك بس</span>
+        <span class="chip info" id="ptChip">في متصفحك فقط</span>
       </div>
       <div class="muted" id="ptIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل عميل ومورد مرة واحدة: النوع، الاسم، التليفون، والرصيد الافتتاحي.</div>
       <form id="ptForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
@@ -1222,9 +1222,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="shipTitle">سجل الشحنات</h2>
-        <span class="chip info" id="shipChip">في متصفحك بس</span>
+        <span class="chip info" id="shipChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="shipIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.</div>
+      <div class="muted" id="shipIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن أين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات تبقى على جهازك ولا يوجد شيء تُخرج لأي سيرفر.</div>
       <form id="shipForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="shipMode" id="lblMode">النوع</label><select id="shipMode"><option value="sea">بحري</option><option value="air">جوي</option><option value="land">بري</option></select></div>
         <div class="frfield"><label for="shipBL" id="lblBL">رقم البوليصة</label><input id="shipBL" placeholder="MAEU-123456"></div>
@@ -1250,15 +1250,15 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec">اقتراح كود HS</h2>
-        <span class="chip info">اقتراح مش تصنيف معتمد</span>
+        <span class="chip info">اقتراح غير تصنيف معتمد</span>
       </div>
       <div class="muted" style="font-size:12.5px;margin:6px 0 10px">اكتب وصف المنتج بالإنجليزي. الأداة بتسأل جدول التعريفة الرسمي (GOV.UK) وترجّع أقرب أكواد مع وصفها ولينك الصفحة الرسمية.</div>
       <div class="frgrid">
         <div class="frfield" style="flex:2"><label for="hsQ">وصف المنتج</label><input type="text" id="hsQ" placeholder="cotton t-shirts"></div>
         <div class="frfield" style="flex:0 0 auto;display:flex;align-items:flex-end"><button class="btn primary" id="hsRun" type="button">اقترح أكواد</button></div>
       </div>
-      <div class="frnote warn" style="margin-top:12px">الاقتراح مش تصنيف معتمد: التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وبيتغير حسب الخامة والاستخدام والتغليف. راجعه مع مخلّص جمركي قبل أي إقرار.</div>
-      <div class="frmuted" style="font-size:12px">البحث بيتبعت لخدمة التعريفة الرسمية وقت الضغط بس. متكتبش أسماء عملاء أو أسعار أو أي بيانات خاصة.</div>
+      <div class="frnote warn" style="margin-top:12px">الاقتراح غير تصنيف معتمد: التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وبيتغير حسب الخامة والاستخدام والتغليف. راجعه مع مخلّص جمركي قبل أي إقرار.</div>
+      <div class="frmuted" style="font-size:12px">البحث يُرسَل لخدمة التعريفة الرسمية وقت الضغط فقط. متكتبش أسماء عملاء أو أسعار أو أي بيانات خاصة.</div>
       <div id="hsOut" aria-live="polite"></div>
       <div class="frmuted" style="font-size:12px;margin-top:12px">مصادر رسمية: <a href="https://www.trade-tariff.service.gov.uk/" target="_blank" rel="noopener">UK Trade Tariff</a> · <a href="https://hts.usitc.gov/" target="_blank" rel="noopener">US HTS</a> · <a href="https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx" target="_blank" rel="noopener">WCO HS 2022</a></div>
     </div>
@@ -1302,7 +1302,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 </div>
 
 <script>
-/* SheetJS (~330 KB gzip) بيتحمّل أول ما تحتاجه بس، مش على أول فتحة. */
+/* SheetJS (~330 KB gzip) بيتحمّل أول ما تحتاجه بس، غير على أول فتحة. */
 window.__xlsxP = null;
 window.loadXLSX = function(){
   if (window.XLSX) return Promise.resolve(window.XLSX);
@@ -1323,13 +1323,13 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-detect.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-catalog.js?v=144"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-i18n-new.js?v=30"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-i18n-new.js?v=31"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-spans.js?v=15"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-verdict.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=109"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=110"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=25"></script>
 
@@ -1376,7 +1376,7 @@ window.loadXLSX = function(){
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script src="https://qalabi.github.io/invoice-check/madq-filebtn.js?v=1" defer></script>
 <script src="https://qalabi.github.io/masar-mail.js?v=7" defer></script>
-<script>/* أي لينك قديم كان بيوصل لقسم اتنقل لصفحة الأدوات — مفيش ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="https://qalabi.github.io/invoice-check/tools.html"+a.getAttribute("href");}},true);})();</script>
+<script>/* أي لينك قديم كان يصل لقسم اتنقل لصفحة الأدوات — لا يوجد ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="https://qalabi.github.io/invoice-check/tools.html"+a.getAttribute("href");}},true);})();</script>
 <script>
 /* موبايل: الأقسام جوّه زرار واحد. الديسكتوب ما بيتأثرش. */
 (function () {

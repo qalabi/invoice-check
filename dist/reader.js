@@ -33,7 +33,7 @@
   }
 
   function readPdf(file) {
-    // pdf.js مستضاف مع الموقع (vendor/) — مفيش طلب لسيرفر خارجي ولا رفع لأي ملف.
+    // pdf.js مستضاف مع الموقع (vendor/) — لا يوجد طلب لسيرفر خارجي ولا رفع لأي ملف.
     if (global.MADQ_PDF) {
       return global.MADQ_PDF.rows(file).then(function (r) {
         var text = r.rows.map(function (row) { return (row || []).join('\t'); }).join('\n');
@@ -85,7 +85,7 @@
       try {
         if (typeof f.test === 'function') ok = !!f.test(body);
         if (!ok && f.aliases && f.aliases.length) {
-          /* الفاتورة العربية بتكتب «رقم الفاتورة»، والفاتورة الإنجليزية «Invoice No» — الاتنين مقبولين */
+          /* الفاتورة العربية تكتب «رقم الفاتورة»، والفاتورة الإنجليزية «Invoice No» — الاتنين مقبولين */
           ok = f.aliases.some(function (a) { return a && lower.indexOf(String(a).toLowerCase()) >= 0; });
         }
         if (!ok && f.label) ok = lower.indexOf(String(f.label).toLowerCase()) >= 0;
@@ -125,7 +125,7 @@
       });
     }
 
-    /* صورة: المحرك بيتحمّل هنا بس — بعد ما النص العادي فشل. التقدّم بيتبعت للمستخدم. */
+    /* صورة: المحرك بيتحمّل هنا فقط — بعد ما النص العادي فشل. التقدّم يُرسَل للمستخدم. */
     if (/^(png|jpg|jpeg|webp|gif|bmp|tif|tiff|heic)$/.test(e) || /^image\//.test(type)) {
       if (!window.MQ_OCR || !window.MQ_OCR.read) {
         return Promise.resolve(no('needs-ocr', 'This is an image and the picture reader is not loaded on this page.'));

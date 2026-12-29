@@ -1,6 +1,6 @@
 /* ==========================================================================
    مدقق · طبقة القيمة
-   1) فلوس على كل ملاحظة + سطر واحد في أول التقرير بالمبلغ اللي على المحك
+   1) فلوس على كل ملاحظة + سطر واحد في أول التقرير بالمبلغ التي على المحك
    2) ملف مصحّح جاهز لإعادة الرفع (xlsx)
    3) بدائل للمقارنة بالأرقام
    4) توقع من تاريخ المبيعات مع الموسمية
@@ -9,7 +9,7 @@
    7) تحليل بالكلام على أرقام الملف
    8) محرك تحسين صغير (توزيع مخزون، مزيج شراء، ورديات)
 
-   كل الحسابات جوه المتصفح. مفيش بيانات بتطلع من الجهاز.
+   كل الحسابات جوه المتصفح. لا يوجد بيانات تُخرج من الجهاز.
    ========================================================================== */
 (function () {
   'use strict';
@@ -39,7 +39,7 @@
   function fmc(n, inv) { var c = curI(inv); return fm(n, inv) + (c ? ' ' + c : ''); }
   function pct(n, d) { return (n == null || !isFinite(n)) ? '·' : (Math.round(n * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + '%'; }
   function lnOf(inv, row) { if (!inv || !inv.lines) return null; for (var i = 0; i < inv.lines.length; i++) { if (inv.lines[i].rowNo === row) return inv.lines[i]; } return null; }
-  /* القيمة المفوترة على السطر (زي ما هي في الملف) */
+  /* القيمة المفوترة على السطر (مثل ما هي في الملف) */
   function netOf(l) {
     if (!l) return 0;
     if (isNum(l.lt)) return nz(l.lt);
@@ -80,7 +80,7 @@
     { re: /الرقم الضريبي ناقص|Tax number missing/, g: 'vat' },
     { re: /الرقم الضريبي فيه حروف|Tax number contains letters/, g: 'vat' },
     { re: /الرقم الضريبي غلط|Wrong tax number/, g: 'vat' },
-    { re: /الرقم الضريبي مش زي المتوقع|Tax number is not as expected/, g: 'none' },
+    { re: /الرقم الضريبي غير مثل المتوقع|Tax number is not as expected/, g: 'none' },
     { re: /رقم الفاتورة فيه حروف مخفية|Invoice number has hidden characters/, g: 'none' },
     { re: /اسم العميل فيه حروف مخفية|Customer name has hidden characters/, g: 'none' },
     { re: /حروف أو مسافات غير طبيعية|Unusual characters or spaces/, g: 'none' },
@@ -101,10 +101,10 @@
     { re: /إجمالي السطر فاضي|Line total is empty/, g: 'line' },
     { re: /ضريبة السطر فاضية|Line VAT is empty/, g: 'vatline' },
     { re: /إجمالي السطر غلط|Wrong line total/, g: 'arith' },
-    { re: /الضريبة مش|VAT is not|VAT isn/, g: 'arith' },
-    { re: /إجمالي الفاتورة مش مطابق|Invoice subtotal does not match/, g: 'arith' },
-    { re: /ضريبة الفاتورة مش مطابقة|Invoice VAT does not match/, g: 'arith' },
-    { re: /الإجمالي المستحق مش مطابق|Amount due does not match/, g: 'arith' }
+    { re: /الضريبة غير|VAT is not|VAT isn/, g: 'arith' },
+    { re: /إجمالي الفاتورة غير مطابق|Invoice subtotal does not match/, g: 'arith' },
+    { re: /ضريبة الفاتورة غير مطابقة|Invoice VAT does not match/, g: 'arith' },
+    { re: /الإجمالي المستحق غير مطابق|Amount due does not match/, g: 'arith' }
   ];
 
   function ruleOf(f) {
@@ -113,7 +113,7 @@
     return { g: 'none' };
   }
 
-  /* المبلغ اللي كل ملاحظة بتحرّكه، محسوب من أرقام الملف نفسه */
+  /* المبلغ التي كل ملاحظة بتحرّكه، محسوب من أرقام الملف نفسه */
   function moneyOfFinding(inv, f) {
     if (!inv || !f) return { amt: 0, group: 'none' };
     var rule = ruleOf(f), l = (f.row != null) ? lnOf(inv, f.row) : null;
@@ -123,7 +123,7 @@
     if (rule.g === 'invoice') { out.amt = grossOf(inv); out.basis = T('قيمة الفاتورة كلها', 'the whole invoice value'); return out; }
     if (rule.g === 'vat') {
       var v = nz((s.expVat != null) ? s.expVat : s.vat);
-      out.amt = v; out.basis = T('الضريبة اللي مش هتتخصم', 'VAT that will not be deducted'); return out;
+      out.amt = v; out.basis = T('الضريبة التي لن تتخصم', 'VAT that will not be deducted'); return out;
     }
     if (rule.g === 'line') {
       var val = Math.abs(netOf(l));
@@ -140,15 +140,15 @@
       if (/إجمالي السطر غلط|Wrong line total/.test(t) && l) {
         var cv = calcOf(l);
         out.amt = (cv == null) ? 0 : Math.abs(nz(l.lt) - cv);
-      } else if (/الضريبة مش|VAT is not|VAT isn/.test(t) && l) {
+      } else if (/الضريبة غير|VAT is not|VAT isn/.test(t) && l) {
         var exp = expVatOfLine(inv, l);
         out.amt = (exp == null) ? 0 : Math.abs(nz(l.vat) - exp);
-      } else if (/إجمالي الفاتورة مش مطابق|Invoice subtotal/.test(t)) {
+      } else if (/إجمالي الفاتورة غير مطابق|Invoice subtotal/.test(t)) {
         out.amt = Math.abs(nz(s.statedNet) - nz(s.net));
-      } else if (/ضريبة الفاتورة مش مطابقة|Invoice VAT/.test(t)) {
+      } else if (/ضريبة الفاتورة غير مطابقة|Invoice VAT/.test(t)) {
         var sv = nz(s.statedVat), ev2 = nz((s.expVat != null) ? s.expVat : s.vat);
         out.amt = Math.abs(sv - ev2);
-      } else if (/الإجمالي المستحق مش مطابق|Amount due/.test(t)) {
+      } else if (/الإجمالي المستحق غير مطابق|Amount due/.test(t)) {
         out.amt = Math.abs(nz(s.statedGross) - grossOf(inv));
       }
       out.basis = T('فرق حسابي', 'arithmetic difference');
@@ -257,7 +257,7 @@
       + '<div class="mv-i"><span class="mv-k">' + E(head) + '</span><b>' + E(fm(m.exposure, curInv())) + (m.cur ? ' ' + E(m.cur) : '') + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('فروق حسابية', 'Arithmetic gaps')) + '</span><b>' + E(fm(m.arith, curInv())) + '</b></div>'
       + '<div class="mv-i"><span class="mv-k">' + E(T('إجمالي المال على المحك', 'Total money at stake')) + '</span><b>' + E(fm(m.total, curInv())) + '</b></div>'
-      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور اللي فيها مشكلة + فروق الحساب. مش تقدير من بره.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
+      + '<div class="mv-note">' + E(extra || T('محسوب من أرقام ملفك: قيمة السطور التي فيها مشكلة + فروق الحساب. غير تقدير من بره.', 'Computed from your file: the value of the lines that carry an issue plus the arithmetic gaps. No outside estimate.')) + '</div>'
       + '</div>';
   }
 
@@ -272,7 +272,7 @@
         var m = moneyOfFinding(inv, f);
         var chip = m.amt > 0
           ? '<div class="mv-amt">' + E(T('المبلغ: ', 'Amount: ')) + E(fmc(m.amt, inv)) + (m.basis ? ' · ' + E(m.basis) : '') + '</div>'
-          : '<div class="mv-amt zero">' + E(T('مفيش مبلغ مباشر — مخاطرة متابعة', 'No direct amount — a tracking risk')) + '</div>';
+          : '<div class="mv-amt zero">' + E(T('لا يوجد مبلغ مباشر — مخاطرة متابعة', 'No direct amount — a tracking risk')) + '</div>';
         var i = h.indexOf('<div class="act">');
         if (i > -1) return h.slice(0, i) + chip + h.slice(i);
         return h + chip;
@@ -314,7 +314,7 @@
       : '')
       + '<div class="mv-fixrow mv-noprint">'
       + '<button class="btn primary mv-fixbtn" id="mvFix" type="button">' + E(T('نزّل الملف المصحّح', 'Download the corrected file')) + '</button>'
-      + '<span class="mv-fixnote">' + E(T('ملف واحد جاهز لإعادة الرفع: الحسابات والأكواد اللي الأداة تعرفها بتتصحح، واللي محتاج إدخال منك متعلّم عليه.', 'One file ready to re-upload: the arithmetic and the codes the tool can fix are corrected, and whatever needs your input is marked.')) + '</span>'
+      + '<span class="mv-fixnote">' + E(T('ملف واحد جاهز لإعادة الرفع: الحسابات والأكواد التي الأداة تعرفها بتتصحح، والتي محتاج إدخال منك متعلّم عليه.', 'One file ready to re-upload: the arithmetic and the codes the tool can fix are corrected, and whatever needs your input is marked.')) + '</span>'
       + '</div>'
       + '<div class="mv-bar mv-noprint">'
       + '<button class="btn" id="mvExec" type="button">' + E(T('تقرير تنفيذي (PDF)', 'Executive report (PDF)')) + '</button>'
@@ -363,7 +363,7 @@
         'The check found {f} notes, {b} of them confirmed errors. Money exposed {e}, arithmetic gaps {a}.',
         { f: F.findings, b: F.bad, e: fm(F.money.exposure, inv), a: fm(F.money.arith, inv) }));
     } else {
-      parts.push(T('مفيش ملاحظات: كل السطور عدّت الفحص.', 'No notes: every row passed.'));
+      parts.push(T('لا توجد ملاحظات: كل السطور عدّت الفحص.', 'No notes: every row passed.'));
     }
     if (F.worst && F.worst.m.amt > 0) {
       var w = F.worst;
@@ -377,7 +377,7 @@
     }
     if (F.net > 0) {
       var share = Math.round(F.money.total / F.net * 1000) / 10;
-      parts.push(T('يعني {p} من قيمة الفواتير متعرضة للمشاكل قبل الإرسال.', 'That is {p} of the invoice value exposed before sending.', { p: pct(share) }));
+      parts.push(T('أي {p} من قيمة الفواتير متعرضة للمشاكل قبل الإرسال.', 'That is {p} of the invoice value exposed before sending.', { p: pct(share) }));
     }
     return parts.join(' ');
   }
@@ -385,7 +385,7 @@
   function analysisHTML(list) {
     return '<div class="mv-card" id="mvAnalysis">'
       + '<h3>' + E(T('تحليل بالكلام', 'Analysis in words')) + '</h3>'
-      + '<div class="mv-sub">' + E(T('الأرقام دي محسوبة من ملفك. اسأل أي سؤال عن الملف وهتلاقي الإجابة من الأرقام نفسها.', 'These numbers come from your file. Ask anything about the file and the answer comes from those numbers.')) + '</div>'
+      + '<div class="mv-sub">' + E(T('الأرقام هذه محسوبة من ملفك. اسأل أي سؤال عن الملف وهتلاقي الإجابة من الأرقام نفسها.', 'These numbers come from your file. Ask anything about the file and the answer comes from those numbers.')) + '</div>'
       + '<div class="mv-ans" id="mvAnsText">' + E(analysisText(list)) + '</div>'
       + '<div class="mv-chat">'
       + '<input id="mvQ" type="text" placeholder="' + E(T('مثال: أكبر مشكلة فين؟ الإجمالي كام؟ الضريبة كام؟', 'e.g. where is the biggest problem? what is the total? how much VAT?')) + '">'
@@ -401,7 +401,7 @@
     if (!F.invoices) return T('افحص ملف الأول.', 'Check a file first.');
     if (/ضريبة|vat|tax/.test(s) && !/رقم ضريبي|tax number/.test(s)) {
       var rate = (inv && inv.sums && inv.sums.rate) || 0;
-      return T('الضريبة في الملف {v}{c}، والنسبة المستخدمة {p}%. لو النسبة مش مظبوطة غيّرها من معايير الفحص.',
+      return T('الضريبة في الملف {v}{c}، والنسبة المستخدمة {p}%. لو النسبة غير مظبوطة غيّرها من معايير الفحص.',
         'VAT in the file is {v}{c}, at {p}%. If the rate is wrong, change it in the check settings.',
         { v: fm(F.vat, inv), c: curI(inv) ? ' ' + curI(inv) : '', p: rate });
     }
@@ -411,7 +411,7 @@
         { n: fm(F.net, inv), c: curI(inv) ? ' ' + curI(inv) : '', v: fm(F.vat, inv), g: fm(r2(F.net + F.vat), inv) });
     }
     if (/أكبر|أعلى|أخطر|biggest|worst|top/.test(s)) {
-      if (!F.worst || !F.worst.m.amt) return T('مفيش بند عليه مبلغ كبير؛ الملاحظات كلها شكلية.', 'No single large money item; the notes are formal ones.');
+      if (!F.worst || !F.worst.m.amt) return T('لا يوجد بند عليه مبلغ كبير؛ الملاحظات كلها شكلية.', 'No single large money item; the notes are formal ones.');
       return T('أكبر بند: «{t}» على {w} بمبلغ {a}. السبب: {why}',
         'Biggest item: "{t}" on {w}, {a}. Reason: {why}',
         { t: F.worst.f.type, w: F.worst.f.row != null ? T('السطر {r}', 'row {r}', { r: F.worst.f.row }) : T('بيانات الفاتورة', 'the invoice details'), a: fmc(F.worst.m.amt, F.worst.inv), why: F.worst.f.why });
@@ -419,17 +419,17 @@
     if (/سطر|row/.test(s) && /أكتر|أكثر|مشاكل|errors|most/.test(s)) {
       var best = null, bestN = -1;
       list.forEach(function (i) { (i.lines || []).forEach(function (l) { var n = (i.findings || []).filter(function (f) { return f.row === l.rowNo; }).length; if (n > bestN) { bestN = n; best = { l: l, i: i }; } }); });
-      if (!best) return T('مفيش سطور.', 'No rows.');
-      return T('السطر اللي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
+      if (!best) return T('لا يوجد سطور.', 'No rows.');
+      return T('السطر التي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
     }
     if (/ملاحظ|مشاكل|أخطاء|notes|issues|errors/.test(s)) {
       return T('الملاحظات {f}، منها {b} خطأ مؤكد. المبلغ المعرّض للخطر {e}.', '{f} notes, {b} confirmed errors. Money exposed {e}.', { f: F.findings, b: F.bad, e: fm(F.money.exposure, inv) });
     }
     if (/صحّح|اصلح|fix|correct/.test(s)) {
-      return T('دوس «نزّل الملف المصحّح» فوق: بيتنزّل ملف فيه السطور بعد تصحيح الحسابات والأكواد اللي الأداة تعرفها، واللي محتاج إدخال منك متعلّم عليه.',
+      return T('اضغط «نزّل الملف المصحّح» فوق: بيتنزّل ملف فيه السطور بعد تصحيح الحسابات والأكواد التي الأداة تعرفها، والتي محتاج إدخال منك متعلّم عليه.',
         'Press "Download the corrected file": it comes with the arithmetic and the codes the tool can fix already corrected, and the cells that need your input are marked.');
     }
-    return T('الأرقام اللي عندي من الملف: {n} فاتورة، إجمالي {t}، ضريبة {v}، {f} ملاحظة، والمبلغ المعرّض للخطر {e}. اسأل عن أي واحد فيهم.',
+    return T('الأرقام التي عندي من الملف: {n} فاتورة، إجمالي {t}، ضريبة {v}، {f} ملاحظة، والمبلغ المعرّض للخطر {e}. اسأل عن أي واحد فيهم.',
       'What I have from the file: {n} invoice(s), total {t}, VAT {v}, {f} notes, money exposed {e}. Ask about any of them.',
       { n: F.invoices, t: fm(F.net, inv), v: fm(F.vat, inv), f: F.findings, e: fm(F.money.exposure, inv) });
   }
@@ -468,11 +468,11 @@
     var inv = list[0];
     var ready = (window.loadXLSX ? window.loadXLSX() : Promise.resolve(window.XLSX));
     ready.then(function (XLSX) {
-      if (!XLSX) { alert(T('مكتبة الملفات مش متاحة دلوقتي.', 'The file library is not available right now.')); return; }
+      if (!XLSX) { alert(T('مكتبة الملفات غير متاحة الآن.', 'The file library is not available right now.')); return; }
       var dp = dpI(inv), rate = effRate(inv), cur = curI(inv);
       var head = [T('السطر', 'Row'), T('كود الصنف', 'Item code'), T('الوصف', 'Description'), T('الوحدة', 'Unit'),
         T('الكمية', 'Qty'), T('سعر الوحدة', 'Unit price'), T('الخصم', 'Discount'),
-        T('إجمالي السطر', 'Line total'), T('ضريبة السطر', 'Line VAT'), T('الحالة', 'Status'), T('إيه اللي اتصلح', 'What was fixed')];
+        T('إجمالي السطر', 'Line total'), T('ضريبة السطر', 'Line VAT'), T('الحالة', 'Status'), T('ماذا التي اتصلح', 'What was fixed')];
       var rows = [head];
       var fixedN = 0, needN = 0, okN = 0;
       inv.lines.forEach(function (l) {
@@ -532,7 +532,7 @@
       var done = document.getElementById('mvFixDone');
       if (done) done.textContent = T('اتنزّل: {n} سطر اتصلح، {m} محتاج إدخال منك.', 'Downloaded: {n} rows corrected, {m} need your input.', { n: fixedN, m: needN });
     }).catch(function () {
-      alert(T('مش قادر أجهّز الملف دلوقتي. جرّب تاني.', 'Cannot prepare the file right now. Try again.'));
+      alert(T('غير قادر أجهّز الملف الآن. جرّب تاني.', 'Cannot prepare the file right now. Try again.'));
     });
   }
   MV.correctedFile = correctedFile;
@@ -562,16 +562,16 @@
         + '<td><span class="mv-pill ' + (r.decision === 'approved' ? 'ok' : r.decision === 'rejected' ? 'no' : 'pend') + '">'
         + E(r.decision === 'approved' ? T('اعتمد', 'Approved') : r.decision === 'rejected' ? T('رفض', 'Rejected') : T('مراجعة', 'Reviewed')) + '</span></td>'
         + '<td>' + E(r.note || '') + '</td><td class="num">' + E(r.atRisk == null ? '' : fm(r.atRisk, inv)) + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" style="text-align:center;padding:10px">' + E(T('مفيش اعتماد مسجّل على الفاتورة دي.', 'No sign-off recorded for this invoice.')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="5" style="text-align:center;padding:10px">' + E(T('لا يوجد اعتماد مسجّل على الفاتورة هذه.', 'No sign-off recorded for this invoice.')) + '</td></tr>';
     return '<div class="mv-card" id="mvAuditCard" style="margin-top:14px">'
       + '<h3>' + E(T('سجل المراجعة والاعتماد', 'Review and approval log')) + '</h3>'
-      + '<div class="mv-sub">' + E(T('مين راجع، إمتى، ووافق ولا رفض. بيتسجل على الجهاز ده بس.', 'Who reviewed, when, and whether they approved or rejected. Stored on this device only.')) + '</div>'
+      + '<div class="mv-sub">' + E(T('مين راجع، إمتى، ووافق ولا رفض. بيتسجل على الجهاز هذا فقط.', 'Who reviewed, when, and whether they approved or rejected. Stored on this device only.')) + '</div>'
       + '<div class="mv-audit-row mv-noprint">'
       + '<div class="f"><label>' + E(T('اسم المراجع', 'Reviewer name')) + '</label><input id="mvRev" type="text" placeholder="' + E(T('اكتب اسمك', 'Type your name')) + '"></div>'
       + '<div class="f" style="max-width:200px"><label>' + E(T('القرار', 'Decision')) + '</label><select id="mvDec">'
       + '<option value="approved">' + E(T('اعتمد', 'Approve')) + '</option>'
       + '<option value="rejected">' + E(T('رفض', 'Reject')) + '</option>'
-      + '<option value="reviewed">' + E(T('مراجعة بس', 'Reviewed only')) + '</option></select></div>'
+      + '<option value="reviewed">' + E(T('مراجعة فقط', 'Reviewed only')) + '</option></select></div>'
       + '<div class="f"><label>' + E(T('ملاحظة', 'Note')) + '</label><input id="mvNote" type="text" placeholder="' + E(T('اختياري', 'optional')) + '"></div>'
       + '<button class="btn primary" id="mvSaveAudit" type="button">' + E(T('سجّل', 'Record')) + '</button>'
       + '</div>'
@@ -609,7 +609,7 @@
         + '<td><span class="mv-pill ' + (r.decision === 'approved' ? 'ok' : r.decision === 'rejected' ? 'no' : 'pend') + '">'
         + E(r.decision === 'approved' ? T('اعتمد', 'Approved') : r.decision === 'rejected' ? T('رفض', 'Rejected') : T('مراجعة', 'Reviewed')) + '</span></td>'
         + '<td>' + E(r.note || '') + '</td><td class="num">' + E(r.atRisk == null ? '' : fm(r.atRisk, curInv())) + ' ' + E(r.cur || '') + '</td></tr>';
-    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:14px">' + E(T('مفيش اعتمادات مسجلة لسه.', 'No sign-offs recorded yet.')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="7" style="text-align:center;padding:14px">' + E(T('لا يوجد اعتمادات مسجلة ما زال.', 'No sign-offs recorded yet.')) + '</td></tr>';
     var appr = all.filter(function (r) { return r.decision === 'approved'; }).length;
     var rej = all.filter(function (r) { return r.decision === 'rejected'; }).length;
     el.innerHTML = '<div class="card" style="padding:16px 18px">'
@@ -617,7 +617,7 @@
       + '<span class="chip ok">' + E(T('اعتمد {n}', 'Approved {n}', { n: appr })) + '</span>'
       + '<span class="chip bad">' + E(T('رفض {n}', 'Rejected {n}', { n: rej })) + '</span>'
       + '<div style="flex:1"></div><button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض بيتسجل بوقته واسم اللي راجع والمبلغ اللي كان على المحك. السجل على الجهاز ده بس.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض بيتسجل بوقته واسم التي راجع والمبلغ التي كان على المحك. السجل على الجهاز هذا فقط.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
       + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr><th>' + E(T('الوقت', 'When')) + '</th><th>' + E(T('الفاتورة', 'Invoice')) + '</th><th>' + E(T('الملف', 'File')) + '</th><th>' + E(T('المراجع', 'Reviewer')) + '</th><th>' + E(T('القرار', 'Decision')) + '</th><th>' + E(T('ملاحظة', 'Note')) + '</th><th class="num">' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '</div>';
     bindGoExt(el);
@@ -711,21 +711,21 @@
     var trend = '';
     if (before.invoices) {
       var d = now.risk - before.risk;
-      trend = T('الشهر اللي فات كان المال على المحك {p}، والشهر ده {n}: {w}.',
+      trend = T('الشهر التي فات كان المال على المحك {p}، والشهر هذا {n}: {w}.',
         'Last month the money at stake was {p}, this month {n}: {w}.',
-        { p: fm(before.risk, inv), n: fm(now.risk, inv), w: d > 0 ? T('زاد', 'up') : d < 0 ? T('قل', 'down') : T('زي ما هو', 'flat') });
+        { p: fm(before.risk, inv), n: fm(now.risk, inv), w: d > 0 ? T('زاد', 'up') : d < 0 ? T('قل', 'down') : T('مثل ما هو', 'flat') });
     } else {
-      trend = T('مفيش شهر سابق متسجل على الجهاز ده، فالمقارنة هتظهر من الشهر الجاي.', 'No earlier month is recorded on this device, so the comparison appears next month.');
+      trend = T('لا يوجد شهر سابق متسجل على الجهاز ده، فالمقارنة هتظهر من الشهر الجاي.', 'No earlier month is recorded on this device, so the comparison appears next month.');
     }
     var cur = m.cur || '';
     var bullets = [];
-    bullets.push(T('قيمة الفواتير اللي اتفحصت {v}{c}، والضريبة {t}.', 'Invoices checked {v}{c}, VAT {t}.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '', t: fm(now.vat, inv) }));
+    bullets.push(T('قيمة الفواتير التي اتفحصت {v}{c}، والضريبة {t}.', 'Invoices checked {v}{c}, VAT {t}.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '', t: fm(now.vat, inv) }));
     bullets.push(T('المال على المحك {r}، منها فروق حسابية {a}.', 'Money at stake {r}, of which arithmetic gaps {a}.', { r: fm(m.total, inv), a: fm(m.arith, inv) }));
     bullets.push(T('{n} ملاحظة على {f} فاتورة، منها {b} خطأ مؤكد.', '{n} notes across {f} invoice(s), {b} confirmed errors.', { n: (now.findings || list.reduce(function (a, i) { return a + i.findings.length; }, 0)), f: (now.invoices || list.length), b: (now.bad || list.reduce(function (a, i) { return a + i.findings.filter(function (x) { return x.sev === 'bad'; }).length; }, 0)) }));
     if (tops.length) bullets.push(T('أكبر بند: {t} بمبلغ {a}.', 'Biggest item: {t}, {a}.', { t: tops[0].type, a: fmc(tops[0].amt, inv) }));
     var rows = tops.map(function (x) {
       return '<tr><td>' + E(x.type) + '</td><td>' + E(x.row == null ? T('الفاتورة', 'invoice') : T('سطر {r}', 'row {r}', { r: x.row })) + '</td><td class="n">' + E(fm(x.amt, inv)) + '</td></tr>';
-    }).join('') || '<tr><td colspan="3" style="text-align:center">' + E(T('مفيش بنود عليها مبلغ.', 'No money items.')) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" style="text-align:center">' + E(T('لا يوجد بنود عليها مبلغ.', 'No money items.')) + '</td></tr>';
     var html = '<!doctype html><html dir="' + (window.document.documentElement.lang === 'ar' ? 'rtl' : 'ltr') + '" lang="' + (window.document.documentElement.lang || 'ar') + '"><head><meta charset="utf-8"><title>'
       + E(T('تقرير تنفيذي — مدقق', 'Executive report — Mudaqqiq')) + '</title><style>'
       + 'body{font:15px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;margin:28px;color:#111}'
@@ -755,7 +755,7 @@
       + '<h2>' + E(T('الاتجاه', 'Trend')) + '</h2><div>' + E(trend) + '</div>'
       + '<h2>' + E(T('أكبر 3 بنود بالفلوس', 'Top 3 money items')) + '</h2>'
       + '<table><thead><tr><th>' + E(T('الملاحظة', 'Note')) + '</th><th>' + E(T('المكان', 'Where')) + '</th><th>' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك جوه المتصفح. مفيش بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
+      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك جوه المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }
@@ -814,10 +814,10 @@
     }).join('');
     var diff = res[best].profit - cur.profit;
     var verdict = best === 0
-      ? T('خطتك الحالية هي الأفضل بين البدائل: ربح شهري {p}، ونقطة التعادل {b} وحدة. أي بديل تحتاج تزوّد الكمية أو تقلّل التكلفة عشان تكسب أكتر.',
+      ? T('خطتك الحالية هي الأفضل بين البدائل: ربح شهري {p}، ونقطة التعادل {b} وحدة. أي بديل تحتاج تزوّد الكمية أو تقلّل التكلفة لكي تكسب أكتر.',
         'Your current plan wins: monthly profit {p}, break-even at {b} units. Any alternative needs more volume or lower cost to beat it.',
         { p: fm(res[0].profit), b: res[0].beU == null ? '·' : res[0].beU })
-      : T('البديل «{n}» بيكسب أكتر من خطتك بـ{d} في الشهر: ربح {p} مقابل {c}. نقطة التعادل بتاعته {b} وحدة، يعني محتاج تبيع {u} على الأقل.',
+      : T('البديل «{n}» بيكسب أكتر من خطتك بـ{d} في الشهر: ربح {p} مقابل {c}. نقطة التعادل بتاعته {b} وحدة، أي محتاج تبيع {u} على الأقل.',
         'Option "{n}" beats your plan by {d} a month: profit {p} against {c}. Its break-even is {b} units, so you need at least {u} sales.',
         { n: st.rows[best].name, d: fm(diff), p: fm(res[best].profit), c: fm(cur.profit), b: res[best].beU == null ? '·' : res[best].beU, u: res[best].beU == null ? '·' : res[best].beU });
     el.innerHTML = '<div class="card" style="padding:16px 18px">'
@@ -825,7 +825,7 @@
       + '<span class="chip info">' + E(T('شهري', 'monthly')) + '</span><div style="flex:1"></div>'
       + '<button class="btn ghost" id="mvScenAdd" type="button">' + E(T('زيد بديل', 'Add option')) + '</button>'
       + '<button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('اكتب سعر البيع والتكلفة المتغيرة للوحدة والكمية في الشهر والتكاليف الثابتة. كل رقم بيتحسب على طول، ومفيش حاجة بتطلع من الجهاز.', 'Enter the selling price, variable cost per unit, monthly volume and fixed costs. Everything recomputes as you type, and nothing leaves the device.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('اكتب سعر البيع والتكلفة المتغيرة للوحدة والكمية في الشهر والتكاليف الثابتة. كل رقم يُحسب على طول، ولا يوجد شيء تُخرج من الجهاز.', 'Enter the selling price, variable cost per unit, monthly volume and fixed costs. Everything recomputes as you type, and nothing leaves the device.')) + '</div>'
       + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr>'
       + '<th>' + E(T('البديل', 'Option')) + '</th><th>' + E(T('السعر', 'Price')) + '</th><th>' + E(T('تكلفة الوحدة', 'Unit cost')) + '</th><th>' + E(T('الكمية/شهر', 'Volume/mo')) + '</th><th>' + E(T('ثابت/شهر', 'Fixed/mo')) + '</th>'
       + '<th class="num">' + E(T('الإيراد', 'Revenue')) + '</th><th class="num">' + E(T('الربح', 'Profit')) + '</th><th class="num">' + E(T('هامش الربح', 'Margin')) + '</th><th class="num">' + E(T('التعادل (وحدة)', 'Break-even (units)')) + '</th><th class="num">' + E(T('أمان فوق التعادل', 'Cushion over break-even')) + '</th>'
@@ -940,7 +940,7 @@
           'Seasonality is included: month {a} runs {p}% above trend and month {b} {q}% below.',
           { a: bestM, p: Math.round((res.seasonal[bestM] - 1) * 1000) / 10, b: worstM, q: Math.round((1 - res.seasonal[worstM]) * 1000) / 10 });
       } else {
-        se = T('الموسمية محتاجة 12 شهر على الأقل عشان تتحسب؛ اللي عندك {n} شهر، فالتوقع على الاتجاه بس.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
+        se = T('الموسمية محتاجة 12 شهر على الأقل لكي تتحسب؛ التي عندك {n} شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
       }
       out = '<div class="mv-bars">' + bars + '</div>'
         + '<div class="mv-verdict"><b>' + E(T('التوقع: ', 'Forecast: ')) + '</b>'
@@ -1096,10 +1096,10 @@
           return '<div class="mv-grid" style="flex:1;min-width:140px"><label>' + E(T('الطلب — نقطة ', 'Demand — point ') + (j + 1)) + '</label><input data-w="demand" data-j="' + j + '" type="number" step="any" value="' + E(d) + '"></div>';
         }).join('') + '</div>'
         + '<div class="mv-verdict"><b>' + E(T('الخطة: ', 'Plan: ')) + '</b>'
-        + E(T('تكلفة النقل {c}، ودي أقل خطة لقيتها. أقل من كده مستحيل لو المخزون مش في المكان الغلط: لو كل نقطة اتجابت من أرخص مستودع ليها من غير مراعاة المخزون كانت {n}، والفرق {d} سببه إن المخزون مش موجود في المستودع الأرخص. المخزون {st} والطلب {dm}{short}',
+        + E(T('تكلفة النقل {c}، وهذه أقل خطة لقيتها. أقل من كذلك مستحيل لو المخزون غير في المكان الغلط: لو كل نقطة اتجابت من أرخص مستودع ليها من غير مراعاة المخزون كانت {n}، والفرق {d} سببه إن المخزون غير موجود في المستودع الأرخص. المخزون {st} والطلب {dm}{short}',
           'Transport cost {c}, the cheapest plan found. It cannot go lower while stock sits in the wrong place: serving every point from its cheapest warehouse with no stock limit would cost {n}, and the {d} gap is the stock that is not in the cheapest warehouse. Stock {st}, demand {dm}{short}',
           { c: fm(r.total), n: fm(naive), d: fm(Math.max(0, r.total - naive)), st: fm0(totStock), dm: fm0(totDem),
-            short: totStock < totDem ? T(' — فيه نقص {x} وحدة مش هيتغطى.', ' — a shortfall of {x} units cannot be covered.', { x: fm0(totDem - totStock) }) : '' }))
+            short: totStock < totDem ? T(' — فيه نقص {x} وحدة لن يتغطى.', ' — a shortfall of {x} units cannot be covered.', { x: fm0(totDem - totStock) }) : '' }))
         + '</div>';
     } else if (tab === 'mix') {
       var mx = st.mix, sol = solveMix(mx.items, mx.budget);
@@ -1111,11 +1111,11 @@
           + '<td class="num">' + E(String(sol.plan[i])) + '</td>'
           + '<td class="num">' + E(fm(sol.plan[i] * (nz(it.price) - nz(it.cost)))) + '</td></tr>';
       }).join('');
-      body = '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الميزانية اللي معاك، وتكلفة وسعر وأقصى كمية لكل صنف. المحرك يوزّع الميزانية على أعلى ربح.', 'Your budget, and each item cost, price and maximum quantity. The engine spreads the budget for the highest profit.')) + '</div>'
+      body = '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الميزانية التي معاك، وتكلفة وسعر وأقصى كمية لكل صنف. المحرك يوزّع الميزانية على أعلى ربح.', 'Your budget, and each item cost, price and maximum quantity. The engine spreads the budget for the highest profit.')) + '</div>'
         + '<div class="mv-grid" style="max-width:280px;margin-bottom:10px"><label>' + E(T('الميزانية', 'Budget')) + '</label><input id="mvMixBud" type="number" step="any" value="' + E(mx.budget) + '"></div>'
         + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr><th>' + E(T('الصنف', 'Item')) + '</th><th>' + E(T('التكلفة', 'Cost')) + '</th><th>' + E(T('سعر البيع', 'Price')) + '</th><th>' + E(T('أقصى كمية', 'Max qty')) + '</th><th class="num">' + E(T('الكمية في الخطة', 'Planned qty')) + '</th><th class="num">' + E(T('ربحها', 'Profit')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         + '<div class="mv-verdict"><b>' + E(T('أفضل مزيج لقيته: ', 'Best mix found: ')) + '</b>'
-        + E(T('ربح {p}، ومصروف {s} من ميزانية {b}، وفاضل {l} مش مستخدم.',
+        + E(T('ربح {p}، ومصروف {s} من ميزانية {b}، وفاضل {l} غير مستخدم.',
           'Profit {p}, spending {s} of {b}, with {l} unused.',
           { p: fm(sol.profit), s: fm(sol.spend), b: fm(nz(mx.budget)), l: fm(sol.left) })) + '</div>'
         + '<div style="margin-top:10px"><button class="btn ghost" id="mvMixAdd" type="button">' + E(T('زيد صنف', 'Add item')) + '</button></div>';
@@ -1138,7 +1138,7 @@
         + '<div class="mv-verdict"><b>' + E(T('الخطة: ', 'Plan: ')) + '</b>'
         + E(T('التكلفة {c} لتغطية {d} من الطلب.{s}', 'Cost {c} to cover {d} of the demand.{s}',
           { c: fm(so.cost), d: fm0(sh.demand.reduce(function (a, b) { return a + nz(b); }, 0) - shortT),
-            s: shortT > 0 ? T(' فيه نقص {x} مش متغطي — محتاج عامل زيادة أو ساعات إضافية.', ' A shortfall of {x} is uncovered — you need another worker or overtime.', { x: fm0(shortT) }) : T(' الطلب كله متغطي.', ' All demand is covered.') }))
+            s: shortT > 0 ? T(' فيه نقص {x} غير متغطي — محتاج عامل زيادة أو ساعات إضافية.', ' A shortfall of {x} is uncovered — you need another worker or overtime.', { x: fm0(shortT) }) : T(' الطلب كله متغطي.', ' All demand is covered.') }))
         + '</div>';
     }
     el.innerHTML = '<div class="card" style="padding:16px 18px">'
@@ -1244,8 +1244,8 @@
     ];
   }
 
-  /* الأزرار دي بتترسم مرة واحدة، فلما الزائر يغيّر اللغة من القائمة كانت تفضل بلغة قديمة
-     لحد ما يعمل تحديث للصفحة. دلوقتي بنعيد كتابة نصها كل مرة اللغة تتغيّر. */
+  /* الأزرار هذه بتترسم مرة واحدة، فلما الزائر يغيّر اللغة من القائمة كانت تفضل بلغة قديمة
+     لحد ما يعمل تحديث للصفحة. الآن بنعيد كتابة نصها كل مرة اللغة تتغيّر. */
   function addNav() {
     var nav = document.querySelector('.navright');
     if (!nav) return;

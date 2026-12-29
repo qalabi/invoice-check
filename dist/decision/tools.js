@@ -1,5 +1,5 @@
 /* مدقّق: أدوات القرار: الموسمية، التقرير الشهري التنفيذي، سجل التدقيق والاعتماد.
-   كل رقم محسوب من ملف الزائر. مفيش رقم مقدّر ومفيش رقم مكتوب بالإيد. */
+   كل رقم محسوب من ملف الزائر. لا يوجد رقم مقدّر ولا يوجد رقم مكتوب بالإيد. */
 (function () {
   'use strict';
   var STORE_LANG = 'mudaqqiq.lang';
@@ -220,7 +220,7 @@
     var ai = aiOverride != null ? aiOverride : +document.getElementById('sAmtCol').value;
     var series = monthlyTotals(seasonRows, seasonHi, mi, ai);
     if (!series.length) {
-      out.innerHTML = '<div class="alert bad">' + esc(T('مقدرتش أقرا شهر ومبلغ من الملف ده. اتأكد إن عمود الشهر فيه تاريخ أو سنة-شهر، وعمود المبلغ فيه أرقام.', 'I could not read a month and an amount from this file. Check that the month column holds a date or year-month, and the amount column holds numbers.')) + '</div>';
+      out.innerHTML = '<div class="alert bad">' + esc(T('مقدرتش أقرا شهر ومبلغ من الملف هذا. اتأكد إن عمود الشهر فيه تاريخ أو سنة-شهر، وعمود المبلغ فيه أرقام.', 'I could not read a month and an amount from this file. Check that the month column holds a date or year-month, and the amount column holds numbers.')) + '</div>';
       return;
     }
     var r = seasonCompute(series);
@@ -243,7 +243,7 @@
         var txt = f.idx == null ? T('من غير موسمية محسوبة', 'no seasonality computed')
           : d > 0 ? T('أعلى من المتوسط بـ ' + num(d) + '٪', num(d) + '% above average')
             : d < 0 ? T('أقل من المتوسط بـ ' + num(Math.abs(d)) + '٪', num(Math.abs(d)) + '% below average')
-              : T('زي المتوسط', 'in line with average');
+              : T('مثل المتوسط', 'in line with average');
         return '<li class="alert ' + cls + '"><b>' + esc(mName(f.cal) + ' ' + f.m.slice(0, 4)) + '</b>: ' + esc(txt) + ' · ' + esc(T('توقع ', 'forecast ') + num(f.v)) + '</li>';
       }).join('');
       h += '<h3>' + esc(T('التنبيه للشهور الجاية', 'Alert for the coming months')) + '</h3><ul class="alerts">' + alerts + '</ul>';
@@ -256,7 +256,7 @@
       }
       h += '<details class="tbl"><summary>' + esc(T('جدول الموسمية لكل شهر', 'Seasonality table for every month')) + '</summary><table><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('المعامل', 'Index')) + '</th><th>' + esc(T('عن المتوسط', 'vs average')) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></details>';
     } else {
-      h += '<div class="alert warn">' + esc(T('الموسمية محتاجة ١٢ شهر على الأقل عشان تتحسب؛ اللي عندك ' + r.n + ' شهر، فالتوقع على الاتجاه بس.', 'Seasonality needs at least 12 months; you have ' + r.n + ', so the forecast uses the trend only.')) + '</div>';
+      h += '<div class="alert warn">' + esc(T('الموسمية محتاجة ١٢ شهر على الأقل لكي تتحسب؛ التي عندك ' + r.n + ' شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have ' + r.n + ', so the forecast uses the trend only.')) + '</div>';
     }
     h += '<p class="line">' + esc(T('المدى المتوقع للشهر الجاي (٨ من ١٠ مرات) بين ' + num(Math.max(0, r.fc[0].v - 1.28 * r.sd)) + ' و' + num(r.fc[0].v + 1.28 * r.sd) + '.',
       'The likely range for next month (8 times out of 10) is between ' + num(Math.max(0, r.fc[0].v - 1.28 * r.sd)) + ' and ' + num(r.fc[0].v + 1.28 * r.sd) + '.')) + '</p>';
@@ -312,7 +312,7 @@
     }
     var keys = Object.keys(byM).sort();
     if (!keys.length) {
-      out.innerHTML = '<div class="alert bad">' + esc(T('مفيش صفوف فيها تاريخ ومبلغ. اتأكد من الأعمدة.', 'No rows with a date and an amount. Check the columns.')) + '</div>';
+      out.innerHTML = '<div class="alert bad">' + esc(T('لا يوجد صفوف فيها تاريخ ومبلغ. اتأكد من الأعمدة.', 'No rows with a date and an amount. Check the columns.')) + '</div>';
       return;
     }
     var last = keys[keys.length - 1], prev = keys[keys.length - 2];
@@ -330,12 +330,12 @@
     h += kpi(cur + ' ' + num(L.inc), T('الدخل', 'Income'));
     h += kpi(cur + ' ' + num(L.exp), T('المصروفات', 'Expenses'));
     h += kpi(cur + ' ' + num(net), T('الصافي', 'Net'));
-    h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر اللي فات', 'Net vs previous month'));
+    h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر التي فات', 'Net vs previous month'));
     h += '</div>';
     h += '<p class="line">' + esc(T(
-      'الشهر ده: دخل ' + num(L.inc) + '، مصروف ' + num(L.exp) + '، صافي ' + num(net) + (margin == null ? '' : ' (هامش ' + num(Math.round(margin * 10) / 10) + '٪)') + '.',
+      'الشهر هذا: دخل ' + num(L.inc) + '، مصروف ' + num(L.exp) + '، صافي ' + num(net) + (margin == null ? '' : ' (هامش ' + num(Math.round(margin * 10) / 10) + '٪)') + '.',
       'This month: income ' + num(L.inc) + ', expenses ' + num(L.exp) + ', net ' + num(net) + (margin == null ? '' : ' (margin ' + num(Math.round(margin * 10) / 10) + '%)') + '.')) + '</p>';
-    if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر ده: ' + topCat + ' بـ ' + num(lc[topCat]) + '، يعني ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
+    if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر هذا: ' + topCat + ' بـ ' + num(lc[topCat]) + '، أي ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
 
     h += '<table class="rep"><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('الدخل', 'Income')) + '</th><th>' + esc(T('المصروفات', 'Expenses')) + '</th><th>' + esc(T('الصافي', 'Net')) + '</th><th>' + esc(T('التغيّر', 'Change')) + '</th></tr></thead><tbody>';
     var maxAbs = 0;
@@ -349,7 +349,7 @@
       h += '<tr><td>' + esc(k) + '</td><td class="n">' + num(o.inc) + '</td><td class="n">' + num(o.exp) + '</td><td class="n"><span class="bar ' + (nn < 0 ? 'neg' : '') + '" style="width:' + barW + '%"></span>' + num(nn) + '</td><td class="n">' + (ch == null ? '·' : pct(ch)) + '</td></tr>';
     });
     h += '</tbody></table>';
-    h += '<p class="sh-note">' + esc(T('كل رقم في التقرير محسوب من الملف اللي رفعته، ومفيش رقم مقدّر. الملف: ' + repName + ' · ' + used + ' صف.', 'Every figure is computed from the file you uploaded; nothing is estimated. File: ' + repName + ' · ' + used + ' rows.')) + '</p>';
+    h += '<p class="sh-note">' + esc(T('كل رقم في التقرير محسوب من الملف التي رفعته، ولا يوجد رقم مقدّر. الملف: ' + repName + ' · ' + used + ' صف.', 'Every figure is computed from the file you uploaded; nothing is estimated. File: ' + repName + ' · ' + used + ' rows.')) + '</p>';
     h += '</div>';
     h += '<div class="row noprint"><button type="button" class="btn primary" id="rPrint">' + esc(T('طباعة / PDF', 'Print / PDF')) + '</button>';
     h += '<button type="button" class="btn" id="rCsv">' + esc(T('نزّل الأرقام CSV', 'Download the numbers as CSV')) + '</button>';
@@ -390,7 +390,7 @@
     var out = document.getElementById('logOut');
     var list = logRead().slice().sort(function (a, b) { return b.ts - a.ts; });
     if (!list.length) {
-      out.innerHTML = '<div class="alert info">' + esc(T('مفيش سجلات لسه. كل اعتماد أو رفض بتسجله هنا بيظهر في الجدول ده، وبيطلع معاك ملف.', 'No records yet. Every approval or rejection you record here appears in this table and exports as a file.')) + '</div>';
+      out.innerHTML = '<div class="alert info">' + esc(T('لا يوجد سجلات ما زال. كل اعتماد أو رفض بتسجله هنا يظهر في الجدول ده، وبيطلع معاك ملف.', 'No records yet. Every approval or rejection you record here appears in this table and exports as a file.')) + '</div>';
       return;
     }
     var decName = {
@@ -434,7 +434,7 @@
     d.options[1].textContent = T('اعتماد', 'Approved');
     d.options[2].textContent = T('رفض', 'Rejected');
     document.getElementById('lFile').placeholder = T('فاتورة ٢٠٢٦-٠٣.xlsx', 'invoice-2026-03.xlsx');
-    document.getElementById('lWho').placeholder = T('اسم اللي راجع', 'Reviewer name');
+    document.getElementById('lWho').placeholder = T('اسم التي راجع', 'Reviewer name');
     document.getElementById('lAmt').placeholder = T('المبلغ', 'Amount');
     document.getElementById('lNote').placeholder = T('ملاحظة قصيرة', 'A short note');
     document.title = T('أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد | مدقّق', 'Decision tools: seasonality, monthly report, approval log | Mudaqqiq');
@@ -510,8 +510,8 @@
         fillSelect(document.getElementById('rDateCol'), cols, det.date >= 0 ? det.date : 0);
         fillSelect(document.getElementById('rAmtCol'), cols, det.amt >= 0 ? det.amt : Math.min(1, cols.length - 1));
         var tc = document.getElementById('rTypeCol'), cc = document.getElementById('rCatCol');
-        tc.innerHTML = '<option value="">' + esc(T('مفيش', 'None')) + '</option>';
-        cc.innerHTML = '<option value="">' + esc(T('مفيش', 'None')) + '</option>';
+        tc.innerHTML = '<option value="">' + esc(T('لا يوجد', 'None')) + '</option>';
+        cc.innerHTML = '<option value="">' + esc(T('لا يوجد', 'None')) + '</option>';
         cols.forEach(function (c) {
           var o1 = document.createElement('option'); o1.value = String(c.i); o1.textContent = c.name; tc.appendChild(o1);
           var o2 = document.createElement('option'); o2.value = String(c.i); o2.textContent = c.name; cc.appendChild(o2);
@@ -579,7 +579,7 @@
           var out = document.getElementById('logOut');
           var w = document.createElement('div');
           w.className = 'alert bad';
-          w.textContent = T('الملف ده مش نسخة سجل صحيحة.', 'That file is not a valid log copy.');
+          w.textContent = T('الملف هذا غير نسخة سجل صحيحة.', 'That file is not a valid log copy.');
           out.insertBefore(w, out.firstChild);
         }
       };
@@ -590,6 +590,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  /* للتجربة الآلية بس: دوال الحساب مكشوفة عشان تتأكد من الأرقام */
+  /* للتجربة الآلية فقط: دوال الحساب مكشوفة لكي تتأكد من الأرقام */
   window.__mqTools = { toMonth: toMonth, toNumber: toNumber, parseCSV: parseCSV, monthlyTotals: monthlyTotals, seasonCompute: seasonCompute };
 })();

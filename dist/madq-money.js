@@ -1,6 +1,6 @@
 /* مدقّق — العملة في مكان واحد.
-   القاعدة: العملة مبتفضلش فاضية أبدًا (USD افتراضيًا، أو آخر عملة استخدمها),
-   وكل صف بيوري عملته، والتجميع بيوري عملته، ولو الصفوف بعملات مختلفة مفيش رقم واحد — «مختلط» ومجموع لكل عملة. */
+   القاعدة: العملة متبقىش فاضية أبدًا (USD افتراضيًا، أو آخر عملة استخدمها),
+   وكل صف بيوري عملته، والتجميع بيوري عملته، ولو الصفوف بعملات مختلفة لا يوجد رقم واحد — «مختلط» ومجموع لكل عملة. */
 window.MQMONEY = (function () {
   'use strict';
   var KEY = 'mudaqqiq.currency';
@@ -13,8 +13,8 @@ window.MQMONEY = (function () {
   function T(a, b) { return (window.MQ_I18N && window.MQ_I18N.tr) ? MQ_I18N.tr(a, b) : (lang() === 'ar' ? a : b); }
   function last() { try { return String(localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
   function save(c) { c = String(c == null ? '' : c).trim(); if (c) { try { localStorage.setItem(KEY, c.toUpperCase()); } catch (e) {} } }
-  /* العملة الأساسية: USD دايمًا — دي اللي بتتفسر بيها الصفوف القديمة اللي ملهاش عملة،
-     ومبتتغيّرش لما المستخدم يختار عملة تانية، عشان أرقامه القديمة ما تتغيّرش معناها لوحدها. */
+  /* العملة الأساسية: USD دايمًا — هذه ما تتفسر بيها الصفوف القديمة التي ملهاش عملة،
+     ومبتتغيّرش لما المستخدم يختار عملة تانية، لكي أرقامه القديمة ما تتغيّرش معناها لوحدها. */
   function base() { return 'USD'; }
   function def() { return last() || base(); }
   function cur(v) { var c = String(v == null ? '' : v).trim(); return c ? c.toUpperCase() : base(); }

@@ -1,10 +1,10 @@
 /* ==========================================================================
    مدقق — قواعد الحساب
    لوحة عامة بتتحقق من حساب الفاتورة نفسها: إجمالي كل سطر، ضريبته، مجموع
-   السطور، الضريبة، والإجمالي المستحق. مفيش أي قواعد بلد، ومفيش أي جهة:
+   السطور، الضريبة، والإجمالي المستحق. لا يوجد أي قواعد بلد، ولا يوجد أي جهة:
    المرجع معايير مفتوحة عالمية (Peppol BIS 3.0 و UBL 2.1).
-   أي فحص محتاج قيمة مش موجودة (زي نسبة الضريبة) بيتكتب «اتخطى» وليه،
-   ومش بيتحول لخطأ.
+   أي فحص محتاج قيمة غير موجودة (مثل نسبة الضريبة) بيتكتب «اتخطى» وليه،
+   وغير بيتحول لخطأ.
    ========================================================================== */
 (function () {
   'use strict';
@@ -40,7 +40,7 @@
     return str;
   }
   function curOf(inv) {
-    /* العملة اللي في الفاتورة بس — مفيش افتراضي من البروفايل */
+    /* العملة التي في الفاتورة فقط — لا يوجد افتراضي من البروفايل */
     return String((inv.hdr || {}).currency || '').trim().toUpperCase();
   }
   function money(n, cur) { return fmt(n) + (cur ? ' ' + cur : ''); }
@@ -71,18 +71,18 @@
       if (calc == null) {
         skipped.push({
           rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
-          what: T('الكمية أو السعر ناقص، فمفيش إجمالي محسوب أقارن بيه.', 'Quantity or price is missing, so there is no computed total to compare.')
+          what: T('الكمية أو السعر ناقص، فلا يوجد إجمالي محسوب أقارن بيه.', 'Quantity or price is missing, so there is no computed total to compare.')
         });
       } else if (lt == null) {
         skipped.push({
           rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
-          what: T('الملف مفيهوش إجمالي للسطر ده، فمفيش حاجة أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
+          what: T('الملف مفيهوش إجمالي للسطر ده، فلا يوجد شيء أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
         });
       } else if (Math.abs(lt - calc) > TOL) {
         findings.push({
           level: 'error',
           where: T('السطر {r}', 'line {r}', { r: row }),
-          title: T('إجمالي السطر مش مطابق', 'Line total does not match'),
+          title: T('إجمالي السطر غير مطابق', 'Line total does not match'),
           expected: money(calc, cur),
           actual: money(lt, cur),
           rule: T('إجمالي السطر = الكمية × سعر الوحدة − الخصم.', 'Line total = quantity × unit price − discount.')
@@ -90,11 +90,11 @@
       }
 
       if (rate == null) {
-        /* اتخطى مرة واحدة تحت، مش لكل سطر */
+        /* اتخطى مرة واحدة تحت، غير لكل سطر */
       } else if (lv == null) {
         skipped.push({
           rule: T('ضريبة السطر {r}', 'Line {r} VAT', { r: row }),
-          what: T('مفيش عمود ضريبة على السطر في الملف.', 'The file has no per-line VAT column.')
+          what: T('لا يوجد عمود ضريبة على السطر في الملف.', 'The file has no per-line VAT column.')
         });
       } else if (calc != null) {
         var expVat = r2(calc * rate / 100);
@@ -102,7 +102,7 @@
           findings.push({
             level: 'error',
             where: T('السطر {r}', 'line {r}', { r: row }),
-            title: T('ضريبة السطر مش مطابقة', 'Line VAT does not match'),
+            title: T('ضريبة السطر غير مطابقة', 'Line VAT does not match'),
             expected: money(expVat, cur),
             actual: money(lv, cur),
             rule: T('ضريبة السطر = صافي السطر × {p}%.', 'Line VAT = net line × {p}%.', { p: rate })
@@ -114,7 +114,7 @@
     if (rate == null) {
       skipped.push({
         rule: T('ضريبة السطور', 'Line VAT'),
-        what: T('مفيش نسبة ضريبة في الفاتورة ولا في معايير الفحص، فمفيش نسبة أحسب بيها.', 'There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.')
+        what: T('لا يوجد نسبة ضريبة في الفاتورة ولا في معايير الفحص، فلا يوجد نسبة أحسب بيها.', 'There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.')
       });
     }
 
@@ -126,7 +126,7 @@
         findings.push({
           level: 'error',
           where: T('إجمالي الفاتورة', 'invoice total'),
-          title: T('الصافي المكتوب مش مطابق لمجموع السطور', 'Written subtotal does not match the line sum'),
+          title: T('الصافي المكتوب غير مطابق لمجموع السطور', 'Written subtotal does not match the line sum'),
           expected: money(r2(sumLines), cur),
           actual: money(statedNet, cur),
           rule: T('الصافي قبل الضريبة = مجموع إجماليات السطور.', 'Subtotal before VAT = the sum of the line totals.')
@@ -146,7 +146,7 @@
         findings.push({
           level: 'error',
           where: T('الضريبة', 'VAT'),
-          title: T('الضريبة المكتوبة مش مطابقة', 'Written VAT does not match'),
+          title: T('الضريبة المكتوبة غير مطابقة', 'Written VAT does not match'),
           expected: money(vatFromLines, cur),
           actual: money(statedVat, cur),
           rule: hasVatCol
@@ -170,7 +170,7 @@
           findings.push({
             level: 'error',
             where: T('الإجمالي المستحق', 'amount due'),
-            title: T('الإجمالي المستحق مش مطابق', 'Amount due does not match'),
+            title: T('الإجمالي المستحق غير مطابق', 'Amount due does not match'),
             expected: money(expGross, cur),
             actual: money(statedGross, cur),
             rule: T('الإجمالي المستحق = الصافي + الضريبة.', 'Amount due = subtotal + VAT.')
@@ -211,7 +211,7 @@
     box.innerHTML = '<div class="vk">' + esc(T('قواعد الحساب', 'Arithmetic rules')) + '</div>'
       + '<div class="vh">' + esc(head) + '</div>'
       + '<div style="margin-top:6px;font-size:13px;opacity:.85">' + esc(T(
-        'بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. مفيش قواعد بلد هنا.',
+        'بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. لا يوجد قواعد بلد هنا.',
         'We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.')) + '</div>'
       + (rows ? '<ol style="margin:10px 0 0;padding-inline-start:18px">' + rows + '</ol>' : '')
       + '<div style="margin-top:12px;font-size:14px;font-weight:600">' + esc(T('النتائج: ', 'Findings: ')) + arN(r.findings.length)
@@ -220,7 +220,7 @@
       + '<div style="margin-top:10px;font-size:12.5px;opacity:.75">' + esc(T('المرجع: ', 'Reference: '))
       + '<a href="' + SRC_PEPPOL + '" target="_blank" rel="noopener">Peppol BIS 3.0</a> · '
       + '<a href="' + SRC_UBL + '" target="_blank" rel="noopener">UBL 2.1</a> · '
-      + esc(T('ده فحص حسابي للفاتورة، مش توقع لقرار أي جهة.', 'This is an arithmetic check of the invoice, not a prediction of any authority decision.')) + '</div>';
+      + esc(T('هذا فحص حسابي للفاتورة، غير توقع لقرار أي جهة.', 'This is an arithmetic check of the invoice, not a prediction of any authority decision.')) + '</div>';
     return box;
   }
 

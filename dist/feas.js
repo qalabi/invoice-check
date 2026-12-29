@@ -1,7 +1,7 @@
 /* مدقق — دراسة جدوى داخل الأداة.
-   المحرك هو calc.js من جدوى، منسوخ زي ما هو، وبيتحسب في المتصفح.
-   مفيش أي رقم بيتحط من عندنا: كل رقم في النتيجة جاي من خانة كتبها المستخدم،
-   وأي خانة ناقصة بتظهر في «ناقص» بدل ما نخترع لها رقم.
+   المحرك هو calc.js من جدوى، منسوخ مثل ما هو، ويُحسب في المتصفح.
+   لا يوجد أي رقم بيتحط من عندنا: كل رقم في النتيجة جاي من خانة كتبها المستخدم،
+   وأي خانة ناقصة تظهر في «ناقص» بدل ما نخترع لها رقم.
    الحفظ: على الجهاز دايمًا، وعلى الحساب لما يكون فيه جلسة شغالة فعلًا. */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
   function n(v) { return C.num(v); }
 
-  /* ---------- الجلسة: نفس مفتاح الأرشيف، وبنتحقق منها مش بنفترضها ---------- */
+  /* ---------- الجلسة: نفس مفتاح الأرشيف، وبنتحقق منها لا نفترضها ---------- */
   function session() { try { return JSON.parse(localStorage.getItem(SS) || 'null'); } catch (e) { return null; } }
   function verify() {
     var s = session();
@@ -28,15 +28,15 @@
     return fetch(SB + '/auth/v1/user', { headers: { apikey: KEY, Authorization: 'Bearer ' + s.at } })
       .then(function (r) {
         cloudOk = r.ok;
-        cloudNote = r.ok ? '' : 'الجلسة مش شغالة';
+        cloudNote = r.ok ? '' : 'الجلسة غير شغالة';
         return cloudOk;
       })
-      .catch(function () { cloudOk = false; cloudNote = 'مش عارفين نوصل للسيرفر'; return false; });
+      .catch(function () { cloudOk = false; cloudNote = 'غير عارفين نوصل للسيرفر'; return false; });
   }
   function api(path, opt) {
     opt = opt || {};
     var s = session();
-    if (!s) return Promise.reject(new Error('مفيش جلسة'));
+    if (!s) return Promise.reject(new Error('لا يوجد جلسة'));
     return fetch(SB + '/rest/v1/' + path, {
       method: opt.method || 'GET',
       headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + s.at, Prefer: opt.prefer || '' },
@@ -94,19 +94,19 @@
       + '<div class="card" style="padding:16px">'
       + '<div class="fg">'
       + field('fName', 'اسم المشروع', '', 'text', { ph: 'مثال: ورشة صغيرة' })
-      + field('fCur', 'العملة', 'الرمز اللي تحب يظهر جنب الأرقام', 'text', { ph: 'USD' })
-      + field('fUnit', 'اسم الوحدة', 'اللي بتبيعه', 'text', { ph: 'قطعة' })
-      + field('fDesc', 'وصف قصير', '', 'textarea', { wide: true, ph: 'المشروع بيعمل إيه، لمين' })
+      + field('fCur', 'العملة', 'الرمز التي تحب يظهر جنب الأرقام', 'text', { ph: 'USD' })
+      + field('fUnit', 'اسم الوحدة', 'ما تبيعه', 'text', { ph: 'قطعة' })
+      + field('fDesc', 'وصف قصير', '', 'textarea', { wide: true, ph: 'المشروع يفعل إيه، لمين' })
       + field('fPrice', 'سعر بيع الوحدة', 'رقم', 'number')
       + field('fVar', 'التكلفة المتغيرة للوحدة', 'الخامات والشغل لكل وحدة', 'number')
       + field('fVol', 'الكمية المتوقعة شهريًا', 'بالوحدة', 'number')
-      + field('fStartup', 'إجمالي تكاليف البدء', 'اللي بتدفعه مرة واحدة قبل أول بيع', 'number')
+      + field('fStartup', 'إجمالي تكاليف البدء', 'ما تدفعه مرة واحدة قبل أول بيع', 'number')
       + field('fFixed', 'المصروف الثابت شهريًا', 'إيجار، رواتب، اشتراكات', 'number')
-      + field('fCapital', 'رأس المال المتاح', 'الكاش اللي معاك دلوقتي للمشروع', 'number')
+      + field('fCapital', 'رأس المال المتاح', 'الكاش التي معاك الآن للمشروع', 'number')
       + '<div class="fw"><label for="fGoal">الهدف</label><select id="fGoal">'
       + '<option value="">اختر</option><option value="income">دخل شهري</option><option value="growth">نمو (إيراد شهري)</option><option value="oneoff">مبلغ لمرة واحدة</option>'
-      + '</select><small>الهدف بيحدد إيه اللي بنقيس عليه</small></div>'
-      + field('fTarget', 'رقم الهدف', 'المبلغ اللي بتستهدفه', 'number')
+      + '</select><small>الهدف بيحدد ماذا ما نقيس عليه</small></div>'
+      + field('fTarget', 'رقم الهدف', 'المبلغ ما تستهدفه', 'number')
       + field('fTargetMonth', 'الشهر المستهدف', 'بعد كام شهر تحب توصله (اختياري)', 'number')
       + '</div>'
       + '<div class="acts"></div>'
@@ -157,11 +157,11 @@
 
   var MISS = { price: 'سعر بيع الوحدة', varCost: 'التكلفة المتغيرة للوحدة', volume: 'الكمية المتوقعة شهريًا', capital: 'رأس المال المتاح', fixedCosts: 'المصروف الثابت شهريًا' };
   var BAND = {
-    coherent: ['متّسق', 'pass', 'الأرقام ماشية مع بعضها، وكل المعايير اللي اتقاست عدّت'],
+    coherent: ['متّسق', 'pass', 'الأرقام ماشية مع بعضها، وكل المعايير التي اتقاست عدّت'],
     conditional: ['مشروط', 'unk', 'فيه بند أو أكتر محتاج تعديل قبل ما تبدأ'],
-    weak: ['ضعيف', 'fail', 'أغلب المعايير مش ناجحة بالأرقام اللي كتبتها'],
-    fails: ['بيسقط', 'fail', 'فيه رقم بيمنع المشروع يشتغل زي ما هو'],
-    incomplete: ['ناقص بيانات', 'unk', 'مش هنحكم قبل ما الخانات الأساسية تتكتب']
+    weak: ['ضعيف', 'fail', 'أغلب المعايير غير ناجحة بالأرقام التي كتبتها'],
+    fails: ['بيسقط', 'fail', 'فيه رقم بيمنع المشروع يشتغل مثل ما هو'],
+    incomplete: ['ناقص بيانات', 'unk', 'لن نحكم قبل ما الخانات الأساسية تتكتب']
   };
 
   function render() {
@@ -176,7 +176,7 @@
     var capNeed = null, capNote = '';
     if (r.totals.startup !== null && r.minCash !== null) {
       capNeed = r.totals.startup + Math.max(0, -r.minCash);
-      capNote = r.minCash < 0 ? 'منهم ' + money(-r.minCash, cur) + ' عجز كاش في الشهر ' + r.fundingGapMonth : 'الكاش مبيغطاش تحت الصفر بالأرقام دي';
+      capNote = r.minCash < 0 ? 'منهم ' + money(-r.minCash, cur) + ' عجز كاش في الشهر ' + r.fundingGapMonth : 'الكاش مبيغطاش تحت الصفر بالأرقام هذه';
     } else if (r.totals.startup) {
       capNeed = r.totals.startup;
       capNote = 'تكاليف البدء بس؛ العجز محتاج رأس المال والكمية';
@@ -192,9 +192,9 @@
     rows.push(['هامش الربح', pct(r.totals.marginPct), 'من سعر البيع', r.totals.marginPct === null ? 'unk' : r.totals.marginPct >= 20 ? 'pass' : 'unk']);
 
     /* التعثر قبل أول دفعة */
-    var stall = '—', stallNote = 'محتاج رأس المال والكمية والسعر عشان نحسبها';
+    var stall = '—', stallNote = 'محتاج رأس المال والكمية والسعر لكي نحسبها';
     if (r.fundingGapMonth !== null) { stall = 'أيوه، الشهر ' + r.fundingGapMonth; stallNote = 'الكاش بينزل تحت الصفر قبل ما الإيراد يغطي'; }
-    else if (r.projection) { stall = 'لأ'; stallNote = 'بالأرقام دي الكاش مبيوصلش تحت الصفر في ' + r.horizon + ' شهر'; }
+    else if (r.projection) { stall = 'لأ'; stallNote = 'بالأرقام هذه الكاش مبيوصلش تحت الصفر في ' + r.horizon + ' شهر'; }
     rows.push(['يتعثر قبل أول دفعة؟', stall, stallNote, r.fundingGapMonth !== null ? 'fail' : r.projection ? 'pass' : 'unk']);
 
     var band = BAND[r.score.band] || BAND.incomplete;
@@ -206,7 +206,7 @@
 
     if (r.missing.length) {
       html += '<div class="line"><i class="v-unk">●</i><div><b>ناقص:</b> ' + r.missing.map(function (k) { return MISS[k] || k; }).join('، ')
-        + '<br><span style="font-size:12.5px;color:#5d6c7a">الأرقام دي مش هنخترعها؛ اكتبها في الخانات فوق ويتحسب الحكم من جديد.</span></div></div>';
+        + '<br><span style="font-size:12.5px;color:#5d6c7a">الأرقام هذه لن نخترعها؛ اكتبها في الخانات فوق ويتحسب الحكم من جديد.</span></div></div>';
     }
 
     var extra = [];
@@ -214,8 +214,8 @@
     if (r.sensitivity.minVolumeCashPositive !== null) extra.push('أقل كمية تخلي الكاش ميغطاش تحت الصفر: ' + units(r.sensitivity.minVolumeCashPositive) + ' ' + (st.unitName || 'وحدة') + ' في الشهر');
     if (r.sensitivity.volumeCushionPct !== null) {
       extra.push(r.sensitivity.volumeCushionPct >= 0
-        ? 'الكمية اللي كتبتها فوق التعادل بـ ' + pct(r.sensitivity.volumeCushionPct)
-        : 'الكمية اللي كتبتها أقل من التعادل بـ ' + pct(Math.abs(r.sensitivity.volumeCushionPct)) + '، يعني مش هتغطي المصروف الثابت');
+        ? 'الكمية التي كتبتها فوق التعادل بـ ' + pct(r.sensitivity.volumeCushionPct)
+        : 'الكمية التي كتبتها أقل من التعادل بـ ' + pct(Math.abs(r.sensitivity.volumeCushionPct)) + '، أي لن تغطي المصروف الثابت');
     }
     if (r.goal && r.goal.months !== null && r.goal.months !== undefined) extra.push('الهدف بيتحقق في الشهر ' + r.goal.months);
     if (extra.length) html += '<div class="line"><i>•</i><div>' + extra.map(esc).join('<br>') + '</div></div>';
@@ -228,7 +228,7 @@
   function studiesRender() {
     var list = localList().slice().reverse();
     var ul = $('feasList');
-    if (!list.length) { ul.innerHTML = '<li><span class="dt">مفيش دراسات محفوظة لسه.</span></li>'; return; }
+    if (!list.length) { ul.innerHTML = '<li><span class="dt">لا يوجد دراسات محفوظة ما زال.</span></li>'; return; }
     ul.innerHTML = list.map(function (s) {
       return '<li data-sid="' + esc(s.sid) + '"><span><span class="nm">' + esc(s.name || 'بدون اسم') + '</span>'
         + '<span class="dt"> · ' + esc((s.at || '').replace('T', ' ').slice(0, 16)) + '</span></span>'
@@ -261,7 +261,7 @@
 
   function save() {
     var study = read();
-    if (!study.name) { msg('اكتب اسم المشروع الأول عشان الدراسة تتعرف تاني.', 'bad'); $('fName').focus(); return; }
+    if (!study.name) { msg('اكتب اسم المشروع الأول لكي الدراسة تتعرف تاني.', 'bad'); $('fName').focus(); return; }
     var r = render();
     var sid = currentSid || ('f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     var rec = { sid: sid, name: study.name, at: new Date().toISOString(), study: study };
@@ -272,15 +272,15 @@
     msg('اتحفظت على الجهاز.', 'ok');
     verify().then(function (ok) {
       if (!ok) {
-        msg(cloudNote ? 'اتحفظت على الجهاز. ' + cloudNote + '، فمش اتحفظت على الحساب.' : 'اتحفظت على الجهاز. سجّل دخولك من زر المزامنة عشان تتحفظ على حسابك.', 'warn');
+        msg(cloudNote ? 'اتحفظت على الجهاز. ' + cloudNote + '، فغير اتحفظت على الحساب.' : 'اتحفظت على الجهاز. سجّل دخولك من زر المزامنة لكي تتحفظ على حسابك.', 'warn');
         return;
       }
       var s = session();
       api(TABLE + '?on_conflict=user_id,sid', {
         method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal',
         body: JSON.stringify([{ user_id: s.uid, sid: sid, name: study.name, data: { study: study }, updated_at: new Date().toISOString() }])
-      }).then(function () { msg('اتحفظت على حسابك كمان.', 'ok'); })
-        .catch(function (e) { msg('اتحفظت على الجهاز، بس الحساب رفض: ' + e.message, 'bad'); });
+      }).then(function () { msg('اتحفظت على حسابك أيضًا.', 'ok'); })
+        .catch(function (e) { msg('اتحفظت على الجهاز، فقط الحساب رفض: ' + e.message, 'bad'); });
     });
     currentSid = sid;
   }

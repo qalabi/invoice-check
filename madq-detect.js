@@ -1,22 +1,22 @@
 /* مدقّق — تعرّف تلقائي على مصدر الفاتورة من الملف نفسه.
    بيقرا إشارات من الملف: العملة، IBAN، شكل الرقم الضريبي، العنوان/البلد، مقدمة الهاتف،
    ومعيار الفاتورة (UBL / Peppol / ZUGFeRD-Factur-X / XRechnung / FatturaPA / CII).
-   لو الإشارات كفاية بيرجّع بلد واحد، ولو مش كفاية بيرجّع null — والأداة بتقول
-   إنها مش عارفة وتمشي على «عام / دولي» بدل ما تخمّن.
-   كل الحساب في المتصفح، ومفيش أي حاجة بتطلع من الجهاز. */
+   لو الإشارات كفاية بيرجّع بلد واحد، ولو غير كفاية بيرجّع null — والأداة تقول
+   إنها غير عارفة وتمشي على «عام / دولي» بدل ما تخمّن.
+   كل الحساب في المتصفح، ولا يوجد أي شيء تُخرج من الجهاز. */
 (function () {
   'use strict';
 
-  /* بلد = اسم + إشارات. مفيش بلد مفروض: الافتراضي عند الأداة «عام / دولي». */
+  /* بلد = اسم + إشارات. لا يوجد بلد مفروض: الافتراضي عند الأداة «عام / دولي». */
   var C = [
     { key:'sa', ar:'السعودية', en:'Saudi Arabia', iban:'SA', cur:'SAR', vat:15,
       phone:['+966','00966'],
-      tax:[[/^3\d{13}3$/, 3, 'رقم ضريبي 15 رقم بيبدأ وينتهي بـ 3', '15-digit tax number starting and ending with 3']],
+      tax:[[/^3\d{13}3$/, 3, 'رقم ضريبي 15 رقم يبدأ وينتهي بـ 3', '15-digit tax number starting and ending with 3']],
       names:['saudi arabia','ksa','kingdom of saudi arabia','riyadh','jeddah','السعودية','السعوديه','المملكة العربية السعودية','الرياض','جدة'] },
 
     { key:'ae', ar:'الإمارات', en:'United Arab Emirates', iban:'AE', cur:'AED', vat:5,
       phone:['+971','00971'],
-      tax:[[/^1\d{14}$/, 3, 'رقم تسجيل ضريبي 15 رقم بيبدأ بـ 1', '15-digit tax registration number starting with 1']],
+      tax:[[/^1\d{14}$/, 3, 'رقم تسجيل ضريبي 15 رقم يبدأ بـ 1', '15-digit tax registration number starting with 1']],
       names:['united arab emirates','uae','dubai','abu dhabi','sharjah','الإمارات','الامارات','دبي','أبوظبي','ابوظبي','الشارقة'] },
 
     { key:'gb', ar:'بريطانيا', en:'United Kingdom', iban:'GB', cur:'GBP', vat:20,
@@ -69,7 +69,7 @@
       names:['poland','polska','warsaw','krakow','بولندا','وارسو'] }
   ];
 
-  /* معايير الفاتورة الإلكترونية — بنعرضها للمستخدم زي ما هي، من غير ما ندّعي تصنيف ضريبي. */
+  /* معايير الفاتورة الإلكترونية — بنعرضها للمستخدم مثل ما هي، من غير ما ندّعي تصنيف ضريبي. */
   var STD = [
     { key:'fatturaPA', ar:'FatturaPA', en:'FatturaPA', country:'it',
       re:/FatturaElettronica|ivaservizi\.agenziaentrate\.gov\.it/i },
@@ -82,7 +82,7 @@
     { key:'ubl', ar:'UBL 2.1', en:'UBL 2.1', country:null, re:/oasis:names:specification:ubl/i }
   ];
 
-  /* عملة ← بلد، بس لما العملة بتخص بلد واحد. اليورو مش بلد، فبيدخل كإشارة ضعيفة لكل بلد في منطقة اليورو. */
+  /* عملة ← بلد، فقط لما العملة بتخص بلد واحد. اليورو لا لد، فبيدخل كإشارة ضعيفة لكل بلد في منطقة اليورو. */
   var CURC = { SAR:'sa', AED:'ae', GBP:'gb', TRY:'tr', PLN:'pl' };
   var EURC = ['de','fr','it','es','nl'];
   var CUR_LIST = ['USD','EUR','GBP','SAR','AED','TRY','PLN','CHF','JPY','INR','CAD','AUD','QAR','KWD','BHD','OMR',
@@ -92,7 +92,7 @@
 
   function byKey(k){ for (var i = 0; i < C.length; i++) if (C[i].key === k) return C[i]; return null; }
 
-  /* فحص IBAN الرسمي (mod 97): بنقبل الرقم بس لو عدّى الفحص، عشان ما نتوهش في أرقام شكلها IBAN. */
+  /* فحص IBAN الرسمي (mod 97): بنقبل الرقم فقط لو عدّى الفحص، لكي ما نتوهش في أرقام شكلها IBAN. */
   function ibanOk(v){
     if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(v)) return false;
     var re = v.slice(4) + v.slice(0, 4), num = '';
@@ -148,7 +148,7 @@
     var low = all.toLowerCase();
     var up = all.toUpperCase();
 
-    /* 1) معيار الفاتورة — أقوى إشارة على الصيغة، وبيوري للمستخدم الصيغة اللي اتعرّف عليها. */
+    /* 1) معيار الفاتورة — أقوى إشارة على الصيغة، وبيوري للمستخدم الصيغة التي اتعرّف عليها. */
     for (var i = 0; i < STD.length; i++){
       if (STD[i].re.test(all)){ stdHit = STD[i]; break; }
     }
@@ -167,7 +167,7 @@
       if (ibanDone[code]) return;
       ibanDone[code] = 1;
       for (var j = 0; j < C.length; j++){
-        if (C[j].iban === code) add(C[j].key, 4, 'IBAN بيبدأ بـ ' + code, 'IBAN starting with ' + code);
+        if (C[j].iban === code) add(C[j].key, 4, 'IBAN يبدأ بـ ' + code, 'IBAN starting with ' + code);
       }
     });
 
@@ -186,10 +186,10 @@
       if (CURC[code]) add(CURC[code], 2, 'رمز العملة ' + code, 'currency symbol ' + code);
     });
     if (seenCur.EUR){
-      EURC.forEach(function (k) { add(k, 0.5, 'العملة EUR (منطقة اليورو — مش بلد لوحده)', 'currency EUR (euro area, not one country)'); });
+      EURC.forEach(function (k) { add(k, 0.5, 'العملة EUR (منطقة اليورو — لا لد لوحده)', 'currency EUR (euro area, not one country)'); });
     }
 
-    /* 4) شكل الرقم الضريبي — بناخد أقوى تطابق لكل بلد، مش كل تطابق. */
+    /* 4) شكل الرقم الضريبي — بناخد أقوى تطابق لكل بلد، غير كل تطابق. */
     var toks = [], seenTok = {};
     function consider(v){
       v = String(v == null ? '' : v).trim().toUpperCase().replace(/\s+/g, '');
@@ -235,7 +235,7 @@
       }
     });
 
-    /* 7) نسبة ضريبة قياسية ظاهرة — إشارة خفيفة بس. */
+    /* 7) نسبة ضريبة قياسية ظاهرة — إشارة خفيفة فقط. */
     C.forEach(function (c) {
       var reV = new RegExp('(^|[^0-9])' + c.vat + '\\s?%');
       if (reV.test(all)) add(c.key, 1, 'نسبة ' + c.vat + '% ظاهرة في الملف', 'a ' + c.vat + '% rate appears in the file');
@@ -250,7 +250,7 @@
     if (topScore >= 5 && margin >= 2) conf = 'high';
     else if (topScore >= 3 && margin >= 1) conf = 'medium';
     else if (topScore > 0) conf = 'low';
-    /* إشارات ضعيفة أو متعادلة = مش عارف. بنمشي على «عام / دولي» بدل ما نخمّن بلد. */
+    /* إشارات ضعيفة أو متعادلة = غير عارف. بنمشي على «عام / دولي» بدل ما نخمّن بلد. */
     if (conf === 'low' || conf === 'none') top = null;
 
     var reasons = top ? (why[top] || []).slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5) : [];

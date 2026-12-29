@@ -1,8 +1,8 @@
 /* ==========================================================================
    مدقق — إنشاء الفواتير ومتابعتها والتذكير بها
-   الفاتورة بتتحفظ في المتصفح، ولو فيه حساب متزامن، بتتحفظ كمان في جدول
-   madq_invoices على Supabase. مدقق مش بيبعت بريد ومش بيحصّل فلوس:
-   بيعمل الفاتورة، وبيتابع حالتها، وبيجهّز التذكير، والإرسال من بريدك إنت.
+   الفاتورة بتتحفظ في المتصفح، ولو فيه حساب متزامن، بتتحفظ أيضًا في جدول
+   madq_invoices على Supabase. مدقق لا يبعت بريد وغير بيحصّل فلوس:
+   يفعل الفاتورة، وبيتابع حالتها، وبيجهّز التذكير، والإرسال من بريدك إنت.
    ========================================================================== */
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
   var view = 'list';
   var editing = null;
   var err = '';
-  var probe = null;        // true = الجدول موجود، false = مش موجود
+  var probe = null;        // true = الجدول موجود، false = غير موجود
   var pulled = false;
   var probeMsg = '';
   var flash = '';
@@ -190,7 +190,7 @@
     return 'تحية طيبة ' + name + '،\n\n'
       + 'تذكير بفاتورة رقم ' + (inv.no || '(من غير رقم)') + ' بتاريخ ' + (inv.issue || '—')
       + '، بإجمالي ' + money(t.gross) + ' ' + cur + '، وميعاد السداد ' + (inv.due || '—') + '.\n\n'
-      + 'لو السداد تم، من فضلك اعتبر الرسالة دي لاغية. شكرًا.';
+      + 'لو السداد تم، من فضلك اعتبر الرسالة هذه لاغية. شكرًا.';
   }
   function remindSubject(inv) {
     var en = (typeof window.T === 'function') && document.documentElement.lang === 'en';
@@ -212,8 +212,8 @@
   function remindBlock() {
     var due = reminders();
     if (!due.length) {
-      return '<div class="mv-card mv-remind ok"><div class="mv-rh">' + esc(T('مفيش تذكير مطلوب', 'No reminders needed')) + '</div>'
-        + '<div class="mv-rx">' + esc(T('مفيش فاتورة مستحقة خلال 7 أيام أو متأخرة.', 'No invoice is due within 7 days or overdue.')) + '</div></div>';
+      return '<div class="mv-card mv-remind ok"><div class="mv-rh">' + esc(T('لا يوجد تذكير مطلوب', 'No reminders needed')) + '</div>'
+        + '<div class="mv-rx">' + esc(T('لا يوجد فاتورة مستحقة خلال 7 أيام أو متأخرة.', 'No invoice is due within 7 days or overdue.')) + '</div></div>';
     }
     var rows = due.map(function (inv) {
       var st = stateOf(inv), d = daysLeft(inv), t = totals(inv);
@@ -221,7 +221,7 @@
         ? T('متأخرة ' + arCount(Math.abs(d), 'يوم واحد', 'يومين', 'أيام', 'يوم'), Math.abs(d) + ' days late')
         : (d === 0 ? T('مستحقة النهارده', 'due today') : T('باقي ' + arCount(d, 'يوم واحد', 'يومين', 'أيام', 'يوم'), d + ' days left'));
       var draftNote = inv.status === 'draft'
-        ? '<div class="mv-rd">' + esc(T('لسه مسودة: علّمها مرسلة بعد ما تبعتها.', 'Still a draft: mark it sent once you send it.')) + '</div>' : '';
+        ? '<div class="mv-rd">' + esc(T('ما زال مسودة: علّمها مرسلة بعد ما تبعتها.', 'Still a draft: mark it sent once you send it.')) + '</div>' : '';
       return '<div class="mv-rrow">'
         + '<div class="mv-rmain"><div class="mv-rno">' + esc(inv.no || T('(من غير رقم)', '(no number)')) + ' · ' + esc(inv.customer || T('(من غير اسم)', '(no name)')) + '</div>'
         + '<div class="mv-rsub num">' + esc(money(t.gross)) + ' ' + esc(MQMONEY.cur(inv.currency)) + ' · ' + esc(inv.due || '') + ' · ' + esc(when) + '</div>'
@@ -234,15 +234,15 @@
     }).join('');
     return '<div class="mv-card mv-remind"><div class="mv-rh">' + esc(T('محتاج تذكير', 'Needs a reminder'))
       + '<span class="mv-hs">' + esc(T(arCount(due.length, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'), due.length + (due.length === 1 ? ' invoice' : ' invoices'))) + '</span></div>'
-      + '<div class="mv-rx">' + esc(T('مدقق جهّز الرسالة، وإنت اللي بتبعتها من بريدك.', 'Mudaqqiq prepares the message; you send it from your mail.')) + '</div>'
+      + '<div class="mv-rx">' + esc(T('مدقق جهّز الرسالة، وإنت ما تبعتها من بريدك.', 'Mudaqqiq prepares the message; you send it from your mail.')) + '</div>'
       + rows + '</div>';
   }
 
   function syncLine() {
     var c = cloudApi();
-    if (!c) return '<div class="mv-note">' + esc(T('الفواتير محفوظة على الجهاز ده. سجّل دخولك من شاشة الأرشيف وبتتزامن مع حسابك.',
+    if (!c) return '<div class="mv-note">' + esc(T('الفواتير محفوظة على الجهاز هذا. سجّل دخولك من شاشة الأرشيف وبتتزامن مع حسابك.',
       'Invoices are saved on this device. Sign in from the Archive screen and they sync with your account.')) + '</div>';
-    if (probe === false) return '<div class="mv-note">' + esc(T('الحساب متصل، بس جدول madq_invoices لسه مش متعمل في قاعدة البيانات، فالفواتير على الجهاز ده لحد ما يتعمل.',
+    if (probe === false) return '<div class="mv-note">' + esc(T('الحساب متصل، فقط جدول madq_invoices ما زال غير متعمل في قاعدة البيانات، فالفواتير على الجهاز هذا لحد ما يتعمل.',
       'The account is connected, but the madq_invoices table does not exist yet, so invoices stay on this device until it is created.')) + '</div>';
     return '';
   }
@@ -254,13 +254,13 @@
         'Build an invoice, download it as a file, check it with the tool, and track it until it is paid.')) + '</div>'
       + '</div><button class="btn primary" type="button" data-act="new">' + esc(T('فاتورة جديدة', 'New invoice')) + '</button></div>';
 
-    var note = '<div class="mv-note">' + esc(T('مدقق بيعمل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو مش بيبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل مش موجود هنا.',
+    var note = '<div class="mv-note">' + esc(T('مدقق يفعل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو لا يبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل غير موجود هنا.',
       'Mudaqqiq builds the invoice, tracks its state and prepares the reminder. It does not send mail or collect money: you send from your own mail, and collection is not part of this.')) + '</div>';
 
     if (flash) note += '<div class="mv-flash">' + esc(flash) + '</div>';
 
     if (!list.length) {
-      return head + note + '<div class="mv-card mv-empty"><div class="t">' + esc(T('مفيش فواتير لسه', 'No invoices yet')) + '</div>'
+      return head + note + '<div class="mv-card mv-empty"><div class="t">' + esc(T('لا يوجد فواتير ما زال', 'No invoices yet')) + '</div>'
         + '<div class="x">' + esc(T('ابدأ بفاتورة جديدة: اكتب العميل والسطور، والأداة تحسب الإجمالي وتنزّلها كملف تقدر تفحصه.',
           'Start with a new invoice: enter the customer and the lines, and the tool totals it and downloads a file you can check.')) + '</div>'
         + '<button class="btn primary" type="button" data-act="new">' + esc(T('فاتورة جديدة', 'New invoice')) + '</button></div>'
@@ -295,7 +295,7 @@
   }
 
   function moneyNote() {
-    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود مش موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدقق مش بيلمس فلوس.',
+    return '<div class="mv-foot">' + esc(T('الدفع أونلاين والتحصيل والدفع بكود غير موجودين هنا، وكلهم محتاجين مزوّد دفع وترخيص. مدقق لا يلمس فلوس.',
       'Online payment, collection and pay-by-code are not here: each needs a payment provider and a licence. Mudaqqiq does not touch money.')) + '</div>';
   }
 
@@ -346,7 +346,7 @@
     var isNew = !list.some(function (x) { return x.id === inv.id; });
     var head = '<div class="mv-head"><div>'
       + '<h2 class="mv-title">' + esc(isNew ? T('فاتورة جديدة', 'New invoice') : T('تعديل الفاتورة', 'Edit invoice')) + '</h2>'
-      + '<div class="mv-sub">' + esc(T('الإجمالي بيتحسب من السطور اللي بتكتبها. مفيش رقم بيتكتب لوحده.',
+      + '<div class="mv-sub">' + esc(T('الإجمالي يُحسب من السطور ما تكتبها. لا يوجد رقم بيتكتب لوحده.',
         'The total is computed from the lines you type. No number is filled in for you.')) + '</div>'
       + '</div><button class="btn" type="button" data-act="back">' + esc(T('رجوع', 'Back')) + '</button></div>'
       + (flash ? '<div class="mv-flash">' + esc(flash) + '</div>' : '');
@@ -360,7 +360,7 @@
       + field(T('تاريخ الاستحقاق', 'Due date'), 'due', inv.due, 'type="date" dir="ltr"')
       + field(T('العملة', 'Currency'), 'currency', MQMONEY.cur(inv.currency), 'dir="ltr" maxlength="3"')
       + field(T('نسبة الضريبة %', 'VAT rate %'), 'vatRate', inv.vatRate, 'type="number" step="any" min="0" max="100" dir="ltr"')
-      + '</div><div class="mv-hint">' + esc(T('لو نسبة الضريبة فاضية، الفاتورة بتتحسب من غير ضريبة.',
+      + '</div><div class="mv-hint">' + esc(T('لو نسبة الضريبة فاضية، الفاتورة تُحسب من غير ضريبة.',
         'If the VAT rate is empty, the invoice is calculated with no VAT.')) + '</div></div>';
 
     var lines = '<div class="mv-card"><div class="mv-h">' + esc(T('السطور', 'Lines')) + '</div>'
@@ -372,7 +372,7 @@
       + '<div class="mv-addline"><button class="btn sm ghost" type="button" data-act="addline">' + esc(T('+ سطر', '+ Line')) + '</button> '
       + '<button class="btn sm ghost" type="button" data-act="addline" data-preset="transport">' + esc(T('+ نقل', '+ Transport')) + '</button> '
       + '<button class="btn sm ghost" type="button" data-act="addline" data-preset="install">' + esc(T('+ تركيب', '+ Installation')) + '</button></div>'
-      + '<div class="mv-hint">' + esc(T('النقل والتركيب سطور عادية: بيتحسب عليهم الضريبة زي أي بند، والإجمالي بيشملهم.',
+      + '<div class="mv-hint">' + esc(T('النقل والتركيب سطور عادية: يُحسب عليهم الضريبة مثل أي بند، والإجمالي بيشملهم.',
         'Transport and installation are ordinary lines: the VAT applies to them like any other, and the total includes them.')) + '</div></div>';
 
     var sum = '<div class="mv-card mv-sum">'
@@ -392,7 +392,7 @@
       + '</div>';
 
     return head + fields + lines + sum + acts
-      + '<div class="mv-foot">' + esc(T('الملف اللي بيتنزّل بنفس شكل القالب اللي الأداة بتقراه، فتقدر تفحصه على طول.',
+      + '<div class="mv-foot">' + esc(T('الملف ما يتنزّل بنفس شكل القالب التي الأداة بتقراه، فتقدر تفحصه على طول.',
         'The downloaded file uses the same layout the checker reads, so you can check it right away.')) + '</div>';
   }
 
@@ -400,7 +400,7 @@
   function captureForm() {
     var host = document.getElementById('mvBody');
     if (!host || !editing) return;
-    if (!host.querySelector('.mv-grid')) return;   /* الفورم مش معروض */
+    if (!host.querySelector('.mv-grid')) return;   /* الفورم غير معروض */
     var inputs = host.querySelectorAll('.mv-grid [data-f]');
     Array.prototype.forEach.call(inputs, function (inp) {
       var k = inp.getAttribute('data-f');
@@ -475,7 +475,7 @@
   }
   function download(inv) {
     var f = invoiceFile(inv);
-    if (!f) { flash = T('مكتبة الإكسل مش محمّلة.', 'The spreadsheet library is not loaded.'); render(); return; }
+    if (!f) { flash = T('مكتبة الإكسل غير محمّلة.', 'The spreadsheet library is not loaded.'); render(); return; }
     var url = URL.createObjectURL(f.blob);
     var a = document.createElement('a');
     a.href = url; a.download = f.name;
@@ -486,8 +486,8 @@
   }
   function checkIt(inv) {
     var f = invoiceFile(inv);
-    if (!f) { flash = T('مكتبة الإكسل مش محمّلة.', 'The spreadsheet library is not loaded.'); render(); return; }
-    if (typeof window.loadFiles !== 'function') { flash = T('أداة الفحص مش موجودة على الصفحة.', 'The checker is not available on this page.'); render(); return; }
+    if (!f) { flash = T('مكتبة الإكسل غير محمّلة.', 'The spreadsheet library is not loaded.'); render(); return; }
+    if (typeof window.loadFiles !== 'function') { flash = T('أداة الفحص غير موجودة على الصفحة.', 'The checker is not available on this page.'); render(); return; }
     try {
       var file = new File([f.blob], f.name, { type: f.blob.type });
       window.loadFiles([file]);

@@ -1,5 +1,5 @@
 /* مدقّق: دليل الأصناف. يطابق فاتورة على دليل أصناف العميل نفسه.
-   مفيش دليل عالمي هنا، والمطابقة بالكود والوصف والسعر اللي في ملف العميل. */
+   لا يوجد دليل عالمي هنا، والمطابقة بالكود والوصف والسعر التي في ملف العميل. */
 (function () {
   'use strict';
   function langNow() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0 ? 'ar' : 'en'; }
@@ -135,7 +135,7 @@
       var value = (isFinite(qty) ? qty : 1) * (isFinite(price2) ? price2 : 0);
       var it = map[code2], status = 'ok', note = '', keyMatch = false;
       if (!it && byKey[codeKey(code2)]) { it = byKey[codeKey(code2)]; keyMatch = true; }
-      if (!it) { status = 'missing'; note = T('الكود مش في الدليل', 'code not in the catalogue'); }
+      if (!it) { status = 'missing'; note = T('الكود غير في الدليل', 'code not in the catalogue'); }
       else {
         if (keyMatch) { status = 'format'; note = T('الكود مكتوب بصيغة مختلفة عن الدليل', 'code written in a different format from the catalogue'); }
         var ov = (it.desc && desc2) ? overlap(it.desc, desc2) : 1;
@@ -176,27 +176,27 @@
     ok: ['have', null], format: ['quick', null], desc: ['quick', null], price: ['big', null], missing: ['big', null]
   };
   function statusLabel(s) {
-    return { ok: T('مطابق', 'matches'), format: T('كود بصيغة مختلفة', 'code format differs'), desc: T('وصف مختلف', 'description differs'), price: T('سعر مختلف', 'price differs'), missing: T('مش موجود', 'not found') }[s] || s;
+    return { ok: T('مطابق', 'matches'), format: T('كود بصيغة مختلفة', 'code format differs'), desc: T('وصف مختلف', 'description differs'), price: T('سعر مختلف', 'price differs'), missing: T('غير موجود', 'not found') }[s] || s;
   }
 
   function render(results, kpi) {
     var out = document.getElementById('mtOut');
-    var h = '<div class="kpis">' + kpiBox(num(kpi.lines), T('سطور', 'lines')) + kpiBox(num(kpi.ok), T('مطابق', 'matching')) + kpiBox(num(kpi.missing || 0), T('كود مش موجود', 'code not found')) + kpiBox(num(kpi.badValue), T('قيمة السطور اللي فيها مشكلة', 'value on lines with an issue')) + '</div>';
+    var h = '<div class="kpis">' + kpiBox(num(kpi.lines), T('سطور', 'lines')) + kpiBox(num(kpi.ok), T('مطابق', 'matching')) + kpiBox(num(kpi.missing || 0), T('كود غير موجود', 'code not found')) + kpiBox(num(kpi.badValue), T('قيمة السطور التي فيها مشكلة', 'value on lines with an issue')) + '</div>';
     var sub = [];
     if (kpi.price) sub.push(T(kpi.price + ' سطر سعره مختلف', kpi.price + ' lines with a different price'));
     if (kpi.desc) sub.push(T(kpi.desc + ' سطر وصفه مختلف', kpi.desc + ' lines with a different description'));
     if (kpi.format) sub.push(T(kpi.format + ' كود بصيغة مختلفة', kpi.format + ' codes in a different format'));
     if (sub.length) h += '<div class="alert warn">' + esc(sub.join(' · ')) + '</div>';
-    if (!results.length) { out.innerHTML = h + '<div class="alert bad">' + esc(T('مفيش سطور اتقريت من ملف الفاتورة. راجع عمود الكود.', 'No lines were read from the invoice file. Check the code column.')) + '</div>'; return; }
+    if (!results.length) { out.innerHTML = h + '<div class="alert bad">' + esc(T('لا يوجد سطور اتقريت من ملف الفاتورة. راجع عمود الكود.', 'No lines were read from the invoice file. Check the code column.')) + '</div>'; return; }
     var bad = results.filter(function (x) { return x.status !== 'ok'; });
     h += '<table><thead><tr><th>' + esc(T('الكود', 'Code')) + '</th><th>' + esc(T('الوصف في الفاتورة', 'Invoice description')) + '</th><th>' + esc(T('الحالة', 'Status')) + '</th><th>' + esc(T('وصف الدليل', 'Catalogue description')) + '</th><th>' + esc(T('سعر الفاتورة', 'Invoice price')) + '</th><th>' + esc(T('سعر الدليل', 'Catalogue price')) + '</th><th>' + esc(T('الكمية', 'Qty')) + '</th><th>' + esc(T('القيمة', 'Value')) + '</th></tr></thead><tbody>';
     bad.forEach(function (x) {
       h += '<tr><td>' + esc(x.code) + '</td><td>' + esc(x.desc) + '</td><td><span class="chip ' + ST[x.status][0] + '">' + esc(statusLabel(x.status)) + '</span><div class="muted" style="font-size:11px">' + esc(x.note) + '</div></td><td>' + esc(x.mDesc) + '</td><td class="n">' + (isFinite(x.price) ? num(x.price) : '·') + '</td><td class="n">' + (isFinite(x.mPrice) ? num(x.mPrice) : '·') + '</td><td class="n">' + (isFinite(x.qty) ? num(x.qty) : '·') + '</td><td class="n">' + num(x.value) + '</td></tr>';
     });
     h += '</tbody></table>';
-    if (!bad.length) h += '<div class="alert ok">' + esc(T('كل السطور مطابقة للدليل: الكود موجود، والوصف والسعر زي الدليل.', 'Every line matches the catalogue: the code exists and the description and price agree.')) + '</div>';
+    if (!bad.length) h += '<div class="alert ok">' + esc(T('كل السطور مطابقة للدليل: الكود موجود، والوصف والسعر مثل الدليل.', 'Every line matches the catalogue: the code exists and the description and price agree.')) + '</div>';
     h += '<div class="row noprint"><button type="button" class="btn" id="mtCsv">' + esc(T('نزّل نتيجة المطابقة CSV', 'Download the match result as CSV')) + '</button></div>';
-    h += '<p class="line">' + esc(T('المطابقة بالكود والوصف والسعر اللي في ملفاتك إنت. الأداة مش بتتحقق إن الكود ده بيخص الصنف ده عالميًا، ولا إن السعر هو سعر السوق.',
+    h += '<p class="line">' + esc(T('المطابقة بالكود والوصف والسعر التي في ملفاتك إنت. الأداة لا تتحقق إن الكود هذا بيخص الصنف هذا عالميًا، ولا إن السعر هو سعر السوق.',
       'Matching uses the code, description and price in your own files. The tool does not verify that the code is the right product globally, and does not know the market price.')) + '</p>';
     out.innerHTML = h;
     document.getElementById('mtCsv').onclick = function () {

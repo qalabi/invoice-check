@@ -1,6 +1,6 @@
 /* مدقّق — كشف الاحتيال: تكرار · تغيّر بيانات المورد · مبلغ غير معتاد · إعادة إصدار · لوحة خطر.
-   كل الحساب من الملفات اللي على الجهاز (الفحص الحالي + الأرشيف المحلي). مفيش تخمين:
-   كل بند بيقول الدليل اللي خلى الأداة تعلّمه، ولو الأداة مش قادرة تفحص حاجة بتقول كده. */
+   كل الحساب من الملفات التي على الجهاز (الفحص الحالي + الأرشيف المحلي). لا يوجد تخمين:
+   كل بند يقول الدليل التي خلى الأداة تعلّمه، ولو الأداة غير قادرة تفحص شيء تقول كذلك. */
 (function () {
   'use strict';
   var LS_ARCHIVE = 'invoiceCheck.archive.v1';
@@ -44,9 +44,9 @@
       if (no) {
         var sameNo = ls.filter(function (o) { return o !== inv && norm(o.hdr && o.hdr.invoiceNo) === no; }).length;
         if (sameNo) { hits.push({ w: 40, t: T('نفس رقم الفاتورة متكرر في الدفعة ({n} مرة).', 'The same invoice number repeats in this batch ({n} times).', { n: sameNo }) }); score += 40; }
-        /* ٢) نفس الرقم اتفحص قبل كده */
+        /* ٢) نفس الرقم اتفحص قبل كذلك */
         var inArch = arch.filter(function (r) { return norm(r.invoiceNo) === no && (!cust || norm(r.customer) === cust) && !isThisBatch(r); }).length;
-        if (inArch) { hits.push({ w: 35, t: T('الفاتورة دي اتفحصت قبل كده — نفس الرقم ونفس العميل في الأرشيف ({n} مرة).', 'This invoice was checked before — same number and customer in the archive ({n} times).', { n: inArch }) }); score += 35; }
+        if (inArch) { hits.push({ w: 35, t: T('الفاتورة هذه اتفحصت قبل كذلك — نفس الرقم ونفس العميل في الأرشيف ({n} مرة).', 'This invoice was checked before — same number and customer in the archive ({n} times).', { n: inArch }) }); score += 35; }
       }
       /* ٣) إعادة إصدار: نفس العميل ونفس التاريخ ونفس المبلغ برقم مختلف */
       if (cust && g) {
@@ -75,16 +75,16 @@
         if (past.length >= 3) {
           var mean = past.reduce(function (a, b) { return a + b; }, 0) / past.length;
           var sd = Math.sqrt(past.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / past.length);
-          if (sd > 0 && g > mean + 2 * sd) { hits.push({ w: 20, t: T('المبلغ أعلى بكتير من تاريخ نفس العميل: متوسط {m} وأعلى مبلغ معتاد {h}، والفاتورة دي {g}.', 'Much higher than this customer\u2019s history: average {m}, usual ceiling {h}, this invoice {g}.', { m: money(mean, ''), h: money(mean + 2 * sd, ''), g: money(g, '') }) }); score += 20; }
+          if (sd > 0 && g > mean + 2 * sd) { hits.push({ w: 20, t: T('المبلغ أعلى بكتير من تاريخ نفس العميل: متوسط {m} وأعلى مبلغ معتاد {h}، والفاتورة هذه {g}.', 'Much higher than this customer\u2019s history: average {m}, usual ceiling {h}, this invoice {g}.', { m: money(mean, ''), h: money(mean + 2 * sd, ''), g: money(g, '') }) }); score += 20; }
         }
       }
       if (hits.length) rows.push({ inv: inv, hits: hits, score: Math.min(100, score), g: g, cur: (inv.hdr && inv.hdr.currency) || '' });
     });
     rows.sort(function (a, b) { return b.score - a.score; });
     var h = '';
-    h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة محتاجة مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('مفيش علامة خطر', 'No risk flag'))) + '</span></div>';
+    h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة محتاجة مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('لا يوجد علامة خطر', 'No risk flag'))) + '</span></div>';
     if (!rows.length) {
-      h += '<p class="dwhy">' + E(T('مفيش تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير اللي اتفحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
+      h += '<p class="dwhy">' + E(T('لا يوجد تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير التي اتفحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
     } else {
       h += '<ul class="flist">';
       rows.slice(0, 6).forEach(function (r) {
@@ -94,7 +94,7 @@
       });
       h += '</ul>';
     }
-    h += '<p class="dnote">' + E(T('اللي الأداة مش قادرة تفحصه من غير بيانات أكتر: تغيّر حساب بنكي للمورد، وتحويلات دفع مشبوهة — محتاجة كشف حساب أو بيانات دفع.', 'What the tool cannot check without more data: a changed supplier bank account, and suspicious payment changes — those need a bank statement or payment data.')) + '</p>';
+    h += '<p class="dnote">' + E(T('التي الأداة غير قادرة تفحصه من غير بيانات أكتر: تغيّر حساب بنكي للمورد، وتحويلات دفع مشبوهة — محتاجة كشف حساب أو بيانات دفع.', 'What the tool cannot check without more data: a changed supplier bank account, and suspicious payment changes — those need a bank statement or payment data.')) + '</p>';
     host.innerHTML = h;
     host.hidden = false;
   }

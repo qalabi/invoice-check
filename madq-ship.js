@@ -1,5 +1,5 @@
 /* مدقق — سجل الشحنات: بحري/جوي/بري، بوليصة، ناقل، حالة تتبع، ورديات المناديب.
-   كل البيانات في متصفح المستخدم (localStorage). مفيش سيرفر ومفيش API. */
+   كل البيانات في متصفح المستخدم (localStorage). لا يوجد سيرفر ولا يوجد API. */
 (function () {
   'use strict';
   var KEY = 'madq:ship:v1';
@@ -19,8 +19,8 @@
 
 
   var TXT = {
-    ar: { title: 'سجل الشحنات', chip: 'في متصفحك بس',
-      intro: 'سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.',
+    ar: { title: 'سجل الشحنات', chip: 'في متصفحك فقط',
+      intro: 'سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن أين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات تبقى على جهازك ولا يوجد شيء تُخرج لأي سيرفر.',
       mode: 'النوع', bl: 'رقم البوليصة', carrier: 'الناقل', from: 'من', to: 'إلى', etd: 'ETD', eta: 'ETA', cost: 'تكلفة', cur: 'العملة',
       add: 'أضف الشحنة', csv: 'نزّل CSV', sea: 'بحري', air: 'جوي', land: 'بري',
       saved: 'اتسجلت. الحالة الابتدائية: محجوز.' },
@@ -50,7 +50,7 @@
     var L = lang();
     if (!rows.length) {
       host.innerHTML = '<p class="muted" style="font-size:13px;margin:10px 0">' +
-        T('مفيش شحنات مسجلة. سجّل أول شحنة من الفورم فوق.', 'No shipments yet. Add the first one above.') + '</p>';
+        T('لا يوجد شحنات مسجلة. سجّل أول شحنة من الفورم فوق.', 'No shipments yet. Add the first one above.') + '</p>';
       return;
     }
     var head = L === 'ar'
@@ -77,7 +77,7 @@
     });
     h += '</tbody></table></div>';
     h += '<div class="muted" style="font-size:12px;margin-top:8px">' +
-      T('الإجمالي: ' + rows.length + ' شحنة · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' لسه في الطريق',
+      T('الإجمالي: ' + rows.length + ' شحنة · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' ما زال في الطريق',
         rows.length + ' shipments · ' + rows.filter(function (r) { return r.status !== 'delivered'; }).length + ' still moving') +
       (rows.some(function (r) { return r.cost; }) ? ' · ' + T('تكلفة الشحنات: ', 'Shipment cost: ') + MQMONEY.sumRows(rows.filter(function (r) { return r.cost; }), function (r) { return Number(r.cost || 0); }) : '') + '</div>';
     host.innerHTML = h;

@@ -1,7 +1,7 @@
-/* مدقّق — طبقة القرار: بعد أي فحص، الصفحة متعرضش بيانات بس — بتقول القرار.
-   الأخطاء · الخسارة المحتملة بالرقم · الفواتير اللي لازم تراجعها · مشكلة المخزون ·
-   القرار الأفضل · إزاي تصلح · النتيجة المتوقعة بعد الإصلاح.
-   كل حاجة محسوبة من نتايج الفحص نفسها — مفيش أرقام مخترعة. */
+/* مدقّق — طبقة القرار: بعد أي فحص، الصفحة متعرضش بيانات فقط — تقول القرار.
+   الأخطاء · الخسارة المحتملة بالرقم · الفواتير التي لازم تراجعها · مشكلة المخزون ·
+   القرار الأفضل · كيف تصلح · النتيجة المتوقعة بعد الإصلاح.
+   كل شيء محسوبة من نتايج الفحص نفسها — لا يوجد أرقام مخترعة. */
 (function () {
   'use strict';
   function T(a, e, v) { try { return (typeof window.T === 'function') ? window.T(a, e, v) : a; } catch (x) { return a; } }
@@ -53,7 +53,7 @@
     Object.keys(types).forEach(function (k) { if (/مخزون|كمية|صنف|جرد|stock|quantit/i.test(k)) inventory += types[k]; });
     var decision, why;
     if (bad) { decision = T('متستلمش الفاتورة قبل التصحيح', 'Do not accept the invoice until it is corrected'); why = T('فيها {n} خطأ حرج بيغيّر المبلغ أو البيانات الأساسية.', '{n} hard errors that change the amount or the core details.', { n: bad }); }
-    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('مفيش أخطاء حرجة، بس فيه {n} تنبيه محتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
+    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('لا يوجد أخطاء حرجة، فقط فيه {n} تنبيه محتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
     else { decision = T('اعتمد الفاتورة', 'Approve the invoice'); why = T('الفحص ملقاش أي ملاحظة.', 'The audit found nothing.'); }
 
     var h = '';
@@ -63,19 +63,19 @@
     h += '<div class="di"><span>' + E(T('الخسارة المحتملة', 'Money at risk')) + '</span><b class="' + (tot > 0 ? 'red' : 'ok') + '">' + E(money(tot, cur, dp)) + '</b></div>';
     h += '<div class="di"><span>' + E(T('أخطاء حرجة', 'Hard errors')) + '</span><b>' + bad + '</b></div>';
     h += '<div class="di"><span>' + E(T('تنبيهات', 'Warnings')) + '</span><b>' + warn + '</b></div>';
-    h += '<div class="di"><span>' + E(T('مشكلة مخزون', 'Inventory problem')) + '</span><b>' + (inventory ? E(T('{n} بند', '{n} lines', { n: inventory })) : E(T('مفيش', 'None'))) + '</b></div>';
+    h += '<div class="di"><span>' + E(T('مشكلة مخزون', 'Inventory problem')) + '</span><b>' + (inventory ? E(T('{n} بند', '{n} lines', { n: inventory })) : E(T('لا يوجد', 'None'))) + '</b></div>';
     h += '</div>';
     if (invRows.length > 1) {
       var need = invRows.filter(function (r) { return r.total > 0; }).slice(0, 3);
       h += '<div class="dsec"><b>' + E(T('فواتير لازم تراجعها الأول', 'Invoices to review first')) + '</b><ul>';
-      if (!need.length) h += '<li>' + E(T('مفيش فاتورة عليها مبلغ مفتوح.', 'No invoice carries an open amount.')) + '</li>';
+      if (!need.length) h += '<li>' + E(T('لا يوجد فاتورة عليها مبلغ مفتوح.', 'No invoice carries an open amount.')) + '</li>';
       need.forEach(function (r) {
         h += '<li>' + E((r.inv.hdr && r.inv.hdr.invoiceNo) || T('فاتورة من غير رقم', 'Invoice with no number')) + ' — <b>' + E(money(r.total, r.cur, r.dp)) + '</b> · ' + E(T('{n} ملاحظة', '{n} notes', { n: r.n })) + '</li>';
       });
       h += '</ul></div>';
     }
     if (topFix.length) {
-      h += '<div class="dsec"><b>' + E(T('إزاي تصلح', 'How to fix it')) + '</b><ol>';
+      h += '<div class="dsec"><b>' + E(T('كيف تصلح', 'How to fix it')) + '</b><ol>';
       topFix.forEach(function (f) { h += '<li>' + E(f.fix) + '</li>'; });
       h += '</ol></div>';
     }
@@ -89,7 +89,7 @@
     build();
     if (window.MutationObserver) new MutationObserver(build).observe(issues, { childList: true, subtree: true });
     var go = window.go;
-    if (typeof go === 'function') { /* التحديث بيحصل بالمراقب */ }
+    if (typeof go === 'function') { /* التحديث يحدث بالمراقب */ }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

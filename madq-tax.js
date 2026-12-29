@@ -1,6 +1,6 @@
 /* ==========================================================================
    مدقق · الفحص الضريبي
-   سبع شاشات على نفس بيانات الفاتورة اللي الأداة بتقراها:
+   سبع شاشات على نفس بيانات الفاتورة التي الأداة بتقراها:
    1) قواعد فحص عامة لأي فاتورة من أي بلد (بيانات الطرفين، الرقم الضريبي، التكويد،
       التوقيع الإلكتروني، التاريخ داخل الفترة، النسبة) على معايير مفتوحة عالمية
    2) تدقيق على مستوى السطر (مجموع السطر، ضريبة السطر، التقريب، الخصم قبل/بعد الضريبة)
@@ -10,8 +10,8 @@
    6) لوحة الشهر (المصروف الضريبي، أكبر الموردين، أنواع الأخطاء، اتجاه 6 شهور)
    7) تقرير للمراجع (طباعة/PDF + لينك بيقف عن العمل بعد مدة)
 
-   مفيش رقم بيتكتب بالإيد هنا: كل رقم محسوب من الملف أو من السجل.
-   والقواعد كلها مربوطة بمصدرها المكتوب، وأي حاجة مش موثّقة بتظهر «اتخطت» مش «خطأ».
+   لا يوجد رقم بيتكتب بالإيد هنا: كل رقم محسوب من الملف أو من السجل.
+   والقواعد كلها مربوطة بمصدرها المكتوب، وأي شيء غير موثّقة تظهر «اتخطت» غير «خطأ».
    ========================================================================== */
 (function () {
   'use strict';
@@ -75,7 +75,7 @@
       .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); });
   }
 
-  /* ---------- الفاتورة اللي مفتوحة دلوقتي ---------- */
+  /* ---------- الفاتورة التي مفتوحة الآن ---------- */
   function invNow() {
     try { if (typeof CUR === 'function') return CUR(); } catch (e) {}
     try { if (typeof S !== 'undefined' && S && S.invoices) return S.invoices[S.cur] || null; } catch (e2) {}
@@ -202,7 +202,7 @@
     var calc = (10 - (sum % 10)) % 10;
     return calc === check;
   }
-  /* المعايير اللي بتتطبق: اللي مكتوب في ملف الفاتورة، وبعده اللي المستخدم كتبه فوق. مفيش أي بلد مفترض. */
+  /* المعايير ما تتطبق: التي مكتوب في ملف الفاتورة، وبعده التي المستخدم كتبه فوق. لا يوجد أي بلد مفترض. */
   function refParams(i) {
     var p = (i && i.profile) || {};
     var rate = Number(p.vatRate) > 0 ? Number(p.vatRate) : (n2(i && i.hdr && i.hdr.vatRate) > 0 ? n2(i.hdr.vatRate) : null);
@@ -249,16 +249,16 @@
     var no = invNoOf(i);
     var same = no ? (dupNumbers()[norm(no)] || []).filter(function (c) { return c.key !== recKeyOf(i); }) : [];
     if (!no) {
-      out.push({ id: 'R1', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'), why: t('الفاتورة مفيهاش رقم.', 'The invoice has no number.'), fix: t('اكتب رقم الفاتورة زي ما هو في نظامك.', 'Enter the invoice number as it is in your system.'), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
+      out.push({ id: 'R1', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'), why: t('الفاتورة مفيهاش رقم.', 'The invoice has no number.'), fix: t('اكتب رقم الفاتورة مثل ما هو في نظامك.', 'Enter the invoice number as it is in your system.'), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
     } else if (same.length) {
       out.push({
         id: 'R1', sev: 'bad', title: t('رقم الفاتورة', 'Invoice number'),
-        why: t('الرقم «{no}» متسجل قبل كده {n} مرة في السجل (آخر مرة: {d}).', 'The number "{no}" is already in the record {n} time(s) (last: {d}).', { no: no, n: same.length, d: String(same[same.length - 1].date || '—') }),
-        fix: t('لو دي فاتورة تانية بنفس الرقم، الرقم لازم يتغيّر. ولو نفس الفاتورة، دي تكرار في الأرشيف.', 'If this is a different invoice with the same number, the number must change. If it is the same invoice, this is a duplicate in the archive.'),
+        why: t('الرقم «{no}» متسجل قبل كذلك {n} مرة في السجل (آخر مرة: {d}).', 'The number "{no}" is already in the record {n} time(s) (last: {d}).', { no: no, n: same.length, d: String(same[same.length - 1].date || '—') }),
+        fix: t('لو هذه فاتورة تانية بنفس الرقم، الرقم لازم يتغيّر. ولو نفس الفاتورة، هذه تكرار في الأرشيف.', 'If this is a different invoice with the same number, the number must change. If it is the same invoice, this is a duplicate in the archive.'),
         ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL
       });
     } else {
-      out.push({ id: 'R1', sev: 'ok', title: t('رقم الفاتورة', 'Invoice number'), why: t('الرقم «{no}» موجود ومش متسجل قبل كده.', 'The number "{no}" is present and not already in the record.', { no: no }), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
+      out.push({ id: 'R1', sev: 'ok', title: t('رقم الفاتورة', 'Invoice number'), why: t('الرقم «{no}» موجود وغير متسجل قبل كذلك.', 'The number "{no}" is present and not already in the record.', { no: no }), ref: t('رقم فريد لكل فاتورة', 'one unique number per invoice'), src: SRC_UBL });
     }
 
     /* R2 تاريخ الإصدار */
@@ -267,7 +267,7 @@
     if (!dateOf(i)) {
       out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('الفاتورة مفيهاش تاريخ إصدار.', 'The invoice has no issue date.'), fix: t('اكتب تاريخ الإصدار.', 'Enter the issue date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else if (!dObj) {
-      out.push({ id: 'R2', sev: 'warn', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ «{v}» مش بصيغة أقدر أقراها.', 'The date "{v}" is not in a format I can read.', { v: dateOf(i) }), fix: t('اكتب التاريخ زي 2026-12-02.', 'Write the date as 2026-12-02.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
+      out.push({ id: 'R2', sev: 'warn', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('التاريخ «{v}» لا صيغة أقدر أقراها.', 'The date "{v}" is not in a format I can read.', { v: dateOf(i) }), fix: t('اكتب التاريخ مثل 2026-12-02.', 'Write the date as 2026-12-02.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else if (inPeriod(i, per) === false) {
       out.push({ id: 'R2', sev: 'bad', title: t('تاريخ الإصدار داخل الفترة', 'Issue date inside the period'), why: t('تاريخ الفاتورة {d} برّه الفترة المختارة ({p}).', 'The invoice date {d} is outside the selected period ({p}).', { d: dateOf(i), p: monthLabel(per) }), fix: t('غيّر الفترة من فوق، أو راجع تاريخ الفاتورة.', 'Change the period above, or check the invoice date.'), ref: t('الفترة: {p}', 'Period: {p}', { p: monthLabel(per) }), src: SRC_UBL });
     } else {
@@ -277,7 +277,7 @@
     /* R3 بيانات الطرف الآخر */
     var party = partyOf(i);
     if (!party) {
-      out.push({ id: 'R3', sev: 'bad', title: t('اسم الطرف الآخر', 'Other party name'), why: t('مفيش اسم للطرف التاني (المورّد أو العميل) في الفاتورة.', 'The invoice carries no name for the other party (supplier or customer).'), fix: t('اكتب اسم الطرف التاني زي ما هو مسجل عندك.', 'Enter the other party name as registered with you.'), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
+      out.push({ id: 'R3', sev: 'bad', title: t('اسم الطرف الآخر', 'Other party name'), why: t('لا يوجد اسم للطرف التاني (المورّد أو العميل) في الفاتورة.', 'The invoice carries no name for the other party (supplier or customer).'), fix: t('اكتب اسم الطرف التاني مثل ما هو مسجل عندك.', 'Enter the other party name as registered with you.'), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
     } else if (party.length < 3) {
       out.push({ id: 'R3', sev: 'warn', title: t('اسم الطرف الآخر', 'Other party name'), why: t('الاسم «{v}» قصير جدًا.', 'The name "{v}" is very short.', { v: party }), fix: t('راجع الاسم.', 'Check the name.'), ref: t('بيانات الطرفين في الفاتورة', 'both parties named on the invoice'), src: SRC_PEPPOL });
     } else {
@@ -289,19 +289,19 @@
     if (!taxNo) {
       out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الفاتورة مفيهاش رقم ضريبي.', 'The invoice carries no tax number.'), fix: t('اكتب الرقم الضريبي للطرف التاني في خانته.', 'Enter the other party tax number in its field.'), ref: t('الرقم الضريبي للطرفين', 'tax number for both parties'), src: SRC_PEPPOL });
     } else if (ref.digitsOnly && !/^\d+$/.test(taxNo)) {
-      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}»، والمعيار عندك أرقام بس.', 'The number contains letters or symbols: "{v}", and your standard is digits only.', { v: taxNo }), fix: t('خليه أرقام بس، أو غيّر الشكل في معايير الفحص.', 'Make it digits only, or change the shape in the check settings.'), ref: t('أرقام بس', 'digits only'), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم فيه حروف أو رموز: «{v}»، والمعيار عندك أرقام فقط.', 'The number contains letters or symbols: "{v}", and your standard is digits only.', { v: taxNo }), fix: t('خليه أرقام بس، أو غيّر الشكل في معايير الفحص.', 'Make it digits only, or change the shape in the check settings.'), ref: t('أرقام فقط', 'digits only'), src: SRC_PEPPOL });
     } else if (ref.taxNoLen && taxNo.length !== ref.taxNoLen) {
-      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} خانة، والطول اللي محدد {b}.', 'The number is {a} characters and the set length is {b}.', { a: taxNo.length, b: ref.taxNoLen }), fix: t('راجع الرقم، أو غيّر الطول من فوق.', 'Check the number, or change the length above.'), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} خانة، والطول التي محدد {b}.', 'The number is {a} characters and the set length is {b}.', { a: taxNo.length, b: ref.taxNoLen }), fix: t('راجع الرقم، أو غيّر الطول من فوق.', 'Check the number, or change the length above.'), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
     } else if (!ref.taxNoLen) {
-      out.push({ id: 'R4', sev: 'note', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم موجود ({v})، بس مفيش طول أو شكل محدد أقارن بيه. حدد الطول من فوق لو عندك معيار.', 'The number is present ({v}), but no length or shape is set to compare against. Set the length above if you have a standard.', { v: taxNo }), ref: t('الطول مش محدد', 'length not set'), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'note', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم موجود ({v})، فقط لا يوجد طول أو شكل محدد أقارن بيه. حدد الطول من فوق لو عندك معيار.', 'The number is present ({v}), but no length or shape is set to compare against. Set the length above if you have a standard.', { v: taxNo }), ref: t('الطول غير محدد', 'length not set'), src: SRC_PEPPOL });
     } else {
-      out.push({ id: 'R4', sev: 'ok', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {n} خانة، وده الطول المحدد.', 'The number is {n} characters, the set length.', { n: taxNo.length }), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'ok', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {n} خانة، وهذا الطول المحدد.', 'The number is {n} characters, the set length.', { n: taxNo.length }), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
     }
 
     /* R5 تكويد الأصناف */
     var noCode = lines.filter(function (l) { return !String(l.code == null ? '' : l.code).trim(); });
     if (!lines.length) {
-      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('مفيش سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
+      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('لا يوجد سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else if (!noCode.length) {
       out.push({ id: 'R5', sev: 'ok', title: t('تكويد الأصناف', 'Item coding'), why: t('كل السطور ({n}) ليها كود صنف مكتوب.', 'All {n} lines carry an item code.', { n: lines.length }), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else {
@@ -318,23 +318,23 @@
     var wrongLen = ref.codeLen ? withCode.filter(function (l) { return latin(l.code).replace(/\D/g, '').length !== ref.codeLen; }) : [];
     var badCheck = withCode.filter(function (l) { var g = gs1ok(l.code); return g === false; });
     if (!withCode.length) {
-      out.push({ id: 'R6', sev: 'note', title: t('شكل كود الصنف', 'Item code format'), why: t('مفيش أكواد في الملف، فشكل الكود مااتفحصش.', 'The file has no codes, so the code format was not checked.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+      out.push({ id: 'R6', sev: 'note', title: t('شكل كود الصنف', 'Item code format'), why: t('لا يوجد أكواد في الملف، فشكل الكود مااتفحصش.', 'The file has no codes, so the code format was not checked.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
     } else if (!wrongLen.length && !badCheck.length) {
-      out.push({ id: 'R6', sev: 'ok', title: t('شكل كود الصنف', 'Item code format'), why: t('كل الأكواد سليمة' + (ref.codeLen ? ' وطولها {n} رقم' : '') + '، ورقم التحقق (GS1) صح في الأكواد اللي 13 أو 14 رقم.', 'Every code is valid' + (ref.codeLen ? ' and {n} digits long' : '') + ', and the GS1 check digit is right on the 13- or 14-digit codes.', { n: ref.codeLen }), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+      out.push({ id: 'R6', sev: 'ok', title: t('شكل كود الصنف', 'Item code format'), why: t('كل الأكواد سليمة' + (ref.codeLen ? ' وطولها {n} رقم' : '') + '، ورقم التحقق (GS1) صح في الأكواد التي 13 أو 14 رقم.', 'Every code is valid' + (ref.codeLen ? ' and {n} digits long' : '') + ', and the GS1 check digit is right on the 13- or 14-digit codes.', { n: ref.codeLen }), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
     } else {
       var parts = [];
-      if (wrongLen.length) parts.push(t('{n} كود طوله مش {m} رقم', '{n} codes are not {m} digits', { n: wrongLen.length, m: ref.codeLen }));
+      if (wrongLen.length) parts.push(t('{n} كود طوله غير {m} رقم', '{n} codes are not {m} digits', { n: wrongLen.length, m: ref.codeLen }));
       if (badCheck.length) parts.push(t('{n} كود رقم التحقق فيه غلط (GS1)', '{n} codes have a wrong GS1 check digit', { n: badCheck.length }));
-      out.push({ id: 'R6', sev: 'warn', title: t('شكل كود الصنف', 'Item code format'), why: parts.join(' · ') + '.', fix: t('راجع الأكواد دي مع مصدر التكويد عندك.', 'Check these codes against your coding source.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
+      out.push({ id: 'R6', sev: 'warn', title: t('شكل كود الصنف', 'Item code format'), why: parts.join(' · ') + '.', fix: t('راجع الأكواد هذه مع مصدر التكويد عندك.', 'Check these codes against your coding source.'), ref: t('معيار GS1', 'GS1 standard'), src: SRC_GS1 });
     }
 
     /* R7 نسبة الضريبة */
     if (rt == null) {
-      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش نسبة ضريبة في الفاتورة ولا في المعايير، فمافيش نسبة أقارن بيها. اكتب النسبة المرجعية من فوق لو عندك واحدة.', 'There is no VAT rate on the invoice or in the settings, so there is nothing to compare against. Enter a reference rate above if you have one.'), ref: t('نسبة مرجعية', 'a reference rate'), src: SRC_PEPPOL });
+      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('لا يوجد نسبة ضريبة في الفاتورة ولا في المعايير، فلا يوجد نسبة أقارن بيها. اكتب النسبة المرجعية من فوق لو عندك واحدة.', 'There is no VAT rate on the invoice or in the settings, so there is nothing to compare against. Enter a reference rate above if you have one.'), ref: t('نسبة مرجعية', 'a reference rate'), src: SRC_PEPPOL });
     } else if (net != null && net > 0 && vat != null) {
       var eff = Math.round((vat / net) * 10000) / 100;
       if (Math.abs(eff - rt) <= 0.01) {
-        out.push({ id: 'R7', sev: 'ok', title: t('نسبة الضريبة', 'VAT rate'), why: t('الضريبة على الفاتورة {v}، يعني {p}% من الصافي، مطابقة للنسبة المرجعية.', 'Invoice VAT is {v}, which is {p}% of the subtotal, matching the reference rate.', { v: money2(vat, i), p: rt }), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
+        out.push({ id: 'R7', sev: 'ok', title: t('نسبة الضريبة', 'VAT rate'), why: t('الضريبة على الفاتورة {v}، أي {p}% من الصافي، مطابقة للنسبة المرجعية.', 'Invoice VAT is {v}, which is {p}% of the subtotal, matching the reference rate.', { v: money2(vat, i), p: rt }), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
       } else {
         out.push({
           id: 'R7', sev: 'bad', title: t('نسبة الضريبة', 'VAT rate'),
@@ -344,21 +344,21 @@
         });
       }
     } else {
-      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('مفيش صافي أو ضريبة كفاية لحساب النسبة.', 'There is not enough subtotal or VAT to compute the rate.'), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
+      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('لا يوجد صافي أو ضريبة كفاية لحساب النسبة.', 'There is not enough subtotal or VAT to compute the rate.'), ref: t('النسبة: {p}%', 'Rate: {p}%', { p: rt }), src: SRC_PEPPOL });
     }
 
     /* R8 الختم أو التوقيع الإلكتروني */
     out.push({
       id: 'R8', sev: 'note', title: t('الختم أو التوقيع الإلكتروني', 'Electronic seal or signature'),
-      why: t('الملف اللي معانا جدول بيانات، ومفيهوش ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة نفسه، وأداة مدقق بتفحص البيانات ومش بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by the billing system itself; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
-      fix: t('لو الفاتورة دي هتتبعت لنظام أو جهة بتطلب توقيع إلكتروني، اتأكد إن نظام الإصدار بيختمها قبل الإرسال.', 'If this invoice goes to a system or a party that requires an electronic signature, make sure the issuing system seals it before sending.'),
+      why: t('الملف التي معانا جدول بيانات، ومفيهوش ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة نفسه، وأداة مدقق بتفحص البيانات وغير بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by the billing system itself; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
+      fix: t('لو الفاتورة هذه هتتبعت لنظام أو جهة بتطلب توقيع إلكتروني، اتأكد إن نظام الإصدار بيختمها قبل الإرسال.', 'If this invoice goes to a system or a party that requires an electronic signature, make sure the issuing system seals it before sending.'),
       ref: t('توقيع أو ختم إلكتروني للفاتورة', 'an electronic signature or seal on the invoice'), src: SRC_PEPPOL
     });
 
     /* R9 العملة */
     var cur = curCode(i);
     if (!cur) {
-      out.push({ id: 'R9', sev: 'warn', title: t('عملة الفاتورة', 'Invoice currency'), why: t('مفيش عملة مكتوبة في الفاتورة، والمبالغ من غير عملة مش واضحة للطرف التاني.', 'No currency is written on the invoice, and amounts without a currency are unclear to the other party.'), fix: t('اكتب العملة (زي USD أو EUR أو أي عملة تتعاملوا بيها).', 'Write the currency (such as USD, EUR or whatever you trade in).'), ref: t('عملة الفاتورة', 'invoice currency'), src: SRC_PEPPOL });
+      out.push({ id: 'R9', sev: 'warn', title: t('عملة الفاتورة', 'Invoice currency'), why: t('لا يوجد عملة مكتوبة في الفاتورة، والمبالغ من غير عملة غير واضحة للطرف التاني.', 'No currency is written on the invoice, and amounts without a currency are unclear to the other party.'), fix: t('اكتب العملة (مثل USD أو EUR أو أي عملة تتعاملوا بيها).', 'Write the currency (such as USD, EUR or whatever you trade in).'), ref: t('عملة الفاتورة', 'invoice currency'), src: SRC_PEPPOL });
     } else {
       out.push({ id: 'R9', sev: 'ok', title: t('عملة الفاتورة', 'Invoice currency'), why: t('العملة مكتوبة: {v}.', 'The currency is present: {v}.', { v: cur }), ref: t('عملة الفاتورة', 'invoice currency'), src: SRC_PEPPOL });
     }
@@ -448,15 +448,15 @@
   function readMatchFile(file, kind) {
     if (typeof readWorkbook !== 'function') return Promise.reject(new Error('no reader'));
     return readWorkbook(file).then(function (wb) {
-      if (!wb || wb.error) throw new Error((wb && wb.error) || t('مش قادر أقرا الملف', 'cannot read the file'));
+      if (!wb || wb.error) throw new Error((wb && wb.error) || t('غير قادر أقرا الملف', 'cannot read the file'));
       var found = null;
       (wb.sheets || []).some(function (sh) {
         var g = detectSimple(sh.rows);
         if (g && g.data.length) { found = g; found.sheet = sh.name; return true; }
         return false;
       });
-      if (!found) throw new Error(t('مفيش جدول بأعمدة مفهومة (كود، كمية، سعر).', 'No table with recognisable columns (code, quantity, price).'));
-      if (found.map.code === undefined) throw new Error(t('مفيش عمود كود في الملف.', 'The file has no code column.'));
+      if (!found) throw new Error(t('لا يوجد جدول بأعمدة مفهومة (كود، كمية، سعر).', 'No table with recognisable columns (code, quantity, price).'));
+      if (found.map.code === undefined) throw new Error(t('لا يوجد عمود كود في الملف.', 'The file has no code column.'));
       var out = [];
       found.data.forEach(function (cells) {
         var code = String(cells[found.map.code] == null ? '' : cells[found.map.code]).trim();
@@ -480,10 +480,10 @@
       if (grn) grnRow = grn.rows.filter(function (x) { return norm(x.code) === code; })[0] || null;
       var q = n2(l.qty), p = n2(l.price);
       var d = { rowNo: l.rowNo, code: l.code, desc: l.desc, qty: q, price: p, po: poRow, grn: grnRow, issues: [] };
-      if (po && !poRow) d.issues.push(t('مش في أمر الشراء', 'not in the purchase order'));
+      if (po && !poRow) d.issues.push(t('غير في أمر الشراء', 'not in the purchase order'));
       if (poRow && poRow.qty != null && q != null && Math.abs(poRow.qty - q) > 0.0001) d.issues.push(t('الكمية مختلفة عن أمر الشراء ({a} مقابل {b})', 'quantity differs from the order ({a} against {b})', { a: fmt(q), b: fmt(poRow.qty) }));
       if (poRow && poRow.price != null && p != null && Math.abs(poRow.price - p) > 0.005) d.issues.push(t('السعر مختلف عن أمر الشراء ({a} مقابل {b})', 'price differs from the order ({a} against {b})', { a: fmt(p), b: fmt(poRow.price) }));
-      if (grn && !grnRow) d.issues.push(t('مفيش إذن استلام للبند', 'no goods receipt for the item'));
+      if (grn && !grnRow) d.issues.push(t('لا يوجد إذن استلام للبند', 'no goods receipt for the item'));
       if (grnRow && grnRow.qty != null && q != null && Math.abs(grnRow.qty - q) > 0.0001) d.issues.push(t('المستلم {a} والمفوتر {b}', 'received {a} but invoiced {b}', { a: fmt(grnRow.qty), b: fmt(q) }));
       d.ok = !d.issues.length;
       return d;
@@ -597,9 +597,9 @@
       return { a: t('الفاتورة فيها {n} سطر.', 'The invoice has {n} lines.', { n: (i.lines || []).length }), w: t('عدد سطور الجدول في الملف.', 'The number of rows in the file table.') };
     }
     if (has('الضريبه', 'ضريبه', 'vat', 'tax')) {
-      if (vat == null) return { a: t('مفيش ضريبة محسوبة في الملف ده.', 'There is no VAT computed in this file.'), w: '' };
+      if (vat == null) return { a: t('لا يوجد ضريبة محسوبة في الملف هذا.', 'There is no VAT computed in this file.'), w: '' };
       return {
-        a: t('الضريبة {v} · يعني {p}% من الصافي {n}.', 'VAT is {v} · that is {p}% of the subtotal {n}.', { v: money2(vat, i), p: rt == null ? '·' : rt, n: money2(net, i) }),
+        a: t('الضريبة {v} · أي {p}% من الصافي {n}.', 'VAT is {v} · that is {p}% of the subtotal {n}.', { v: money2(vat, i), p: rt == null ? '·' : rt, n: money2(net, i) }),
         w: t('محسوبة من سطور الملف، ومقارنة بالإجمالي المكتوب في الفاتورة.', 'Computed from the file lines and compared with the totals written on the invoice.')
       };
     }
@@ -611,19 +611,19 @@
     }
     if (has('اكبر', 'اغلي', 'أعلى سطر', 'biggest', 'largest')) {
       var b = biggestLine(i, 'max');
-      if (!b) return { a: t('مفيش سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
+      if (!b) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
       return { a: t('أكبر بند: {d} (كود {c}) بـ {v} في السطر {r}.', 'Biggest item: {d} (code {c}) at {v}, line {r}.', { d: b.l.desc || '·', c: b.l.code || '·', v: money2(b.v, i), r: b.l.rowNo }), w: t('أعلى إجمالي سطر في الملف.', 'The highest line total in the file.') };
     }
     if (has('ارخص', 'اقل', 'smallest', 'cheapest')) {
       var s = biggestLine(i, 'min');
-      if (!s) return { a: t('مفيش سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
+      if (!s) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
       return { a: t('أصغر بند: {d} بـ {v} في السطر {r}.', 'Smallest item: {d} at {v}, line {r}.', { d: s.l.desc || '·', v: money2(s.v, i), r: s.l.rowNo }), w: '' };
     }
     if (has('مورد', 'العميل', 'اسم', 'supplier', 'vendor', 'customer')) {
       var party = partyOf(i);
       return party
         ? { a: t('الاسم المكتوب على الفاتورة: {v}.', 'The name on the invoice is {v}.', { v: party }), w: t('من خانة الاسم في رأس الفاتورة.', 'From the name field in the invoice header.') }
-        : { a: t('مفيش اسم مكتوب في رأس الفاتورة.', 'No name is written in the invoice header.'), w: '' };
+        : { a: t('لا يوجد اسم مكتوب في رأس الفاتورة.', 'No name is written in the invoice header.'), w: '' };
     }
     if (has('رقم الفاتوره', 'رقم فاتوره', 'invoice no', 'number')) {
       return { a: invNoOf(i) ? t('رقم الفاتورة {v}.', 'The invoice number is {v}.', { v: invNoOf(i) }) : t('الفاتورة مفيهاش رقم.', 'The invoice has no number.'), w: '' };
@@ -634,7 +634,7 @@
     if (has('خطا', 'اخطاء', 'ملاحظات', 'مشاكل', 'errors', 'issues')) {
       var bad = findCount(i, 'bad'), warn = findCount(i, 'warn');
       var total = (i.findings || []).length;
-      if (!total) return { a: t('مفيش ملاحظات على الفاتورة دي.', 'There are no notes on this invoice.'), w: t('من نتيجة آخر فحص.', 'From the last check result.') };
+      if (!total) return { a: t('لا توجد ملاحظات على الفاتورة هذه.', 'There are no notes on this invoice.'), w: t('من نتيجة آخر فحص.', 'From the last check result.') };
       return { a: t('فيه {n}: {b}، و{w}.', 'There are {n}: {b}, and {w}.', { n: (window.noteCount ? noteCount(total) : total), b: (window.errorCount ? errorCount(bad) : bad), w: (window.reviewCount ? reviewCount(warn) : warn) }), w: t('من نتيجة آخر فحص في تبويب النتائج.', 'From the last check result.') };
     }
     if (has('مكرر', 'تكرار', 'duplicate')) {
@@ -646,12 +646,12 @@
       });
       var dup = Object.keys(codes).filter(function (k) { return codes[k] > 1; });
       return dup.length
-        ? { a: t('فيه {n} كود متكرر في الملف.', 'There are {n} repeated codes in the file.', { n: dup.length }), w: t('أكواد بتظهر في أكتر من سطر.', 'Codes that appear on more than one line.') }
-        : { a: t('مفيش أكواد مكررة في الملف.', 'There are no repeated codes in the file.'), w: '' };
+        ? { a: t('فيه {n} كود متكرر في الملف.', 'There are {n} repeated codes in the file.', { n: dup.length }), w: t('أكواد تظهر في أكتر من سطر.', 'Codes that appear on more than one line.') }
+        : { a: t('لا يوجد أكواد مكررة في الملف.', 'There are no repeated codes in the file.'), w: '' };
     }
     if (has('ضريبه اعلى', 'اعلى ضريبه', 'highest vat')) {
       var rows = (i.lines || []).filter(function (l) { return l.lv != null; });
-      if (!rows.length) return { a: t('مفيش عمود ضريبة على السطور.', 'There is no per-line VAT column.'), w: '' };
+      if (!rows.length) return { a: t('لا يوجد عمود ضريبة على السطور.', 'There is no per-line VAT column.'), w: '' };
       rows.sort(function (a, b) { return n2(b.lv) - n2(a.lv); });
       return { a: t('أعلى ضريبة سطر: {v} في السطر {r} ({d}).', 'Highest line VAT: {v} on line {r} ({d}).', { v: money2(n2(rows[0].lv), i), r: rows[0].rowNo, d: rows[0].desc || '·' }), w: '' };
     }
@@ -672,7 +672,7 @@
       };
     }
     return {
-      a: t('مش لاقي السؤال ده في الملف. أقدر أجاوب عن: الإجمالي، الضريبة، الصافي، عدد السطور، أكبر وأصغر بند، اسم المورد، رقم الفاتورة، التاريخ، الملاحظات، والأكواد المكررة · أو اسم/كود صنف معين.', 'I cannot find that in the file. I can answer about: the total, VAT, subtotal, line count, biggest and smallest item, the name, invoice number, date, notes, repeated codes · or a specific item name/code.'),
+      a: t('لم يجد السؤال هذا في الملف. أقدر أجاوب عن: الإجمالي، الضريبة، الصافي، عدد السطور، أكبر وأصغر بند، اسم المورد، رقم الفاتورة، التاريخ، الملاحظات، والأكواد المكررة · أو اسم/كود صنف معين.', 'I cannot find that in the file. I can answer about: the total, VAT, subtotal, line count, biggest and smallest item, the name, invoice number, date, notes, repeated codes · or a specific item name/code.'),
       w: ''
     };
   }
@@ -759,7 +759,7 @@
       + ' · ' + E(t('ومعيار أكواد الأصناف GS1 على ', 'and the GS1 item-code standard at ')) + ' ' + E(SRC_GS1) + '</div>';
   }
 
-  /* ---------- المبلغ اللي كل قاعدة بتحرّكه (محسوب من الفاتورة نفسها) ---------- */
+  /* ---------- المبلغ التي كل قاعدة بتحرّكه (محسوب من الفاتورة نفسها) ---------- */
   function lineValue(l) {
     if (!l) return 0;
     if (l.lt != null && isFinite(n2(l.lt))) return Math.abs(n2(l.lt));
@@ -818,8 +818,8 @@
     var head = '<div class="mi-kpis">'
       + kpi(t('قواعد مطابقة', 'Rules passed'), String(ok), t('من {n} قاعدة', 'of {n} rules', { n: rules.length }))
       + kpi(t('مخالفة', 'Violations'), String(bad), t('محتاجة تعديل قبل الإرسال', 'fix before sending'))
-      + kpi(t('محتاجة مراجعة', 'To review'), String(warn), t('مش مخالفة صريحة', 'not a clear violation'))
-      + kpi(t('المال على المحك', 'Money at stake'), money2(rm.total, i), t('قيمة السطور أو الفروق اللي القواعد شايفاها', 'line value or the gaps the rules see'))
+      + kpi(t('محتاجة مراجعة', 'To review'), String(warn), t('غير مخالفة صريحة', 'not a clear violation'))
+      + kpi(t('المال على المحك', 'Money at stake'), money2(rm.total, i), t('قيمة السطور أو الفروق التي القواعد شايفاها', 'line value or the gaps the rules see'))
       + kpi(t('الفترة المفحوصة', 'Period checked'), monthLabel(per), t('تاريخ الفاتورة لازم يكون جواها', 'the invoice date must fall inside it'))
       + '</div>';
 
@@ -832,7 +832,7 @@
       + '<input type="number" id="mtRate" min="0" max="100" step="0.01" value="' + E(st.rate == null || st.rate === '' ? '' : String(st.rate)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
       + '<label style="font-size:12px;color:var(--ink2)">' + E(t('طول الرقم الضريبي', 'Tax number length')) + '<br>'
       + '<input type="number" id="mtTaxLen" min="0" max="40" step="1" value="' + E(st.taxLen == null || st.taxLen === '' ? '' : String(st.taxLen)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
-      + '<div class="mi-cap" style="margin:0;max-width:48ch">' + E(t('الفحص شغال على أي فاتورة من أي بلد من غير أي افتراض. اللي تسيبه فاضي، الفحص اللي بيعتمد عليه بيتكتب «ملاحظة» أو بيتخطى، مش «خطأ».',
+      + '<div class="mi-cap" style="margin:0;max-width:48ch">' + E(t('الفحص شغال على أي فاتورة من أي بلد من غير أي افتراض. التي تسيبه فاضي، الفحص ما يعتمد عليه بيتكتب «ملاحظة» أو بيتخطى، غير «خطأ».',
         'The check works on any invoice from anywhere with no assumptions. Anything you leave empty turns the dependent check into a note or a skip, never an error.')) + '</div>'
       + '</div></div>';
 
@@ -848,7 +848,7 @@
     return head + controls + srcLine()
       + '<div class="mi-card"><div class="mi-h">' + E(t('القواعد واحدة واحدة', 'Rule by rule')) + '<span class="mi-hs">' + E(t('كل قاعدة بمرجعها', 'each rule with its reference')) + '</span></div>'
       + '<div class="table-scroll"><table class="mi-table"><thead><tr><th>#</th><th>' + E(t('القاعدة', 'Rule')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('المبلغ', 'Amount')) + '</th><th>' + E(t('النتيجة', 'Result')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      + '<div class="mi-cap">' + E(t('المصادر معايير مفتوحة ومستخدمة عالميًا، مش قواعد بلد معيّن. وأي نتيجة هنا إرشادية، والمراجعة النهائية على المحاسب.',
+      + '<div class="mi-cap">' + E(t('المصادر معايير مفتوحة ومستخدمة عالميًا، غير قواعد بلد معيّن. وأي نتيجة هنا إرشادية، والمراجعة النهائية على المحاسب.',
         'The sources are open standards used worldwide, not one country\u2019s rules. Any result here is indicative; the final review is the accountant\u2019s.')) + '</div></div>';
   }
 
@@ -859,16 +859,16 @@
       + kpi(t('سطور مطابقة', 'Matching lines'), String(s.ok), t('من {n}', 'of {n}', { n: s.n }))
       + kpi(t('فروق حسابية', 'Arithmetic errors'), String(s.bad), t('إجمالي الفرق {v}', 'total difference {v}', { v: money2(s.totalDiff, i) }))
       + kpi(t('فروق تقريب', 'Rounding'), String(s.rounding), t('أقل من {v} للسطر', 'under {v} per line', { v: fmt2(TOL) }))
-      + kpi(t('فرق في الضريبة بس', 'VAT-only difference'), String(s.vatOnly), t('الإجمالي سليم والضريبة لأ', 'total right, VAT not'))
+      + kpi(t('فرق في الضريبة فقط', 'VAT-only difference'), String(s.vatOnly), t('الإجمالي سليم والضريبة لأ', 'total right, VAT not'))
       + '</div>';
 
     var disc = '';
     if (s.before || s.after) {
       disc = '<div class="mi-note">' + E(t('الخصم: {b} سطر محسوب قبل الضريبة و{a} سطر بعد الضريبة.', 'Discount: {b} line(s) before VAT and {a} line(s) after VAT.', { b: s.before, a: s.after }))
-        + (s.afterMoney ? ' ' + E(t('فرق الضريبة في السطور دي {v} · راجع مع المحاسب الطريقة المعتمدة عندكم.', 'The VAT difference on those lines is {v} · check with your accountant which method you use.', { v: money2(s.afterMoney, i) })) : '')
+        + (s.afterMoney ? ' ' + E(t('فرق الضريبة في السطور هذه {v} · راجع مع المحاسب الطريقة المعتمدة عندكم.', 'The VAT difference on those lines is {v} · check with your accountant which method you use.', { v: money2(s.afterMoney, i) })) : '')
         + '</div>';
     } else if (s.n) {
-      disc = '<div class="mi-note">' + E(t('مفيش خصم على السطور في الملف ده، فمقارنة «قبل/بعد الضريبة» مااتعملتش.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
+      disc = '<div class="mi-note">' + E(t('لا يوجد خصم على السطور في الملف ده، فمقارنة «قبل/بعد الضريبة» مااتعملتش.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
     }
 
     var rows = la.rows.map(function (r) {
@@ -894,7 +894,7 @@
       + '<th>' + E(t('المحسوب', 'Computed')) + '</th><th>' + E(t('في الملف', 'In file')) + '</th><th>' + E(t('الفرق', 'Diff.')) + '</th>'
       + '<th>' + E(t('ضريبة محسوبة', 'VAT computed')) + '</th><th>' + E(t('ضريبة في الملف', 'VAT in file')) + '</th><th>' + E(t('فرق الضريبة', 'VAT diff.')) + '</th><th>' + E(t('الحكم', 'Verdict')) + '</th></tr></thead><tbody>'
       + rows + '</tbody></table></div>'
-      + '<div class="mi-cap">' + E(t('المحسوب = الكمية × السعر − الخصم. أي فرق لحد {v} بيتحسب تقريب. الضريبة محسوبة بنسبة {p}%.',
+      + '<div class="mi-cap">' + E(t('المحسوب = الكمية × السعر − الخصم. أي فرق لحد {v} يُحسب تقريب. الضريبة محسوبة بنسبة {p}%.',
         'Computed = quantity × price − discount. Any difference up to {v} counts as rounding. VAT is computed at {p}%.', { v: fmt2(TOL), p: la.rate == null ? '·' : la.rate })) + '</div></div>';
   }
 
@@ -920,7 +920,7 @@
     var head = '<div class="mi-kpis">'
       + kpi(t('بنود مطابقة', 'Matching items'), String(m.ok), t('من {n}', 'of {n}', { n: m.rows.length }))
       + kpi(t('بنود فيها فرق', 'Items with a difference'), String(m.diff), t('كمية أو سعر أو استلام', 'quantity, price or receipt'))
-      + kpi(t('بنود في أمر الشراء ومش في الفاتورة', 'On the order but not invoiced'), String(m.extra.length), '')
+      + kpi(t('بنود في أمر الشراء وغير في الفاتورة', 'On the order but not invoiced'), String(m.extra.length), '')
       + '</div>';
     var rows = m.rows.map(function (r) {
       return '<tr><td class="c">' + E(r.rowNo) + '</td><td>' + E(r.code || '·') + '</td>'
@@ -932,7 +932,7 @@
         + '<td style="font-size:12px;line-height:1.7">' + E(r.issues.join(' · ') || '·') + '</td></tr>';
     }).join('');
     var extra = m.extra.length
-      ? '<div class="mi-note">' + E(t('بنود في أمر الشراء ومش في الفاتورة: {v}', 'Items on the order but not on the invoice: {v}', { v: m.extra.slice(0, 8).map(function (x) { return x.code || x.desc || '·'; }).join('، ') })) + (m.extra.length > 8 ? ' …' : '') + '</div>'
+      ? '<div class="mi-note">' + E(t('بنود في أمر الشراء وغير في الفاتورة: {v}', 'Items on the order but not on the invoice: {v}', { v: m.extra.slice(0, 8).map(function (x) { return x.code || x.desc || '·'; }).join('، ') })) + (m.extra.length > 8 ? ' …' : '') + '</div>'
       : '';
     return up + head + extra
       + '<div class="mi-card"><div class="mi-h">' + E(t('المطابقة بند ببند', 'Item by item')) + '</div>'
@@ -941,7 +941,7 @@
       + '<th>' + E(t('كمية الأمر', 'Order qty')) + '</th><th>' + E(t('سعر الأمر', 'Order price')) + '</th>'
       + '<th>' + E(t('المستلم', 'Received')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('الفرق', 'Difference')) + '</th></tr></thead><tbody>'
       + rows + '</tbody></table></div>'
-      + '<div class="mi-cap">' + E(t('المطابقة بتقارن بالكود. لو مفيش عمود كود في أمر الشراء، الأداة بتقولك ومابتطابقش.', 'The match compares by code. If the order has no code column, the tool says so and does not match.')) + '</div></div>';
+      + '<div class="mi-cap">' + E(t('المطابقة بتقارن بالكود. لو لا يوجد عمود كود في أمر الشراء، الأداة تخبرك ومابتطابقش.', 'The match compares by code. If the order has no code column, the tool says so and does not match.')) + '</div></div>';
   }
 
   function paneSeq(i) {
@@ -949,14 +949,14 @@
     var mine = seqForInvoice(i);
     var head = '';
     if (mine) {
-      if (mine.fresh) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} أول رقم بالشكل ده في السجل، فمفيش تسلسل أقدم نقارن بيه.', 'Invoice number {n} is the first of its shape in the record, so there is no earlier sequence to compare with.', { n: mine.num })) + '</div>';
-      else if (mine.same && mine.same.length) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} متسجل قبل كده في السجل · تكرار.', 'Invoice number {n} is already in the record · a duplicate.', { n: mine.num })) + '</div>';
+      if (mine.fresh) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} أول رقم بالشكل هذا في السجل، فلا يوجد تسلسل أقدم نقارن بيه.', 'Invoice number {n} is the first of its shape in the record, so there is no earlier sequence to compare with.', { n: mine.num })) + '</div>';
+      else if (mine.same && mine.same.length) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} متسجل قبل كذلك في السجل · تكرار.', 'Invoice number {n} is already in the record · a duplicate.', { n: mine.num })) + '</div>';
       else if (mine.below) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} أقل من أعلى رقم متسجل ({m}) · خارج التسلسل.', 'Invoice number {n} is lower than the highest recorded number ({m}) · out of sequence.', { n: mine.num, m: mine.max })) + '</div>';
       else if (mine.above) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} بعد أعلى رقم متسجل ({m}) بفجوة · ممكن تكون أرقام ناقصة في السجل.', 'Invoice number {n} is above the highest recorded number ({m}) with a gap · there may be missing numbers in the record.', { n: mine.num, m: mine.max })) + '</div>';
     }
     if (!rep.length) {
       return head + emptyBox(t('محتاج فاتورتين بنفس الشكل على الأقل', 'At least two invoices of the same shape'),
-        t('التسلسل بيتحسب من الأرشيف الموجود على الجهاز ده. افحص أكتر من فاتورة من نفس المورد والأداة تقولك الناقص والمكرر والخارج عن التسلسل.',
+        t('التسلسل يُحسب من الأرشيف الموجود على الجهاز هذا. افحص أكتر من فاتورة من نفس المورد والأداة تخبرك الناقص والمكرر والخارج عن التسلسل.',
           'The sequence is computed from the archive on this device. Check more than one invoice from the same supplier and the tool shows what is missing, repeated or out of order.'), false);
     }
     var rows = rep.map(function (g) {
@@ -975,9 +975,9 @@
         + '</td></tr>';
     }).join('');
     return head
-      + '<div class="mi-card"><div class="mi-h">' + E(t('التسلسل حسب بادئة الرقم', 'Sequence by number prefix')) + '<span class="mi-hs">' + E(t('من السجل على الجهاز ده', 'from the record on this device')) + '</span></div>'
+      + '<div class="mi-card"><div class="mi-h">' + E(t('التسلسل حسب بادئة الرقم', 'Sequence by number prefix')) + '<span class="mi-hs">' + E(t('من السجل على الجهاز هذا', 'from the record on this device')) + '</span></div>'
       + '<div class="table-scroll"><table class="mi-table"><thead><tr><th>' + E(t('البادئة', 'Prefix')) + '</th><th>' + E(t('أرقام', 'Numbers')) + '</th><th>' + E(t('المدى', 'Range')) + '</th><th>' + E(t('الحالة', 'Status')) + '</th><th>' + E(t('التفصيل', 'Detail')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
-      + '<div class="mi-cap">' + E(t('الناقص بيتحسب بين أقل وأعلى رقم في نفس البادئة، ولو الفجوة أكبر من 500 رقم مابيتحسبش (غالبًا أرقام مش متسلسلة أصلًا).',
+      + '<div class="mi-cap">' + E(t('الناقص يُحسب بين أقل وأعلى رقم في نفس البادئة، ولو الفجوة أكبر من 500 رقم مايُحسبش (غالبًا أرقام غير متسلسلة أصلًا).',
         'Missing numbers are computed between the lowest and highest number with the same prefix; a gap wider than 500 numbers is not computed (the numbers are probably not a sequence at all).')) + '</div></div>';
   }
 
@@ -1008,7 +1008,7 @@
       + '<button class="btn primary" id="mtAskBtn" type="button">' + E(t('اسأل', 'Ask')) + '</button>'
       + '</div>'
       + '<div style="margin-top:10px">' + chips + '</div>'
-      + '<div class="mi-cap">' + E(t('الأداة بتحسب من الملف: مفيش تخمين ولا ذكاء اصطناعي بيألّف. لو السؤال مش في الملف، بتقولك إنها مش لاقياه.',
+      + '<div class="mi-cap">' + E(t('الأداة بتحسب من الملف: لا يوجد تخمين ولا ذكاء اصطناعي بيألّف. لو السؤال غير في الملف، تخبرك إنها لم يجداه.',
         'The tool computes from the file: no guessing and no model making things up. If the answer is not in the file, it says it cannot find it.')) + '</div>'
       + '</div>' + ans;
   }
@@ -1016,8 +1016,8 @@
   function paneMonth() {
     var ms = monthStats();
     if (!ms.months.length) {
-      return emptyBox(t('مفيش فحوصات مسجلة بأرقام لسه', 'No checks recorded with figures yet'),
-        t('لوحة الشهر بتتحسب من الفحوصات اللي بتتعمل بعد التحديث ده. افحص فاتورة، وارجع هنا تلاقي المصروف الضريبي وأكبر الموردين وأنواع الأخطاء.',
+      return emptyBox(t('لا يوجد فحوصات مسجلة بأرقام ما زال', 'No checks recorded with figures yet'),
+        t('لوحة الشهر تُحسب من الفحوصات ما تتعمل بعد التحديث هذا. افحص فاتورة، وارجع هنا تلاقي المصروف الضريبي وأكبر الموردين وأنواع الأخطاء.',
           'The month dashboard is computed from checks made after this update. Check an invoice, then come back for the tax expense, top suppliers and error types.'), false);
     }
     var per = st.period && ms.byMonth[st.period] ? st.period : ms.months[ms.months.length - 1];
@@ -1061,7 +1061,7 @@
       + '</select></label>';
 
     return '<div class="mi-card" style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap">' + sel
-      + '<div class="mi-cap" style="margin:0;max-width:56ch">' + E(t('كل رقم هنا مجموع الفحوصات المسجلة في الشهر ده على الجهاز ده (أو على حسابك لو مسجل دخول وبيتزامن).',
+      + '<div class="mi-cap" style="margin:0;max-width:56ch">' + E(t('كل رقم هنا مجموع الفحوصات المسجلة في الشهر هذا على الجهاز هذا (أو على حسابك لو مسجل دخول وبيتزامن).',
         'Every figure here is the total of the checks recorded in that month on this device (or on your account when signed in and syncing).')) + '</div></div>'
       + '<div class="mi-kpis">'
       + kpi(t('المصروف الضريبي', 'Tax expense'), fmt2(m.vat), t('مجموع الضريبة على الفواتير', 'VAT across the invoices'))
@@ -1071,15 +1071,15 @@
       + '</div>'
       + '<div class="mi-card"><div class="mi-h">' + E(t('اتجاه 6 شهور', 'Six-month trend')) + '<span class="mi-hs">' + E(t('المصروف الضريبي بالشهر', 'tax expense per month')) + '</span></div>'
       + '<div class="mi-cols">' + bars + '</div>'
-      + '<div class="mi-cap">' + E(t('العمود = مجموع الضريبة في الشهر، وتحته عدد الفحوصات. الشهور اللي مافيهاش فحص بتظهر صفر.',
+      + '<div class="mi-cap">' + E(t('العمود = مجموع الضريبة في الشهر، وتحته عدد الفحوصات. الشهور التي مافيهاش فحص تظهر صفر.',
         'A bar is the VAT total in that month; under it is the number of checks. Months with no checks show zero.')) + '</div></div>'
       + '<div class="mi-two"><div class="mi-card"><div class="mi-h">' + E(t('أكبر الموردين', 'Top suppliers')) + '<span class="mi-hs">' + E(t('بالصافي', 'by subtotal')) + '</span></div>'
-      + (partyRows || '<div class="mi-none">' + E(t('مفيش أسماء مسجلة في الشهر ده.', 'No names recorded this month.')) + '</div>')
-      + '<div class="mi-cap">' + E(t('الاسم اللي في رأس الفاتورة، زي ما هو.', 'The name in the invoice header, as written.')) + '</div></div>'
+      + (partyRows || '<div class="mi-none">' + E(t('لا يوجد أسماء مسجلة في الشهر هذا.', 'No names recorded this month.')) + '</div>')
+      + '<div class="mi-cap">' + E(t('الاسم التي في رأس الفاتورة، مثل ما هو.', 'The name in the invoice header, as written.')) + '</div></div>'
       + '<div class="mi-card"><div class="mi-h">' + E(t('أنواع الأخطاء', 'Error types')) + '<span class="mi-hs">' + E(t('أعلى 6', 'top 6')) + '</span></div>'
-      + (typeRows || '<div class="mi-none">' + E(t('مفيش ملاحظات في الشهر ده.', 'No notes this month.')) + '</div>')
+      + (typeRows || '<div class="mi-none">' + E(t('لا توجد ملاحظات في الشهر هذا.', 'No notes this month.')) + '</div>')
       + '</div></div>'
-      + '<div class="mi-cap">' + E(t('السجلات اللي اتفحصت قبل التحديث ده محفوظة بعدد الملاحظات بس، من غير إجماليات، فمش داخلة في المصروف الضريبي.',
+      + '<div class="mi-cap">' + E(t('السجلات التي اتفحصت قبل التحديث هذا محفوظة بعدد الملاحظات بس، من غير إجماليات، فغير داخلة في المصروف الضريبي.',
         'Checks made before this update stored note counts only, without totals, so they are not part of the tax expense.')) + '</div>';
   }
 
@@ -1129,7 +1129,7 @@
       + '<div class="sign"><div>' + E(t('اسم المراجع', 'Reviewer name')) + ': ______________________</div>'
       + '<div>' + E(t('التاريخ', 'Date')) + ': ______________________</div>'
       + '<div>' + E(t('التوقيع', 'Signature')) + ': ______________________</div></div>'
-      + '<div class="pfoot">' + E(t('النتيجة إرشادية ومحسوبة من الملف المرفوع. مفيش ضمان «صفر أخطاء» ولا استشارة ضريبية، والمراجعة النهائية والتقديم على المحاسب أو الممول.',
+      + '<div class="pfoot">' + E(t('النتيجة إرشادية ومحسوبة من الملف المرفوع. لا يوجد ضمان «صفر أخطاء» ولا استشارة ضريبية، والمراجعة النهائية والتقديم على المحاسب أو الممول.',
         'This result is indicative and computed from the uploaded file. There is no "zero errors" guarantee and no tax advice; the final review and submission are the accountant\u2019s or the taxpayer\u2019s.'))
       + (expStr ? ' ' + E(t('لينك المشاركة بيقف عن العمل بعد {d}.', 'The share link stops working after {d}.', { d: expStr })) : '') + '</div>';
   }
@@ -1221,16 +1221,16 @@
       + '<button class="btn primary" id="mtRepBtn" type="button">' + E(t('تقرير للمراجع', 'Report for the reviewer')) + '</button>'
       + '</div></div>';
     var linkBox = st.link
-      ? '<div class="mi-card"><div class="mi-h">' + E(t('لينك المشاركة', 'Share link')) + '<span class="mi-hs">' + E(t('اتنسخ، وبيقف بعد المدة اللي حددتها', 'copied, and it stops after the days you set')) + '</span></div>'
+      ? '<div class="mi-card"><div class="mi-h">' + E(t('لينك المشاركة', 'Share link')) + '<span class="mi-hs">' + E(t('اتنسخ، وبيقف بعد المدة التي حددتها', 'copied, and it stops after the days you set')) + '</span></div>'
         + '<input type="text" readonly value="' + E(st.link) + '" onclick="this.select()" style="width:100%;font:inherit;font-size:12px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;direction:ltr">'
-        + '<div class="mi-cap">' + E(t('البيانات جوه اللينك نفسه، فاي حد معاه اللينك يقدر يقرا التقرير لحد ما يوقف. متبعتوش لحد مش المفروض يشوف الفاتورة.',
+        + '<div class="mi-cap">' + E(t('البيانات جوه اللينك نفسه، فاي حد معاه اللينك يقدر يقرا التقرير لحد ما يوقف. متبعتوش لحد غير المفروض يشوف الفاتورة.',
           'The data lives inside the link itself, so anyone holding it can read the report until it stops. Do not send it to anyone who should not see the invoice.')) + '</div></div>'
       : '';
     var tabs = '<div class="mt-tabs" role="tablist">' + TABS.map(tabBtn).join('') + '</div>';
     var pane = '';
     if (!hasInv(i)) {
-      pane = emptyBox(t('مفيش فاتورة مفتوحة', 'No invoice open'),
-        t('الشاشة دي بتشتغل على الفاتورة اللي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد الضريبة وفحص السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
+      pane = emptyBox(t('لا يوجد فاتورة مفتوحة', 'No invoice open'),
+        t('الشاشة هذه تعمل على الفاتورة التي فحصتها. ارفع ملف، وافحصه، وبعدها ارجع هنا: قواعد الضريبة وفحص السطور بيحتاجوا الفاتورة نفسها. لوحة الشهر والتسلسل بيشتغلوا من السجل حتى من غير فاتورة مفتوحة.',
           'This screen works on the invoice you checked. Upload a file, check it, then come back: the tax rules and the line audit need the invoice itself. The month dashboard and the sequence work from the record, even with no invoice open.'), true);
       if (st.tab === 'month') pane = paneMonth();
       if (st.tab === 'seq') pane = paneSeq(i);
@@ -1419,8 +1419,8 @@
       var d = new Date(p.exp);
       var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
       var paper = el('mtPaper');
-      if (paper) paper.innerHTML = '<div class="mt-expired"><div class="t">' + E(t('اللينك ده وقف عن العمل', 'This link has stopped working')) + '</div>'
-        + '<div class="x">' + E(t('المدة اللي اتحددت للتقرير خلصت في {d}. اطلب من اللي بعتهولك لينك جديد.', 'The period set for this report ended on {d}. Ask whoever sent it for a new link.', { d: ds })) + '</div></div>';
+      if (paper) paper.innerHTML = '<div class="mt-expired"><div class="t">' + E(t('اللينك هذا وقف عن العمل', 'This link has stopped working')) + '</div>'
+        + '<div class="x">' + E(t('المدة التي اتحددت للتقرير خلصت في {d}. اطلب من ما عتهولك لينك جديد.', 'The period set for this report ended on {d}. Ask whoever sent it for a new link.', { d: ds })) + '</div></div>';
       var screens = document.querySelectorAll('.screen');
       for (var k = 0; k < screens.length; k++) screens[k].classList.remove('on');
       var scr = el('s-taxrep');
@@ -1438,7 +1438,7 @@
     patchLang();
     hookRunChecks();
     if (!checkHash()) {
-      /* لو المستخدم على شاشة تانية، مفيش حاجة تتعمل */
+      /* لو المستخدم على شاشة تانية، لا يوجد شيء تتعمل */
     }
     window.addEventListener('hashchange', function () { checkHash(); });
   }

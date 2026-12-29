@@ -1,7 +1,7 @@
 /* ==========================================================================
    مدقّق — مطابقة الدفعات والمستحقات، كلها في المتصفح.
-   مفيش سيرفر ومفيش رفع: بتقرا دفعات من ملف (csv/xlsx/pdf) أو من لصق مباشر،
-   وتطابقها مع الفواتير اللي على الشاشة، وتقول مين دفع ومين لسه عليه.
+   لا يوجد سيرفر ولا يوجد رفع: تقرأ دفعات من ملف (csv/xlsx/pdf) أو من لصق مباشر،
+   وتطابقها مع الفواتير التي على الشاشة، وتقول مين دفع ومين ما زال عليه.
    ========================================================================== */
 (function (g) {
   'use strict';
@@ -58,7 +58,7 @@
     var headers = rows[0];
     var cId = pickCol(headers, W.id), cAmt = pickCol(headers, W.amount),
         cDate = pickCol(headers, W.date), cPay = pickCol(headers, W.payer);
-    if (cAmt < 0) { // يمكن أول صف بيانات مش عنوان
+    if (cAmt < 0) { // يمكن أول صف بيانات غير عنوان
       for (var j = 0; j < (headers || []).length; j++) { if (!isNaN(num(headers[j])) && num(headers[j]) > 0) { cAmt = j; break; } }
     }
     var start = (cAmt >= 0 && isNaN(num(headers[cAmt])) === false) ? 0 : 1;
@@ -118,7 +118,7 @@
       if (hit) { hit.paid = r2(hit.paid + p.amount); hit.matches.push({ p: p, how: how }); }
       else { unmatched.push({ p: p, i: pi }); }
     });
-    // مرشّحات: مش تخمين — اقتراح للمستخدم يقرر
+    // مرشّحات: غير تخمين — اقتراح للمستخدم يقرر
     unmatched.forEach(function (u) {
       var p = u.p, sugg = [];
       invs.forEach(function (x, xi) {
@@ -143,7 +143,7 @@
   function statusLabel(s) {
     if (s === 'paid') return T('مدفوعة', 'Paid');
     if (s === 'partial') return T('مدفوعة جزئيًا', 'Partly paid');
-    return T('لسه ما اتدفعتش', 'Not paid');
+    return T('ما زال ما اتدفعتش', 'Not paid');
   }
 
   function csvOf(res) {
@@ -164,9 +164,9 @@
     try { if (typeof S !== 'undefined' && S && S.invoices) invs = S.invoices; } catch (e) { invs = []; }
     var h = '';
     h += '<h2 style="margin:0 0 6px;font-size:22px;line-height:1.3">' + esc(T('الدفعات والمستحقات', 'Payments and what is owed')) + '</h2>';
-    h += '<p class="muted" style="margin:0 0 14px">' + esc(T('ارفع كشف دفعات (csv أو xlsx أو PDF)، أو الصق سطر لكل دفعة: رقم الفاتورة والمبلغ. كل حاجة بتتحسب في المتصفح، مفيش ملف بيطلع من جهازك.', 'Load a payments file (csv, xlsx or PDF), or paste one line per payment: invoice number and amount. Everything runs in the browser; no file leaves your device.')) + '</p>';
+    h += '<p class="muted" style="margin:0 0 14px">' + esc(T('ارفع كشف دفعات (csv أو xlsx أو PDF)، أو الصق سطر لكل دفعة: رقم الفاتورة والمبلغ. كل شيء تُحسب في المتصفح، لا يوجد ملف يُخرج من جهازك.', 'Load a payments file (csv, xlsx or PDF), or paste one line per payment: invoice number and amount. Everything runs in the browser; no file leaves your device.')) + '</p>';
     if (!invs.length) {
-      h += '<div class="card" style="padding:14px 16px;border-left:3px solid #b45309"><b>' + esc(T('مفيش فواتير محمّلة', 'No invoices loaded')) + '</b> — ' + esc(T('ارفع فاتورة الأول من «ارفع الملف»، وبعدين ارجع هنا.', 'Load an invoice first with “Upload the file”, then come back.')) + '</div>';
+      h += '<div class="card" style="padding:14px 16px;border-left:3px solid #b45309"><b>' + esc(T('لا يوجد فواتير محمّلة', 'No invoices loaded')) + '</b> — ' + esc(T('ارفع فاتورة الأول من «ارفع الملف»، وبعدين ارجع هنا.', 'Load an invoice first with “Upload the file”, then come back.')) + '</div>';
       host.innerHTML = h; return;
     }
     h += '<div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">';
@@ -180,7 +180,7 @@
 
     var out = document.getElementById('payOut');
     function run(payments, keepForced) {
-      if (!payments.length) { out.innerHTML = '<div class="muted">' + esc(T('مفيش دفعات مقروءة في اللي دخلته.', 'No readable payments in what you entered.')) + '</div>'; return; }
+      if (!payments.length) { out.innerHTML = '<div class="muted">' + esc(T('لا يوجد دفعات مقروءة في التي دخلته.', 'No readable payments in what you entered.')) + '</div>'; return; }
       PAY = payments;
       if (!keepForced) FORCED = {};
       var res = reconcile(invs, payments, FORCED);
@@ -207,8 +207,8 @@
       html += '</tbody></table></div>';
       if (res.candidates && res.candidates.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #2b6cb0"><b>'
-          + esc(T('مرشّحات — إنت اللي تقرر', 'Candidates — you decide')) + '</b>'
-          + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات مش متطابقة بالرقم، وفي فاتورة ممكن تكون بتاعتها. إحنا مش بنحطها لوحدنا — اضغط «طبّق» لو صح.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
+          + esc(T('مرشّحات — إنت التي تقرر', 'Candidates — you decide')) + '</b>'
+          + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات غير متطابقة بالرقم، وفي فاتورة ممكن تكون بتاعتها. إحنا لا نحطها لوحدنا — اضغط «طبّق» لو صح.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
         res.candidates.forEach(function (c) {
           html += '<div style="margin:10px 0;padding:10px;border:1px solid #e6e2da;border-radius:10px">'
             + '<div dir="auto"><b>' + esc((c.p.id || T('بدون رقم', 'no number')) + ' — ' + money(c.p.amount)) + '</b>'
@@ -230,7 +230,7 @@
       if (res.unmatched.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #b45309"><b>' + esc(T('دفعات ما اتطابقتش', 'Payments that did not match')) + ' (' + res.unmatched.length + ')</b><ul style="margin:8px 0 0;padding-inline-start:20px">'
           + res.unmatched.map(function (u) { return '<li dir="auto">' + esc(((u.p && u.p.id) || T('بدون رقم', 'no number')) + ' — ' + money(u.p ? u.p.amount : 0)) + '</li>'; }).join('')
-          + '</ul><div class="muted" style="margin-top:6px">' + esc(T('مش بنخمّن: الدفعة اللي مش متأكدين منها بتظهر هنا ومش بتتحسب على أي فاتورة.', 'We do not guess: a payment we are not sure about shows here and is not counted against any invoice.')) + '</div></div>';
+          + '</ul><div class="muted" style="margin-top:6px">' + esc(T('لا نخمّن: الدفعة التي غير متأكدين منها تظهر هنا وغير تُحسب على أي فاتورة.', 'We do not guess: a payment we are not sure about shows here and is not counted against any invoice.')) + '</div></div>';
       }
       out.innerHTML = html;
       Array.prototype.forEach.call(out.querySelectorAll('button[data-pi]'), function (b) {
@@ -261,7 +261,7 @@
       (async function () {
         try {
           var wb = await g.readWorkbook(f);
-          if (!wb || wb.error) { out.innerHTML = '<div class="muted">' + esc((wb && wb.error) || T('مش قادر أقرا الملف.', 'I cannot read this file.')) + '</div>'; return; }
+          if (!wb || wb.error) { out.innerHTML = '<div class="muted">' + esc((wb && wb.error) || T('غير قادر أقرا الملف.', 'I cannot read this file.')) + '</div>'; return; }
           var rows = [];
           (wb.sheets || []).forEach(function (sh) { rows = rows.concat(sh.rows || []); });
           var parsed = rowsToPayments(rows);

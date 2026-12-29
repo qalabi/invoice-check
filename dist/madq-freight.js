@@ -1,8 +1,8 @@
 /* ============================================================
    مدقق — إضافتان:
    1) فواتير الشحن: فاتورة الناقل مقابل ورقة الأسعار المتفق عليها.
-   2) اقتراح كود HS من جدول تعريفة رسمي (اقتراح مش تصنيف معتمد).
-   كل الحساب في المتصفح. مفيش ملف بيطلع من الجهاز.
+   2) اقتراح كود HS من جدول تعريفة رسمي (اقتراح غير تصنيف معتمد).
+   كل الحساب في المتصفح. لا يوجد ملف يُخرج من الجهاز.
    ============================================================ */
 (function () {
   'use strict';
@@ -37,10 +37,10 @@
   ].join('\n');
 
   var KIND = {
-    data:      { ar: 'بيانات ناقصة',          en: 'Missing data',       note: 'البند أو الكمية مش موجودين، فمفيش حكم على الحساب.', noteEn: 'The charge or the quantity is missing, so the arithmetic cannot be judged.' },
-    arith:     { ar: 'خطأ حسابي',            en: 'Arithmetic error',   note: 'الكمية × السعر مش مطابقة للمبلغ. مؤكد.', noteEn: 'Quantity × rate does not match the amount. This one is certain.' },
+    data:      { ar: 'بيانات ناقصة',          en: 'Missing data',       note: 'البند أو الكمية غير موجودين، فلا يوجد حكم على الحساب.', noteEn: 'The charge or the quantity is missing, so the arithmetic cannot be judged.' },
+    arith:     { ar: 'خطأ حسابي',            en: 'Arithmetic error',   note: 'الكمية × السعر غير مطابقة للمبلغ. مؤكد.', noteEn: 'Quantity × rate does not match the amount. This one is certain.' },
     rate:      { ar: 'فرق سعر',              en: 'Rate difference',    note: 'السعر المحسوب مختلف عن المتفق. راجع العقد.', noteEn: 'The billed rate differs from the agreed one. Check the contract.' },
-    unagreed:  { ar: 'بند مش في الاتفاق',    en: 'Not in agreement',   note: 'ممكن خدمة إضافية طلبتها، أو بند من غير موافقة.', noteEn: 'It may be an extra service you asked for, or a charge with no approval.' },
+    unagreed:  { ar: 'بند غير في الاتفاق',    en: 'Not in agreement',   note: 'ممكن خدمة إضافية طلبتها، أو بند من غير موافقة.', noteEn: 'It may be an extra service you asked for, or a charge with no approval.' },
     duplicate: { ar: 'تكرار محتمل',          en: 'Possible duplicate', note: 'نفس الوصف والكمية والمبلغ في سطرين.', noteEn: 'Same description, quantity and amount on two lines.' }
   };
 
@@ -147,12 +147,12 @@
       var agreed = rates[key];
       if (!agreed) {
         findings.push({ line: line, name: desc, kind: 'unagreed', cur: cur, amount: amount,
-          detail: L('سطر {n}: مفيش له سعر في ورقة الاتفاق', 'Line {n}: no agreed rate for this charge', { n: line }) });
+          detail: L('سطر {n}: لا يوجد له سعر في ورقة الاتفاق', 'Line {n}: no agreed rate for this charge', { n: line }) });
         return;
       }
       if (isDup) {
         findings.push({ line: line, name: desc, kind: 'duplicate', cur: cur, amount: amount,
-          detail: L('سطر {n}: نفس الوصف والكمية والمبلغ زي سطر سابق', 'Line {n}: same description, quantity and amount as an earlier line', { n: line }) });
+          detail: L('سطر {n}: نفس الوصف والكمية والمبلغ مثل سطر سابق', 'Line {n}: same description, quantity and amount as an earlier line', { n: line }) });
         return;
       }
       expected[cur] += agreed.rate * qty;
@@ -166,7 +166,7 @@
       var calc = qty * rate;
       if (Math.abs(amount - calc) > 0.01) {
         findings.push({ line: line, name: desc, kind: 'arith', cur: cur, amount: amount - calc,
-          detail: L('سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} يعني {calc}',
+          detail: L('سطر {n}: المبلغ {amount}، والكمية {qty} بسعر {rate} أي {calc}',
                     'Line {n}: amount {amount}, but {qty} at {rate} is {calc}',
                     { n: line, amount: money(amount), qty: qty, rate: money(rate), calc: money(calc) }) });
       }
@@ -198,23 +198,23 @@
 
     var html = '';
     if (demo) html += '<div class="frnote warn"><b>' + L(
-      'دي عيّنة وهمية للتوضيح بس — الأرقام مش من فاتورة حقيقية ومش بتاعة حد.',
+      'هذه عيّنة وهمية للتوضيح فقط — الأرقام غير من فاتورة حقيقية وغير الخاصة حد.',
       'This is a made-up demo sample only: the numbers are not from a real invoice and belong to no one.'
     ) + '</b></div>';
     html += '<div class="frstats">';
     html += '<div class="frstat"><b>' + res.lines + '</b><span>' + L('سطر في الفاتورة', 'lines on the invoice') + '</span></div>';
     html += '<div class="frstat"><b>' + res.findings.length + '</b><span>' + nFind(res.findings.length) + '</span></div>';
     html += '<div class="frstat"><b>' + pair(res.billed) + '</b><span>' + L('إجمالي الفاتورة', 'invoice total') + '</span></div>';
-    html += '<div class="frstat"><b>' + pair(review) + '</b><span>' + L('للمراجعة (مش مسترد)', 'to review (not a refund)') + '</span></div>';
+    html += '<div class="frstat"><b>' + pair(review) + '</b><span>' + L('للمراجعة (غير مسترد)', 'to review (not a refund)') + '</span></div>';
     html += '</div>';
 
     html += '<div class="frnote">' + L(
-      'الفرق كله «للمراجعة» مش مبلغ مسترد. المؤكد هو الخطأ الحسابي بس؛ فروق الأسعار والبنود مش في الاتفاق والتكرار محتاجة مراجعة أو موافقة.',
+      'الفرق كله «للمراجعة» غير مبلغ مسترد. المؤكد هو الخطأ الحسابي بس؛ فروق الأسعار والبنود غير في الاتفاق والتكرار محتاجة مراجعة أو موافقة.',
       'Every difference is “to review”, not a refund. Only arithmetic errors are certain; rate differences, unagreed charges and duplicates need checking or approval.'
     ) + '</div>';
 
     if (!res.findings.length) {
-      html += '<div class="frnote ok">' + L('مفيش ملاحظات: كل بند مطابق للسعر المتفق عليه وحساباته صح.', 'No findings: every charge matches the agreed rate and its arithmetic.') + '</div>';
+      html += '<div class="frnote ok">' + L('لا توجد ملاحظات: كل بند مطابق للسعر المتفق عليه وحساباته صح.', 'No findings: every charge matches the agreed rate and its arithmetic.') + '</div>';
     } else {
       ['data', 'arith', 'rate', 'unagreed', 'duplicate'].forEach(function (k) {
         var group = res.findings.filter(function (f) { return f.kind === k; });
@@ -232,7 +232,7 @@
     }
 
     html += '<div class="frmuted frfoot">' + L(
-      'الملفات بتتقرا في المتصفح بس. الأداة بتقارن بالورقة اللي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «مش في الاتفاق».',
+      'الملفات بتتقرا في المتصفح فقط. الأداة بتقارن بالورقة التي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «غير في الاتفاق».',
       'Files are read in the browser only. The tool compares against the rate sheet you uploaded; if that sheet is missing a charge, it shows as “not in agreement”.'
     ) + '</div>';
 
@@ -257,13 +257,13 @@
 
     invEl.addEventListener('change', function () {
       var f = invEl.files && invEl.files[0]; if (!f) return;
-      readTable(f).then(function (rows) { invRows = rows; out.innerHTML = '<div class="frnote">' + L('الفاتورة اتقرت. ارفع ورقة الأسعار لو لسه.', 'Invoice loaded. Add the rate sheet if you have not.') + '</div>'; })
-        .catch(function () { out.innerHTML = '<div class="frnote warn">' + L('مش قادر أقرا الملف ده. جرّب CSV أو xlsx.', 'Could not read that file. Try CSV or xlsx.') + '</div>'; });
+      readTable(f).then(function (rows) { invRows = rows; out.innerHTML = '<div class="frnote">' + L('الفاتورة اتقرت. ارفع ورقة الأسعار لو ما زال.', 'Invoice loaded. Add the rate sheet if you have not.') + '</div>'; })
+        .catch(function () { out.innerHTML = '<div class="frnote warn">' + L('غير قادر أقرا الملف هذا. جرّب CSV أو xlsx.', 'Could not read that file. Try CSV or xlsx.') + '</div>'; });
     });
     rateEl.addEventListener('change', function () {
       var f = rateEl.files && rateEl.files[0]; if (!f) return;
       readTable(f).then(function (rows) { rateRows = rows; })
-        .catch(function () { out.innerHTML = '<div class="frnote warn">' + L('مش قادر أقرا ورقة الأسعار.', 'Could not read the rate sheet.') + '</div>'; });
+        .catch(function () { out.innerHTML = '<div class="frnote warn">' + L('غير قادر أقرا ورقة الأسعار.', 'Could not read the rate sheet.') + '</div>'; });
     });
 
     var bRun = document.getElementById('frRun');
@@ -293,14 +293,14 @@
   function hsRender(host, items, q) {
     if (!items.length) {
       host.innerHTML = '<div class="frnote warn">' + L(
-        'مفيش نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).',
+        'لا يوجد نتايج واضحة لكلمة «{q}». جرّب كلمات مادية بالإنجليزي (الخامة + الاستخدام).',
         'No clear results for “{q}”. Try material words in English.',
         { q: q }
       ) + '</div>';
       return;
     }
     var html = '<div class="frnote">' + L(
-      'دي اقتراحات من الجدول الرسمي، مش تصنيف معتمد. التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وراجع مخلّص جمركي قبل أي إقرار.',
+      'هذه اقتراحات من الجدول الرسمي، غير تصنيف معتمد. التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وراجع مخلّص جمركي قبل أي إقرار.',
       'These are suggestions from the official tariff, not an approved classification. A binding classification comes from customs in the destination country; check with a customs broker before you declare.'
     ) + '</div>';
     html += '<div class="frcands">';
@@ -358,7 +358,7 @@
       })
       .catch(function () {
         out.innerHTML = '<div class="frnote warn">' + L(
-          'البحث محتاج اتصال بجدول التعريفة الرسمي. لو النت مقطوع، الأداة مش هتقدر تجيب أكواد.',
+          'البحث محتاج اتصال بجدول التعريفة الرسمي. لو النت مقطوع، الأداة لن تقدر تجيب أكواد.',
           'The lookup needs a connection to the official tariff. Offline, it cannot fetch codes.'
         ) + '</div>';
       });

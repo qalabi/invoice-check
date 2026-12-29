@@ -1,6 +1,6 @@
 /* مدقق — أرشيف الفحص على حساب المستخدم.
-   الأرشيف بيتحفظ في قاعدة البيانات، وبيفضل موجود لو المستخدم مسح المتصفح أو فتح من جهاز تاني.
-   من غير تسجيل دخول، الأرشيف زي الأول في المتصفح ده بس. */
+   الأرشيف يُحفَظ في قاعدة البيانات، وبيفضل موجود لو المستخدم مسح المتصفح أو فتح من جهاز تاني.
+   من غير تسجيل دخول، الأرشيف مثل الأول في المتصفح هذا فقط. */
 (function () {
   'use strict';
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
@@ -10,7 +10,7 @@
 
   var s = readSession(), busy = false, lastPush = null, lastErr = '', pending = [];
   var dead = false;
-  /* هل الجلسة المخزّنة لسه شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
+  /* هل الجلسة المخزّنة ما زال شغالة؟ التوكن بيفضل شكله سليم بعد ما الحساب يتقفل أو يتشال،
      فلازم نسأل السيرفر نفسه قبل ما نكتب «متزامن». */
   function verifySession() {
     if (!s) { dead = false; return Promise.resolve(); }
@@ -47,7 +47,7 @@
   }
 
   function adopt(j, email) {
-    if (!j || !j.access_token) throw new Error(t('الحساب اتعمل، بس محتاج تأكيد البريد الأول.', 'Account created, but the email needs confirming first.'));
+    if (!j || !j.access_token) throw new Error(t('الحساب اتعمل، فقط محتاج تأكيد البريد الأول.', 'Account created, but the email needs confirming first.'));
     s = {
       at: j.access_token, rt: j.refresh_token,
       exp: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
@@ -169,7 +169,7 @@
     var head, body, foot;
     if (!s || dead) {
       head = dead ? t('سجّل دخولك تاني', 'Sign in again') : t('احفظ الأرشيف على حسابك', 'Keep the archive on your account');
-      body = '<p>' + t('سجّل دخولك بالبريد وكلمة السر، وكل فحص بيتحفظ في حسابك ويلاقيك على أي جهاز. من غير حساب، الأرشيف فضل في المتصفح ده بس.',
+      body = '<p>' + t('سجّل دخولك بالبريد وكلمة السر، وكل فحص يُحفَظ في حسابك ويلاقيك على أي جهاز. من غير حساب، الأرشيف فضل في المتصفح هذا فقط.',
         'Sign in with an email and password and every check is saved to your account and follows you to any device. Without an account the archive stays in this browser only.') + '</p>';
       foot = '<div class="f"><input id="mq-email" type="email" dir="ltr" placeholder="' + t('البريد', 'Email') + '">'
         + '<input id="mq-pass" type="password" dir="ltr" placeholder="' + t('كلمة السر', 'Password') + '">'
@@ -217,7 +217,7 @@
     if (upB) upB.addEventListener('click', function () {
       var c = creds();
       if (!c.email || c.password.length < 6) { msg(t('اكتب بريد وكلمة سر ٦ حروف على الأقل', 'Enter an email and a password of 6 characters or more'), 'bad'); return; }
-      msg(t('بيعمل الحساب…', 'Creating the account…'), '');
+      msg(t('يفعل الحساب…', 'Creating the account…'), '');
       authReq('signup', c).then(function (j) {
         adopt(j, c.email);
         return pull().then(function (n) { return pushRecords(loadArchive().slice(-40)).then(function () { return n; }); });
@@ -233,7 +233,7 @@
   }
 
   /* ---------- واجهة صغيرة لباقي الوحدات ----------
-     بتخلي شاشة الفواتير تستخدم نفس الجلسة ونفس الطلبات المصدّقة،
+     تجعل شاشة الفواتير تستخدم نفس الجلسة ونفس الطلبات المصدّقة،
      من غير ما تفتح جلسة تانية وتلخبط التجديد. */
   window.madqCloud = {
     hasSession: function () { return !!s; },

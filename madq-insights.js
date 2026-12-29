@@ -1,7 +1,7 @@
 /* ==========================================================================
    مدقق — تحليل بيانات الأرشيف
-   كل رقم في الشاشة دي محسوب من سجلات الفحص نفسها (madq_audits).
-   مفيش رقم مقدّر، ومفيش رقم بيتكتب بالإيد: لو مفيش سجلات، بتظهر حالة فاضية.
+   كل رقم في الشاشة هذه محسوب من سجلات الفحص نفسها (madq_audits).
+   لا يوجد رقم مقدّر، ولا يوجد رقم بيتكتب بالإيد: لو لا يوجد سجلات، تظهر حالة فاضية.
    ========================================================================== */
 (function () {
   'use strict';
@@ -205,7 +205,7 @@
     var st = stats(recs);
     var head = '<div class="mi-head"><div>'
       + '<h2 class="mi-title">' + esc(T('تحليل الأرشيف', 'Archive analysis')) + '</h2>'
-      + '<div class="mi-sub">' + esc(T('أرقام فحوصاتك اللي اتحفظت، مجمّعة بالشهر ونوع الملاحظة والاسم اللي في الفاتورة.',
+      + '<div class="mi-sub">' + esc(T('أرقام فحوصاتك التي اتحفظت، مجمّعة بالشهر ونوع الملاحظة والاسم التي في الفاتورة.',
         'Your saved checks, grouped by month, note type and the name on the invoice.')) + '</div>'
       + '</div><button class="btn" type="button" data-mi-go="archive">' + esc(T('الأرشيف', 'Archive')) + '</button></div>';
 
@@ -213,8 +213,8 @@
 
     if (!st.n) {
       return head + src + emptyBox(
-        T('لسه مفيش فحوصات في الأرشيف', 'No checks in the archive yet'),
-        T('أول ما تفحص فاتورة، هتلاقي هنا الأرقام: كام فحص، وكام ملاحظة، وأنهي نوع بيتكرر، وأنهي اسم بيجيب ملاحظات أكتر.',
+        T('ما زال لا يوجد فحوصات في الأرشيف', 'No checks in the archive yet'),
+        T('أول ما تفحص فاتورة، ستجد هنا الأرقام: كام فحص، وكام ملاحظة، وأنهي نوع بيتكرر، وأنهي اسم بيجيب ملاحظات أكتر.',
           'Once you check an invoice, the numbers show up here: how many checks, how many notes, which type repeats, and which name brings the most notes.'),
         true);
     }
@@ -244,33 +244,33 @@
     var typeCard = '<div class="mi-card"><div class="mi-h">' + esc(T('أكتر أنواع الملاحظات', 'Most frequent note types'))
       + '<span class="mi-hs">' + esc(T('أعلى 8', 'top 8')) + '</span></div>'
       + (types.length ? barRows(types, 'type')
-        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل النهارده اتسجلت بأعداد بس، من غير تفصيل النوع. أول فحص جديد هيفتح التفصيل ده.',
+        : '<div class="mi-none">' + esc(T('الفحوصات المحفوظة قبل النهارده اتسجلت بأعداد بس، من غير تفصيل النوع. أول فحص جديد هيفتح التفصيل هذا.',
           'Checks saved before today recorded counts only, without the type. The next new check fills this in.')) + '</div>')
-      + '<div class="mi-cap">' + esc(T('النوع زي ما اتكتب وقت الفحص، وبعدد المرات اللي ظهر فيها.',
+      + '<div class="mi-cap">' + esc(T('النوع مثل ما اتكتب وقت الفحص، وبعدد المرات التي ظهر فيها.',
         'The type as it was written at check time, with how many times it came up.')) + '</div></div>';
 
-    var supCard = '<div class="mi-card"><div class="mi-h">' + esc(T('الاسم اللي في الفاتورة', 'The name on the invoice'))
+    var supCard = '<div class="mi-card"><div class="mi-h">' + esc(T('الاسم التي في الفاتورة', 'The name on the invoice'))
       + '<span class="mi-hs">' + esc(T('أعلى 8 بالملاحظات', 'top 8 by notes')) + '</span></div>'
       + (sups.length ? barRows(sups, 'sup') : '')
       + supplierTable(sups)
-      + '<div class="mi-cap">' + esc(T('ده اسم العميل/المورّد المكتوب في خانة الفاتورة نفسها، زي ما اتقرا من الملف.',
+      + '<div class="mi-cap">' + esc(T('هذا اسم العميل/المورّد المكتوب في خانة الفاتورة نفسها، مثل ما اتقرا من الملف.',
         'This is the customer/supplier name written in the invoice field itself, as read from the file.')) + '</div></div>';
 
     var caveats = [];
-    if (st.split < st.n) caveats.push(T((st.n - st.split) + ' فحص محفوظ قبل ما نخزّن تقسيم الخطأ/المراجعة، فمش داخل في التقسيم.',
+    if (st.split < st.n) caveats.push(T((st.n - st.split) + ' فحص محفوظ قبل ما نخزّن تقسيم الخطأ/المراجعة، فغير داخل في التقسيم.',
       (st.n - st.split) + ' checks were saved before we stored the error/review split, so they are outside that split.'));
-    if (meta.partial) caveats.push(T('الأرقام دي على آخر ' + SB_LIMIT + ' فحص في الحساب.',
+    if (meta.partial) caveats.push(T('الأرقام هذه على آخر ' + SB_LIMIT + ' فحص في الحساب.',
       'These numbers cover the latest ' + SB_LIMIT + ' checks on the account.'));
     var caveatHtml = caveats.length ? '<div class="mi-note">' + caveats.map(function (c) { return '<div>' + esc(c) + '</div>'; }).join('') + '</div>' : '';
 
     return head + src + kpis + monthCard + '<div class="mi-two">' + typeCard + supCard + '</div>' + caveatHtml
-      + '<div class="mi-foot">' + esc(T('كل رقم هنا محسوب من سجلات الفحص نفسها. مفيش رقم مقدّر ولا رقم من برّه الأرشيف.',
+      + '<div class="mi-foot">' + esc(T('كل رقم هنا محسوب من سجلات الفحص نفسها. لا يوجد رقم مقدّر ولا رقم من برّه الأرشيف.',
         'Every number here is computed from the check records themselves. Nothing is estimated or taken from outside the archive.')) + '</div>';
   }
 
   function sourceLine(meta) {
     if (meta.fromServer) return T('المصدر: سجلات الأرشيف في حسابك (جدول madq_audits).', 'Source: the archive records on your account (table madq_audits).');
-    if (meta.err) return T('مقدرناش نقرا من الحساب دلوقتي (' + meta.err + ')، فالأرقام من الأرشيف المحفوظ في المتصفح.',
+    if (meta.err) return T('مقدرناش نقرا من الحساب الآن (' + meta.err + ')، فالأرقام من الأرشيف المحفوظ في المتصفح.',
       'We could not read from the account right now (' + meta.err + '), so the numbers come from the archive saved in this browser.');
     return T('المصدر: الأرشيف المحفوظ في المتصفح. سجّل دخولك والأرقام تيجي من حسابك على طول.',
       'Source: the archive saved in this browser. Sign in and the numbers come from your account directly.');
