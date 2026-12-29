@@ -15,7 +15,7 @@ MQ_C.push({
   cons_ar:['مؤسسية، والتسعير مش معلن','مش بتحلل الفاتورة بقواعد بلد معين','بتحتاج ربط بأنظمة المحاسبة والمشتريات','مفيش نسخة عربية'],
   cons_en:['Enterprise, with unpublished pricing','Does not check an invoice against a specific country\u2019s rules','Needs integration with accounting and purchasing systems','No Arabic version'],
   take:[
-    { ar:'محادثة وسؤال جوه الفاتورة نفسها بدل إيميلات.', en:'A conversation and questions inside the invoice instead of emails.', st:'big' },
+    { ar:'محادثة وسؤال جوه الفاتورة نفسها بدل إيميلات.', en:'A conversation and questions inside the invoice instead of emails.', st:'have' },
     { ar:'سجل اعتماد واضح: مين راجع، إمتى، وافق ولا رفض.', en:'A clear approval log: who reviewed, when, approved or rejected.', st:'have' }
   ]
 });

@@ -165,7 +165,7 @@ MQ_C.push({ id:'avidxchange', g:'g2', name:'AvidXchange', country_ar:'الولا
   pros_en:['A ready template per sector, with its terms','Supplier payments','Approvals and a record','Integrates with that sector\u2019s systems'],
   cons_ar:['تركيز على السوق الأمريكي','عمولة على الدفع','مفيش عربي','مفيش تحقق عميق من البنود'],
   cons_en:['US-focused','A payment fee','No Arabic','No deep line-level verification'],
-  take:[{ ar:'قالب بنود جاهز حسب نوع النشاط.', en:'A line template ready for each kind of business.', st:'big' }] });
+  take:[{ ar:'قالب بنود جاهز حسب نوع النشاط.', en:'A line template ready for each kind of business.', st:'have' }] });
 
 MQ_C.push({ id:'yooz', g:'g2', name:'Yooz', country_ar:'فرنسا', country_en:'France',
   ar:'Yooz', en:'Yooz',
