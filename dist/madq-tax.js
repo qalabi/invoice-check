@@ -293,7 +293,7 @@
     } else if (ref.taxNoLen && taxNo.length !== ref.taxNoLen) {
       out.push({ id: 'R4', sev: 'bad', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {a} خانة، والطول التي محدد {b}.', 'The number is {a} characters and the set length is {b}.', { a: taxNo.length, b: ref.taxNoLen }), fix: t('راجع الرقم، أو غيّر الطول من فوق.', 'Check the number, or change the length above.'), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
     } else if (!ref.taxNoLen) {
-      out.push({ id: 'R4', sev: 'note', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم موجود ({v})، فقط لا يوجد طول أو شكل محدد أقارن بيه. حدد الطول من فوق لو عندك معيار.', 'The number is present ({v}), but no length or shape is set to compare against. Set the length above if you have a standard.', { v: taxNo }), ref: t('الطول غير محدد', 'length not set'), src: SRC_PEPPOL });
+      out.push({ id: 'R4', sev: 'note', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم موجود ({v})، فقط لا يوجد طول أو شكل محدد أقارنه. حدد الطول من فوق لو عندك معيار.', 'The number is present ({v}), but no length or shape is set to compare against. Set the length above if you have a standard.', { v: taxNo }), ref: t('الطول غير محدد', 'length not set'), src: SRC_PEPPOL });
     } else {
       out.push({ id: 'R4', sev: 'ok', title: t('الرقم الضريبي', 'Tax registration number'), why: t('الرقم {n} خانة، وهذا الطول المحدد.', 'The number is {n} characters, the set length.', { n: taxNo.length }), ref: t('الطول: {n} خانة', 'length: {n} characters', { n: ref.taxNoLen }), src: SRC_PEPPOL });
     }
@@ -330,7 +330,7 @@
 
     /* R7 نسبة الضريبة */
     if (rt == null) {
-      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('لا يوجد نسبة ضريبة في الفاتورة ولا في المعايير، فلا يوجد نسبة أقارن بيها. اكتب النسبة المرجعية من فوق لو عندك واحدة.', 'There is no VAT rate on the invoice or in the settings, so there is nothing to compare against. Enter a reference rate above if you have one.'), ref: t('نسبة مرجعية', 'a reference rate'), src: SRC_PEPPOL });
+      out.push({ id: 'R7', sev: 'note', title: t('نسبة الضريبة', 'VAT rate'), why: t('لا يوجد نسبة ضريبة في الفاتورة ولا في المعايير، فلا يوجد نسبة أقارنه. اكتب النسبة المرجعية من فوق لو عندك واحدة.', 'There is no VAT rate on the invoice or in the settings, so there is nothing to compare against. Enter a reference rate above if you have one.'), ref: t('نسبة مرجعية', 'a reference rate'), src: SRC_PEPPOL });
     } else if (net != null && net > 0 && vat != null) {
       var eff = Math.round((vat / net) * 10000) / 100;
       if (Math.abs(eff - rt) <= 0.01) {
@@ -350,7 +350,7 @@
     /* R8 الختم أو التوقيع الإلكتروني */
     out.push({
       id: 'R8', sev: 'note', title: t('الختم أو التوقيع الإلكتروني', 'Electronic seal or signature'),
-      why: t('الملف التي معانا جدول بيانات، ومفيهوش ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة نفسه، وأداة مدقق بتفحص البيانات وغير بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by the billing system itself; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
+      why: t('الملف التي معانا جدول بيانات، ولا يوجد فيه ختم ولا توقيع إلكتروني. الختم بيتضاف وقت الإصدار من نظام الفوترة نفسه، وأداة مدقق بتفحص البيانات وغير بتوقّع مكان حد.', 'The file we have is a spreadsheet with no electronic seal or signature. The seal is added at issue time by the billing system itself; Mudaqqiq checks the data and does not sign on anyone\u2019s behalf.'),
       fix: t('لو الفاتورة هذه هتتبعت لنظام أو جهة بتطلب توقيع إلكتروني، اتأكد إن نظام الإصدار بيختمها قبل الإرسال.', 'If this invoice goes to a system or a party that requires an electronic signature, make sure the issuing system seals it before sending.'),
       ref: t('توقيع أو ختم إلكتروني للفاتورة', 'an electronic signature or seal on the invoice'), src: SRC_PEPPOL
     });
@@ -611,12 +611,12 @@
     }
     if (has('اكبر', 'اغلي', 'أعلى سطر', 'biggest', 'largest')) {
       var b = biggestLine(i, 'max');
-      if (!b) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
+      if (!b) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارنه.', 'No line has a total I can compare.'), w: '' };
       return { a: t('أكبر بند: {d} (كود {c}) بـ {v} في السطر {r}.', 'Biggest item: {d} (code {c}) at {v}, line {r}.', { d: b.l.desc || '·', c: b.l.code || '·', v: money2(b.v, i), r: b.l.rowNo }), w: t('أعلى إجمالي سطر في الملف.', 'The highest line total in the file.') };
     }
     if (has('ارخص', 'اقل', 'smallest', 'cheapest')) {
       var s = biggestLine(i, 'min');
-      if (!s) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارن بيه.', 'No line has a total I can compare.'), w: '' };
+      if (!s) return { a: t('لا يوجد سطر فيه إجمالي أقدر أقارنه.', 'No line has a total I can compare.'), w: '' };
       return { a: t('أصغر بند: {d} بـ {v} في السطر {r}.', 'Smallest item: {d} at {v}, line {r}.', { d: s.l.desc || '·', v: money2(s.v, i), r: s.l.rowNo }), w: '' };
     }
     if (has('مورد', 'العميل', 'اسم', 'supplier', 'vendor', 'customer')) {
@@ -868,7 +868,7 @@
         + (s.afterMoney ? ' ' + E(t('فرق الضريبة في السطور هذه {v} · راجع مع المحاسب الطريقة المعتمدة عندكم.', 'The VAT difference on those lines is {v} · check with your accountant which method you use.', { v: money2(s.afterMoney, i) })) : '')
         + '</div>';
     } else if (s.n) {
-      disc = '<div class="mi-note">' + E(t('لا يوجد خصم على السطور في الملف هذا، فمقارنة «قبل/بعد الضريبة» مااتعملتش.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
+      disc = '<div class="mi-note">' + E(t('لا يوجد خصم على السطور في الملف هذا، فمقارنة «قبل/بعد الضريبة» لم تُجرَ.', 'There is no discount on the lines in this file, so the before/after VAT comparison did not run.')) + '</div>';
     }
 
     var rows = la.rows.map(function (r) {

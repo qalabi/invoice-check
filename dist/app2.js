@@ -71,12 +71,12 @@
       if (calc == null) {
         skipped.push({
           rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
-          what: T('الكمية أو السعر ناقص، فلا يوجد إجمالي محسوب أقارن بيه.', 'Quantity or price is missing, so there is no computed total to compare.')
+          what: T('الكمية أو السعر ناقص، فلا يوجد إجمالي محسوب أقارنه.', 'Quantity or price is missing, so there is no computed total to compare.')
         });
       } else if (lt == null) {
         skipped.push({
           rule: T('إجمالي السطر {r}', 'Line {r} total', { r: row }),
-          what: T('الملف مفيهوش إجمالي للسطر هذا، فلا يوجد شيء أقارن بيها.', 'The file has no total for this line, so there is nothing to compare.')
+          what: T('الملف لا يوجد فيه إجمالي للسطر هذا، فلا يوجد شيء أقارنه.', 'The file has no total for this line, so there is nothing to compare.')
         });
       } else if (Math.abs(lt - calc) > TOL) {
         findings.push({
@@ -114,7 +114,7 @@
     if (rate == null) {
       skipped.push({
         rule: T('ضريبة السطور', 'Line VAT'),
-        what: T('لا يوجد نسبة ضريبة في الفاتورة ولا في معايير الفحص، فلا يوجد نسبة أحسب بيها.', 'There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.')
+        what: T('لا يوجد نسبة ضريبة في الفاتورة ولا في معايير الفحص، فلا توجد نسبة أحسبها.', 'There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.')
       });
     }
 
@@ -135,7 +135,7 @@
     } else if (statedNet == null) {
       skipped.push({
         rule: T('مقارنة الصافي', 'subtotal comparison'),
-        what: T('الملف مفيهوش صافي مكتوب، فمقارنة الإجمالي بمجموع السطور مااتعملتش.', 'The file has no written subtotal, so the comparison with the line sum did not run.')
+        what: T('الملف لا يوجد فيه صافي مكتوب، فمقارنة الإجمالي بمجموع السطور لم تُجرَ.', 'The file has no written subtotal, so the comparison with the line sum did not run.')
       });
     }
 
@@ -157,7 +157,7 @@
     } else {
       skipped.push({
         rule: T('مقارنة الضريبة', 'VAT comparison'),
-        what: T('الملف مفيهوش ضريبة إجمالية مكتوبة، فالمقارنة مااتعملتش.', 'The file has no written total VAT, so the comparison did not run.')
+        what: T('الملف لا يوجد فيه ضريبة إجمالية مكتوبة، فالمقارنة لم تُجرَ.', 'The file has no written total VAT, so the comparison did not run.')
       });
     }
 
@@ -180,7 +180,7 @@
     } else {
       skipped.push({
         rule: T('مقارنة الإجمالي المستحق', 'amount-due comparison'),
-        what: T('الملف مفيهوش إجمالي مستحق مكتوب، فالمقارنة مااتعملتش.', 'The file has no written amount due, so the comparison did not run.')
+        what: T('الملف لا يوجد فيه إجمالي مستحق مكتوب، فالمقارنة لم تُجرَ.', 'The file has no written amount due, so the comparison did not run.')
       });
     }
 

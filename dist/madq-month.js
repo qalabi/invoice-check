@@ -74,7 +74,7 @@
       sec.hidden = true;
       var why = m && m.reason === 'no_columns'
         ? T('لم يجد في الملف أعمدة تاريخ ومبلغ. لازم عمود تاريخ وعمود مبلغ على الأقل.', 'I could not find a date column and an amount column in the file.')
-        : T('الملف مفيهوش صفوف أرقام أعرف أقراها.', 'The file has no rows of numbers I can read.');
+        : T('الملف لا يوجد فيه صفوف أرقام أعرف أقراها.', 'The file has no rows of numbers I can read.');
       if (window.__mdqMonthErr) window.__mdqMonthErr(why);
       return;
     }

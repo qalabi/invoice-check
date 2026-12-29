@@ -927,7 +927,7 @@ async function readWorkbook(file){
     if (!window.MADQ_PDF) return {name, error:T('قارئ الـPDF غير محمّل على الصفحة هذه.', 'The PDF reader is not loaded on this page.'), sheets:[]};
     try {
       const r = await window.MADQ_PDF.rows(file);
-      if (!r.chars) return {name, error:T('الـPDF هذا مفيهوش نص قابل للتحديد — شكله مسح ضوئي (صورة). المسح محتاج قارئ صور، وهذا غير في النسخة هذه ما زال.', 'This PDF has no selectable text — it looks like a scan. Scans need the image reader, which this version does not have yet.'), sheets:[]};
+      if (!r.chars) return {name, error:T('الـPDF هذا لا يوجد فيه نص قابل للتحديد — شكله مسح ضوئي (صورة). المسح محتاج قارئ صور، وهذا غير في النسخة هذه ما زال.', 'This PDF has no selectable text — it looks like a scan. Scans need the image reader, which this version does not have yet.'), sheets:[]};
       return {name, sheets:[{name:'PDF', rows:r.rows, offset:0}]};
     } catch(e){
       return {name, error:T('غير قادر أقرا الـPDF هذا. جرّب تصدّره Excel، أو اتأكد إنه غير محمي بكلمة سر.', 'I cannot read this PDF. Try exporting it to Excel, or check that it is not password protected.'), sheets:[]};
@@ -937,7 +937,7 @@ async function readWorkbook(file){
   if ((ext === 'xml' || ext === 'json') && window.MDQ_XML){
     try {
       const sheets = window.MDQ_XML.toSheets(await file.text(), ext);
-      if (!sheets.length) return {name, error:T('ملف ' + ext.toUpperCase() + ' هذا مفيهوش سطور أصناف أقدر أقراها (كمية وسعر). جرّب تصدّره Excel.', 'No readable item lines (quantity and price) in this ' + ext.toUpperCase() + ' file. Try exporting it to Excel.'), sheets:[]};
+      if (!sheets.length) return {name, error:T('ملف ' + ext.toUpperCase() + ' هذا لا يوجد فيه سطور أصناف أقدر أقراها (كمية وسعر). جرّب تصدّره Excel.', 'No readable item lines (quantity and price) in this ' + ext.toUpperCase() + ' file. Try exporting it to Excel.'), sheets:[]};
       return {name, sheets};
     } catch (e){
       return {name, error:T('غير قادر أقرا ملف ' + ext.toUpperCase() + ' هذا — شكله غير سليم.', 'I cannot read this ' + ext.toUpperCase() + ' file — it looks malformed.'), sheets:[]};
@@ -1718,7 +1718,7 @@ function runChecks(inv){
     }
   }
   if (statedNet == null && statedVat == null && statedGross == null){
-    notes.push(T('الملف غير فيه إجماليات فاتورة (قبل الضريبة / الضريبة / المستحق)، فمقارنة الإجماليات مااتعملتش. الأداة حسبت الإجمالي من السطور.', 'The file has no invoice totals (subtotal / VAT / amount due), so the totals comparison did not run. The tool computed the total from the lines.'));
+    notes.push(T('الملف غير فيه إجماليات فاتورة (قبل الضريبة / الضريبة / المستحق)، فمقارنة الإجماليات لم تُجرَ. الأداة حسبت الإجمالي من السطور.', 'The file has no invoice totals (subtotal / VAT / amount due), so the totals comparison did not run. The tool computed the total from the lines.'));
   }
   if (!hasVatCol && inv.lines.length && hasRate){
     notes.push(T('لا يوجد عمود ضريبة على السطر، فالضريبة اتفحصت على مستوى إجمالي الفاتورة فقط.', 'There is no per-line VAT column, so VAT was checked at the invoice total level only.'));
@@ -3081,7 +3081,7 @@ function evalRequirement(req, sheets){
 
   if (!col.total){
     out.status = 'empty';
-    out.why = T('العمود «{c}» موجود، فقط الجدول تحته مفيهوش سطور بيانات.', 'The column "{c}" exists, but the table under it has no data rows.', {c: col.name});
+    out.why = T('العمود «{c}» موجود، فقط الجدول تحته لا يوجد فيه سطور بيانات.', 'The column "{c}" exists, but the table under it has no data rows.', {c: col.name});
     return out;
   }
   if (!col.filled){
@@ -3952,7 +3952,7 @@ function coFindings(R){
   }
   if (E.blank.length){
     add('low', 'data', T('{n} سطر ناقص بيانات', '{n} rows with missing data', {n: E.blank.length}),
-      T('الحكم: سطر مفيهوش اسم ولا كود صنف، أو الكمية التي عليها الحساب فاضية.', 'Rule: a row with no item name or code, or an empty quantity that a calculation depends on.'),
+      T('الحكم: سطر لا يوجد فيه اسم ولا كود صنف، أو الكمية التي عليها الحساب فاضية.', 'Rule: a row with no item name or code, or an empty quantity that a calculation depends on.'),
       '<div class="cfoot">' + T('السطور: {r}', 'Rows: {r}', {r: E.blank.slice(0, 12).map(r => r.rowNo).join(', ') + (E.blank.length > 12 ? '…' : '')}) + '</div>', E.blank.map(r => r.rowNo));
   }
   if (E.neg.length){
@@ -4267,7 +4267,7 @@ function coMethod(R){
     });
   } else {
     M.push({
-      t: T('لو الملف مفيهوش عمود موقع، اقسم العدّ بالمخزن أو الرف، وحدد مسؤول لكل جزء قبل الجرد الجاي.', 'If the file has no location column, split the count by store or shelf, and name an owner for each part before the next count.'),
+      t: T('لو الملف لا يوجد فيه عمود موقع، اقسم العدّ بالمخزن أو الرف، وحدد مسؤول لكل جزء قبل الجرد الجاي.', 'If the file has no location column, split the count by store or shelf, and name an owner for each part before the next count.'),
       who: T('المدير يحدد', 'set by the manager')
     });
   }
