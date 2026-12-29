@@ -6390,7 +6390,7 @@ function printReport(){
     + '<div class="kpi"><b>' + esc(String(invs.length)) + '</b><span>' + esc(T('ملفات مفحوصة','Files checked')) + '</span></div>'
     + '<div class="kpi"><b>' + esc(String(bad.length)) + '</b><span>' + esc(T('أخطاء مؤكدة','Confirmed errors')) + '</span></div>'
     + '<div class="kpi"><b>' + esc(String(warn.length)) + '</b><span>' + esc(T('ملاحظات','Notes')) + '</span></div>'
-    + (gap != null ? '<div class="kpi"><b>' + esc(money0(gap)) + '</b><span>' + esc(T('الفرق المؤكد في الأرقام','Confirmed gap in the figures')) + '</span></div>' : '')
+    + (gap != null ? '<div class="kpi"><b>' + esc(String(Math.round(gap*100)/100)) + '</b><span>' + esc(T('الفرق المؤكد في الأرقام','Confirmed gap in the figures')) + '</span></div>' : '')
     + '</div>'
     + '<h2>' + esc(T('الملاحظات','Findings')) + '</h2>'
     + (all.length ? '<table><thead><tr><th>' + esc(T('الفاتورة','Invoice')) + '</th><th>' + esc(T('الموضع','Where')) + '</th><th>' + esc(T('النوع','Type')) + '</th><th>' + esc(T('الملاحظة','Finding')) + '</th><th>' + esc(T('السبب','Why')) + '</th><th>' + esc(T('الإجراء','Action')) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>'
