@@ -177,7 +177,8 @@ function detectApply(fileTexts, invs){
   S.detect = d;
   const savedProfile = (invs || []).some(i => i && i.remembered && i.profile && i.profile.key !== 'custom');
   const untouched = !S.profile || (S.profile.key === 'custom' && !S.profile.edited);
-  if (d && d.country && untouched && !savedProfile && (d.confidence === 'high' || d.confidence === 'medium')){
+  /* بلد مش متأكدين منه ما بيتطبّقش تلقائيًا: إحنا بنقترح، مش بنقرر. القواعد العامة هي الافتراضي. */
+  if (d && d.country && untouched && !savedProfile && d.confidence === 'high'){
     const p = profFind(d.country);
     if (p){ S.profile = p; S.profile.edited = false; profApplyToInvoices(); }
   }
@@ -221,7 +222,10 @@ function detectHTML(){
   const conf = d.confidence === 'high' ? T('إشارات قوية', 'strong signals') : T('إشارات متوسطة', 'medium signals');
   const chips = (d.reasons || []).map(r => '<span class="dtchip">' + esc(isEN() ? r.en : r.ar) + '</span>').join('');
   return '<div class="dtcard"><div class="dthead">'
-    + '<span class="chip ok">' + esc(T('اتعرّفت على: ', 'Detected: ') + detectName(d.country)) + '</span>'
+    + '<span class="chip ' + (d.confidence === 'high' ? 'ok' : 'warn') + '">'
+    + esc(d.confidence === 'high'
+        ? T('اتعرّفت على: ', 'Detected: ') + detectName(d.country)
+        : T('غالبًا ', 'Likely ') + detectName(d.country) + T(' (ثقة متوسطة)', ' (medium confidence)')) + '</span>'
     + '<span class="dtconf">' + esc(conf) + '</span>' + stdChip
     + '<div style="flex:1"></div>' + sel + '</div>'
     + '<div class="dtwhy">' + chips + '</div>'

@@ -1655,3 +1655,52 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* «غالبًا» بدل «اتعرّفت» لما الثقة متوسطة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "غالبًا ": "Probablement ",
+      " (ثقة متوسطة)": " (confiance moyenne)"
+    },
+    es: {
+      "غالبًا ": "Probablemente ",
+      " (ثقة متوسطة)": " (confianza media)"
+    },
+    de: {
+      "غالبًا ": "Wahrscheinlich ",
+      " (ثقة متوسطة)": " (mittlere Sicherheit)"
+    },
+    pt: {
+      "غالبًا ": "Provavelmente ",
+      " (ثقة متوسطة)": " (confiança média)"
+    },
+    ru: {
+      "غالبًا ": "Вероятно, ",
+      " (ثقة متوسطة)": " (средняя уверенность)"
+    },
+    tr: {
+      "غالبًا ": "Muhtemelen ",
+      " (ثقة متوسطة)": " (orta güven)"
+    },
+    zh: {
+      "غالبًا ": "可能是 ",
+      " (ثقة متوسطة)": "（中等把握）"
+    },
+    hi: {
+      "غالبًا ": "संभवतः ",
+      " (ثقة متوسطة)": " (मध्यम भरोसा)"
+    },
+    id: {
+      "غالبًا ": "Kemungkinan ",
+      " (ثقة متوسطة)": " (keyakinan sedang)"
+    },
+    ur: {
+      "غالبًا ": "غالباً ",
+      " (ثقة متوسطة)": " (درمیانی یقین)"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();
