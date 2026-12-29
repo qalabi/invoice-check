@@ -1662,6 +1662,15 @@ function runChecks(inv){
     });
   })();
 
+  /* PDF: النص المستخرج مش دايمًا نضيف — نقولها مرة واحدة بدل ما نعلّم كل سطر. */
+  if (inv.pdfPartial){
+    findings.push({scope:'header', sev:'warn', type: T('الملف اتقرا جزئيًا', 'The file was read only in part'),
+      why: T('النص المستخرج من PDF مش نضيف: بعض السطور وصلت من غير كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.',
+              'The text taken from the PDF is not clean: some rows arrived without a quantity or a price. The visible figures were counted; the missing ones were not.'),
+      fix: T('لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.',
+             'If you have an Excel or CSV copy of the same invoice, upload it for a full check. Or review the incomplete rows by hand.')});
+  }
+
   /* عمود سعر الوحدة مش موجود: نقولها بصراحة بدل ما نخترع عمود. */
   if (inv.mapping.price === '' || inv.mapping.price == null){
     findings.push({scope:'header', sev:'warn', type: T('لا يوجد عمود سعر وحدة', 'No unit price column'),
