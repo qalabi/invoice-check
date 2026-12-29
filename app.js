@@ -180,7 +180,7 @@ function detectApply(fileTexts, invs){
   /* بلد مش متأكدين منه ما بيتطبّقش تلقائيًا: إحنا بنقترح، مش بنقرر. القواعد العامة هي الافتراضي. */
   if (d && d.country && untouched && !savedProfile && d.confidence === 'high'){
     const p = profFind(d.country);
-    if (p){ S.profile = p; S.profile.edited = false; profApplyToInvoices(); }
+    if (p){ S.profile = p; S.profileSource = 'auto'; S.profile.edited = false; profApplyToInvoices(); }
   }
   profSyncUI(false);
   renderDetect();
@@ -290,6 +290,7 @@ const S = {
   reqs: [],                         // المتطلبات اللي اتقرت
   fileReport: [],                   // نتيجة تقييم المتطلبات
   profile: profClone(PROFILES[0]),  // معايير الفحص الشغال
+  profileSource: 'none',            // none | auto (إحنا استنتجناها) | user (هو اختارها)
   invoices: [],   // فواتير الدفعة
   cur: 0,         // الفاتورة المفتوحة
   filter: 'all',
@@ -833,7 +834,9 @@ function signature(headers){ return headers.map(h => normTxt(h)).join('|').slice
 function saveMapping(sig, m, prof){
   try {
     const all = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
-    all[sig] = {v:3, fields:m || {}, profile: prof ? profClone(prof) : null};
+    /* البلد المتعرَّف عليه ما بيتحفظش: بيتحسب من جديد كل مرة. اللي المستخدم اختاره بنفسه بس هو اللي يتخزن. */
+    const keepProf = (prof && S.profileSource === 'user') ? profClone(prof) : null;
+    all[sig] = {v:4, fields:m || {}, profile: keepProf, profileSource: keepProf ? 'user' : null};
     localStorage.setItem(LS_KEY, JSON.stringify(all));
   } catch(e){}
 }
@@ -841,6 +844,7 @@ function loadMapping(sig){
   try {
     const all = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
     let m = all[sig];
+    if (m && Number(m.v || 0) < 4){ m.profile = null; m.v = 4; m.profileSource = null; try { all[sig] = m; localStorage.setItem(LS_KEY, JSON.stringify(all)); } catch(e){} }
     if (!m){
       /* ترحيل التعيينات القديمة (كانت لوحدها من غير ملف بلد) */
       try {
@@ -1011,7 +1015,8 @@ function makeInvoice(fileName, sheetName, t){
     mapping = auto;
   }
   const hv = findHeaderValues(t.rowsAll, t.headerRow);
-  const prof = (saved && saved.profile) ? profMerge(saved.profile) : profClone(S.profile);
+  const savedProf = (saved && saved.profile && saved.profileSource === 'user') ? saved.profile : null;
+  const prof = savedProf ? profMerge(savedProf) : profClone(S.profile);
   const hdr = Object.assign({invoiceNo:'', date:'', customer:'', taxNo:'', vatRate:(Number(prof.vatRate) > 0 ? prof.vatRate : ''), statedNet:'', statedVat:'', statedGross:'', statedSales:'', statedDiscount:'', statedItemsDiscount:'', currency:''}, hv.out);
   const inv = {
     id: fileName + '::' + sheetName,
@@ -2520,6 +2525,7 @@ function pickProfile(key){
   const preset = profFind(key);
   if (!preset) return;
   S.profile = preset;
+  S.profileSource = 'user';
   S.profile.edited = false;
   profSyncUI(true);
   profApplyToInvoices();
