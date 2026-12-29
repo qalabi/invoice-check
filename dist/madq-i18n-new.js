@@ -1576,3 +1576,23 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* صيغة المفرد لسطر واحد مش متقرّي. */
+(function () {
+  'use strict';
+  var K = "مش محسوب — فيه سطر واحد مش متقرّي";
+  var T = {
+    fr: "non calculé : une ligne n'a pas été lue",
+    es: "no calculado: una fila no se leyó",
+    de: "nicht berechnet: eine Zeile wurde nicht gelesen",
+    pt: "não calculado: uma linha não foi lida",
+    ru: "не рассчитано: одна строка не прочитана",
+    tr: "hesaplanmadı: bir satır okunamadı",
+    zh: "未计算：有一行没有读到",
+    hi: "गणना नहीं हुई: एक पंक्ति नहीं पढ़ी गई",
+    id: "tidak dihitung: satu baris tidak terbaca",
+    ur: "حساب نہیں ہوا: ایک سطر نہیں پڑھی گئی"
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();
