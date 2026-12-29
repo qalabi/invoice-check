@@ -6226,6 +6226,18 @@ function autoFillMapping(inv){
     if (bi >= 0){ inv.mapping.lineTotal = bi; taken[bi] = 'lineTotal'; guess.lineTotal = bi; }
   }
 
+  /* عمود رقم ضريبي ما يفضلش محسوب «ضريبة سطر» بعد أي تمريرة تعيين. */
+  (function(){
+    const li = inv.mapping.lineVat;
+    if (li == null || li === '') return;
+    const h = normTxt(inv.headers[li] || '');
+    if (/(رقم\s*ضريبي|الرقم\s*الضريبي|tax\s*(number|no)|vat\s*no|\btrn\b|\btin\b)/.test(h)){
+      inv.mapping.lineVat = '';
+      if (inv.mapping.taxNo === '' || inv.mapping.taxNo == null){ inv.mapping.taxNo = li; }
+      if (guess.lineVat != null) delete guess.lineVat;
+    }
+  })();
+
   inv.needsMap = false;
   inv.autoMap = Object.keys(guess).map(k => ({k: k, name: String(inv.headers[guess[k]] || '')}));
   if (inv.autoMap.length) inv.remembered = false;
