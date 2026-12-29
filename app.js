@@ -1587,7 +1587,9 @@ function runChecks(inv){
     }
 
     if (l.qty == null){
-      findings.push(Object.assign({}, base, {sev:'bad', type: T('الكمية ناقصة', 'Quantity missing'),
+      /* في PDF: النص ممكن يكون ناقص، فما نعلّمش السطر خطأ — نعلّم الملف «اتقرا جزئيًا». */
+      if (/\.pdf$/i.test(String(inv.fileName || ''))) inv.pdfPartial = true;
+      else findings.push(Object.assign({}, base, {sev:'bad', type: T('الكمية ناقصة', 'Quantity missing'),
         why: T('الكمية غير رقم أو فاضية، فغير قادر أحسب إجمالي السطر.', 'The quantity is not a number or is empty, so I cannot compute the line total.'),
         fix: T('اكتب الكمية رقم.', 'Write the quantity as a number.')}));
     } else if (l.qty <= 0){
