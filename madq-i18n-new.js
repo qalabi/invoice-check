@@ -590,3 +590,134 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ٥ — أوصاف الوحدات وأسماء المواقع */
+(function () {
+  'use strict';
+  var ADD = {
+   "fr": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Un fichier avec une colonne code et une colonne description. L’outil vous dit quel code de la facture n’est pas enregistré ou a une description différente — et la liste reste sur votre appareil.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Trois documents, et l’écart de quantité et de prix se calcule tout seul.",
+    "صفحة الأرشيف كاملة": "Page d’archive complète",
+    "حساب الدرجة والتقدير.": "Calcul de la note et de la mention.",
+    "عائد الادخار": "Rendement de l’épargne",
+    "عائد شهري على مبلغ بتدخره.": "Rendement mensuel sur un montant que vous épargnez.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Un seul fichier avec toutes vos données de ce navigateur (stock, dettes, factures, codes, bons de commande). La restauration remplace ce qui est sur l’appareil.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Veille concurrentielle, 47 entreprises analysées",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "es": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Un archivo con una columna de código y otra de descripción. La herramienta te dice qué código de la factura no está registrado o tiene otra descripción, y la lista se queda en tu dispositivo.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Tres documentos, y la diferencia de cantidad y precio se calcula sola.",
+    "صفحة الأرشيف كاملة": "Página de archivo completa",
+    "حساب الدرجة والتقدير.": "Cálculo de la nota y la calificación.",
+    "عائد الادخار": "Rendimiento del ahorro",
+    "عائد شهري على مبلغ بتدخره.": "Rendimiento mensual sobre un importe que ahorras.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Un solo archivo con todos tus datos de este navegador (inventario, deudas, facturas, códigos, órdenes de compra). La restauración sustituye lo que hay en el dispositivo.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Inteligencia de empresas, 47 empresas comparadas",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "de": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Eine Datei mit einer Code-Spalte und einer Beschreibungsspalte. Das Werkzeug sagt Ihnen, welcher Code auf der Rechnung nicht erfasst ist oder eine andere Beschreibung hat — die Liste bleibt auf Ihrem Gerät.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Drei Belege, und die Abweichung bei Menge und Preis ergibt sich von selbst.",
+    "صفحة الأرشيف كاملة": "Vollständige Archivseite",
+    "حساب الدرجة والتقدير.": "Noten- und Zeugnisberechnung.",
+    "عائد الادخار": "Sparrendite",
+    "عائد شهري على مبلغ بتدخره.": "Monatliche Rendite auf einen Betrag, den Sie sparen.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Eine Datei mit allen Ihren Daten aus diesem Browser (Bestand, Schulden, Rechnungen, Codes, Bestellungen). Die Wiederherstellung ersetzt, was auf dem Gerät liegt.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Unternehmensanalyse, 47 verglichene Unternehmen",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "pt": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Um arquivo com uma coluna de código e outra de descrição. A ferramenta diz qual código da fatura não está registado ou tem descrição diferente — e a lista fica no seu dispositivo.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Três documentos, e a diferença de quantidade e preço é calculada sozinha.",
+    "صفحة الأرشيف كاملة": "Página de arquivo completa",
+    "حساب الدرجة والتقدير.": "Cálculo da nota e da classificação.",
+    "عائد الادخار": "Rendimento da poupança",
+    "عائد شهري على مبلغ بتدخره.": "Rendimento mensal sobre um valor que poupa.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Um único arquivo com todos os seus dados deste navegador (inventário, dívidas, faturas, códigos, ordens de compra). O restauro substitui o que está no dispositivo.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Inteligência de empresas, 47 empresas comparadas",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "ru": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Файл с колонкой кода и колонкой описания. Инструмент скажет, какой код в счёте не зарегистрирован или описание отличается, — список остаётся на вашем устройстве.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Три документа, и расхождение в количестве и цене определяется само.",
+    "صفحة الأرشيف كاملة": "Полная страница архива",
+    "حساب الدرجة والتقدير.": "Расчёт оценки и балла.",
+    "عائد الادخار": "Доходность накоплений",
+    "عائد شهري على مبلغ بتدخره.": "Месячная доходность на сумму, которую вы откладываете.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Один файл со всеми вашими данными из этого браузера (склад, долги, счета, коды, заказы). Восстановление заменяет то, что на устройстве.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Аналитика компаний, 47 компаний сравнили",
+    "سكينة": "Сакина",
+    "نَسيج": "Насидж"
+   },
+   "tr": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Bir kod sütunu ve bir açıklama sütunu olan dosya. Araç, faturadaki hangi kodun kayıtlı olmadığını veya açıklamasının farklı olduğunu söyler; liste yalnızca cihazınızda kalır.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Üç belge; miktar ve fiyat farkı kendiliğinden çıkar.",
+    "صفحة الأرشيف كاملة": "Tam arşiv sayfası",
+    "حساب الدرجة والتقدير.": "Not ve derece hesaplama.",
+    "عائد الادخار": "Birikim getirisi",
+    "عائد شهري على مبلغ بتدخره.": "Biriktirdiğiniz tutar üzerinden aylık getiri.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Bu tarayıcıdaki tüm verileriniz tek dosyada (stok, borçlar, faturalar, kodlar, satın alma emirleri). Geri yükleme cihazdakini değiştirir.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Şirket zekâsı, 47 şirket karşılaştırıldı",
+    "سكينة": "Sakine",
+    "نَسيج": "Nesic"
+   },
+   "zh": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "一个含代码列和描述列的文件。工具会告诉你发票上哪个代码未登记或描述不同，清单只保存在你的设备上。",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "三份单据，数量与价格差异自动算出。",
+    "صفحة الأرشيف كاملة": "完整归档页",
+    "حساب الدرجة والتقدير.": "成绩与评级计算。",
+    "عائد الادخار": "储蓄收益",
+    "عائد شهري على مبلغ بتدخره.": "你存入金额的月度收益。",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "一个文件包含此浏览器中的全部数据（库存、债务、发票、代码、采购订单）。恢复会替换设备上的内容。",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "企业情报，已对比 47 家公司",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "hi": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "एक फ़ाइल जिसमें कोड कॉलम और विवरण कॉलम है। टूल बताता है कि बिल का कौन सा कोड दर्ज नहीं है या उसका विवरण अलग है — और सूची सिर्फ़ आपके डिवाइस पर रहती है।",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "तीन दस्तावेज़, और मात्रा व कीमत का अंतर अपने आप निकलता है।",
+    "صفحة الأرشيف كاملة": "पूरा संग्रह पृष्ठ",
+    "حساب الدرجة والتقدير.": "ग्रेड और रेटिंग की गणना।",
+    "عائد الادخار": "बचत पर प्रतिफल",
+    "عائد شهري على مبلغ بتدخره.": "जो रकम आप बचाते हैं उस पर मासिक प्रतिफल।",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "इस ब्राउज़र का आपका सारा डेटा एक ही फ़ाइल में (स्टॉक, कर्ज़, बिल, कोड, खरीद आदेश)। पुनर्स्थापना डिवाइस पर मौजूद डेटा बदल देती है।",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "कंपनी इंटेलिजेंस, 47 कंपनियों की तुलना",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "id": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "Satu berkas dengan kolom kode dan kolom deskripsi. Alat memberi tahu kode mana di faktur yang belum terdaftar atau deskripsinya berbeda — dan daftarnya hanya tersimpan di perangkat Anda.",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "Tiga dokumen, dan selisih jumlah serta harga dihitung sendiri.",
+    "صفحة الأرشيف كاملة": "Halaman arsip lengkap",
+    "حساب الدرجة والتقدير.": "Perhitungan nilai dan predikat.",
+    "عائد الادخار": "Imbal hasil tabungan",
+    "عائد شهري على مبلغ بتدخره.": "Imbal hasil bulanan atas jumlah yang Anda tabung.",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "Satu berkas berisi semua data Anda dari peramban ini (stok, utang, faktur, kode, pesanan pembelian). Pemulihan menggantikan data di perangkat.",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "Intelijen perusahaan, 47 perusahaan dibandingkan",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   },
+   "ur": {
+    "ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.": "ایک فائل جس میں کوڈ کا کالم اور تفصیل کا کالم ہے۔ اوزار بتاتا ہے کہ بل کا کون سا کوڈ درج نہیں یا اس کی تفصیل مختلف ہے — اور فہرست صرف آپ کے آلے پر رہتی ہے۔",
+    "ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.": "تین دستاویزات، اور مقدار و قیمت کا فرق خود بخود نکلتا ہے۔",
+    "صفحة الأرشيف كاملة": "مکمل آرکائیو صفحہ",
+    "حساب الدرجة والتقدير.": "گریڈ اور درجہ بندی کا حساب۔",
+    "عائد الادخار": "بچت پر منافع",
+    "عائد شهري على مبلغ بتدخره.": "جس رقم کو آپ بچاتے ہیں اس پر ماہانہ منافع۔",
+    "ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.": "اس براؤزر کا آپ کا سارا ڈیٹا ایک ہی فائل میں (اسٹاک، قرض، بل، کوڈ، خریداری کے آرڈر)۔ بحالی آلے پر موجود ڈیٹا بدل دیتی ہے۔",
+    "ذكاء الشركات، ٤٧ شركة نافسناها": "کمپنی انٹیلیجنس، 47 کمپنیوں کا موازنہ",
+    "سكينة": "Sakina",
+    "نَسيج": "Naseej"
+   }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();
