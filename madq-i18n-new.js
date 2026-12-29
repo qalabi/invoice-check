@@ -1724,3 +1724,23 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* تكرار في نفس الجلسة. */
+(function () {
+  'use strict';
+  var K = "مرفوعة قبل كده في نفس الجلسة — رقم ";
+  var T = {
+    fr: "Déjà importée dans cette session : n° ",
+    es: "Ya subida en esta sesión: n.º ",
+    de: "In dieser Sitzung schon hochgeladen: Nr. ",
+    pt: "Já enviada nesta sessão: n.º ",
+    ru: "Уже загружена в этой сессии: № ",
+    tr: "Bu oturumda zaten yüklendi: no. ",
+    zh: "本次会话已上传：编号 ",
+    hi: "इस सत्र में पहले ही अपलोड: संख्या ",
+    id: "Sudah diunggah di sesi ini: no. ",
+    ur: "اس سیشن میں پہلے اپ لوڈ ہو چکی: نمبر "
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();

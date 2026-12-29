@@ -291,6 +291,7 @@ const S = {
   fileReport: [],                   // نتيجة تقييم المتطلبات
   profile: profClone(PROFILES[0]),  // معايير الفحص الشغال
   profileSource: 'none',            // none | auto (إحنا استنتجناها) | user (هو اختارها)
+  sessionKeys: {},                  // مفاتيح الفواتير اللي اترفعت في الجلسة دي — لكشف التكرار بين الرفعات
   invoices: [],   // فواتير الدفعة
   cur: 0,         // الفاتورة المفتوحة
   filter: 'all',
@@ -1070,6 +1071,13 @@ async function loadFiles(fileList){
     $('loadErr').textContent = errors.length ? errors.join(' · ') : T('مفيش فواتير في الملفات دي.', 'No invoices in these files.');
     return;
   }
+  /* تكرار بين الرفعات في نفس الجلسة: نفس رقم الفاتورة ونفس العميل ونفس الإجمالي. */
+  invs.forEach(function(iv){
+    const k = dupKeyOf(iv);
+    if (!k) return;
+    if (S.sessionKeys[k]){ iv.sessionDup = S.sessionKeys[k]; }
+    else S.sessionKeys[k] = (iv.hdr && iv.hdr.invoiceNo) ? String(iv.hdr.invoiceNo) : '—';
+  });
   S.invoices = invs;
   S.cur = 0;
   try { detectApply(fileTexts, invs); } catch(e){}
@@ -1741,7 +1749,8 @@ function renderBatch(){
 
   $('batchRows').innerHTML = S.invoices.map((inv, i) => {
     let chip = '<span class="chip info">' + esc(T('لسه ما اتفحصتش', 'Not checked yet')) + '</span>';
-    if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('محتاجة تعيين أعمدة', 'Needs column mapping')) + '</span>';
+    if (inv.sessionDup) chip = '<span class="chip bad">' + esc(T('مرفوعة قبل كده في نفس الجلسة — رقم ', 'Already uploaded in this session: no. ') + esc(String(inv.sessionDup))) + '</span>';
+    else if (inv.needsMap) chip = '<span class="chip warn">' + esc(T('محتاجة تعيين أعمدة', 'Needs column mapping')) + '</span>';
     else if (inv.checked) chip = inv.findings.length
       ? '<span class="chip ' + (badRowsOf(inv) || headerFindingsOf(inv).length ? 'bad' : 'warn') + '">' + noteCount(inv.findings.length) + '</span>'
       : '<span class="chip ok">' + esc(T('سليمة', 'Clean')) + '</span>';
