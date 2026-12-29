@@ -6412,6 +6412,13 @@ function paintIdentityScore(){
 
 /* تقرير احترافي للطباعة/الحفظ PDF — يتبني من نفس بيانات الفحص، مفيش سيرفر ومفيش رقم مش من الملف. */
 function printReport(){
+  const doc = buildReportHtml(true);
+  const w = window.open('', '_blank');
+  if (!w) return;
+  w.document.open(); w.document.write(doc); w.document.close();
+}
+
+function buildReportHtml(fullDoc){
   const invs = S.invoices || [];
   const all = [];
   invs.forEach(inv => (inv.findings || []).forEach(f => all.push({inv: inv, f: f})));
@@ -6462,6 +6469,62 @@ function printReport(){
   const w = window.open('', '_blank');
   if (!w) return;
   w.document.open(); w.document.write(doc); w.document.close();
+}
+
+/* ملف PDF حقيقي: المتصفح بيرسم التقرير (فالعربي بيتشكّل صح)، وبعدها الصورة
+   بتتقسم على صفحات A4 وتتحمّل. المكتبات بتتحمّل عند الطلب فقط. */
+function loadScriptOnce(src){
+  return new Promise(function(res, rej){
+    if (document.querySelector('script[src="' + src + '"]')) return res();
+    var sc = document.createElement('script');
+    sc.src = src; sc.async = true;
+    sc.onload = function(){ res(); };
+    sc.onerror = function(){ rej(new Error('load-failed')); };
+    document.head.appendChild(sc);
+  });
+}
+
+async function reportPdf(){
+  const btn = document.getElementById('btnPrintReport');
+  const old = btn ? btn.textContent : '';
+  try {
+    if (btn) btn.textContent = T('بجهّز الملف…', 'Preparing the file…');
+    await loadScriptOnce('vendor/html2canvas.min.js?v=1');
+    await loadScriptOnce('vendor/jspdf.umd.min.js?v=1');
+    if (!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) throw new Error('lib-missing');
+    const html = buildReportHtml();
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;padding:0;';
+    holder.innerHTML = html;
+    document.body.appendChild(holder);
+    const canvas = await window.html2canvas(holder, {scale: 2, backgroundColor: '#ffffff', useCORS: false});
+    document.body.removeChild(holder);
+    const jsPDF = window.jspdf.jsPDF;
+    const pdf = new jsPDF({unit: 'mm', format: 'a4', orientation: 'portrait'});
+    const pw = 210, ph = 297;
+    const imgW = pw, imgH = canvas.height * pw / canvas.width;
+    let left = imgH, pos = 0;
+    const pageCanvas = document.createElement('canvas');
+    const ctx = pageCanvas.getContext('2d');
+    const sliceH = Math.floor(canvas.width * ph / pw);
+    while (left > 0){
+      pageCanvas.width = canvas.width;
+      pageCanvas.height = Math.min(sliceH, canvas.height - pos);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+      ctx.drawImage(canvas, 0, pos, canvas.width, pageCanvas.height, 0, 0, canvas.width, pageCanvas.height);
+      const img = pageCanvas.toDataURL('image/jpeg', 0.92);
+      if (pos > 0) pdf.addPage();
+      pdf.addImage(img, 'JPEG', 0, 0, imgW, pageCanvas.height * pw / canvas.width);
+      pos += pageCanvas.height;
+      left = canvas.height - pos;
+    }
+    const stamp = new Date().toISOString().slice(0, 10);
+    pdf.save('mudaqqiq-report-' + stamp + '.pdf');
+  } catch (e) {
+    try { printReport(); } catch (e2) {}
+  } finally {
+    if (btn) btn.textContent = old;
+  }
 }
 
 function exportFindings(){
@@ -6594,7 +6657,7 @@ function renderVerdictInv(){
   const eb = $('btnExpNotes');
   if (eb) eb.onclick = () => { try { exportFindings(); } catch (e) {} };
   const pb = $('btnPrintReport');
-  if (pb) pb.onclick = () => { try { printReport(); } catch (e) {} };
+  if (pb) pb.onclick = () => { try { reportPdf(); } catch (e) { try { printReport(); } catch (e2) {} } };
   try { paintIdentityScore(); } catch (e) {}
 }
 
