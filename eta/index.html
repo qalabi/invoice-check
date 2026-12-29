@@ -81,6 +81,9 @@
     body{background:#fff}.drop,.filters,.btn{display:none!important}
     .card{border:none;padding:0}
   }
+
+  /* موبايل: جدول النتائج بيتسحب لوحده جوه الشاشة بدل ما يطلع برّاها. الشكل بس، مفيش نص. */
+  @media (max-width:520px){ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} }
 </style>
 </head>
 <body>
@@ -288,10 +291,7 @@
       'h1{font-size:20px}table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}' +
       'th,td{border:1px solid #dfe4e0;padding:7px;text-align:right;vertical-align:top}' +
       'th{background:#f2f5f2}small{color:#5d6b63}' +
-      '
-  /* موبايل: جدول النتائج بيتسحب لوحده جوه الشاشة بدل ما يطلع برّاها. الشكل بس، مفيش نص. */
-  @media (max-width:520px){ table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch} }
-</style></head><body>' +
+      '</style></head><body>' +
       '<h1>تقرير فحص فاتورة ETA</h1>' +
       '<p>الملف: ' + esc(current.name) + '<br>التاريخ: ' + new Date().toLocaleString('ar-EG') +
       '<br>النتيجة: ' + rep.counts.errors + ' خطأ و' + rep.counts.warnings + ' تحذير في ' + rep.counts.documents + ' مستند.</p>' +
