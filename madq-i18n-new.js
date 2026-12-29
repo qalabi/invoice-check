@@ -4,7 +4,7 @@
   'use strict';
   var ADD = {
     fr: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Chiffres de votre navigateur, actualisés à l’ouverture de l’écran. Cliquez sur un module pour l’ouvrir.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Chiffres de votre navigateur, actualisés à l’ouverture de l’écran. Cliquez sur un module pour l’ouvrir.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Articles et mouvements entrants et sortants ; le solde se calcule à partir des mouvements.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Qui doit quoi, et chaque paiement est déduit du solde.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Retour client et retour fournisseur ; le stock se met à jour tout seul.",
@@ -62,7 +62,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artículos y movimientos de entrada y salida; el saldo se calcula con los movimientos.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Quién debe qué, y cada pago se descuenta del saldo.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Devolución de cliente y de proveedor; el stock se actualiza solo.",
@@ -120,7 +120,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artikel und Zu- und Abgänge; der Bestand wird aus den Bewegungen berechnet.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Wer wem was schuldet; jede Zahlung wird vom Saldo abgezogen.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Kunden- und Lieferantenrücksendung; der Bestand aktualisiert sich selbst.",
@@ -178,7 +178,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Artigos e movimentos de entrada e saída; o saldo é calculado a partir dos movimentos.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Quem deve o quê, e cada pagamento é deduzido do saldo.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Devolução de cliente e de fornecedor; o stock atualiza-se sozinho.",
@@ -236,7 +236,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Позиции и приход-расход; остаток считается по движениям.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Кто кому сколько должен; каждый платёж вычитается из остатка.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Возврат от клиента и поставщику; склад обновляется сам.",
@@ -294,7 +294,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Kalemler ve giriş-çıkış hareketleri; bakiye hareketlerden hesaplanır.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Kim kime ne borçlu; her ödeme bakiyeden düşülür.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Müşteri ve tedarikçi iadesi; stok kendiliğinden güncellenir.",
@@ -352,7 +352,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "品项与出入库；结余按出入库计算。",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "谁欠谁多少；每笔付款都从余额中扣除。",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "客户退货与供应商退货；库存自动更新。",
@@ -410,7 +410,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "किस पर कितना बाकी; हर भुगतान शेष से घटता है।",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "ग्राहक और आपूर्तिकर्ता वापसी; स्टॉक अपने आप बदलता है।",
@@ -468,7 +468,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "Barang dan mutasi masuk-keluar; saldo dihitung dari mutasi.",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "Siapa berutang apa; setiap pembayaran mengurangi saldo.",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "Pengembalian pelanggan dan pemasok; stok diperbarui sendiri.",
@@ -526,7 +526,7 @@
       'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
-      "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
+      "أرقام من متصفحك، تُحدَّث عند فتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
       "أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
       "مين عليه ومين لماذا، وكل سداد بيتخصم من الرصيد.": "کس پر کتنا باقی ہے؛ ہر ادائیگی بقیہ سے کم ہوتی ہے۔",
       "مرتجع من عميل ومرتجع لمورد، ويُحدَّث المخزون تلقائيًا.": "گاہک اور سپلائر کی واپسی؛ اسٹاک خود بہ خود بدلتا ہے۔",

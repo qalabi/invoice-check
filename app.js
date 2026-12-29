@@ -354,7 +354,12 @@ function detectTable(rows, offset){
     if (!nonEmpty.length){ blankRun++; if (blankRun >= 3) break; else continue; }
     blankRun = 0;
     const joined = normTxt(nonEmpty.join(' '));
-    if (nonEmpty.length <= 3 && /(اجمالي|الاجمالي|total|subtotal)/.test(joined) && !/^[0-9]/.test(normTxt(nonEmpty[0]))) break;
+    /* صفوف الإجماليات تحت الجدول: توقف الجدول، لا تُحسب بندًا. */
+    const firstCell = normTxt(String(nonEmpty[0] == null ? '' : nonEmpty[0]));
+    const totalsWord = /(اجمالي|الاجمالي|total|subtotal|خصم|discount|ضريبة|vat|tax|مستحق|amount due|صافي|net)/.test(joined);
+    const looksLikeItem = /^[A-Za-z0-9\u0621-\u064A]/.test(firstCell) && nonEmpty.length >= 4;
+    if (totalsWord && !looksLikeItem) break;
+    if (nonEmpty.length <= 3 && totalsWord && !/^[0-9]/.test(firstCell)) break;
     data.push({rowNo: i + 1 + (offset || 0), cells: r});
   }
   return {headerRow: best, headers, data};
@@ -1656,6 +1661,15 @@ function runChecks(inv){
         fix: T('احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.', 'Delete duplicate row {r}, or correct its data if it is a different item.', {r: g.rows[1]})});
     });
   })();
+
+  /* عمود سعر الوحدة مش موجود: نقولها بصراحة بدل ما نخترع عمود. */
+  if (inv.mapping.price === '' || inv.mapping.price == null){
+    findings.push({scope:'header', sev:'warn', type: T('لا يوجد عمود سعر وحدة', 'No unit price column'),
+      why: T('الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.',
+              'The file has no clear unit price column, so the quantity × price line-total check was skipped. The other checks ran.'),
+      fix: T('أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.',
+             'Add a unit price column if your original file has one, then upload it again.')});
+  }
 
   /* ---------- إجماليات الفاتورة ---------- */
   const sumNet = roundN(inv.lines.reduce((a, l) => a + lineNet(l), 0), dp);
@@ -5716,7 +5730,15 @@ async function autoLoad(files){
     $('loadErr').textContent = (wb && wb.error) || T('غير قادر أقرا الملف.', 'I cannot read this file.');
     return;
   }
-  const pick = autoPickMode(wb, f.name);
+  let pick = autoPickMode(wb, f.name);
+  /* PDF فاتورة: العمود اللي اسمه مشوّه بيخلي التعرّف ما يشوفش «فاتورة»، فبنستخدم النص نفسه. */
+  if (/[.](pdf)$/i.test(String(f.name || '')) && pick.mode === 'any'){
+    let txt = '';
+    try { txt = (wb.sheets || []).map(function(sh){ return (sh.rows || []).map(function(r){ return (r || []).join(' '); }).join(' '); }).join(' '); } catch (e) { txt = ''; }
+    if (/فاتورة|invoice|ضريبة|vat|total/i.test(txt)){
+      pick = {mode: 'invoice', score: 9, why: T('الملف فيه فاتورة', 'the file holds an invoice'), whyAr: 'الملف فيه فاتورة', whyEn: 'the file holds an invoice'};
+    }
+  }
   return autoRun(pick, files);
 }
 
@@ -5984,6 +6006,17 @@ function autoFillMapping(inv){
     });
     if (bi >= 0 && best >= 30){ inv.mapping[k] = bi; taken[bi] = k; guess[k] = bi; }
   });
+
+  /* حماية: عمود الضريبة ما ياخدش مكان سعر الوحدة. لو ده حصل، نلغيه ونقول إن الفحص اتخطى. */
+  (function(){
+    const pi = inv.mapping.price;
+    if (pi === '' || pi == null) return;
+    const h = normTxt(inv.headers[pi] || '');
+    if (/ضريبة|ضريبه|vat|tax/.test(h) && !/سعر|price/.test(h)){
+      inv.mapping.price = '';
+      inv.priceUnmapped = true;
+    }
+  })();
 
   /* شكل البيانات: لما الاسم ميقولش */
   const stats = inv.headers.map((h, i) => afColStats(inv, i));
