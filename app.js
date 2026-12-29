@@ -572,7 +572,7 @@ const EN = {
   'الملف هذا ماذا': 'What this file is',
   '— نوعه، شيتاته، سطوره، أعمدته، وجملة تقول شكله ماذا.': '— its type, sheets, rows, columns, and a sentence on what it looks like.',
   'كل متطلب': 'Each requirement',
-  '— موجود ولا ناقص، وفين بالظبط، والقيم التي لقيتها.': '— found or missing, exactly where, and the values found.',
+  '— موجود ولا ناقص، وفين بالضبط، والقيم التي لقيتها.': '— found or missing, exactly where, and the values found.',
   'لماذا ناقص': 'Why it is missing',
   '— لا يوجد عمود بالاسم هذا، العمود موجود فقط فاضي، موجود في جزء من السطور فقط، أو القيم برا الشرط التي كتبته.': '— no column by that name, the column exists but is empty, it covers only some rows, or the values are outside your condition.',
   'مطابقة تقريبية': 'Approximate match',
@@ -581,7 +581,7 @@ const EN = {
   '— أي متطلب غير قادر أقيّمه بيقولك السبب، وغير يُحسب ناقص.': '— anything that cannot be evaluated says why, and is not counted as missing.',
   'xlsx و xls و csv مدعومين.': 'xlsx, xls and csv are supported.',
   'PDF غير مدعوم ما زال': 'PDF is not supported',
-  '— قراءة نص PDF جوه المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.': '— reading PDF text in the browser without a server is not reliable, so we do not fake it.',
+  '— قراءة نص PDF داخل المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.': '— reading PDF text in the browser without a server is not reliable, so we do not fake it.',
   'ماذا ما يتحلل': 'What gets analysed',
   'العجز والزيادة': 'Shortages and surpluses',
   '— (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالفلوس، ومن أول جرد لآخر جرد.': '— recorded minus counted per item per count, in units and in money, from the first count to the last.',
@@ -639,7 +639,7 @@ const EN = {
   'الأداة': 'The tool',
   'غير': 'does not',
   'بتتأكد إن الكود الخاص الصنف الصح. هذا محتاج دليل الأصناف الرسمي للجهة ما تتعامل معاها، ولسه معندناش.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
-  'الملفات بتتقرا جوه المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
+  'الملفات بتتقرا داخل المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
   'الشيت': 'Sheet',
   'ملفات تانية': 'Other files',
   'الأعمدة في ملفك': 'The columns in your file',
@@ -669,7 +669,7 @@ const EN = {
   'اسحب الجدول لليسار تشوف باقي الأعمدة.': 'Scroll the table to see the remaining columns.',
   'الفحص بيدور على 11 شيء:': 'The check looks for 11 things:',
   'كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.': 'missing code, duplicate code, code length and check digit (per the country profile), letters or symbols in the code, line data, line total, line tax, invoice data and date format, invoice totals, and odd characters and spaces.',
-  'أرقام السطور هذه هي أرقام الصفوف في ملفك بالظبط، لكي تلاقيها بسرعة في Excel.': 'These line numbers are the exact row numbers in your file, so you can find them quickly in Excel.',
+  'أرقام السطور هذه هي أرقام الصفوف في ملفك بالضبط، لكي تلاقيها بسرعة في Excel.': 'These line numbers are the exact row numbers in your file, so you can find them quickly in Excel.',
   'الملاحظات بالتفصيل': 'The findings in detail',
   'الأداة بتفحص': 'The tool checks',
   'شكل البيانات والحسابات': 'the shape of the data and the totals',
@@ -1426,7 +1426,7 @@ function codeFinding(l, prof){
   if (need && a.clean.length !== need){
     return {sev:'bad', type: T('طول الكود غلط', 'Wrong code length'), from:from,
       why: T('الكود {n} خانة، وملف «{p}» يقول {m} خانة.', 'The code is {n} digits, and the "{p}" profile says {m} digits.', {n: a.clean.length, p: from, m: need}),
-      fix: T('راجع الكود: لازم يكون {m} خانة بالظبط.', 'Check the code: it must be exactly {m} digits.', {m: need})};
+      fix: T('راجع الكود: لازم يكون {m} خانة بالضبط.', 'Check the code: it must be exactly {m} digits.', {m: need})};
   }
   const codeRules = !!(Number(p.codeLen) || p.codeNumeric || (p.checkScheme && p.checkScheme !== 'none'));
   const shapeFrom = codeRules ? from : '';
@@ -3457,7 +3457,7 @@ function coDate(v){
     return coDateParts(y, b, a, true);   // يوم/شهر هو الغالب في الملفات هذه
   }
   m = s.match(/^(\d{1,2})\s+([A-Za-z\u0600-\u06FF]+)\s+(\d{4})/);
-  if (m) return null;   // أسماء شهور: منخدهاش لكي منخمنش
+  if (m) return null;   // أسماء شهور: منخذهاش لكي منخمنش
   if (/^\d{5}(\.\d+)?$/.test(s)){
     const n = parseFloat(s);
     if (n > 20000 && n < 80000){
@@ -4582,7 +4582,7 @@ function budCalc(inp){
       if (worst && worst.m < 0) R.breaks = T('أضعف نقطة: {n} — عندها تتحول لخسارة {l} شهرياً.', 'Weakest point: {n} turns it into a loss of {l} a month.', {n: worst.ar && isEN() ? worst.en : worst.ar, l: money(-worst.m)});
       else if (worst) R.breaks = T('أضعف نقطة: {n} — الربح ينزل لـ {l} شهرياً.', 'Weakest point: {n} brings the profit down to {l} a month.', {n: isEN() ? worst.en : worst.ar, l: money(worst.m)});
     } else if (profitM === 0){
-      R.verdict = T('بالأرقام هذه هي بالظبط على التعادل: لا ربح ولا خسارة.', 'At these numbers it sits exactly at break-even: no profit, no loss.');
+      R.verdict = T('بالأرقام هذه هي بالضبط على التعادل: لا ربح ولا خسارة.', 'At these numbers it sits exactly at break-even: no profit, no loss.');
     } else {
       R.verdict = T('غير نافعة بالأرقام هذه: بتخسر {m} شهرياً ({y} في السنة).', 'It does not work at these numbers: it loses {m} a month ({y} a year).', {m: money(-profitM), y: money(-profitM * 12)});
       const best = (R.paths || [])[0];
@@ -5130,7 +5130,7 @@ function anFindings(P){
   }
   if (P.dupRows.length){
     add(P.dupRows.length > P.rows * 0.05 ? 'high' : 'med', T('سطور مكررة', 'Duplicate rows'),
-      T('{n} سطر متكرر بنفس القيم بالظبط (أولهم سطر {r}). أي مجموع فيه بيتضاعف بالتكرار هذا.', '{n} rows repeat the same values exactly (first at row {r}). Any total that includes them is doubled.', {n: P.dupRows.length, r: '#' + P.dupRows[0]}),
+      T('{n} سطر متكرر بنفس القيم بالضبط (أولهم سطر {r}). أي مجموع فيه بيتضاعف بالتكرار هذا.', '{n} rows repeat the same values exactly (first at row {r}). Any total that includes them is doubled.', {n: P.dupRows.length, r: '#' + P.dupRows[0]}),
       T('القاعدة: كل خانات السطر متطابقة.', 'Rule: every cell in the row matches.'));
   }
   if (P.idCol){
@@ -5972,7 +5972,7 @@ function autoFillMapping(inv){
     hs.forEach((h, i) => {
       if (!h || taken[i]) return;
       let sc = afHit(h, AF_KEYS[k] || []);
-      /* الرقم الضريبي المطلوب الخاص العميل: عمود البائع/المورد ما ياخده، والعميل يترجّح. */
+      /* الرقم الضريبي المطلوب الخاص العميل: عمود البائع/المورد ما يأخذه، والعميل يترجّح. */
       if (k === 'taxNo'){
         const hh = normTxt(h);
         const isSeller = /بائع|مورد|seller|vendor|supplier/.test(hh);
@@ -6558,7 +6558,7 @@ function axCleanHTML(){
   if (!C) return '';
   const nothing = !C.dups.length && !C.hidden && !C.mixed;
   const lines = [];
-  if (C.dups.length) lines.push(T(budInt(C.dups.length) + ' سطر مكرر بالظبط (أولهم سطر ' + C.dups[0] + ') — يُحسب مرتين في أي مجموع.', budInt(C.dups.length) + ' rows repeat exactly (first at row ' + C.dups[0] + ') — they count twice in any total.'));
+  if (C.dups.length) lines.push(T(budInt(C.dups.length) + ' سطر مكرر بالضبط (أولهم سطر ' + C.dups[0] + ') — يُحسب مرتين في أي مجموع.', budInt(C.dups.length) + ' rows repeat exactly (first at row ' + C.dups[0] + ') — they count twice in any total.'));
   if (C.hidden) lines.push(T(budInt(C.hidden) + ' خانة فيها مسافة زيادة أو حرف مخفي — بتمنع المطابقة والتجميع.', budInt(C.hidden) + ' cells carry a stray space or a hidden character — they break matching and grouping.'));
   if (C.mixed) lines.push(T(budInt(C.mixed) + ' عمود فيه أرقام ونص مخلوطين — أي معادلة عليه بتتخطى النص من غير ما تقول.', budInt(C.mixed) + ' columns mix numbers and text — any formula on them drops the text silently.'));
   return '<div class="axblk">'
@@ -7251,7 +7251,7 @@ function renderAging(){
       + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
       + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
       + '<div id="mqReaderOut"></div>';
-    /* بعد الهيرو وزر الرفع بالظبط، قبل منطقة السحب: أول شيء تحت الزرار، غير فوق العنوان */
+    /* بعد الهيرو وزر الرفع بالضبط، قبل منطقة السحب: أول شيء تحت الزرار، غير فوق العنوان */
     var anchor = document.getElementById('drop');
     if (anchor && anchor.parentNode === host) host.insertBefore(el, anchor); else host.appendChild(el);
     document.getElementById('mqReaderFile').onchange = function(){

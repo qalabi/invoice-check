@@ -215,7 +215,7 @@
             + (c.p.payer ? ' · ' + esc(c.p.payer) : '') + '</div>';
           c.suggestions.forEach(function (sg) {
             var why = sg.why === 'name' ? T('اسم العميل مطابق', 'the customer name matches')
-              : (sg.why === 'exact' ? T('المبلغ يساوي المتبقي بالظبط', 'the amount equals the remaining balance exactly')
+              : (sg.why === 'exact' ? T('المبلغ يساوي المتبقي بالضبط', 'the amount equals the remaining balance exactly')
               : T('المبلغ أقل من المتبقي — دفعة جزئية محتملة', 'the amount is less than the remaining balance — a possible part payment'));
             html += '<div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
               + '<span dir="auto">' + esc((sg.inv.no || T('فاتورة بدون رقم', 'invoice without a number')) + (sg.inv.cust ? ' · ' + sg.inv.cust : '') + ' · ' + T('متبقي', 'remaining') + ' ' + money(sg.rem)) + '</span>'

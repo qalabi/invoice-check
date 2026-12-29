@@ -9,7 +9,7 @@
    7) تحليل بالكلام على أرقام الملف
    8) محرك تحسين صغير (توزيع مخزون، مزيج شراء، ورديات)
 
-   كل الحسابات جوه المتصفح. لا يوجد بيانات تُخرج من الجهاز.
+   كل الحسابات داخل المتصفح. لا يوجد بيانات تُخرج من الجهاز.
    ========================================================================== */
 (function () {
   'use strict';
@@ -755,7 +755,7 @@
       + '<h2>' + E(T('الاتجاه', 'Trend')) + '</h2><div>' + E(trend) + '</div>'
       + '<h2>' + E(T('أكبر 3 بنود بالفلوس', 'Top 3 money items')) + '</h2>'
       + '<table><thead><tr><th>' + E(T('الملاحظة', 'Note')) + '</th><th>' + E(T('المكان', 'Where')) + '</th><th>' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك جوه المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
+      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }

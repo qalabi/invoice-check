@@ -55,7 +55,7 @@ window.MQ_META = {
   gaps: [
     { ar:'رقم بالفلوس على كل ملاحظة، وسطر واحد فوق التقرير: الفلوس على المحك كذا.', en:'A money figure on every note, and one line above the report: this much is at stake.', st:'have' },
     { ar:'ملف مصحّح جاهز يرفعه العميل فورًا.', en:'A corrected file the customer can re-upload straight away.', st:'have' },
-    { ar:'محرك تحسين صغير جوه المتصفح: توزيع كمية على مخازن بأقل تكلفة، أفضل مزيج شراء، توزيع شيفتات.', en:'A small optimisation engine in the browser: allocate quantity across warehouses at least cost, best purchase mix, shift allocation.', st:'big' },
+    { ar:'محرك تحسين صغير داخل المتصفح: توزيع كمية على مخازن بأقل تكلفة، أفضل مزيج شراء، توزيع شيفتات.', en:'A small optimisation engine in the browser: allocate quantity across warehouses at least cost, best purchase mix, shift allocation.', st:'big' },
     { ar:'سيناريوهات: قارن خطتك بخطتين تلاتة بالأرقام.', en:'Scenarios: compare your plan with two or three others in numbers.', st:'have' },
     { ar:'تنبؤ بسيط من تاريخ المبيعات بالموسمية.', en:'A simple forecast from sales history with seasonality.', st:'have' },
     { ar:'تقرير شهري تنفيذي بالفلوس والاتجاه، يتقرأ في دقيقة.', en:'A monthly executive report with money and trend, readable in a minute.', st:'quick' },
@@ -125,7 +125,7 @@ MQ_C.push({
     { ar:'تقييمها وصل ٣٫٧ مليار دولار في يوليو ٢٠٢٣، بعد ما كان ٢٫٧ مليار في الجولة التي قبلها.', en:'Its valuation reached $3.7B in July 2023, up from $2.7B in its previous round.',
       mark:'ok', src:'https://o9solutions.com/news/o9-solutions-grows-annual-recurring-revenue-by-47-in-2023', lbl:'o9 Solutions' }
   ],
-  pros_ar:['بتربط قرار الطلب بقرار العرض بقرار الفلوس في مكان واحد','تغطية قطاعات واسعة: أغذية، أدوية، إلكترونيات، سيارات، ملابس','نموذج بيانات قوي بيسمح بمحاكاة سيناريوهات معقدة','لوحات إدارية جاهزة للإدارة العليا'],
+  pros_ar:['بتربط قرار الطلب بقرار العرض بقرار الفلوس في مكان واحد','تغطية قطاعات واسعة: أغذية، أدوية، إلكترونيات، سيارات، ملابس','نموذج بيانات قوي يسمح بمحاكاة سيناريوهات معقدة','لوحات إدارية جاهزة للإدارة العليا'],
   pros_en:['Links the demand decision, the supply decision and the money decision in one place','Wide sector coverage: food, pharma, electronics, automotive, apparel','A strong data model that supports complex scenario simulation','Executive dashboards ready for the top floor'],
   cons_ar:['تقيلة ومكلفة، تنفيذ شهور ومحتاج شركاء تنفيذ','محتاجة داتا نظيفة ومعمارية بيانات كاملة قبل ما تبدأ','لا يوجد منتج للمصنع الصغير أو المتوسط','التسعير غير معلن، والحجم الفعلي للصفقة يُحدَّد بالتفاوض'],
   cons_en:['Heavy and expensive; implementation takes months and needs delivery partners','Needs clean data and a complete data architecture before it starts','No product for a small or mid-sized factory','Pricing is not published and the real deal size is negotiated'],

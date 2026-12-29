@@ -319,7 +319,7 @@ MQ_META.weaknesses.push(
 
 /* مدقّق نفسه — بنفس المسطرة، وفي آخر القايمة */
 MQ_META.groups.push({ id:'g7', ar:'منتجنا — بنفس المسطرة', en:'Our product — by the same measure',
-  d_ar:'مدقّق في نفس الجدول معاهم، بالمميزات والعيوب الحقيقية، واللي ياخده من كل واحد.',
+  d_ar:'مدقّق في نفس الجدول معاهم، بالمميزات والعيوب الحقيقية، واللي يأخذه من كل واحد.',
   d_en:'Mudaqqiq in the same table, with real strengths and real weaknesses, and what it takes from each of them.' });
 
 MQ_C.push({ id:'mudaqqiq', g:'g7', self:true, name:'مدقّق', country_ar:'', country_en:'',

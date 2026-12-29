@@ -33,7 +33,7 @@ MQ_C.push({
     { ar:'Eyelit Technologies استحوذت عليها في ٢٢ فبراير ٢٠٢٤، وبقت جزء من مجموعة بتقدم MES وAPS وSIOP مع بعض.', en:'Eyelit Technologies acquired it on 22 February 2024; it is now part of a group offering MES, APS and SIOP together.',
       mark:'ok', src:'https://www.businesswire.com/news/home/20240221913449/en/Eyelit-Technologies-Acquires-Optessa-Software', lbl:'Business Wire' }
   ],
-  pros_ar:['محرك تسلسل قوي جدًا في المسائل المعقدة','عمق في السيارات، وهذا بيسمح بالتوسع لقطاعات تانية','جزء من مجموعة أكبر بقت بتقدم MES وQMS مع بعض'],
+  pros_ar:['محرك تسلسل قوي جدًا في المسائل المعقدة','عمق في السيارات، وهذا يسمح بالتوسع لقطاعات تانية','جزء من مجموعة أكبر بقت بتقدم MES وQMS مع بعض'],
   pros_en:['A very strong sequencing engine on hard problems','Automotive depth that allows expansion into other sectors','Part of a larger group now offering MES and QMS together'],
   cons_ar:['بيع مؤسسي فقط، لا يوجد تجربة ولا سعر معلن','القطاع ضيق، سيارات بالدرجة الأولى','التركيب طويل، من ٤ لـ٨ أسابيع تفاوض وبعدها مشروع','لا يوجد أي شيء للشركات الصغيرة'],
   cons_en:['Enterprise sales only: no trial and no published price','A narrow sector, mainly automotive','A long deployment: 4–8 weeks of negotiation and then a project','Nothing at all for small companies'],
