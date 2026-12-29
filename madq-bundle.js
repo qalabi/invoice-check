@@ -6662,6 +6662,11 @@
     });
     if (res.blocked) { res.exposure = grossOf(inv); res.vat = 0; }
     else { res.exposure += res.vat; }
+    /* قراءة جزئية: الأرقام ناقصة، فلا مبلغ متحقق يُعرض */
+    res.partial = (inv.findings || []).some(function (f) {
+      return /جزئيًا|only in part|اتقرا جزئي|read only in part/i.test(String(f.type || '') + ' ' + String(f.why || ''));
+    });
+    if (res.partial) { res.exposure = 0; res.arith = 0; res.vat = 0; }
     res.exposure = r2(res.exposure);
     res.arith = r2(res.arith);
     res.total = r2(res.exposure + res.arith);
@@ -7119,9 +7124,9 @@
         if (el && inv) {
           var m = fileMoney(inv);
           var line = '<div class="mv-oneline">'
-            + '<span>' + E(T('المال على المحك في الملف', 'Money at stake in this file')) + ' <b>' + E(fmc(m.total, inv)) + '</b></span>'
-            + '<span>' + E(T('منها فروق حسابية', 'of which arithmetic gaps')) + ' <b>' + E(fm(m.arith, inv)) + '</b></span>'
-            + '<span>' + E(T('محسوب من أرقام الفاتورة نفسها', 'computed from the invoice itself')) + '</span>'
+            + '<span>' + E(T('المال على المحك في الملف', 'Money at stake in this file')) + ' <b>' + (m.partial ? E(T('غير محدد — قراءة جزئية', 'Not determined — partial read')) : E(fmc(m.total, inv))) + '</b></span>'
+            + (m.partial ? '' : '<span>' + E(T('منها فروق حسابية', 'of which arithmetic gaps')) + ' <b>' + E(fm(m.arith, inv)) + '</b></span>')
+            + '<span>' + E(m.partial ? T('القراءة جزئية، فلا يُحسب المبلغ', 'The read was partial, so no figure is computed') : T('محسوب من أرقام الفاتورة نفسها', 'computed from the invoice itself')) + '</span>'
             + '</div>';
           el.innerHTML = line + el.innerHTML;
           var box = document.createElement('div');
