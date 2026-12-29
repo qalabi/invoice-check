@@ -7819,6 +7819,13 @@
       var m = {}; try { m = MV.fileMoney ? MV.fileMoney(inv) : {}; } catch (e) {}
       tot += m.total || 0; if (!cur && m.cur) cur = m.cur; if (m.dp != null) dp = m.dp;
     });
+    /* قراءة جزئية = مبلغ غير متحقق: ممنوع نعرض رقم خسارة من أرقام ناقصة */
+    var partial = ls.some(function (inv) {
+      return (inv.findings || []).some(function (f) {
+        return /جزئيًا|only in part|اتقرا جزئي|read only in part/i.test(String(f.type || '') + ' ' + String(f.why || ''));
+      });
+    });
+    if (partial) tot = 0;
     /* أثر كل إصلاح: نحط المبلغ على أول إصلاح من نفس الفاتورة */
     invRows.sort(function (a, b) { return b.total - a.total; });
     var topFix = fixes.slice(0, 3);
@@ -7833,7 +7840,8 @@
     h += '<div class="dhead"><b>' + E(T('القرار', 'The decision')) + '</b><span class="dchip ' + (bad ? 'bad' : warn ? 'warn' : 'ok') + '">' + E(decision) + '</span></div>';
     h += '<p class="dwhy">' + E(why) + '</p>';
     h += '<div class="dgrid">';
-    h += '<div class="di"><span>' + E(T('الخسارة المحتملة', 'Money at risk')) + '</span><b class="' + (tot > 0 ? 'red' : 'ok') + '">' + E(money(tot, cur, dp)) + '</b></div>';
+    h += '<div class="di"><span>' + E(T('الخسارة المحتملة', 'Money at risk')) + '</span><b class="' + (tot > 0 ? 'red' : 'ok') + '">' +
+      (partial ? E(T('غير محدد — قراءة جزئية', 'Not determined — partial read')) : E(money(tot, cur, dp))) + '</b></div>';
     h += '<div class="di"><span>' + E(T('أخطاء حرجة', 'Hard errors')) + '</span><b>' + bad + '</b></div>';
     h += '<div class="di"><span>' + E(T('تنبيهات', 'Warnings')) + '</span><b>' + warn + '</b></div>';
     h += '<div class="di"><span>' + E(T('مشكلة مخزون', 'Inventory problem')) + '</span><b>' + (inventory ? E(T('{n} بند', '{n} lines', { n: inventory })) : E(T('لا يوجد', 'None'))) + '</b></div>';
@@ -7852,7 +7860,7 @@
       topFix.forEach(function (f) { h += '<li>' + E(f.fix) + '</li>'; });
       h += '</ol></div>';
     }
-    h += '<div class="dfoot">' + E(T('النتيجة المتوقعة بعد الإصلاح: الخسارة المحتملة تنزل من {a} لـ{b}.', 'Expected after the fix: money at risk drops from {a} to {b}.', { a: money(tot, cur, dp), b: money(0, cur, dp) })) + '</div>';
+    if (!partial) h += '<div class="dfoot">' + E(T('النتيجة المتوقعة بعد الإصلاح: الخسارة المحتملة تنزل من {a} لـ{b}.', 'Expected after the fix: money at risk drops from {a} to {b}.', { a: money(tot, cur, dp), b: money(0, cur, dp) })) + '</div>';
     host.innerHTML = h;
     host.hidden = false;
   }
