@@ -4,6 +4,17 @@
   'use strict';
   var ADD = {
     fr: {
+      "التقارير": "Rapports",
+      "المخزون والأصناف": "Stock et articles",
+      "أصناف وحركة، والرصيد من الحركة.": "Articles et mouvements ; le solde vient des mouvements.",
+      "مين عليه ومين ليه.": "Qui doit quoi.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Un reçu ; la vente sort du stock.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Maritime, aérien, routier : connaissement et suivi.",
+      "مرتجع مسجّل بحالته.": "Un retour avec son statut.",
+      "مشروع ومهامه وتكلفته.": "Un projet, ses tâches et son coût.",
+      "تقارير من بيانات الوحدات.": "Rapports à partir des données des modules.",
+      "حاسبة الدرجات": "Calculateur de notes",
+
       "صنف مسجّل": "article enregistré",
       "حركة دين": "mouvement de dette",
       "مرتجع مسجّل": "retour enregistré",
@@ -40,6 +51,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
+      "التقارير": "Informes",
+      "المخزون والأصناف": "Existencias y artículos",
+      "أصناف وحركة، والرصيد من الحركة.": "Artículos y movimientos; el saldo sale de los movimientos.",
+      "مين عليه ومين ليه.": "Quién debe qué.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Un recibo; la venta sale del stock.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Marítimo, aéreo y terrestre: conocimiento de embarque y seguimiento.",
+      "مرتجع مسجّل بحالته.": "Una devolución con su estado.",
+      "مشروع ومهامه وتكلفته.": "Un proyecto, sus tareas y su coste.",
+      "تقارير من بيانات الوحدات.": "Informes con los datos de los módulos.",
+      "حاسبة الدرجات": "Calculadora de notas",
+
       "صنف مسجّل": "artículo registrado",
       "حركة دين": "movimiento de deuda",
       "مرتجع مسجّل": "devolución registrada",
@@ -76,6 +98,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
+      "التقارير": "Berichte",
+      "المخزون والأصناف": "Lager und Artikel",
+      "أصناف وحركة، والرصيد من الحركة.": "Artikel und Bewegungen; der Bestand kommt aus den Bewegungen.",
+      "مين عليه ومين ليه.": "Wer wem was schuldet.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Ein Beleg; der Verkauf geht vom Lager ab.",
+      "بحري وجوي وبري بوليصة وتتبع.": "See, Luft, Straße: Frachtbrief und Sendungsverfolgung.",
+      "مرتجع مسجّل بحالته.": "Eine Rücksendung mit Status.",
+      "مشروع ومهامه وتكلفته.": "Ein Projekt, seine Aufgaben und Kosten.",
+      "تقارير من بيانات الوحدات.": "Berichte aus den Moduldaten.",
+      "حاسبة الدرجات": "Notenrechner",
+
       "صنف مسجّل": "erfasster Artikel",
       "حركة دين": "Schuldenvorgang",
       "مرتجع مسجّل": "erfasste Rücksendung",
@@ -112,6 +145,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
+      "التقارير": "Relatórios",
+      "المخزون والأصناف": "Stock e artigos",
+      "أصناف وحركة، والرصيد من الحركة.": "Artigos e movimentos; o saldo vem dos movimentos.",
+      "مين عليه ومين ليه.": "Quem deve o quê.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Um recibo; a venda sai do stock.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Marítimo, aéreo e rodoviário: conhecimento de embarque e seguimento.",
+      "مرتجع مسجّل بحالته.": "Uma devolução com o seu estado.",
+      "مشروع ومهامه وتكلفته.": "Um projeto, as suas tarefas e custo.",
+      "تقارير من بيانات الوحدات.": "Relatórios a partir dos dados dos módulos.",
+      "حاسبة الدرجات": "Calculadora de notas",
+
       "صنف مسجّل": "artigo registado",
       "حركة دين": "movimento de dívida",
       "مرتجع مسجّل": "devolução registada",
@@ -148,6 +192,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
+      "التقارير": "Отчёты",
+      "المخزون والأصناف": "Склад и позиции",
+      "أصناف وحركة، والرصيد من الحركة.": "Позиции и движения; остаток считается по движениям.",
+      "مين عليه ومين ليه.": "Кто кому сколько должен.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Чек; продажа списывается со склада.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Море, авиа, авто: накладная и отслеживание.",
+      "مرتجع مسجّل بحالته.": "Возврат с его статусом.",
+      "مشروع ومهامه وتكلفته.": "Проект, его задачи и стоимость.",
+      "تقارير من بيانات الوحدات.": "Отчёты по данным модулей.",
+      "حاسبة الدرجات": "Калькулятор оценок",
+
       "صنف مسجّل": "учтённая позиция",
       "حركة دين": "операция по долгу",
       "مرتجع مسجّل": "учтённый возврат",
@@ -184,6 +239,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
+      "التقارير": "Raporlar",
+      "المخزون والأصناف": "Stok ve kalemler",
+      "أصناف وحركة، والرصيد من الحركة.": "Kalemler ve hareketler; bakiye hareketlerden gelir.",
+      "مين عليه ومين ليه.": "Kim kime ne borçlu.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Fiş; satış stoktan düşer.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Deniz, hava, kara: konşimento ve takip.",
+      "مرتجع مسجّل بحالته.": "Durumuyla kayıtlı bir iade.",
+      "مشروع ومهامه وتكلفته.": "Bir proje, görevleri ve maliyeti.",
+      "تقارير من بيانات الوحدات.": "Modül verilerinden raporlar.",
+      "حاسبة الدرجات": "Not hesaplayıcı",
+
       "صنف مسجّل": "kayıtlı kalem",
       "حركة دين": "borç hareketi",
       "مرتجع مسجّل": "kayıtlı iade",
@@ -220,6 +286,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
+      "التقارير": "报告",
+      "المخزون والأصناف": "库存与品项",
+      "أصناف وحركة، والرصيد من الحركة.": "品项与出入库；结余由出入库计算。",
+      "مين عليه ومين ليه.": "谁欠谁多少。",
+      "إيصال، والبيع بيتخصم من المخزون.": "一张收据；销售从库存中扣减。",
+      "بحري وجوي وبري بوليصة وتتبع.": "海运、空运、陆运：提单与跟踪。",
+      "مرتجع مسجّل بحالته.": "带状态的退货记录。",
+      "مشروع ومهامه وتكلفته.": "项目、任务和成本。",
+      "تقارير من بيانات الوحدات.": "基于模块数据的报告。",
+      "حاسبة الدرجات": "成绩计算器",
+
       "صنف مسجّل": "已登记品项",
       "حركة دين": "债务记录",
       "مرتجع مسجّل": "已登记退货",
@@ -256,6 +333,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
+      "التقارير": "रिपोर्ट",
+      "المخزون والأصناف": "स्टॉक और मदें",
+      "أصناف وحركة، والرصيد من الحركة.": "मदें और आवक-जावक; शेष आवक-जावक से निकलता है।",
+      "مين عليه ومين ليه.": "किस पर कितना बाकी।",
+      "إيصال، والبيع بيتخصم من المخزون.": "एक रसीद; बिक्री स्टॉक से घटती है।",
+      "بحري وجوي وبري بوليصة وتتبع.": "समुद्री, हवाई, सड़क: बिल ऑफ़ लेडिंग और ट्रैकिंग।",
+      "مرتجع مسجّل بحالته.": "स्थिति के साथ दर्ज वापसी।",
+      "مشروع ومهامه وتكلفته.": "परियोजना, उसके काम और लागत।",
+      "تقارير من بيانات الوحدات.": "मॉड्यूल के डेटा से रिपोर्ट।",
+      "حاسبة الدرجات": "अंक कैलकुलेटर",
+
       "صنف مسجّل": "पंजीकृत मद",
       "حركة دين": "उधार लेन-देन",
       "مرتجع مسجّل": "दर्ज वापसी",
@@ -292,6 +380,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
+      "التقارير": "Laporan",
+      "المخزون والأصناف": "Stok dan barang",
+      "أصناف وحركة، والرصيد من الحركة.": "Barang dan mutasi; saldo dihitung dari mutasi.",
+      "مين عليه ومين ليه.": "Siapa berutang apa.",
+      "إيصال، والبيع بيتخصم من المخزون.": "Struk; penjualan mengurangi stok.",
+      "بحري وجوي وبري بوليصة وتتبع.": "Laut, udara, darat: konosemen dan pelacakan.",
+      "مرتجع مسجّل بحالته.": "Pengembalian dengan statusnya.",
+      "مشروع ومهامه وتكلفته.": "Proyek, tugas dan biayanya.",
+      "تقارير من بيانات الوحدات.": "Laporan dari data modul.",
+      "حاسبة الدرجات": "Kalkulator nilai",
+
       "صنف مسجّل": "barang terdaftar",
       "حركة دين": "mutasi utang",
       "مرتجع مسجّل": "pengembalian tercatat",
@@ -328,6 +427,17 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
+      "التقارير": "رپورٹس",
+      "المخزون والأصناف": "اسٹاک اور اشیاء",
+      "أصناف وحركة، والرصيد من الحركة.": "اشیاء اور آمد ورفت؛ بقیہ آمد ورفت سے نکلتا ہے۔",
+      "مين عليه ومين ليه.": "کس پر کتنا باقی ہے۔",
+      "إيصال، والبيع بيتخصم من المخزون.": "ایک رسید؛ فروخت اسٹاک سے کم ہوتی ہے۔",
+      "بحري وجوي وبري بوليصة وتتبع.": "سمندری، ہوائی، سڑک: بل آف لیڈنگ اور ٹریکنگ۔",
+      "مرتجع مسجّل بحالته.": "حالت کے ساتھ درج واپسی۔",
+      "مشروع ومهامه وتكلفته.": "منصوبہ، اس کے کام اور لاگت۔",
+      "تقارير من بيانات الوحدات.": "ماڈیول ڈیٹا سے رپورٹس۔",
+      "حاسبة الدرجات": "نمبر کیلکولیٹر",
+
       "صنف مسجّل": "رجسٹرڈ آئٹم",
       "حركة دين": "قرض کی حرکت",
       "مرتجع مسجّل": "درج شدہ واپسی",
