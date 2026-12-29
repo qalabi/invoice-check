@@ -95,7 +95,7 @@ MQ_C.push({ id:'sap-concur', g:'g2', name:'SAP Concur', country_ar:'ألماني
   img_en:'The evaluation file: Mudaqqiq is ahead on automating the whole invoice cycle from receipt to approval and payment.',
   cons_ar:['تجربة ثقيلة وبطيئة','تكلفة مؤسسية','تنفيذ طويل','مش لمكتب صغير'],
   cons_en:['A heavy, slow experience','Enterprise pricing','Long implementation','Not for a small office'],
-  take:[{ ar:'قاعدة سياسة واحدة ترفض البند وتوري السبب.', en:'One policy rule that rejects a line and shows why.', st:'big' }] });
+  take:[{ ar:'قاعدة سياسة واحدة ترفض البند وتوري السبب.', en:'One policy rule that rejects a line and shows why.', st:'have' }] });
 
 MQ_C.push({ id:'medius', g:'g2', name:'Medius', country_ar:'السويد', country_en:'Sweden',
   ar:'Medius', en:'Medius',
