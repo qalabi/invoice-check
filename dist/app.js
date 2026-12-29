@@ -7264,9 +7264,12 @@ function renderAging(){
             var pick = function(re){ var m = t.match(re); return m ? String(m[1] || '').trim() : ''; };
             hf.invoiceNo = pick(/رقم\s*الفاتور[^\d\n]{0,12}([A-Za-z0-9\-\/]{2,})/i) || pick(/invoice\s*(?:no|number|#)[^A-Za-z0-9\n]{0,8}([A-Za-z0-9\-\/]{2,})/i);
             hf.date = pick(/(\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4})/);
-            hf.seller = pick(/^(?:من|البائع|المورد|seller|from)\s*[:：]\s*(.+)$/im) || (String(t.split(/\r?\n/)[1] || '')).trim();
+            hf.seller = pick(/^(?:من|البائع|المورد|seller|from)\s*[:：]\s*(.+)$/im)
+              || (t.split(/\r?\n/).map(function(x){ return String(x).trim(); })
+                    .filter(function(x){ return x && /(شركة|مؤسسة|مصنع|مورد|مكتب|مركز|Ltd|LLC|Company|Co\.)/i.test(x) && !/فاتورة/.test(x); })[0] || '').trim();
             hf.total = pick(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)\s*[:：]?\s*([\d.,]+)/i);
-            hf.vat = pick(/(?:ضريبة|vat)\s*[^\d\n]{0,20}([\d.,]+)/i);
+            hf.vat = pick(/(?:ضريبة\s*القيمة\s*المضافة|ضريبة\s*القيمة|vat|sales\s*tax)\s*(?:%\s*\d{1,2}|\d{1,2}\s*%)?\s*[:：]?\s*([\d.,]{2,})/i)
+              || pick(/(?:^|\n)\s*(?:ضريبة|vat)\s*(?:%\s*\d{1,2}|\d{1,2}\s*%)?\s*[:：]\s*([\d.,]{2,})/i);
           })();
           var box = function(id, label, val){
             return '<label style="display:block;margin-top:8px;font-size:13px">' + esc(label)

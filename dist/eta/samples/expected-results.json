@@ -65,7 +65,7 @@
     ]
   },
   "_notes": {
-    "generated": "2026-12-29T11:53:04.652Z",
+    "generated": "2026-12-29T11:54:44.874Z",
     "meaning": "rule_ids lists every rule the engine reports on the sample. The invalid samples are meant to trigger the listed rules plus any cascading ones.",
     "valid_samples": "valid-invoice.json and valid-credit-note.json carry a fake Base64 signature string, not a real CAdES-BES value. Everything except the signature cryptography should pass."
   }
