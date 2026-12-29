@@ -132,17 +132,25 @@ def main():
             continue
         s, d = os.path.join(ROOT, name), os.path.join(DIST, name)
         shutil.copytree(s, d) if os.path.isdir(s) else shutil.copy2(s, d)
-    src = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
     n = 0
-    for lang in LANGS:
-        html = build_page(src, lang)
-        if lang == 'ar':
-            out = os.path.join(DIST, 'index.html')
-        else:
-            os.makedirs(os.path.join(DIST, lang), exist_ok=True)
-            out = os.path.join(DIST, lang, 'index.html')
-        open(out, 'w', encoding='utf-8').write(html)
-        n += 1
+    for page in ('index.html', 'tools.html'):
+        fp = os.path.join(SRC, page)
+        if not os.path.exists(fp):
+            continue
+        src = open(fp, encoding='utf-8').read()
+        for lang in LANGS:
+            html = build_page(src, lang)
+            if page != 'index.html':
+                html = html.replace('</title>', ' — Tools</title>', 1) if lang != 'ar' else html.replace('</title>', ' — أدوات</title>', 1)
+                html = html.replace('<link rel="canonical" href="%s">' % url(lang),
+                                    '<link rel="canonical" href="%s">' % (url(lang).rstrip('/') + '/tools.html'), 1)
+            if lang == 'ar':
+                out = os.path.join(DIST, page)
+            else:
+                os.makedirs(os.path.join(DIST, lang), exist_ok=True)
+                out = os.path.join(DIST, lang, page)
+            open(out, 'w', encoding='utf-8').write(html)
+            n += 1
     open(os.path.join(DIST, 'sitemap.xml'), 'w', encoding='utf-8').write(sitemap())
     print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', len(LANGS))
 

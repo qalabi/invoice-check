@@ -1025,3 +1025,24 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ١٠ — «أدوات» (لينك صفحة الأدوات) */
+(function () {
+  'use strict';
+  var ADD = {
+    fr: { "أدوات": "Outils" },
+    es: { "أدوات": "Herramientas" },
+    de: { "أدوات": "Werkzeuge" },
+    pt: { "أدوات": "Ferramentas" },
+    ru: { "أدوات": "Инструменты" },
+    tr: { "أدوات": "Araçlar" },
+    zh: { "أدوات": "工具" },
+    hi: { "أدوات": "उपकरण" },
+    id: { "أدوات": "Alat" },
+    ur: { "أدوات": "اوزار" }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();

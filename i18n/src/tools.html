@@ -1,0 +1,1372 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-tools="1">مدقق — فحص الملفات قبل الإرسال</title>
+<meta name="description" content="مدقق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.">
+<link rel="stylesheet" href="app.css?v=39">
+<link rel="stylesheet" href="restyle.css?v=21">
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/">
+<link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/?lang=en">
+<link rel="alternate" hreflang="fr" href="https://qalabi.github.io/invoice-check/?lang=fr">
+<link rel="alternate" hreflang="es" href="https://qalabi.github.io/invoice-check/?lang=es">
+<link rel="alternate" hreflang="de" href="https://qalabi.github.io/invoice-check/?lang=de">
+<link rel="alternate" hreflang="pt" href="https://qalabi.github.io/invoice-check/?lang=pt">
+<link rel="alternate" hreflang="ru" href="https://qalabi.github.io/invoice-check/?lang=ru">
+<link rel="alternate" hreflang="zh" href="https://qalabi.github.io/invoice-check/?lang=zh">
+<link rel="alternate" hreflang="hi" href="https://qalabi.github.io/invoice-check/?lang=hi">
+<link rel="alternate" hreflang="id" href="https://qalabi.github.io/invoice-check/?lang=id">
+<link rel="alternate" hreflang="tr" href="https://qalabi.github.io/invoice-check/?lang=tr">
+<link rel="alternate" hreflang="ur" href="https://qalabi.github.io/invoice-check/?lang=ur">
+<link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/invoice-check/"><meta property="og:title" content="مدقق — فحص الملفات قبل الإرسال"><meta property="og:description" content="مدقق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح."><meta property="og:url" content="https://qalabi.github.io/invoice-check/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقق"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "مدقق", "url": "https://qalabi.github.io/invoice-check/", "inLanguage": "ar", "description": "مدقق — أداة تفحص فواتيرك وملفاتك قبل ما تعتمدها: أكواد الأصناف، بيانات السطور، الحسابات، متطلباتك، أو تحليل ملف شركة كامل. الملفات بتتقرا في المتصفح.", "applicationCategory": "WebApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<link rel="stylesheet" href="madq-modules.css?v=21">
+<style>a.btn{text-decoration:none}html:not([lang="ar"]) .i18n-ar{display:none}html[lang="ar"] .i18n-en{display:none}</style>
+<link rel="stylesheet" href="brand/identity.css?v=26">
+<link rel="stylesheet" href="madq-theme.css?v=2">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A5C43" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1512" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<style id="plexFont">/* خط واحد لكل المواقع */
+html,body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,td,th,a,span,div,strong,b,small,label{
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif !important;
+}
+code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace !important}
+</style>
+<style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
+html{font-size:16px}
+body{font-size:15px;line-height:1.7}
+h1,h2,h3,h4,h5,h6{margin-block-start:0;line-height:1.25}
+h1{font-size:clamp(28px,2.4vw + 20px,52px) !important}
+h2{font-size:clamp(24px,1.9vw + 18px,40px) !important}
+h3{font-size:clamp(20px,1.3vw + 16px,30px) !important}
+h4{font-size:clamp(18px,0.9vw + 15px,24px) !important}
+h5{font-size:clamp(16px,0.5vw + 15px,20px) !important}
+h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
+.lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
+small,.note,.muted{font-size:13px}
+
+.frgrid{display:flex;gap:12px;flex-wrap:wrap}
+.frfield{flex:1;min-width:220px}
+.frfield label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.frfield input[type=file],.frfield input[type=text]{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:var(--card,#fff);color:inherit}
+.frstats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.frstat{flex:1;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.frstat b{display:block;font-size:18px;line-height:1.35}
+.frstat span{font-size:11.5px;color:var(--ink2)}
+.frnote{background:var(--soft,#f4f7f6);border-inline-start:3px solid var(--brand,#0A5C43);padding:9px 12px;border-radius:6px;font-size:12.5px;margin:12px 0}
+.frnote.warn{background:#fdf6ec;border-inline-start-color:#b5761f}
+.frnote.ok{background:#eef7f1;border-inline-start-color:#2e7d4f}
+.frsec{font-size:15px !important;margin:18px 0 6px}
+.frmuted{color:var(--ink2)}
+.frtable{overflow-x:auto}
+.frtable table{width:100%;border-collapse:collapse;font-size:12.5px}
+.frtable th,.frtable td{text-align:start;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.frtable th{font-size:11.5px;color:var(--ink2);background:var(--soft,#f4f7f6)}
+.frtable .frnum{font-variant-numeric:tabular-nums;white-space:nowrap}
+.frcands{display:grid;gap:10px;margin-top:10px}
+.frcand{border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.frrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:15px;direction:ltr}
+.frpill{font-size:11px;background:var(--soft,#eaf3f1);color:var(--brand,#0A5C43);border-radius:20px;padding:1px 8px}
+.frdesc{font-size:13.5px;margin:3px 0}
+.frlink{font-size:12px;color:#1c5f86}
+.langsw select{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.45);border-radius:8px;padding:3px 7px;font:inherit;font-size:12.5px;min-width:108px;max-width:170px}
+html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,html[dir="rtl"] .dtn,html[dir="rtl"] .proof-i span{unicode-bidi:plaintext}
+.langsw select option{color:#111;background:#fff}
+</style>
+<style id="dtStyles">
+.dtstrip{margin:0 0 10px}
+.dtstrip:empty{display:none}
+.dtcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft,#f6f8f7)}
+.dtcard.unknown{background:#fdf6ec;border-color:#e6d3b3}
+.dthead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dtconf{font-size:11.5px;color:var(--ink2)}
+.dtwhy{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.dtchip{font-size:11.5px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;background:var(--card,#fff)}
+.dtn{font-size:12px;color:var(--ink2);margin-top:7px;line-height:1.65}
+.dtmismatch{background:#fdf6ec;border:1px solid #e6d3b3;border-radius:8px;padding:8px 10px;color:#6b4a12}
+.dtlab{font-size:12px;color:var(--ink2)}
+.dtsel{font:inherit;font-size:12.5px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit}
+</style>
+<style id="pg-split">
+/* صفحة واحدة مقسومة: الرئيسية = الرفع والحكم، والأدوات في صفحتها. مفيش حذف — كل الأقسام موجودة في الاتنين. */
+body.pg-home #modeSeg, body.pg-home #morePanel, body.pg-home #dash, body.pg-home #proofStrip, body.pg-home #modeNote {display:none !important}
+body.pg-tools .hero, body.pg-tools #proofStrip, body.pg-tools #dash {display:none !important}
+.pgnav{display:flex;gap:8px;align-items:center}
+.pgnav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid rgba(0,0,0,.16);border-radius:9px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;background:#fff}
+.pgnav a:hover{background:#f6f3ea}
+</style></head>
+<body class="pg-tools">
+<div class="app">
+  <header class="topbar">
+    <div class="navrow">
+      <div class="brand">
+        <img class="logoimg" src="brand/mark-on-dark.svg" alt="" width="34" height="34">
+        <div class="bname"><span class="i18n-ar">مدقق</span><span class="i18n-en">Mudaqqiq</span></div>
+      </div>
+      <div class="navright">
+        <a class="btn link" href="decision/"><span class="i18n-ar">أدوات القرار</span><span class="i18n-en">Decision tools</span></a>
+        <a class="btn link" href="competitors/"><span class="i18n-ar">المنافسون</span><span class="i18n-en">Competitors</span></a>
+        <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
+        <button class="btn link" id="btnInsights" type="button">التحليل</button>
+        <button class="btn link" id="btnInvoices" type="button">الفواتير</button>
+        <button class="btn link" id="btnPay" type="button"><span class="i18n-ar">الدفعات</span><span class="i18n-en">Payments</span></button>
+        <div class="langsw" id="langSw" role="group" aria-label="Language"></div>
+      </div>
+    </div>
+    <div class="lsub" id="leadLine2" style="font-weight:600"><span class="i18n-ar">إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.</span><span class="i18n-en">Manager, accountant and storekeeper all at once? Upload your file — invoices, stock and what is owed on one screen. Every calculation runs on your device, and nothing leaves the browser unless you sign in yourself.</span></div>
+    <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.</div>
+    <div class="segrow">
+      <nav class="steps" aria-label="خطوات الفحص">
+        <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
+        <div class="step locked" data-go="map" data-mode="invoice">الأعمدة</div>
+        <div class="step locked" id="stepBatch" data-go="batch" data-mode="invoice">الدفعة</div>
+        <div class="step locked" data-go="sheet" data-mode="invoice">الفاتورة</div>
+        <div class="step locked" data-go="issues" data-mode="invoice">النتائج</div>
+        <div class="step locked" data-go="review" data-mode="invoice">المراجعة</div>
+        <div class="step hidden" data-go="upload" data-mode="file">الملف</div>
+        <div class="step hidden" data-go="file" data-mode="file">المتطلبات</div>
+        <div class="step hidden" data-go="upload" data-mode="co">الملف</div>
+        <div class="step hidden" data-go="co-map" data-mode="co">الأعمدة</div>
+        <div class="step hidden" data-go="co" data-mode="co">التحليل</div>
+        <div class="step hidden" data-go="upload" data-mode="bud">الملف</div>
+        <div class="step hidden" data-go="co-map" data-mode="bud">الأعمدة</div>
+        <div class="step hidden" data-go="bud" data-mode="bud">الأرقام</div>
+        <div class="step hidden" data-go="budrep" data-mode="bud">التقرير</div>
+        <div class="step hidden" data-go="upload" data-mode="any">الملف</div>
+        <div class="step hidden" data-go="any" data-mode="any">التحليل</div>
+        <div class="step hidden" data-go="sav" data-mode="sav">الحساب</div>
+        <div class="step hidden" data-go="score" data-mode="score">الحساب</div>
+        <div class="step" data-go="more">أدوات إضافية</div>
+      </nav>
+      <div class="env"><span class="ni" style="width:14px;height:14px;flex:0 0 14px"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></span> البيانات في المتصفح بس</div>
+    </div>
+  </header>
+
+  <div class="autoNotice hidden" id="autoNotice"></div>
+
+  <!-- ================= 1. الملف ================= -->
+  <div class="pgnav" style="margin:10px 4px 0;justify-content:flex-end"><a href="index.html"><span class="i18n-ar">فحص فاتورة</span><span class="i18n-en">Check an invoice</span></a></div>
+  <section id="s-upload" class="screen on">
+  <!-- ===== الهيرو: شغلة واحدة بس فوق ===== -->
+  <div class="hero-top" id="heroTop">
+    <h1 class="hero-h1" id="heroTitle"><span class="i18n-ar">افحص فاتورتك قبل ما البوابة ترفضها</span><span class="i18n-en">Check your invoice before the portal rejects it</span></h1>
+    <p class="hero-sub" id="heroSub"><span class="i18n-ar">ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.</span><span class="i18n-en">Upload the invoice and see the errors and the money at risk before you send it.</span></p>
+    <div class="hero-acts">
+      <button class="btn primary hero-btn" id="heroPick" type="button"><span class="i18n-ar">ارفع فاتورتك</span><span class="i18n-en">Upload your invoice</span></button>
+      <button class="btn ghost hero-btn" id="heroSample" type="button"><span class="i18n-ar">اجذب نموذج</span><span class="i18n-en">Get a sample</span></button>
+    </div>
+    <p class="hero-note" id="heroNote"><span class="i18n-ar">ملف ما بيطلع من جهازك.</span><span class="i18n-en">Your file never leaves your device.</span></p>
+    <p class="hero-price" id="heroPrice"><span class="i18n-ar">مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.</span><span class="i18n-en">Completely free — no subscription, no card, no sign-in.</span></p>
+  </div>
+
+    <div class="card sheet hero" style="padding:26px 20px 22px">
+      <div style="margin-bottom:14px">
+        <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
+        <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
+      </div>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="اختيار ملفات الفواتير">
+        <div class="ic">↑</div>
+        <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
+        <p id="dropSub">Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكتر من ملف مرة واحدة</p>
+        <button class="btn primary pick" id="pick" type="button">اختار ملفات من جهازك</button>
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.pdf,.xml,.json,text/csv,text/xml,application/json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
+      </div>
+      <div class="samples" id="samplesRow">
+        <span class="muted" style="font-size:12.5px">نزّل قالب فاضي واملا فيه، أو جرّب نموذج جاهز:</span>
+        <button class="btn sm" id="dlTpl" type="button">قالب فاضي (Excel)</button>
+        <button class="btn sm" id="dlXlsx" type="button">نموذج فيه أخطاء</button>
+        <button class="btn sm" id="dlCsv" type="button">نموذج CSV</button>
+        <button class="btn sm" data-role="acc" type="button">قالب محاسب</button>
+        <button class="btn sm" data-role="imp" type="button">قالب مستورد</button>
+        <button class="btn sm" data-role="fac" type="button">قالب مصنع</button>
+      </div>
+      <div class="samples hidden" id="coSampleRow">
+        <span class="muted" style="font-size:12.5px">جرّب نموذج جاهز — بيانات وهمية لشركة خيالية، مش شركة حقيقية:</span>
+        <button class="btn sm" id="dlCoSample" type="button">نموذج شركة (Excel)</button>
+      </div>
+      <div data-dyn id="loadErr" class="err" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" id="codesCard" style="margin-top:14px;padding:14px 16px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <b style="font-size:15px"><span class="i18n-ar">قائمة أكوادك المسجّلة (اختياري)</span><span class="i18n-en">Your registered code list (optional)</span></b>
+        <span class="chip info" id="codesChip">—</span>
+        <div style="flex:1"></div>
+        <label class="btn ghost sm" for="codesFile" style="cursor:pointer"><span class="i18n-ar">ارفع قائمة الأكواد</span><span class="i18n-en">Upload the code list</span></label>
+        <input type="file" id="codesFile" accept=".xlsx,.xls,.csv" hidden>
+        <button class="btn ghost sm" id="codesClear" type="button"><span class="i18n-ar">امسح القائمة</span><span class="i18n-en">Clear the list</span></button>
+      </div>
+      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تقولك أي كود في الفاتورة مش مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك بس.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
+    </div>
+
+  <!-- ليه مدقق: أرقام من الأداة نفسها، مفيش رقم مقدّر -->
+  <div class="proof" id="proofStrip">
+    <div class="proof-i"><b id="proofModes">22</b><span class="t-ar">أوضاع فحص</span><span class="t-en">check modes</span></div>
+    <div class="proof-i"><b id="proofProfiles">7</b><span class="t-ar">ملفات بلد جاهزة</span><span class="t-en">country profiles</span></div>
+    <div class="proof-i"><b>0</b><span class="t-ar">ملف بيطلع من جهازك</span><span class="t-en">files sent to a server</span></div>
+    <div class="proof-i"><b>A4</b><span class="t-ar">ورقة مراجعة للطباعة</span><span class="t-en">printable review sheet</span></div>
+  </div>
+  <div class="dash" id="dash">
+    <div class="dash-h">
+      <b><span class="i18n-ar">لوحة الوحدات</span><span class="i18n-en">Modules dashboard</span></b>
+      <span class="dash-note"><span class="i18n-ar">أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.</span><span class="i18n-en">Numbers from your browser, refreshed when this screen opens. Tap a module to open it.</span></span>
+    </div>
+    <div class="dash-grid">
+      <button type="button" class="dash-c" data-m="inventory"><span class="dash-n"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></span><b data-c="inv-items">0</b><i><span class="i18n-ar">صنف مسجّل</span><span class="i18n-en">items on file</span></i></button>
+      <button type="button" class="dash-c" data-m="debts"><span class="dash-n"><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></span><b data-c="debts-rows">0</b><i><span class="i18n-ar">حركة دين</span><span class="i18n-en">debt entries</span></i></button>
+      <button type="button" class="dash-c" data-m="returns"><span class="dash-n"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></span><b data-c="ret-rows">0</b><i><span class="i18n-ar">مرتجع مسجّل</span><span class="i18n-en">returns logged</span></i></button>
+      <button type="button" class="dash-c" data-m="cashier"><span class="dash-n"><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></span><b data-c="cash-receipts">0</b><i><span class="i18n-ar">إيصال محفوظ</span><span class="i18n-en">saved receipts</span></i></button>
+      <button type="button" class="dash-c" data-m="projects"><span class="dash-n"><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></span><b data-c="proj-count">0</b><i><span class="i18n-ar">مشروع مفتوح</span><span class="i18n-en">projects</span></i></button>
+      <button type="button" class="dash-c" data-m="reports"><span class="dash-n"><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></span><b data-c="rep-modules">0</b><i><span class="i18n-ar">وحدة فيها بيانات</span><span class="i18n-en">modules with data</span></i></button>
+    </div>
+  </div>
+
+    <div class="autorow" id="autoRow">
+      <span class="chip info" id="autoChip">تلقائي</span>
+      <span class="muted" id="autoWhy" style="font-size:12.5px">ارفع الملف وهو يختار الوضع المناسب لوحده.</span>
+      <div style="flex:1"></div>
+      <button class="btn ghost sm" id="btnModePanel" type="button">اختار الوضع بنفسك</button>
+    </div>
+    <div class="card modesbar" style="margin-bottom:14px;padding:12px 14px">
+      <div class="pseg modecards" id="modeSeg">
+        <span class="msep"><b class="i18n-ar">فحص الملفات</b><b class="i18n-en">File checks</b></span>
+        <button type="button" class="psegbtn on" data-m="invoice"><b>فحص فواتير</b><i>فاتورة أو دفعة، مع الأكواد والحسابات وورقة مراجعة.</i></button>
+        <button type="button" class="psegbtn" data-m="file"><b>متطلباتك</b><i>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</i></button>
+        <button type="button" class="psegbtn" data-m="co"><b>تحليل شركة</b><i>جرد وتسعير وموازنة وأخطاء بيانات في ملف الشركة.</i></button>
+        <button type="button" class="psegbtn" data-m="bud"><b>التكلفة ودراسة الجدوى</b><i>تكلفة الوحدة والتعادل والتدفق، من ملف مصنع أو من أرقامك.</i></button>
+        <button type="button" class="psegbtn" data-m="any"><b>أي ملف</b><i>أي جدول، والأداة تقولك فيه إيه وتطلع خطة من أرقامه.</i></button>
+        <button type="button" class="psegbtn" data-m="month"><b><span class="i18n-ar">تقرير مالي شهري</span><span class="i18n-en">Monthly financial report</span></b><i><span class="i18n-ar">ملف الشهر، والتقرير مع مقارنة بالشهر اللي فات.</span><span class="i18n-en">The month's file, and the report compared with last month.</span></i></button>
+        <span class="msep"><b class="i18n-ar">الشراء والشحن</b><b class="i18n-en">Purchasing and shipping</b></span>
+        <button type="button" class="psegbtn" data-m="purchases"><b><span class="i18n-ar">المشتريات</span><span class="i18n-en">Purchases</span></b><i><span class="i18n-ar">فواتير الموردين بحالتها وضريبتها، والإجمالي يتحسب لوحده.</span><span class="i18n-en">Supplier invoices with their status and tax, and the total computed for you.</span></i></button>
+        <button type="button" class="psegbtn" data-m="freight"><b><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></b><i><span class="i18n-ar">فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة.</span><span class="i18n-en">The carrier's invoice against the agreed price sheet, in any currency.</span></i></button>
+        <button type="button" class="psegbtn" data-m="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري، بوليصة وتتبع بحالة، وتصدير CSV.</span><span class="i18n-en">Sea, air and road, bill of lading and status tracking, and CSV export.</span></i></button>
+        <button type="button" class="psegbtn" data-m="hs"><b><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></b><i><span class="i18n-ar">اقتراح كود جمركي من جدول تعريفة رسمي، مع مصدره.</span><span class="i18n-en">A customs code suggested from an official tariff table, with its source.</span></i></button>
+        <button type="button" class="psegbtn" data-m="parties"><b><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></b><i><span class="i18n-ar">سجل أطراف واحد، رصيد كل طرف، وتصدير CSV.</span><span class="i18n-en">One parties ledger, a balance per party, and CSV export.</span></i></button>
+        <button type="button" class="psegbtn" data-m="expenses"><b><span class="i18n-ar">المصروفات والإيرادات الأخرى</span><span class="i18n-en">Expenses and other income</span></b><i><span class="i18n-ar">إيجار وكهربا وشحن وإيراد متنوع — كل حركة مش فاتورة.</span><span class="i18n-en">Rent, electricity, freight and misc income — every entry that is not an invoice.</span></i></button>
+        <button type="button" class="psegbtn" data-m="profit"><b><span class="i18n-ar">تكلفة وصافي ربح لكل صنف</span><span class="i18n-en">Cost and net profit per item</span></b><i><span class="i18n-ar">تكلفة الوحدة وسعر البيع والكمية، والربح والهامش لكل صنف.</span><span class="i18n-en">Unit cost, selling price and quantity, with profit and margin per item.</span></i></button>
+        <span class="msep moved-extra"><b class="i18n-ar">التشغيل اليومي</b><b class="i18n-en">Daily operations</b></span>
+        <button type="button" class="psegbtn" data-m="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة داخلة وخارجة، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items and movements in and out; the balance is computed from the movements.</span></i></button>
+        <button type="button" class="psegbtn" data-m="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه، وكل سداد بيتخصم من الرصيد.</span><span class="i18n-en">Who owes what, and every payment comes off the balance.</span></i></button>
+        <button type="button" class="psegbtn" data-m="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع من عميل ومرتجع لمورد، والمخزون بيتحدّث لوحده.</span><span class="i18n-en">Customer and supplier returns; stock updates itself.</span></i></button>
+        <button type="button" class="psegbtn" data-m="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier receipt</span></b><i><span class="i18n-ar">إيصال من المتصفح، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt from the browser; the sale comes out of stock.</span></i></button>
+        <button type="button" class="psegbtn" data-m="projects"><b><span class="i18n-ar">مشاريع وربحية</span><span class="i18n-en">Projects and profit</span></b><i><span class="i18n-ar">إيراد ومصروف لكل مشروع، والربح والهامش.</span><span class="i18n-en">Income and cost per project, with profit and margin.</span></i></button>
+        <button type="button" class="psegbtn" data-m="match"><b><span class="i18n-ar">مطابقة أمر شراء واستلام وفاتورة</span><span class="i18n-en">Match PO, receipt and invoice</span></b><i><span class="i18n-ar">ثلاثة مستندات، والفرق في الكمية والسعر بيتحدد لوحده.</span><span class="i18n-en">Three documents; the quantity and price gaps are pinned down for you.</span></i></button>
+        <button type="button" class="psegbtn" data-m="reports"><b><span class="i18n-ar">تقارير متقدمة</span><span class="i18n-en">Advanced reports</span></b><i><span class="i18n-ar">المخزون والديون والمرتجعات والمبيعات في صفحة واحدة.</span><span class="i18n-en">Inventory, debts, returns and sales on one page.</span></i></button>
+        <span class="msep moved-extra"><b class="i18n-ar">أدوات</b><b class="i18n-en">Tools</b></span>
+        <button type="button" class="psegbtn" data-m="sav"><b><span class="i18n-ar">حصيلة — عائد الادخار</span><span class="i18n-en">Hassila — savings return</span></b><i><span class="i18n-ar">المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي.</span><span class="i18n-en">Amount, rate and term, and you see the return monthly, quarterly and yearly.</span></i></button>
+        <button type="button" class="psegbtn sep" data-m="score"><b><span class="i18n-ar">تقدير — حاسبة نسبة</span><span class="i18n-en">Estimate — percentage calculator</span></b><i><span class="i18n-ar">حاسبة نسبة مئوية لأي درجات — مش تحليل مالي.</span><span class="i18n-en">A percentage calculator for any marks — not a financial analysis.</span></i></button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px" id="modeNote">الوضع الأصلي: فحص فاتورة أو دفعة فواتير بكل الفحوص، مع معايير الفحص وورقة المراجعة.</div>
+    </div>
+    <details class="morePanel" id="morePanel">
+      <summary>كل الأوضاع وإيه اللي بيتحقق منه</summary>
+      <div class="moreBody">
+    <div class="card" style="margin-bottom:14px;padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">إيه اللي تقدر تعمله هنا</h2>
+        <span class="chip info" id="modeChip">فحص فواتير</span>
+      </div>
+      <div class="whatgrid" id="whatGrid">
+        <div class="what"><b>فحص فواتير</b><span>ترفع الفواتير قبل ما ترسلها، وتشوف الأكواد والبيانات والحسابات.</span></div>
+        <div class="what"><b>متطلباتك</b><span>تكتب اللي محتاجه سطر لكل حاجة، وتقارن أي ملف بيه.</span></div>
+        <div class="what"><b>تحليل شركة</b><span>ترفع ملف الشركة وتشوف العجز والزيادة والتسعير والموازنة وأخطاء البيانات.</span></div>
+        <div class="what"><b>تحليل مصنع</b><span>ترفع ملف الإنتاج وتعرف تكلفة الوحدة وربحها ونقطة التعادل لكل منتج.</span></div>
+        <div class="what"><b>حساب التكلفة</b><span>تحسب تكلفة منتج وربحه من أرقامك أو من ملف، والمعادلة مكتوبة جنب كل رقم.</span></div>
+        <div class="what"><b>دراسة جدوى</b><span>تدخل أرقام المشروع وتشوف شغال ولا لأ، وإيه اللي يوقفه.</span></div>
+        <div class="what"><b>أي ملف</b><span>ترفع أي جدول بأي أعمدة، والأداة تقولك فيه إيه وتطلعلك خطة من أرقامه.</span></div>
+        <div class="what"><b>حصيلة — عائد الادخار</b><span>تكتب المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي وإجمالي المدة، بأي عملة.</span></div>
+        <div class="what"><b>تقدير — حاسبة نسبة</b><span>حاسبة نسبة مئوية لأي درجات: مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة. مش تحليل مالي.</span></div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="reqCard" style="margin-bottom:14px;padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">متطلباتك</h2>
+        <span class="chip info">سطر لكل حاجة</span>
+        <div style="flex:1"></div>
+        <button class="btn sm" id="btnReqRun" type="button">افحص المتطلبات</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 8px">اكتب اللي بتدور عليه بكلامك، سطر لكل حاجة: اسم عمود، خانة، إجمالي، تاريخ، أو شرط زي «الكمية أكبر من 0».</div>
+      <textarea id="reqBox" placeholder="كود الصنف&#10;وصف الصنف&#10;إجمالي السطر&#10;الرقم الضريبي للعميل&#10;الكمية أكبر من 0"></textarea>
+    </div>
+
+    <div class="card hidden" id="fileHelpCard" style="margin-bottom:14px;padding:16px 18px">
+      <h2 class="sec">إيه اللي بيتحقق منه</h2>
+      <ul class="checks">
+        <li><span class="n">1</span><span><b>الملف ده إيه</b> — نوعه، شيتاته، سطوره، أعمدته، وجملة بتقول شكله إيه.</span></li>
+        <li><span class="n">2</span><span><b>كل متطلب</b> — موجود ولا ناقص، وفين بالظبط، والقيم اللي لقيتها.</span></li>
+        <li><span class="n">3</span><span><b>ليه ناقص</b> — مفيش عمود بالاسم ده، العمود موجود بس فاضي، موجود في جزء من السطور بس، أو القيم برا الشرط اللي كتبته.</span></li>
+        <li><span class="n">4</span><span><b>مطابقة تقريبية</b> — لو الاسم قريب من عمود موجود، بيقولك العمود اللي طابقه ونسبة التشابه.</span></li>
+        <li><span class="n">5</span><span><b>مش متقيّم</b> — أي متطلب مش قادر أقيّمه بيقولك السبب، ومش بيتحسب ناقص.</span></li>
+      </ul>
+      <div class="note" style="margin-top:12px">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+        <div>xlsx و xls و csv مدعومين. <b>PDF مش مدعوم لسه</b> — قراءة نص PDF جوه المتصفح من غير سيرفر مش موثوقة، فمش بنعملها نصّها.</div>
+      </div>
+    </div>
+
+    <div class="card hidden" id="budTabCard" style="margin-bottom:14px;padding:12px 16px">
+      <div class="pseg" id="coTab">
+        <button type="button" class="psegbtn on" data-cot="file">من ملف مصنع</button>
+        <button type="button" class="psegbtn" data-cot="manual">من غير ملف — أرقام قليلة</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin-top:8px">عندك ملف إنتاج أو تكاليف؟ ارفعه والأداة تحسب منه. مش عندك؟ اكتب الأرقام اللي تعرفها والتقرير بيطلع زي ما هو.</div>
+    </div>
+    <div class="card hidden" id="coHelpCard" style="margin-bottom:14px;padding:16px 18px">
+      <h2 class="sec">إيه اللي بيتحلل</h2>
+      <ul class="checks">
+        <li><span class="n">1</span><span><b>العجز والزيادة</b> — (المسجل − المعدود) لكل صنف في كل جرد، بالوحدات وبالفلوس، ومن أول جرد لآخر جرد.</span></li>
+        <li><span class="n">2</span><span><b>الأصناف المتكررة</b> — اللي عجزها طلع في أكتر من جرد، مرتبة بعدد الجردات وبالقيمة.</span></li>
+        <li><span class="n">3</span><span><b>التركيز</b> — العجز متجمّع في أي تصنيف أو مخزن، ونسبته من الإجمالي.</span></li>
+        <li><span class="n">4</span><span><b>التسعير</b> — أصناف بتتباع تحت التكلفة، أسعار اتغيرت بشكل حاد، والهامش لكل صنف.</span></li>
+        <li><span class="n">5</span><span><b>الموازنة</b> — الفعلي مقابل المخطط، وإجمالي العجز، والبنود اللي عليها أكبر فرق.</span></li>
+        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ مش مفهومة، وكود بأكتر من اسم.</span></li>
+      </ul>
+      <div class="note" style="margin-top:12px">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+        <div>كل حكم مكتوب جنبه الحساب اللي اتاخد منه والسطور اللي وراه. مفيش متوسط صناعة ولا مقارنة بشركات تانية، واللي الملف مافيهوش بياناته بيتكتب إنه مش متحسب. الملف بتاعك هو مصدر كل رقم في التقرير.</div>
+      </div>
+    </div>
+
+    <div class="card" id="profCard" style="margin-bottom:14px;padding:12px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" style="margin:0">معايير الفحص</h2>
+        <span class="chip info" id="profChip">—</span>
+        <div class="muted" style="font-size:12.5px" id="profSum">—</div>
+        <div style="flex:1"></div>
+        <button class="btn sm" id="btnProfEdit" type="button">تغيير الدولة أو المعايير</button>
+      </div>
+      <div class="pseg hidden" id="profSeg"></div>
+      <div class="note hidden" id="profNote" style="margin-top:10px">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+        <div id="profNoteTxt">—</div>
+      </div>
+    </div>
+    <div class="card" id="checksCard" style="margin-top:14px;padding:16px 18px">
+      <h2 class="sec">إيه اللي بيتفحص</h2>
+      <ul class="checks">
+        <li><span class="n">1</span><span><b>كود الصنف ناقص</b> — خانة الكود فاضية.</span></li>
+        <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكتر من سطر في نفس الفاتورة.</span></li>
+        <li><span class="n">3</span><span><b>طول الكود</b> — مش مطابق لطول كود الصنف في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة مش مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">5</span><span><b>حروف أو رموز في الكود</b> — حرف O بدل صفر، مسافة، شرطة.</span></li>
+        <li><span class="n">6</span><span><b>بيانات السطر</b> — وصف فاضي، وحدة فاضية، كمية صفر أو سالبة، سعر فاضي، إجمالي أو ضريبة سطر فاضية.</span></li>
+        <li><span class="n">7</span><span><b>إجمالي السطر</b> — مش مطابق للكمية × السعر − الخصم.</span></li>
+        <li><span class="n">8</span><span><b>الضريبة على السطر</b> — مش نسبة الضريبة في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
+        <li><span class="n">9</span><span><b>بيانات الفاتورة</b> — رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب معايير الفحص).</span></li>
+        <li><span class="n">10</span><span><b>إجماليات الفاتورة</b> — مش مطابقة لمجموع السطور.</span></li>
+        <li><span class="n">11</span><span><b>حروف ومسافات غير طبيعية</b> — حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.</span></li>
+      </ul>
+      <div class="note">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+        <div>الأداة <b>مش</b> بتتأكد إن الكود بتاع الصنف الصح. ده محتاج دليل الأصناف الرسمي للجهة اللي بتتعامل معاها، ولسه معندناش.</div>
+      </div>
+      <div class="note" style="margin-top:8px">
+        <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></div>
+        <div>الملفات بتتقرا جوه المتصفح بس. مفيش حاجة بتترفع على أي سيرفر، والبيانات مش بتسيب جهازك.</div>
+      </div>
+    </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 2. الأعمدة ================= -->
+  <section id="s-map" class="screen">
+    <div class="card sheet">
+      <div class="fileinfo">
+        <div>
+          <div class="fname" data-dyn id="mapFile">—</div>
+          <div class="muted" style="font-size:11.5px" data-dyn id="mapMeta">—</div>
+        </div>
+        <div style="flex:1"></div>
+        <div id="mapInvWrap" class="mapf hidden" style="min-width:200px">
+          <label>الفاتورة</label>
+          <select id="mapInvSel"></select>
+        </div>
+        <div id="sheetWrap" class="mapf hidden" style="min-width:160px">
+          <label>الشيت</label>
+          <select id="sheetSel"></select>
+        </div>
+        <button class="btn sm" id="btnOther" type="button">ملفات تانية</button>
+      </div>
+
+      <div class="subsec">
+        <h2 class="sec">الأعمدة في ملفك <span class="muted" style="font-weight:400;font-size:12px">— قولّي كل خانة في الأداة تقرا من أي عمود</span></h2>
+        <div class="muted" style="font-size:12px" data-dyn id="mapRemembered"></div>
+      </div>
+      <div class="mapgrid" data-dyn id="mapGrid"></div>
+
+      <div class="subsec" style="border-top:1px solid var(--line);padding-top:14px">
+        <h2 class="sec">بيانات الفاتورة</h2>
+        <div class="muted" style="font-size:12px">اللي جبته من الملف علّمت عليه «من الملف». عدّل اللي محتاج تعديل.</div>
+      </div>
+      <div class="hgrid" data-dyn id="hdrGrid"></div>
+      <div class="dtstrip" id="dtMap"></div>
+      <div class="pstrip" data-dyn id="mapProfStrip"></div>
+
+      <div class="mapfoot">
+        <button class="btn primary" id="btnMapGo" type="button">كمّل</button>
+        <button class="btn ghost" id="btnBackUp" type="button">ارجع للملفات</button>
+        <span class="err" data-dyn id="mapErr" style="margin-right:auto"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. الدفعة ================= -->
+  <section id="s-batch" class="screen">
+    <div class="stats" data-dyn id="batchStats"></div>
+    <div class="card">
+      <div class="toolbar">
+        <h2 class="sec">الفواتير في الدفعة</h2>
+        <span class="chip info" id="batchCount">—</span>
+        <div class="grow"></div>
+        <button class="btn" id="btnBatchArchive" type="button">الأرشيف</button>
+        <button class="btn primary" id="btnCheckAll" type="button">افحص الكل</button>
+      </div>
+      <div class="table-scroll only-desk">
+        <table class="grid" id="batchGrid">
+          <thead><tr>
+            <th style="width:44px">#</th>
+            <th style="width:230px">الملف / الشيت</th>
+            <th style="width:140px">رقم الفاتورة</th>
+            <th>العميل</th>
+            <th class="c" style="width:74px">السطور</th>
+            <th style="width:150px">الحالة</th>
+            <th style="width:120px">إجراء</th>
+          </tr></thead>
+          <tbody id="batchRows"></tbody>
+        </table>
+      </div>
+      <div class="bcards only-phone" id="batchCards"></div>
+      <div class="totals" id="batchTotals"></div>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+      <div>كل شيت فيه جدول سطور بيتعامل كفاتورة لوحده. لو ملف فيه شيت لكل فاتورة، ارفعه مرة واحدة وهتلاقي كل الفواتير هنا.</div>
+    </div>
+  
+    <div class="card" id="cmpCard" style="margin-top:14px">
+      <div class="toolbar"><h2 class="sec" id="cmpTitle">قارن بين فاتورتين</h2><div class="grow"></div></div>
+      <div style="padding:12px 16px">
+        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت مفيش مشكلة.</div>
+        <div class="toolbar" style="flex-wrap:wrap;gap:8px">
+          <select id="cmpA"></select><select id="cmpB"></select>
+          <button class="btn primary" id="cmpGo" type="button">قارن</button>
+        </div>
+        <div id="cmpDup" style="margin-bottom:12px"></div>
+        <div id="cmpOut" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. الفاتورة ================= -->
+  <section id="s-sheet" class="screen">
+    <div class="note hidden" id="rememberNote" style="margin:0 0 12px">
+      <div class="ni ok"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 10.5l3.8 3.8 7.2-8"/></svg></div>
+      <div>استخدمت تعيين الأعمدة اللي حفظته قبل كده، لأن عناوين الأعمدة هي هي. لو الملف مختلف، دوس «تعديل الأعمدة».</div>
+    </div>
+    <div class="card invhead">
+      <div class="row1">
+        <div>
+          <h1>الفاتورة الإلكترونية — فحص قبل الإرسال</h1>
+          <div class="sub" id="sheetSub">مراجعة بيانات السطور قبل رفعها على بوابة الضرائب</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <div id="sheetInvWrap" class="mapf hidden" style="min-width:210px;margin:0">
+            <select id="sheetInvSel" style="padding:6px 10px"></select>
+          </div>
+          <div class="chip info">فاتورة إلكترونية — شركات</div>
+        </div>
+      </div>
+      <div class="fields" id="hdrFields"></div>
+      <div class="dtstrip" id="dtSheet"></div>
+      <div class="pstrip" id="sheetProfStrip" style="border-top:0;padding:10px 0 0;background:transparent"></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <h2 class="sec">سطور الفاتورة</h2>
+        <span class="chip info" id="lineCount">—</span>
+        <div class="grow"></div>
+        <div class="filters" id="filters">
+          <button class="on" data-f="all" type="button">الكل</button>
+          <button data-f="bad" type="button">فيها مشاكل</button>
+          <button data-f="ok" type="button">سليمة</button>
+        </div>
+        <button class="btn" id="btnEdit" type="button">تعديل الأعمدة</button>
+        <button class="btn primary" id="btnCheck" type="button">افحص الفاتورة</button>
+      </div>
+      <div class="only-phone muted" style="font-size:11.5px;padding:8px 14px 0">اسحب الجدول لليسار تشوف باقي الأعمدة.</div>
+      <div class="table-scroll">
+        <table class="grid" id="grid">
+          <thead id="gridHead"></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="totals" id="totals"></div>
+    </div>
+
+    <div class="checkbar" id="checkbar">
+      <div class="txt">
+        <b>الفحص بيدور على 11 حاجة:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
+        <div class="bar" id="bar"><i></i></div>
+      </div>
+      <button class="btn primary" id="btnCheck2" type="button">افحص الفاتورة</button>
+    </div>
+    <div class="muted" style="font-size:11.5px;margin:8px 4px 0">أرقام السطور دي هي أرقام الصفوف في ملفك بالظبط، عشان تلاقيها بسرعة في Excel.</div>
+  </section>
+
+  <!-- ================= 5. النتائج ================= -->
+  <section id="s-issues" class="screen">
+    <div id="verdict"></div>
+    <div class="stats" id="stats"></div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin:0 2px 10px;flex-wrap:wrap">
+      <h2 class="sec">الملاحظات بالتفصيل</h2>
+      <span class="chip bad" id="issueCount">—</span>
+      <div style="flex:1"></div>
+      <span class="muted" style="font-size:12px" id="checkedAt"></span>
+    </div>
+
+    <div id="mqDecide" hidden></div>
+    <div id="mqCodes" hidden></div>
+    <div id="mqFraud" hidden></div>
+    <div id="issues"></div>
+    <div id="issuesProf"></div>
+
+    <div class="note">
+      <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+      <div>الأداة بتفحص <b>شكل البيانات والحسابات</b> بس. التحقق من إن الكود بتاع الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — دول على المحاسب وعلى بوابة الضرائب.</div>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn primary" data-go="review" type="button">اعمل ورقة المراجعة</button>
+      <button class="btn" data-go="sheet" type="button">ارجع للفاتورة</button>
+      <button class="btn ghost" data-go="upload" type="button">افحص ملفات تانية</button>
+    </div>
+  </section>
+
+  <!-- ================= 6. ورقة المراجعة ================= -->
+  <section id="s-review" class="screen">
+    <div class="toolbar noprint bar-card">
+      <h2 class="sec">ورقة المراجعة</h2>
+      <span class="chip warn" id="revChip">—</span>
+      <div class="grow"></div>
+      <div id="revInvWrap" class="mapf hidden" style="min-width:210px;margin:0">
+        <select id="revInvSel" style="padding:6px 10px"></select>
+      </div>
+      <button class="btn" onclick="window.print()" type="button">طباعة / حفظ PDF</button>
+      <button class="btn ghost" data-go="issues" type="button">ارجع للنتائج</button>
+    </div>
+    <div class="review-wrap"><div class="paper" data-dyn id="paper"></div></div>
+  </section>
+
+  <!-- ================= وضع المتطلبات: الملف والمتطلبات ================= -->
+  <section id="s-file" class="screen">
+    <div class="stats" data-dyn id="fileStats"></div>
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">الملف ده إيه</h2>
+        <span class="chip info" data-dyn id="fileKind">—</span>
+        <div style="flex:1"></div>
+        <button class="btn sm" id="btnFileOther" type="button">ملف تاني</button>
+      </div>
+      <div data-dyn id="fileSummary"></div>
+    </div>
+    <div class="card" style="margin-top:14px;padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">متطلباتك</h2>
+        <span class="muted" style="font-size:12.5px" data-dyn id="reqCount">—</span>
+        <div style="flex:1"></div>
+        <button class="btn sm" data-go="upload" type="button">عدّل المتطلبات</button>
+      </div>
+      <div data-dyn id="reqReport"></div>
+    </div>
+    <div class="note">
+      <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
+      <div>الأداة بتقرا الملف في المتصفح بس. كل حكم بيتاخد من الخلايا نفسها، ومفيش قاعدة بتتضاف من عندنا. الحكم بيتقال بالاسم اللي لقيناه في الملف.</div>
+    </div>
+  </section>
+
+
+  <!-- ================= وضع تحليل الشركة: الأعمدة ================= -->
+  <section id="s-co-map" class="screen">
+    <div class="card sheet">
+      <div class="fileinfo">
+        <div>
+          <div class="fname" data-dyn id="coMapFile">—</div>
+          <div class="muted" style="font-size:11.5px" data-dyn id="coMapMeta">—</div>
+        </div>
+        <div style="flex:1"></div>
+        <div class="mapf" style="min-width:180px;margin:0">
+          <label>الشيت</label>
+          <select data-dyn id="coSheetSel"></select>
+        </div>
+        <button class="btn sm" data-go="upload" type="button">ملف تاني</button>
+      </div>
+      <div class="subsec">
+        <h2 class="sec">الأعمدة في ملفك <span class="muted" style="font-weight:400;font-size:12px">— قولّي كل خانة تقرا من أي عمود</span></h2>
+        <div class="muted" style="font-size:12px" data-dyn id="coMapRemembered"></div>
+      </div>
+      <div class="mapgrid" data-dyn id="coMapGrid"></div>
+      <div id="budFileExtra" class="hidden" style="margin-top:14px">
+        <h2 class="sec">التكاليف اللي مش في الملف</h2>
+        <div class="muted" style="font-size:12px">الملف بيديك الأصناف والكميات والأسعار وتكلفة الوحدة. الإيجار والمرتبات الثابتة بتكتبها هنا.</div>
+        <div class="budgrid" style="margin-top:8px">
+          <div class="mapf"><label for="bf_fixed">تكاليف شهرية ثابتة</label><input id="bf_fixed" type="number" step="any" min="0" inputmode="decimal"><div class="hint">إيجار ومرتبات وأي حاجة بتدفعها كل شهر ومش بتتغير مع الكمية.</div></div>
+          <div class="mapf"><label for="bf_one">تكاليف مرة واحدة</label><input id="bf_one" type="number" step="any" min="0" inputmode="decimal"><div class="hint">تأسيس ومعدات وتراخيص.</div></div>
+          <div class="mapf"><label for="bf_cash">الكاش اللي معاك</label><input id="bf_cash" type="number" step="any" min="0" inputmode="decimal"></div>
+          <div class="mapf"><label for="bf_goal">هدف الربح السنوي</label><input id="bf_goal" type="number" step="any" min="0" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="mapfoot">
+        <button class="btn primary" id="btnCoRun" type="button">حلّل الملف</button>
+        <button class="btn ghost" data-go="upload" type="button">ارجع للملف</button>
+        <span class="err" data-dyn id="coMapErr" style="margin-right:auto"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= وضع تحليل الشركة: التقرير ================= -->
+  <section id="s-co" class="screen">
+    <div class="toolbar noprint bar-card">
+      <h2 class="sec">تحليل ملف الشركة</h2>
+      <span class="chip info" id="coChip">—</span>
+      <div class="grow"></div>
+      <button class="btn sm" data-go="co-map" type="button">الأعمدة</button>
+      <button class="btn" onclick="window.print()" type="button">طباعة / حفظ PDF</button>
+      <button class="btn ghost" data-go="upload" type="button">ملف تاني</button>
+    </div>
+    <div class="review-wrap"><div class="paper" data-dyn id="coPaper"></div></div>
+  </section>
+
+  <!-- ================= وضع تقدير: حاسبة النسبة ================= -->
+  <section id="s-score" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">تقدير — حاسبة النسبة المئوية</h2>
+        <span class="chip info">من غير ملف</span>
+        <span class="chip note-chip">مش تحليل مالي</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">حاسبة نسبة عامة لأي درجات: اكتب مجموعك والنهاية العظمى، وتعرف نسبتك وكام درجة ناقصة لنسبة معينة. مش أداة تحليل مالي، وملهاش علاقة بالفواتير.</div>
+      <div class="savgrid two">
+        <div class="mapf"><label for="scMax">النهاية العظمى (المجموع الكلي)</label><input id="scMax" type="number" min="1" step="any" inputmode="decimal" value="200"></div>
+        <div class="mapf"><label for="scTot">مجموعك</label><input id="scTot" type="number" min="0" step="any" inputmode="decimal" value="150"></div>
+      </div>
+      <div id="scOut" data-dyn aria-live="polite"></div>
+      <div class="savgrid two" style="margin-top:16px">
+        <div class="mapf"><label for="scWant">النسبة المطلوبة (%)</label><input id="scWant" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="95"></div>
+      </div>
+      <div id="scOut2" data-dyn aria-live="polite"></div>
+      <div class="muted" style="font-size:12px;margin-top:12px">إزاي بتتحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.</div>
+    </div>
+  </section>
+
+  <!-- ================= الأرشيف ================= -->
+  <section id="s-archive" class="screen">
+    <div class="toolbar noprint bar-card">
+      <h2 class="sec">أرشيف الفحص</h2>
+      <div class="grow"></div>
+      <button class="btn" onclick="window.print()" type="button">طباعة الملخص</button>
+      <button class="btn" id="btnArchiveClear" type="button">امسح الأرشيف</button>
+      <button class="btn ghost" data-go="upload" type="button">ارجع للفواتير</button>
+      <a class="btn ghost" href="accounts/" id="lnkAccountsPage"><span class="i18n-ar">صفحة الأرشيف كاملة</span><span class="i18n-en">Full archive page</span></a>
+    </div>
+    <div class="note noprint" style="margin:0 0 12px">
+      <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.2" y="8.8" width="11.6" height="7.6" rx="2"/><path d="M6.8 8.8V6.9a3.2 3.2 0 016.4 0v1.9"/></svg></div>
+      <div>الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. لو مسحت بيانات المتصفح أو فتحت الأداة من جهاز تاني، مش هتلاقيه.</div>
+    </div>
+    <div class="review-wrap"><div class="paper" id="archivePaper"></div></div>
+  </section>
+
+  
+  <!-- ================= التحليل ================= -->
+  <section id="s-insights" class="screen" data-dyn>
+    <div class="card sheet"><div id="miBody"></div></div>
+  </section>
+
+  <!-- ================= الفواتير ================= -->
+  <section id="s-invoices" class="screen" data-dyn>
+    <div class="card sheet"><div id="mvBody"></div></div>
+  </section>
+
+  <section id="s-pay" class="screen">
+    <div class="card sheet"><div id="payBody"></div></div>
+  </section>
+
+  <!-- ================= من غير ملف ================= -->
+  <section id="s-bud" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">موازنة المشروع من أرقامك</h2>
+        <span class="chip info" id="budChip">من غير ملف</span>
+        <div style="flex:1"></div>
+        <button class="btn sm primary" id="btnBudRun" type="button">احسب</button>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">اكتب اللي تعرفه بس. الباقي سيبه فاضي والأداة تقولك ناقص إيه.</div>
+      <div id="budForm"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px">
+      <button class="btn primary" id="btnBudRun2" type="button">احسب وشوف التقرير</button>
+      <button class="btn ghost" id="btnBudBack" type="button">رجوع للملف</button>
+    </div>
+  </section>
+
+  <section id="s-budrep" class="screen">
+    <div class="toolbar noprint" style="flex-wrap:wrap">
+      <button class="btn" id="btnBudPrint" type="button">طباعة / PDF</button>
+      <button class="btn ghost" id="btnBudExport" type="button">تنزيل الدراسة (ملف)</button>
+      <button class="btn ghost" id="btnBudEdit" type="button">تعديل الأرقام</button>
+      <button class="btn ghost" id="btnBudFile" type="button">عندي ملف بدل الأرقام</button>
+    </div>
+    <div class="paper" id="budPaper"></div>
+  </section>
+
+  <section id="s-any" class="screen">
+    <div class="toolbar noprint" style="flex-wrap:wrap">
+      <button class="btn" id="btnAnyPrint" type="button">طباعة / PDF</button>
+      <button class="btn ghost" id="btnAnyOther" type="button">ملف تاني</button>
+      <div style="flex:1"></div>
+      <div class="mapf" style="min-width:180px;margin:0">
+        <label for="anySheetSel">الشيت</label>
+        <select id="anySheetSel"></select>
+      </div>
+    </div>
+    <div class="paper" id="anyPaper"></div>
+  </section>
+
+  <!-- ================= وضع حصيلة: عائد الادخار ================= -->
+  <section id="s-sav" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">حصيلة — حاسبة عائد الادخار</h2>
+        <span class="chip info">من غير ملف</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 4px">اكتب المبلغ ونسبة العائد والمدة، وتعرف كام هتاخد شهريًا وربع سنويًا وسنويًا، وفي نهاية المدة.</div>
+      <div class="savgrid">
+        <div class="mapf"><label for="svCur">العملة</label><select id="svCur"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="SAR">SAR</option><option value="AED">AED</option></select></div>
+        <div class="mapf"><label for="svAmt">المبلغ</label><input id="svAmt" type="number" min="0" step="any" inputmode="decimal" value="100000"></div>
+        <div class="mapf"><label for="svRate">سعر العائد السنوي (%)</label><input id="svRate" type="number" step="0.01" inputmode="decimal" value="5"></div>
+        <div class="mapf"><label for="svYrs">مدة الشهادة (سنوات)</label><input id="svYrs" type="number" min="1" max="30" step="1" inputmode="numeric" value="1"></div>
+      </div>
+      <div class="mapfoot" style="border-top:0;background:transparent;padding:12px 0 0">
+        <button class="btn primary" id="btnSavRun" type="button">احسب العائد</button>
+      </div>
+      <div id="svOut" data-dyn aria-live="polite"></div>
+      <div class="muted" style="font-size:12px;margin-top:12px">إزاي بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي بيرجع في نهاية المدة ومش بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.</div>
+    </div>
+  </section>
+
+  <!-- ================= وضع فواتير الشحن ================= -->
+  <section id="s-freight" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">فواتير الشحن</h2>
+        <span class="chip info">مقارنة بالسعر المتفق عليه</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 12px">ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بند بند، وتفصل المؤكد عن اللي محتاج مراجعة. الملفات بتتقرا في المتصفح بس.</div>
+      <div class="frgrid">
+        <div class="frfield"><label for="frInv">فاتورة الناقل</label><input type="file" id="frInv" accept=".csv,.xlsx,.xls,text/csv"></div>
+        <div class="frfield"><label for="frRate">ورقة الأسعار المتفق عليها</label><input type="file" id="frRate" accept=".csv,.xlsx,.xls,text/csv"></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="frRun" type="button">قارن الفاتورة</button>
+        <button class="btn ghost" id="frSample" type="button">جرّب على عيّنة وهمية</button>
+        <button class="btn ghost" id="frTpl" type="button">نزّل العيّنة CSV</button>
+      </div>
+      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة بتتحسب لوحدها.</div>
+      <div id="frOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع المشتريات ================= -->
+  <section id="s-purchases" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="puTitle">المشتريات</h2>
+        <span class="chip info" id="puChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="puIntro" style="font-size:12.5px;margin:6px 0 12px">كل فاتورة جاية من مورد: رقمها وتاريخها وقيمتها وضريبتها، وحالتها مدفوعة ولا لسه.</div>
+      <form id="puForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="puDate" id="puLblDate">التاريخ</label><input id="puDate" type="date"></div>
+        <div class="frfield"><label for="puKind" id="puLblKind">الحالة</label><select id="puKind"><option value="expense">غير مدفوعة</option><option value="income">مدفوعة</option></select></div>
+        <div class="frfield"><label for="puCat" id="puLblCat">رقم الفاتورة</label><input id="puCat" dir="ltr" placeholder="SUP-1042"></div>
+        <div class="frfield"><label for="puDesc" id="puLblDesc">المورد</label><input id="puDesc" placeholder="مصنع الدلتا"></div>
+        <div class="frfield"><label for="puAmount" id="puLblAmount">القيمة قبل الضريبة</label><input id="puAmount" inputmode="decimal" placeholder="10000"></div>
+        <div class="frfield"><label for="puVat" id="puLblVat">الضريبة %</label><input id="puVat" inputmode="decimal" placeholder="14"></div>
+        <div class="frfield"><label for="puCur" id="puLblCur">العملة</label><input id="puCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="puAdd" type="button" onclick="document.getElementById('puForm').requestSubmit()">أضف فاتورة</button>
+        <button class="btn ghost" id="puCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="puMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="puOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع تكلفة وصافي ربح لكل صنف ================= -->
+  <section id="s-profit" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="pfTitle">تكلفة وصافي ربح لكل صنف</h2>
+        <span class="chip info" id="pfChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="pfIntro" style="font-size:12.5px;margin:6px 0 12px">الصنف وتكلفته وسعر بيعه والكمية اللي بعتها — والربح والهامش يطلعوا لوحدهم.</div>
+      <form id="pfForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="pfName" id="pfLblName">الصنف</label><input id="pfName" placeholder="شاحن 20 واط"></div>
+        <div class="frfield"><label for="pfCost" id="pfLblCost">تكلفة الوحدة</label><input id="pfCost" inputmode="decimal" placeholder="120"></div>
+        <div class="frfield"><label for="pfPrice" id="pfLblPrice">سعر البيع</label><input id="pfPrice" inputmode="decimal" placeholder="200"></div>
+        <div class="frfield"><label for="pfQty" id="pfLblQty">الكمية المباعة</label><input id="pfQty" inputmode="numeric" placeholder="25"></div>
+        <div class="frfield"><label for="pfCur" id="pfLblCur">العملة</label><input id="pfCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="pfAdd" type="button" onclick="document.getElementById('pfForm').requestSubmit()">أضف الصنف</button>
+        <button class="btn ghost" id="pfCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="pfMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="pfOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع المصروفات والإيرادات الأخرى ================= -->
+  <section id="s-expenses" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="exTitle">المصروفات والإيرادات الأخرى</h2>
+        <span class="chip info" id="exChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="exIntro" style="font-size:12.5px;margin:6px 0 12px">كل حركة مش فاتورة: إيجار، كهربا، شحن، مرتب، أو إيراد متنوع.</div>
+      <form id="exForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="exDate" id="exLblDate">التاريخ</label><input id="exDate" type="date"></div>
+        <div class="frfield"><label for="exKind" id="exLblKind">النوع</label><select id="exKind"><option value="expense">مصروف</option><option value="income">إيراد آخر</option></select></div>
+        <div class="frfield"><label for="exCat" id="exLblCat">التصنيف</label><input id="exCat" placeholder="إيجار / كهربا / شحن"></div>
+        <div class="frfield"><label for="exDesc" id="exLblDesc">الوصف</label><input id="exDesc" placeholder="إيجار المخزن — ديسمبر"></div>
+        <div class="frfield"><label for="exAmount" id="exLblAmount">المبلغ</label><input id="exAmount" inputmode="decimal" placeholder="3500"></div>
+        <div class="frfield"><label for="exCur" id="exLblCur">العملة</label><input id="exCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="exAdd" type="button" onclick="document.getElementById('exForm').requestSubmit()">أضف الحركة</button>
+        <button class="btn ghost" id="exCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="exMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="exOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- ================= وضع المشاريع ================= -->
+  <section id="s-projects" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="prjTitle">مشاريع وربحية</h2>
+        <span class="chip info" id="prjChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="prjIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل المشروع مرة واحدة، وبعدها كل إيراد وكل مصروف بيتحسب عليه.</div>
+      <h3 class="sec" id="prjProjHead" style="font-size:14px;margin:6px 0 8px">مشروع جديد</h3>
+      <form id="prjProjForm" class="frgrid">
+        <div class="frfield"><label for="prjName" id="prjLblName">اسم المشروع</label><input id="prjName" placeholder=""></div>
+        <div class="frfield"><label for="prjClient" id="prjLblClient">العميل</label><input id="prjClient" placeholder=""></div>
+        <div class="frfield"><label for="prjBudget" id="prjLblBudget">الميزانية</label><input id="prjBudget" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="prjCur" id="prjLblCur">العملة</label><input id="prjCur" placeholder="USD" maxlength="3" dir="ltr" value="USD"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="prjAddProj" type="submit" form="prjProjForm">أضف المشروع</button>
+        <button class="btn ghost" id="prjCsv" type="button">نزّل CSV</button>
+      </div>
+      <h3 class="sec" id="prjMoveHead" style="font-size:14px;margin:18px 0 8px">حركة على المشروع</h3>
+      <form id="prjMoveForm" class="frgrid">
+        <div class="frfield"><label for="prjDate" id="prjLblDate">التاريخ</label><input id="prjDate" type="date"></div>
+        <div class="frfield"><label for="prjPick" id="prjLblPick">المشروع</label><select id="prjPick"></select></div>
+        <div class="frfield"><label for="prjKind" id="prjLblKind">النوع</label><select id="prjKind"><option value="income">إيراد</option><option value="cost">مصروف</option></select></div>
+        <div class="frfield"><label for="prjDesc" id="prjLblDesc">الوصف</label><input id="prjDesc" placeholder=""></div>
+        <div class="frfield"><label for="prjAmount" id="prjLblAmount">المبلغ</label><input id="prjAmount" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="prjCur2" id="prjLblCur2">العملة</label><input id="prjCur2" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="prjAddMove" type="submit" form="prjMoveForm">أضف الحركة</button>
+      </div>
+      <div class="muted" id="prjMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="prjTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="prjOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع المطابقة: أمر شراء ↔ استلام ↔ فاتورة ================= -->
+  <section id="s-match" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="matTitle">مطابقة: أمر شراء ↔ استلام ↔ فاتورة</h2>
+        <span class="chip info" id="matChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="matIntro" style="font-size:12.5px;margin:6px 0 12px">الصق بنود كل مستند في خانته (من Excel مباشرة: كود، كمية، سعر). الأداة تطابق بالكود وتقولك الفرق في الكمية والسعر، والبند اللي في مستند ومش في التاني — من غير ما ترفع أي حاجة لأي سيرفر.</div>
+      <div class="frgrid" id="matGrid">
+        <div class="frfield"><label for="matPO" id="matLblPO">أمر الشراء (كود · كمية · سعر)</label><textarea id="matPO" rows="6" dir="ltr" placeholder="A-100&#9;10&#9;25.00&#10;B-200&#9;5&#9;40.00"></textarea></div>
+        <div class="frfield"><label for="matGRN" id="matLblGRN">إيصال الاستلام (كود · كمية)</label><textarea id="matGRN" rows="6" dir="ltr" placeholder="A-100&#9;10&#10;B-200&#9;3"></textarea></div>
+        <div class="frfield"><label for="matINV" id="matLblINV">فاتورة المورد (كود · كمية · سعر)</label><textarea id="matINV" rows="6" dir="ltr" placeholder="A-100&#9;10&#9;25.00&#10;B-200&#9;5&#9;44.00"></textarea></div>
+        <div class="frfield"><label for="matCur" id="matLblCur">العملة</label><input id="matCur" dir="ltr" maxlength="3" value="USD" placeholder="USD"></div>
+      </div>
+      <div class="frgrid" style="margin-top:10px">
+        <div class="frfield"><label for="matOcrFile" id="matLblOcr">أو اقرا فاتورة من صورة (JPG/PNG)</label><input id="matOcrFile" type="file" accept="image/png,image/jpeg,image/webp"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <button class="btn ghost" id="matOcrBtn" type="button">اقرا صورة الفاتورة</button>
+        <span class="muted" id="matOcrMsg" style="font-size:12px" aria-live="polite">صورة JPG أو PNG. القراءة بتحصل على جهازك، والصورة ما بتطلعش لأي سيرفر.</span>
+      </div>
+      <div class="frgrid" style="margin-top:10px">
+        <div class="frfield"><label for="poName" id="matLblPoName">اسم أمر الشراء المحفوظ</label><input id="poName" placeholder="PO-2026-014"></div>
+        <div class="frfield"><label for="poList" id="matLblPoList">أوامر الشراء المحفوظة</label><select id="poList"><option value="">—</option></select></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px">
+        <button class="btn ghost" id="poSave" type="button">احفظ أمر الشراء ده</button>
+        <button class="btn ghost" id="poLoad" type="button">حمّل المحدد</button>
+        <button class="btn ghost" id="poDel" type="button">امسح المحدد</button>
+        <span class="muted" id="poMsg" style="font-size:12px" aria-live="polite">المحفوظ على جهازك بس، ومش بيطلع لأي سيرفر.</span>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="matRun" type="button">طابق الملفات</button>
+        <button class="btn ghost" id="matCsv" type="button">نزّل CSV</button>
+        <button class="btn ghost" id="matClear" type="button">امسح الخانات</button>
+      </div>
+      <div class="muted" id="matMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="matOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع التقارير المتقدمة ================= -->
+  <section id="s-more" class="screen">
+    <div class="card sheet" style="padding:22px 18px">
+      <h2 class="cardtitle"><span class="i18n-ar">أدوات إضافية</span><span class="i18n-en">Extra tools</span></h2>
+      <p class="muted" style="font-size:13px;margin:6px 0 16px"><span class="i18n-ar">كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.</span><span class="i18n-en">Everything that is not an invoice check, in one place. The check has its own page above.</span></p>
+      <div class="more-grid">
+        <button type="button" class="more-c" data-go="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة، والرصيد من الحركة.</span><span class="i18n-en">Items and movement; the balance comes from it.</span></i></button>
+        <button type="button" class="more-c" data-go="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين ليه.</span><span class="i18n-en">Who owes what.</span></i></button>
+        <button type="button" class="more-c" data-go="cashier"><b><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier</span></b><i><span class="i18n-ar">إيصال، والبيع بيتخصم من المخزون.</span><span class="i18n-en">A receipt; the sale comes out of stock.</span></i></button>
+        <button type="button" class="more-c" data-go="ship"><b><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></b><i><span class="i18n-ar">بحري وجوي وبري بوليصة وتتبع.</span><span class="i18n-en">Sea, air, road; bill of lading and tracking.</span></i></button>
+        <button type="button" class="more-c" data-go="returns"><b><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></b><i><span class="i18n-ar">مرتجع مسجّل بحالته.</span><span class="i18n-en">Returns with their status.</span></i></button>
+        <button type="button" class="more-c" data-go="projects"><b><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></b><i><span class="i18n-ar">مشروع ومهامه وتكلفته.</span><span class="i18n-en">A project, its tasks and cost.</span></i></button>
+        <button type="button" class="more-c" data-go="reports"><b><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></b><i><span class="i18n-ar">تقارير من بيانات الوحدات.</span><span class="i18n-en">Reports from the modules' data.</span></i></button>
+        <button type="button" class="more-c" data-go="score"><b><span class="i18n-ar">حاسبة الدرجات</span><span class="i18n-en">Grade calculator</span></b><i><span class="i18n-ar">حساب الدرجة والتقدير.</span><span class="i18n-en">Score and grade.</span></i></button>
+        <button type="button" class="more-c" data-go="sav"><b><span class="i18n-ar">عائد الادخار</span><span class="i18n-en">Savings return</span></b><i><span class="i18n-ar">عائد شهري على مبلغ بتدخره.</span><span class="i18n-en">Monthly return on an amount you save.</span></i></button>
+      </div>
+      <div class="bkrow" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line,#e3e8ee)">
+        <b style="font-size:15px"><span class="i18n-ar">نسخة احتياطية واسترجاع</span><span class="i18n-en">Backup and restore</span></b>
+        <span class="chip info" id="bkChip">—</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+          <button class="btn primary" id="bkSave" type="button"><span class="i18n-ar">نزّل نسخة احتياطية</span><span class="i18n-en">Download a backup</span></button>
+          <label class="btn ghost" for="bkFile" style="cursor:pointer"><span class="i18n-ar">استرجع من ملف</span><span class="i18n-en">Restore from a file</span></label>
+          <input type="file" id="bkFile" accept=".json,application/json" hidden>
+        </div>
+        <div class="muted" id="bkMsg" style="font-size:12.5px;margin-top:8px"><span class="i18n-ar">ملف واحد فيه كل بياناتك من المتصفح ده (مخزون، ديون، فواتير، أكواد، أوامر شراء). الاسترجاع بيستبدل اللي على الجهاز.</span><span class="i18n-en">One file with all your data from this browser (stock, debts, invoices, codes, purchase orders). Restoring replaces what is on the device.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="s-reports" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="repTitle">تقارير متقدمة</h2>
+        <span class="chip info" id="repChip">من بياناتك إنت</span>
+      </div>
+      <div class="muted" id="repIntro" style="font-size:12.5px;margin:6px 0 12px">كل رقم محسوب من الحركات اللي سجلتها.</div>
+      <div class="frgrid">
+        <div class="frfield"><label for="repFrom" id="repLblFrom">من تاريخ</label><input id="repFrom" type="date"></div>
+        <div class="frfield"><label for="repTo" id="repLblTo">إلى تاريخ</label><input id="repTo" type="date"></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="repRefresh" type="button">حدّث</button>
+        <button class="btn ghost" id="repCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="repNote" style="font-size:11.5px;margin-top:6px"></div>
+
+      <h3 class="sec" id="repStockHead" style="font-size:14px;margin:16px 0 6px">المخزون</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblItems">أصناف</span></div><div><b id="repItems">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblStockValue">قيمة المخزون بالتكلفة</span></div><div><b id="repStockValue">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblNeg">أصناف برصيد سالب</span></div><div><b id="repNeg">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repDebtsHead" style="font-size:14px;margin:16px 0 6px">الديون</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblOwedMe">ليه عندي</span></div><div><b id="repOwedMe">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblIOwe">عليّا</span></div><div><b id="repIOwe">0</b></div></div>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:8px" id="repLblTop">أكبر ٥ أطراف</div>
+      <div id="repTop"></div>
+
+      <h3 class="sec" id="repRetHead" style="font-size:14px;margin:16px 0 6px">المرتجعات</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblSalesRet">مرتجعات بيع</span></div><div><b id="repRetS">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblPurchRet">مرتجعات شراء</span></div><div><b id="repRetP">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblRetNet">صافي المرتجعات</span></div><div><b id="repRetNet">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repCashHead" style="font-size:14px;margin:16px 0 6px">الكاشير</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblReceipts">إيصالات</span></div><div><b id="repCashN">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblSalesTotal">إجمالي المبيعات</span></div><div><b id="repCashTotal">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblAvg">متوسط الإيصال</span></div><div><b id="repCashAvg">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repExpHead" style="font-size:14px;margin:16px 0 6px">المصروفات والإيرادات الأخرى</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblExp">مصروفات</span></div><div><b id="repExp">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblInc">إيرادات أخرى</span></div><div><b id="repInc">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblExpNet">الصافي</span></div><div><b id="repExpNet">0</b></div></div>
+      </div>
+
+      <h3 class="sec" id="repSumHead" style="font-size:14px;margin:16px 0 6px">الملخص</h3>
+      <div class="frgrid">
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblGross">المبيعات</span></div><div><b id="repGross">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblMinusRet">ناقص المرتجعات</span></div><div><b id="repMinusRet">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblMinusExp">ناقص المصروفات</span></div><div><b id="repMinusExp">0</b></div></div>
+        <div class="frfield"><div class="muted" style="font-size:11.5px"><span id="repLblResult">الناتج</span></div><div style="font-size:16px"><b id="repResult">0</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= وضع ورق الكاشير ================= -->
+  <section id="s-cashier" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="cshTitle">ورق الكاشير</h2>
+        <span class="chip info" id="cshChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="cshIntro" style="font-size:12.5px;margin:6px 0 12px">جهّز الإيصال من أصناف المخزون، اطبعه من المتصفح، والبيع بيتسجل ويخصم من المخزون.</div>
+      <h3 class="sec" id="cshLineHead" style="font-size:14px;margin:6px 0 8px">أضف صنف للإيصال</h3>
+      <form id="cshLineForm" class="frgrid">
+        <div class="frfield"><label for="cshItem" id="cshLblItem">الصنف</label><select id="cshItem"></select></div>
+        <div class="frfield"><label for="cshQty" id="cshLblQty">الكمية</label><input id="cshQty" inputmode="decimal" placeholder="1"></div>
+        <div class="frfield"><label for="cshPrice" id="cshLblPrice">السعر</label><input id="cshPrice" inputmode="decimal" placeholder=""></div>
+        <div class="frfield"><label for="cshCustomer" id="cshLblCustomer">اسم العميل (اختياري)</label><input id="cshCustomer" placeholder=""></div>
+        <div class="frfield"><label for="cshCur" id="cshLblCur">العملة</label><input id="cshCur" placeholder="USD" maxlength="3" dir="ltr" value="USD"></div>
+        <div class="frfield"><label for="cshDisc" id="cshLblDisc">خصم %</label><input id="cshDisc" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="cshTax" id="cshLblTax">ضريبة %</label><input id="cshTax" inputmode="decimal" placeholder="0"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="cshAddLine" type="submit" form="cshLineForm">أضف للسلة</button>
+        <button class="btn ghost" id="cshClear" type="button">امسح السلة</button>
+      </div>
+      <div class="muted" id="cshMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <h3 class="sec" id="cshLinesHead" style="font-size:14px;margin:14px 0 6px">الإيصال</h3>
+      <div id="cshOut" aria-live="polite"></div>
+      <div class="frgrid" id="cshTotalsRow" style="margin-top:10px;gap:18px">
+        <div class="frfield" style="min-width:110px"><div class="muted" style="font-size:11.5px"><span id="cshLblSub">المجموع</span></div><div><b id="cshSubVal">0</b></div></div>
+        <div class="frfield" style="min-width:110px"><div class="muted" style="font-size:11.5px"><span id="cshLblDiscAmt">الخصم</span></div><div><b id="cshDiscVal">0</b></div></div>
+        <div class="frfield" style="min-width:110px"><div class="muted" style="font-size:11.5px"><span id="cshLblTaxAmt">الضريبة</span></div><div><b id="cshTaxVal">0</b></div></div>
+        <div class="frfield" style="min-width:110px"><div class="muted" style="font-size:11.5px"><span id="cshLblTotal">الإجمالي</span></div><div style="font-size:16px"><b id="cshTotalVal">0</b></div></div>
+      </div>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="cshPrint" type="button">اطبع الإيصال</button>
+        <button class="btn primary" id="cshSave" type="button">احفظ البيع</button>
+        <button class="btn ghost" id="cshCsv" type="button">نزّل CSV</button>
+      </div>
+      <h3 class="sec" id="cshHistHead" style="font-size:14px;margin:18px 0 6px">آخر الإيصالات</h3>
+      <div id="cshHist" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع المرتجعات ================= -->
+  <section id="s-returns" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="retTitle">مرتجعات البيع والشراء</h2>
+        <span class="chip info" id="retChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="retIntro" style="font-size:12.5px;margin:6px 0 12px">مرتجع من عميل بيرجّع الكمية للمخزون، ومرتجع لمورد بيطلّعها منه.</div>
+      <h3 class="sec" id="retFormHead" style="font-size:14px;margin:6px 0 8px">مرتجع جديد</h3>
+      <form id="retForm" class="frgrid">
+        <div class="frfield"><label for="retDate" id="retLblDate">التاريخ</label><input id="retDate" type="date"></div>
+        <div class="frfield"><label for="retKind" id="retLblKind">النوع</label><select id="retKind"><option value="sale_return">مرتجع من عميل</option><option value="purchase_return">مرتجع لمورد</option></select></div>
+        <div class="frfield"><label for="retParty" id="retLblParty">الطرف</label><input id="retParty" placeholder=""></div>
+        <div class="frfield"><label for="retItemCode" id="retLblItemCode">كود الصنف (اختياري)</label><select id="retItemCode"></select></div>
+        <div class="frfield"><label for="retDesc" id="retLblDesc">وصف الصنف</label><input id="retDesc" placeholder=""></div>
+        <div class="frfield"><label for="retQty" id="retLblQty">الكمية</label><input id="retQty" inputmode="decimal" placeholder="1"></div>
+        <div class="frfield"><label for="retPrice" id="retLblPrice">سعر الوحدة</label><input id="retPrice" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="retCur" id="retLblCur">العملة</label><input id="retCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="retReason" id="retLblReason">السبب</label><select id="retReason"><option value="faulty">عيب في الصنف</option><option value="wrong">طلب غلط</option><option value="late">تأخير</option><option value="agreed">اتفاق</option><option value="other">تاني</option></select></div>
+        <div class="frfield"><label for="retNote" id="retLblNote">ملاحظة</label><input id="retNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="retAdd" type="submit" form="retForm">أضف المرتجع</button>
+        <button class="btn ghost" id="retCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="retMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="retTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="retOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع دفتر الديون ================= -->
+  <section id="s-debts" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="dbtTitle">دفتر الديون</h2>
+        <span class="chip info" id="dbtChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="dbtIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل دين مرة واحدة، وكل سداد بيتخصم من الرصيد.</div>
+      <h3 class="sec" id="dbtFormHead" style="font-size:14px;margin:6px 0 8px">حركة جديدة</h3>
+      <form id="dbtForm" class="frgrid">
+        <div class="frfield"><label for="dbtDate" id="dbtLblDate">التاريخ</label><input id="dbtDate" type="date"></div>
+        <div class="frfield"><label for="dbtParty" id="dbtLblParty">الطرف</label><input id="dbtParty" placeholder=""></div>
+        <div class="frfield"><label for="dbtDir" id="dbtLblDir">الاتجاه</label><select id="dbtDir"><option value="owed_to_me">ليه عندي</option><option value="i_owe">عليّا</option></select></div>
+        <div class="frfield"><label for="dbtKind" id="dbtLblKind">النوع</label><select id="dbtKind"><option value="charge">دين</option><option value="payment">سداد</option></select></div>
+        <div class="frfield"><label for="dbtAmount" id="dbtLblAmount">المبلغ</label><input id="dbtAmount" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="dbtCur" id="dbtLblCur">العملة</label><input id="dbtCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+        <div class="frfield"><label for="dbtDue" id="dbtLblDue">تاريخ الاستحقاق</label><input id="dbtDue" type="date"></div>
+        <div class="frfield"><label for="dbtNote" id="dbtLblNote">ملاحظة</label><input id="dbtNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="dbtAdd" type="submit" form="dbtForm">أضف الحركة</button>
+        <button class="btn ghost" id="dbtCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="dbtHint" style="font-size:11.5px;margin-top:6px"></div>
+      <div class="muted" id="dbtMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="dbtOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع المخزون ================= -->
+  <section id="s-inventory" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="invTitle">المخزون والأصناف</h2>
+        <span class="chip info" id="invChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="invIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل صنف مرة واحدة، وبعدها كل حركة داخلة أو خارجة.</div>
+
+      <h3 class="sec" id="invItemHead" style="font-size:14px;margin:6px 0 8px">صنف جديد</h3>
+      <form id="invItemForm" class="frgrid">
+        <div class="frfield"><label for="invCode" id="invLblCode">الكود</label><input id="invCode" dir="ltr" placeholder="SKU-001"></div>
+        <div class="frfield"><label for="invName" id="invLblName">الاسم</label><input id="invName" placeholder="شاحن 20 واط"></div>
+        <div class="frfield"><label for="invUnit" id="invLblUnit">الوحدة</label><input id="invUnit" placeholder="قطعة"></div>
+        <div class="frfield"><label for="invOpen" id="invLblOpen">رصيد افتتاحي</label><input id="invOpen" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="invCost" id="invLblCost">سعر التكلفة</label><input id="invCost" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="invPrice" id="invLblPrice">سعر البيع</label><input id="invPrice" inputmode="decimal" placeholder="0"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="invAddItem" type="submit" form="invItemForm">أضف الصنف</button>
+        <button class="btn ghost" id="invCsv" type="button">نزّل CSV</button>
+      </div>
+
+      <h3 class="sec" id="invMoveHead" style="font-size:14px;margin:18px 0 8px">حركة مخزون</h3>
+      <form id="invMoveForm" class="frgrid">
+        <div class="frfield"><label for="invDate" id="invLblDate">التاريخ</label><input id="invDate" type="date"></div>
+        <div class="frfield"><label for="invItem" id="invLblItem">الصنف</label><select id="invItem"></select></div>
+        <div class="frfield"><label for="invKind" id="invLblKind">الاتجاه</label><select id="invKind"><option value="in">داخل</option><option value="out">خارج</option></select></div>
+        <div class="frfield"><label for="invQty" id="invLblQty">الكمية</label><input id="invQty" inputmode="decimal" placeholder="10"></div>
+        <div class="frfield"><label for="invReason" id="invLblReason">السبب</label><select id="invReason"><option value="purchase">شراء</option><option value="sale">بيع</option><option value="return_in">مرتجع من عميل</option><option value="return_out">مرتجع لمورد</option><option value="adjust">تسوية جرد</option></select></div>
+        <div class="frfield"><label for="invNote" id="invLblNote">ملاحظة</label><input id="invNote" placeholder=""></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn primary" id="invAddMove" type="submit" form="invMoveForm">أضف الحركة</button>
+        <button class="btn ghost" id="invCsvMoves" type="button">نزّل CSV</button>
+      </div>
+
+      <div class="muted" id="invMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div class="muted" id="invTotals" style="font-size:12.5px;margin-top:6px"></div>
+      <div id="invOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع العملاء والموردين ================= -->
+  <section id="s-parties" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="ptTitle">العملاء والموردون</h2>
+        <span class="chip info" id="ptChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="ptIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل كل عميل ومورد مرة واحدة: النوع، الاسم، التليفون، والرصيد الافتتاحي.</div>
+      <form id="ptForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="ptKind" id="ptLblKind">النوع</label><select id="ptKind"><option value="customer">عميل</option><option value="supplier">مورد</option></select></div>
+        <div class="frfield"><label for="ptName" id="ptLblName">الاسم</label><input id="ptName" placeholder="شركة النيل للتجارة"></div>
+        <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+20 100 000 0000"></div>
+        <div class="frfield"><label for="ptEmail" id="ptLblEmail">البريد (اختياري)</label><input id="ptEmail" dir="ltr" placeholder="name@company.com"></div>
+        <div class="frfield"><label for="ptOpen" id="ptLblOpen">الرصيد الافتتاحي</label><input id="ptOpen" inputmode="decimal" placeholder="0"></div>
+        <div class="frfield"><label for="ptCur" id="ptLblCur">العملة</label><input id="ptCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="ptAdd" type="button" onclick="document.getElementById('ptForm').requestSubmit()">أضف الطرف</button>
+        <button class="btn ghost" id="ptCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="ptMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="ptOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع سجل الشحنات ================= -->
+  <section id="s-ship" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec" id="shipTitle">سجل الشحنات</h2>
+        <span class="chip info" id="shipChip">في متصفحك بس</span>
+      </div>
+      <div class="muted" id="shipIntro" style="font-size:12.5px;margin:6px 0 12px">سجّل الشحنة مرة واحدة: النوع، البوليصة، الناقل، ومن فين لفين. الحالة بتتقدم بزرار «التالي» لحد التسليم. البيانات بتفضل على جهازك ومفيش حاجة بتطلع لأي سيرفر.</div>
+      <form id="shipForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+        <div class="frfield"><label for="shipMode" id="lblMode">النوع</label><select id="shipMode"><option value="sea">بحري</option><option value="air">جوي</option><option value="land">بري</option></select></div>
+        <div class="frfield"><label for="shipBL" id="lblBL">رقم البوليصة</label><input id="shipBL" placeholder="MAEU-123456"></div>
+        <div class="frfield"><label for="shipCarrier" id="lblCarrier">الناقل</label><input id="shipCarrier" placeholder="Maersk"></div>
+        <div class="frfield"><label for="shipFrom" id="lblFrom">من</label><input id="shipFrom" placeholder="Shanghai"></div>
+        <div class="frfield"><label for="shipTo" id="lblTo">إلى</label><input id="shipTo" placeholder="Alexandria"></div>
+        <div class="frfield"><label for="shipETD" id="lblETD">ETD</label><input id="shipETD" type="date"></div>
+        <div class="frfield"><label for="shipETA" id="lblETA">ETA</label><input id="shipETA" type="date"></div>
+        <div class="frfield"><label for="shipCost" id="lblCost">تكلفة</label><input id="shipCost" inputmode="decimal" placeholder="1850"></div>
+        <div class="frfield"><label for="shipCur" id="lblCur">العملة</label><input id="shipCur" placeholder="USD" maxlength="3" dir="ltr"></div>
+      </form>
+      <div class="frfoot" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn primary" id="shipAdd" type="button">أضف الشحنة</button>
+        <button class="btn ghost" id="shipCsv" type="button">نزّل CSV</button>
+      </div>
+      <div class="muted" id="shipMsg" style="font-size:12px;margin-top:8px" aria-live="polite"></div>
+      <div id="shipOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= وضع اقتراح كود HS ================= -->
+  <section id="s-hs" class="screen">
+    <div class="card" style="padding:16px 18px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2 class="sec">اقتراح كود HS</h2>
+        <span class="chip info">اقتراح مش تصنيف معتمد</span>
+      </div>
+      <div class="muted" style="font-size:12.5px;margin:6px 0 10px">اكتب وصف المنتج بالإنجليزي. الأداة بتسأل جدول التعريفة الرسمي (GOV.UK) وترجّع أقرب أكواد مع وصفها ولينك الصفحة الرسمية.</div>
+      <div class="frgrid">
+        <div class="frfield" style="flex:2"><label for="hsQ">وصف المنتج</label><input type="text" id="hsQ" placeholder="cotton t-shirts"></div>
+        <div class="frfield" style="flex:0 0 auto;display:flex;align-items:flex-end"><button class="btn primary" id="hsRun" type="button">اقترح أكواد</button></div>
+      </div>
+      <div class="frnote warn" style="margin-top:12px">الاقتراح مش تصنيف معتمد: التصنيف المعتمد بيصدر من الجمارك في بلد الوصول، وبيتغير حسب الخامة والاستخدام والتغليف. راجعه مع مخلّص جمركي قبل أي إقرار.</div>
+      <div class="frmuted" style="font-size:12px">البحث بيتبعت لخدمة التعريفة الرسمية وقت الضغط بس. متكتبش أسماء عملاء أو أسعار أو أي بيانات خاصة.</div>
+      <div id="hsOut" aria-live="polite"></div>
+      <div class="frmuted" style="font-size:12px;margin-top:12px">مصادر رسمية: <a href="https://www.trade-tariff.service.gov.uk/" target="_blank" rel="noopener">UK Trade Tariff</a> · <a href="https://hts.usitc.gov/" target="_blank" rel="noopener">US HTS</a> · <a href="https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx" target="_blank" rel="noopener">WCO HS 2022</a></div>
+    </div>
+  </section>
+
+  <!-- ================= أدوات القيمة: بدائل، توقع، تحسين، سجل ================= -->
+  <section id="s-mv-scen" class="screen"></section>
+  <section id="s-mv-fc" class="screen"></section>
+  <section id="s-mv-opt" class="screen"></section>
+  <section id="s-mv-audit" class="screen"></section>
+
+<footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
+    <div>مدقق — أداة تفحص ملفاتك قبل ما تعتمدها: فواتير، متطلبات، أو ملف شركة كامل.</div>
+    <a class="acclink" href="api/">API</a>
+    <a class="acclink" href="decision/">أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد</a>
+    <a class="acclink" href="competitors/"><span class="i18n-ar">ذكاء الشركات، ٤٧ شركة نافسناها</span><span class="i18n-en">Company intelligence: 47 competitors</span></a>
+    <a class="acclink" href="?mode=sav">حاسبة عائد الادخار</a>
+      <div style="flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap"><span data-i18n="مواقع تانية مننا:"><span class="i18n-ar">مواقع تانية مننا:</span><span class="i18n-en">Our other sites:</span></span><a class="acclink" href="https://sakina-7ur.pages.dev/"><span class="i18n-ar">سكينة</span><span class="i18n-en">Sakina</span></a><a class="acclink" href="https://naseej.pages.dev/"><span class="i18n-ar">نَسيج</span><span class="i18n-en">Naseej</span></a><a class="acclink" href="https://qalabi.github.io/books-forum/"><span class="i18n-ar">منتدى</span><span class="i18n-en">Forum</span></a><a class="acclink" href="https://qalabi.github.io/rifqa/"><span class="i18n-ar">رِفقة</span><span class="i18n-en">Rifqa</span></a><a class="acclink" href="https://qalabi.github.io/tabaqa/"><span class="i18n-ar">طبقة</span><span class="i18n-en">Tabaqa</span></a></div>
+
+    <div id="masar-mail" style="flex-basis:100%;margin-top:14px"></div>
+<br><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">حسابك في كل المواقع</a></footer>
+</div>
+
+<!-- ================= إعدادات الفحص ================= -->
+<div class="pmodal hidden" id="profModal">
+  <div class="psheet">
+    <div class="grab"></div>
+    <div class="phead">
+      <h2 class="sec">إعدادات الفحص</h2>
+      <div style="flex:1"></div>
+      <button class="btn ghost sm" id="btnProfClose" type="button">تم</button>
+    </div>
+    <div class="pseg" id="profSeg2"></div>
+    <div class="pgrid" data-dyn id="profFields"></div>
+    <div class="muted" style="font-size:12px;margin-top:10px" id="profModalNote"></div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn primary" id="btnProfDone" type="button">تمام</button>
+      <button class="btn ghost" id="btnProfReset" type="button">رجّع قيم البلد</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* SheetJS (~330 KB gzip) بيتحمّل أول ما تحتاجه بس، مش على أول فتحة. */
+window.__xlsxP = null;
+window.loadXLSX = function(){
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  if (!window.__xlsxP){
+    window.__xlsxP = new Promise(function(ok, fail){
+      var s = document.createElement('script');
+      s.src = 'xlsx.full.min.js?v=2';
+      s.onload = function(){ ok(window.XLSX); };
+      s.onerror = function(){ window.__xlsxP = null; fail(new Error('SheetJS')); };
+      document.head.appendChild(s);
+    });
+  }
+  return window.__xlsxP;
+};
+</script>
+<script src="madq-money.js?v=5"></script>
+<script src="madq-xml.js?v=3"></script>
+<script src="madq-detect.js?v=1"></script>
+<script src="madq-i18n.js?v=5"></script>
+<script src="madq-i18n-catalog.js?v=144"></script>
+<script src="madq-i18n-new.js?v=12"></script>
+<script src="madq-i18n-spans.js?v=15"></script>
+<script src="madq-i18n-verdict.js?v=1"></script>
+<script src="madq-pdf.js?v=1" defer></script>
+<script src="madq-pay.js?v=4" defer></script>
+<script src="reader.js?v=2"></script>
+<script src="app.js?v=88"></script>
+
+<script src="app2.js?v=21"></script>
+
+<script src="madq-insights.js?v=3"></script>
+<script src="madq-invoices.js?v=2"></script>
+<script src="madq-tax.js?v=23"></script>
+<script src="madq-freight.js?v=4"></script>
+<script src="madq-ship.js?v=5"></script>
+<script src="madq-parties.js?v=4"></script>
+<script src="madq-expenses.js?v=5"></script>
+<script src="madq-inventory.js?v=6"></script>
+<script src="madq-debts.js?v=5"></script>
+<script src="madq-returns.js?v=2"></script>
+<script src="madq-cashier.js?v=2"></script>
+<script src="madq-reports.js?v=1"></script>
+<script src="madq-projects.js?v=2"></script>
+<script src="madq-match.js?v=4"></script>
+<script src="madq-ocr.js?v=4"></script>
+<script src="madq-profit.js?v=3"></script>
+<script src="madq-purchases.js?v=4"></script>
+<script src="madq-month-core.js"></script>
+<script src="madq-month.js?v=21"></script>
+<script src="madq-archive-io.js?v=3"></script>
+<script src="madq-autofix.js?v=2"></script>
+<script src="madq-a11y.js?v=2"></script>
+<script src="madq-value.js?v=4"></script>
+<script src="madq-decide.js?v=2"></script>
+<script src="madq-fraud.js?v=3"></script>
+<script src="madq-codes.js?v=1"></script>
+<script src="madq-backup.js?v=1"></script>
+<script src="counter.js?v=21" defer></script>
+<div class="legal-notice" dir="auto" style="max-width:1100px;margin:10px auto 20px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7"><span data-i18n="© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي."><span class="i18n-ar">© 2026 مدقق · Mudaqqiq — جميع الحقوق محفوظة. يُمنع نسخ الموقع أو تصميمه أو بياناته أو إعادة نشره دون إذن كتابي.</span><span class="i18n-en">© 2026 Mudaqqiq — All rights reserved. Copying the site, its design, its data or republishing it without written permission is not allowed.</span></span></div>
+<script>
+/* phones: the four counters sat between the title and the upload card and pushed
+   the button down. Put them after the card on small screens; desktop is untouched. */
+(function(){
+  try{
+    if(!window.matchMedia || !window.matchMedia('(max-width:820px)').matches) return;
+    var strip=document.getElementById('proofStrip'), card=document.querySelector('#s-upload .card.sheet.hero');
+    if(strip && card && card.parentNode===strip.parentNode) card.parentNode.insertBefore(strip, card.nextSibling);
+  }catch(e){}
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script src="madq-filebtn.js?v=1" defer></script>
+<script src="https://qalabi.github.io/masar-mail.js?v=7" defer></script>
+</body>
+</html>
