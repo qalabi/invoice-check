@@ -7279,3 +7279,17 @@ function renderAging(){
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
+
+/* الموبايل: عنوان الهيرو كان بياكل أول شاشة. بنصغّره بالجافاسكريبت لأنه بيغلب أي قاعدة CSS
+   متعارضة، وبنرجّعه زي ما كان على الديسكتوب. */
+(function () {
+  'use strict';
+  function fit() {
+    var t = document.getElementById('heroTitle');
+    if (!t) return;
+    t.style.fontSize = (window.innerWidth <= 760) ? '22px' : '';
+    t.style.lineHeight = (window.innerWidth <= 760) ? '1.3' : '';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fit); else fit();
+  window.addEventListener('resize', fit);
+})();
