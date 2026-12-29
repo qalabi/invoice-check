@@ -7086,18 +7086,40 @@ function renderAging(){
     var el = document.createElement('div');
     el.id = 'mqReaderCard';
     el.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
-    el.innerHTML = '<div style="font-weight:700">' + esc(T('ملف مش شيت؟ اقرأه هنا', 'Not a spreadsheet? Read it here')) + '</div>'
-      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('PDF أو نص أو CSV — بنقراه في المتصفح، ونعرض اللي فيه، ونقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.', 'PDF, text or CSV — read in the browser. We show what is inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
+    el.innerHTML = '<div style="font-weight:700;font-size:16px">' + esc(T('ارفع أي ملف — شيت أو PDF أو صورة', 'Upload any file: spreadsheet, PDF or image')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
       + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
       + '<div id="mqReaderOut"></div>';
-    host.appendChild(el);
+    host.insertBefore(el, host.firstChild);
     document.getElementById('mqReaderFile').onchange = function(){
       var f = this.files && this.files[0];
       if (!f) return;
       var out = document.getElementById('mqReaderOut');
       out.innerHTML = '<div class="muted" style="margin-top:10px">' + esc(T('بقرا…', 'Reading…')) + '</div>';
-      if (!window.MQReader){ out.innerHTML = '<div class="muted">' + esc(T('القارئ مش محمّل على الصفحة دي.', 'The reader is not loaded on this page.')) + '</div>'; return; }
-      window.MQReader.read(f).then(function(r){
+      var t0 = Date.now(), lastP = 0, tick = null;
+      var paint = function(){
+        var secs = Math.round((Date.now() - t0) / 1000);
+        out.innerHTML = '<div class="muted" style="margin-top:10px">'
+          + esc(isImg
+              ? T('دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.', 'This is a picture, so I read it visually. The first time takes a while while the reader downloads; after that it is quick.')
+              : T('بقرا…', 'Reading…'))
+          + ' · ' + secs + ' ' + esc(T('ثانية', 's'))
+          + (lastP ? ' · ' + Math.round(lastP * 100) + '%' : '') + '</div>';
+      };
+      var nm = String(f.name || '').toLowerCase();
+      var ex = (nm.split('.').pop() || '');
+      var isImg = /^(png|jpg|jpeg|webp|gif|bmp|tif|tiff|heic)$/.test(ex) || /^image\//.test(String(f.type || ''));
+      if (isImg) { paint(); tick = setInterval(paint, 1000); }
+      /* الشيتات ليها مسار التحليل الكامل — بنسلّمها له بدل ما نعرض نص خام. */
+      if (['xlsx','xls','csv','tsv','xml','json'].indexOf(ex) > -1 && typeof window.loadFiles === 'function'){
+        out.innerHTML = '';
+        this.value = '';
+        window.loadFiles([f]);
+        return;
+      }
+      if (!window.MQReader){ if (tick) { clearInterval(tick); tick = null; } out.innerHTML = '<div class="muted">' + esc(T('القارئ مش محمّل على الصفحة دي.', 'The reader is not loaded on this page.')) + '</div>'; return; }
+      window.MQReader.read(f, { onProgress: function(p){ lastP = p || 0; if (isImg) paint(); } }).then(function(r){
+        if (tick) { clearInterval(tick); tick = null; }
         var h = '';
         if (!r.ok){
           h += '<div style="margin-top:10px;padding:10px 12px;background:#fff8e6;border:1px solid #f0d9a8;border-radius:10px">'
@@ -7113,6 +7135,7 @@ function renderAging(){
           + esc(T('النوع: ', 'Type: ')) + esc(r.kind) + ' · '
           + esc(T('الحجم: ', 'Size: ')) + esc(String(r.bytes)) + ' '
           + esc(T('بايت', 'bytes')) + (r.pages ? ' · ' + esc(T('صفحات: ', 'pages: ')) + esc(String(r.pages)) : '')
+          + (r.confidence ? ' · ' + esc(T('ثقة القراءة: ', 'read confidence: ')) + esc(String(r.confidence)) + '%' : '')
           + '</div>';
         h += '<div style="margin-top:8px;font-size:13px;font-family:ui-monospace,monospace;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:10px;max-height:140px;overflow:auto;white-space:pre-wrap">'
           + esc(r.text.slice(0, 800)) + (r.text.length > 800 ? ' …' : '') + '</div>';

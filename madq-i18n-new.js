@@ -1091,3 +1091,92 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
 })();
+
+/* نصوص المرحلة ٢: كارت القارئ وسطر قراءة الصورة — ١٠ لغات في نفس الدفعة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Importez n'importe quel fichier : tableur, PDF ou image",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Tout est lu ici dans le navigateur. On affiche le texte qu'il contient et on dit ce qui manque avant toute analyse. Rien n'est envoyé.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "C'est une image, je la lis visuellement. La première fois prend un moment, le temps que le lecteur se charge ; ensuite c'est rapide.",
+      "ثانية": "s",
+      "ثقة القراءة: ": "confiance de lecture : ",
+      "ثقة القراءة:": "confiance de lecture : "
+    },
+    es: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Sube cualquier archivo: hoja de cálculo, PDF o imagen",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Se lee aquí en el navegador. Mostramos el texto que contiene y decimos qué falta antes de cualquier análisis. No se sube nada.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Es una imagen, la leo visualmente. La primera vez tarda un poco mientras se descarga el lector; después es rápido.",
+      "ثانية": "s",
+      "ثقة القراءة: ": "confianza de lectura: ",
+      "ثقة القراءة:": "confianza de lectura: "
+    },
+    de: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Beliebige Datei hochladen: Tabelle, PDF oder Bild",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Alles wird hier im Browser gelesen. Wir zeigen den enthaltenen Text und sagen, was vor jeder Auswertung fehlt. Nichts wird hochgeladen.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Das ist ein Bild, ich lese es visuell. Beim ersten Mal dauert es etwas, während der Leser geladen wird; danach geht es schnell.",
+      "ثانية": "s",
+      "ثقة القراءة: ": "Lese-Konfidenz: ",
+      "ثقة القراءة:": "Lese-Konfidenz: "
+    },
+    pt: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Envie qualquer arquivo: planilha, PDF ou imagem",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Tudo é lido aqui no navegador. Mostramos o texto que está dentro e dizemos o que falta antes de qualquer análise. Nada é enviado.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "É uma imagem, eu a leio visualmente. Na primeira vez demora um pouco enquanto o leitor baixa; depois fica rápido.",
+      "ثانية": "s",
+      "ثقة القراءة: ": "confiança da leitura: ",
+      "ثقة القراءة:": "confiança da leitura: "
+    },
+    ru: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Загрузите любой файл: таблицу, PDF или изображение",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Всё читается здесь, в браузере. Мы показываем текст внутри и говорим, чего не хватает до любого разбора. Ничего не отправляется.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Это изображение, я читаю его визуально. В первый раз это займёт время, пока загружается движок; потом быстро.",
+      "ثانية": "с",
+      "ثقة القراءة: ": "уверенность чтения: ",
+      "ثقة القراءة:": "уверенность чтения: "
+    },
+    tr: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Herhangi bir dosya yükleyin: tablo, PDF veya görsel",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Her şey burada, tarayıcıda okunur. İçindeki metni gösteririz ve herhangi bir analizden önce neyin eksik olduğunu söyleriz. Hiçbir şey yüklenmez.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Bu bir görsel, onu görerek okuyorum. İlk seferde okuyucu indirilirken biraz sürer; sonrasında hızlı olur.",
+      "ثانية": "sn",
+      "ثقة القراءة: ": "okuma güveni: ",
+      "ثقة القراءة:": "okuma güveni: "
+    },
+    zh: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "上传任何文件：表格、PDF 或图片",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "全部在浏览器里读取。我们显示里面的文字，并在分析前告诉你缺什么。不会上传任何内容。",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "这是图片，我会用视觉方式读取。第一次需要一点时间加载识别引擎，之后会很快。",
+      "ثانية": "秒",
+      "ثقة القراءة: ": "识别置信度：",
+      "ثقة القراءة:": "识别置信度："
+    },
+    hi: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "कोई भी फ़ाइल अपलोड करें: शीट, PDF या तस्वीर",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "सब कुछ यहीं ब्राउज़र में पढ़ा जाता है। हम अंदर का टेक्स्ट दिखाते हैं और किसी भी विश्लेषण से पहले बताते हैं कि क्या गायब है। कुछ भी अपलोड नहीं होता।",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "यह तस्वीर है, मैं इसे देखकर पढ़ता हूँ। पहली बार थोड़ा समय लगता है क्योंकि पढ़ने का इंजन डाउनलोड होता है; उसके बाद तेज़ हो जाता है।",
+      "ثانية": "सेकंड",
+      "ثقة القراءة: ": "पढ़ने का भरोसा: ",
+      "ثقة القراءة:": "पढ़ने का भरोसा: "
+    },
+    id: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "Unggah berkas apa pun: spreadsheet, PDF, atau gambar",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "Semua dibaca di sini, di browser. Kami menampilkan teks di dalamnya dan menyebut apa yang kurang sebelum analisis apa pun. Tidak ada yang diunggah.",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "Ini gambar, saya membacanya secara visual. Pertama kali perlu waktu karena pembaca sedang diunduh; setelah itu cepat.",
+      "ثانية": "d",
+      "ثقة القراءة: ": "keyakinan baca: ",
+      "ثقة القراءة:": "keyakinan baca: "
+    },
+    ur: {
+      "ارفع أي ملف — شيت أو PDF أو صورة": "کوئی بھی فائل اپ لوڈ کریں: شیٹ، PDF یا تصویر",
+      "بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.": "سب کچھ یہیں براؤزر میں پڑھا جاتا ہے۔ ہم اندر کا متن دکھاتے ہیں اور کسی بھی تجزیے سے پہلے بتاتے ہیں کہ کیا کمی ہے۔ کچھ بھی اپ لوڈ نہیں ہوتا۔",
+      "دي صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها بتبقى سريعة.": "یہ تصویر ہے، میں اسے دیکھ کر پڑھتا ہوں۔ پہلی بار تھوڑا وقت لگتا ہے کیونکہ پڑھنے کا انجن ڈاؤن لوڈ ہوتا ہے؛ اس کے بعد تیز ہو جاتا ہے۔",
+      "ثانية": "سیکنڈ",
+      "ثقة القراءة: ": "پڑھنے کا اعتماد: ",
+      "ثقة القراءة:": "پڑھنے کا اعتماد: "
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

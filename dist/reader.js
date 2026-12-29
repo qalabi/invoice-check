@@ -121,8 +121,24 @@
       });
     }
 
+    /* صورة: المحرك بيتحمّل هنا بس — بعد ما النص العادي فشل. التقدّم بيتبعت للمستخدم. */
     if (/^(png|jpg|jpeg|webp|gif|bmp|tif|tiff|heic)$/.test(e) || /^image\//.test(type)) {
-      return Promise.resolve(no('needs-ocr', 'This is an image. Reading text out of a picture needs the image reader, which is not in this version yet.'));
+      if (!window.MQ_OCR || !window.MQ_OCR.read) {
+        return Promise.resolve(no('needs-ocr', 'This is an image and the picture reader is not loaded on this page.'));
+      }
+      if (o.onProgress) o.onProgress(0);
+      return window.MQ_OCR.read(file, function (p) { if (o.onProgress) o.onProgress(p && p.progress != null ? p.progress : 0); }, o.timeoutMs)
+        .then(function (out) {
+          if (!out || !out.text || !out.text.trim()) {
+            return no('ocr-empty', 'The picture opened but no text came out of it. Try a sharper photo, straight from above, with the whole invoice in frame.');
+          }
+          return ok('image', out.text, { confidence: out.confidence });
+        })
+        .catch(function (err) {
+          var t = String((err && err.message) || '');
+          if (t === 'timeout') return no('ocr-timeout', 'Reading the picture took too long and was stopped. Try a smaller photo, or the PDF of the invoice.');
+          return no('ocr-failed', 'The picture reader could not finish. Try again, or use the PDF of the invoice.');
+        });
     }
 
     if (e === 'xlsx' || e === 'xls') {
