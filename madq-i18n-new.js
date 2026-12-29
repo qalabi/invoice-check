@@ -59,7 +59,7 @@
       'ملف ما يُخرج من جهازك.': 'Votre fichier ne quitte jamais votre appareil.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Entièrement gratuit — sans abonnement, sans carte, sans inscription.',
       'أدوات إضافية': 'Outils supplémentaires',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Cifras de tu navegador, actualizadas al abrir la pantalla. Pulsa un módulo para abrirlo.",
@@ -117,7 +117,7 @@
       'ملف ما يُخرج من جهازك.': 'Tu archivo nunca sale de tu dispositivo.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente gratis: sin suscripción, sin tarjeta y sin registro.',
       'أدوات إضافية': 'Herramientas adicionales',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Zahlen aus Ihrem Browser, aktualisiert beim Öffnen. Klicken Sie ein Modul an, um es zu öffnen.",
@@ -175,7 +175,7 @@
       'ملف ما يُخرج من جهازك.': 'Ihre Datei verlässt Ihr Gerät nie.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Völlig kostenlos — kein Abo, keine Karte, keine Anmeldung.',
       'أدوات إضافية': 'Weitere Werkzeuge',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Números do seu navegador, atualizados ao abrir o ecrã. Clique num módulo para o abrir.",
@@ -233,7 +233,7 @@
       'ملف ما يُخرج من جهازك.': 'O seu ficheiro nunca sai do seu dispositivo.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Totalmente grátis — sem assinatura, sem cartão e sem registo.',
       'أدوات إضافية': 'Ferramentas adicionais',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Цифры из вашего браузера, обновляются при открытии экрана. Нажмите на модуль, чтобы открыть.",
@@ -291,7 +291,7 @@
       'ملف ما يُخرج من جهازك.': 'Ваш файл не покидает устройство.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Полностью бесплатно — без подписки, карты и регистрации.',
       'أدوات إضافية': 'Дополнительные инструменты',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Tarayıcınızdaki sayılar, ekran açılınca güncellenir. Açmak için bir modüle dokunun.",
@@ -349,7 +349,7 @@
       'ملف ما يُخرج من جهازك.': 'Dosyanız cihazınızdan çıkmaz.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Tamamen ücretsiz — abonelik, kart ve kayıt yok.',
       'أدوات إضافية': 'Ek araçlar',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "数字来自你的浏览器，打开页面时更新。点击任一模块即可打开。",
@@ -407,7 +407,7 @@
       'ملف ما يُخرج من جهازك.': '你的文件不会离开你的设备。',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': '完全免费——无需订阅、无需银行卡、无需登录。',
       'أدوات إضافية': '附加工具',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "आँकड़े आपके ब्राउज़र से, स्क्रीन खुलने पर ताज़ा होते हैं। कोई मॉड्यूल खोलने के लिए उस पर दबाएँ।",
@@ -465,7 +465,7 @@
       'ملف ما يُخرج من جهازك.': 'आपकी फ़ाइल आपके डिवाइस से बाहर नहीं जाती।',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'पूरी तरह मुफ़्त — कोई सदस्यता नहीं, कोई कार्ड नहीं, कोई लॉगिन नहीं।',
       'أدوات إضافية': 'अतिरिक्त टूल',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "Angka dari peramban Anda, diperbarui saat layar dibuka. Ketuk modul untuk membukanya.",
@@ -523,7 +523,7 @@
       'ملف ما يُخرج من جهازك.': 'Berkas Anda tidak pernah keluar dari perangkat.',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'Sepenuhnya gratis — tanpa langganan, tanpa kartu, tanpa masuk.',
       'أدوات إضافية': 'Alat tambahan',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
       "أرقام من متصفحك، بتتحدّث لما تفتح الشاشة. اضغط أي وحدة تفتحها.": "اعداد آپ کے براؤزر سے، اسکرین کھلنے پر تازہ ہوتے ہیں۔ کوئی ماڈیول کھولنے کے لیے اس پر دبائیں۔",
@@ -581,7 +581,7 @@
       'ملف ما يُخرج من جهازك.': 'آپ کی فائل آپ کے آلے سے باہر نہیں جاتی۔',
       'مجاني بالكامل — لا يوجد اشتراك، ولا كارت، ولا تسجيل دخول.': 'مکمل مفت — کوئی سبسکرپشن، کوئی کارڈ، کوئی لاگ اِن نہیں۔',
       'أدوات إضافية': 'اضافی اوزار',
-      'كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.': 'بل جانچ کے علاوہ سب کچھ ایک جگہ۔ جانچ کا اپنا صفحہ اوپر ہے۔'
+      'كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.': 'بل جانچ کے علاوہ سب کچھ ایک جگہ۔ جانچ کا اپنا صفحہ اوپر ہے۔'
     }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});

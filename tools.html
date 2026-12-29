@@ -677,7 +677,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <div class="mapf"><label for="scWant">النسبة المطلوبة (%)</label><input id="scWant" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="95"></div>
       </div>
       <div id="scOut2" data-dyn aria-live="polite"></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">كيف تُحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. النهاية العظمى بتكتبها إنت، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.</div>
+      <div class="muted" style="font-size:12px;margin-top:12px">كيف تُحسب: النسبة = (مجموعك ÷ النهاية العظمى) × 100. الدرجة النهائية تكتبها بنفسك، فالحاسبة تشتغل مع أي مدرسة أو جامعة أو اختبار. مثال: 150 من 200 = 75%.</div>
     </div>
   </section>
 
@@ -793,7 +793,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button class="btn ghost" id="frSample" type="button">جرّب على عيّنة وهمية</button>
         <button class="btn ghost" id="frTpl" type="button">نزّل العيّنة CSV</button>
       </div>
-      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة تُحسب لوحدها.</div>
+      <div class="frmuted" style="font-size:12px;margin-top:10px">أعمدة الفاتورة: <bdi>invoice_no, date, line, description, charge, qty, unit, rate, amount, currency</bdi> — وأعمدة ورقة الأسعار: <bdi>charge, unit, rate, currency</bdi>. العمود <bdi>currency</bdi> اختياري، ولو موجود كل عملة تُحسب على حدة.</div>
       <div id="frOut" aria-live="polite"></div>
     </div>
   </section>
@@ -961,7 +961,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
   <section id="s-more" class="screen">
     <div class="card sheet" style="padding:22px 18px">
       <h2 class="cardtitle"><span class="i18n-ar">أدوات إضافية</span><span class="i18n-en">Extra tools</span></h2>
-      <p class="muted" style="font-size:13px;margin:6px 0 16px"><span class="i18n-ar">كل ما غير فحص فواتير، في مكان واحد. الفحص لماذا صفحته لوحده فوق.</span><span class="i18n-en">Everything that is not an invoice check, in one place. The check has its own page above.</span></p>
+      <p class="muted" style="font-size:13px;margin:6px 0 16px"><span class="i18n-ar">كل ما غير فحص فواتير، في مكان واحد. الفحص له صفحته المستقلة أعلاه.</span><span class="i18n-en">Everything that is not an invoice check, in one place. The check has its own page above.</span></p>
       <div class="more-grid">
         <button type="button" class="more-c" data-go="inventory"><b><span class="i18n-ar">المخزون والأصناف</span><span class="i18n-en">Inventory and items</span></b><i><span class="i18n-ar">أصناف وحركة، والرصيد من الحركة.</span><span class="i18n-en">Items and movement; the balance comes from it.</span></i></button>
         <button type="button" class="more-c" data-go="debts"><b><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></b><i><span class="i18n-ar">مين عليه ومين لماذا.</span><span class="i18n-en">Who owes what.</span></i></button>
@@ -991,7 +991,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" style="padding:16px 18px">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <h2 class="sec" id="repTitle">تقارير متقدمة</h2>
-        <span class="chip info" id="repChip">من بياناتك إنت</span>
+        <span class="chip info" id="repChip">من بياناتك أنت</span>
       </div>
       <div class="muted" id="repIntro" style="font-size:12.5px;margin:6px 0 12px">كل رقم محسوب من الحركات التي سجلتها.</div>
       <div class="frgrid">
