@@ -1071,3 +1071,23 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+
+/* سطر الهيرو الجديد «ارفع أي ملف» — ١٠ لغات مع بعض، نفس الدفعة. */
+(function () {
+  'use strict';
+  var K = "ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.";
+  var T = {
+    fr: "Importez n'importe quel fichier, l'outil reconnaît son type et l'analyse aussitôt.",
+    es: "Sube cualquier archivo, la herramienta reconoce su tipo y lo analiza al instante.",
+    de: "Laden Sie eine beliebige Datei hoch, das Werkzeug erkennt den Typ und wertet sie sofort aus.",
+    pt: "Envie qualquer arquivo, a ferramenta reconhece o tipo e o analisa na hora.",
+    ru: "Загрузите любой файл: инструмент определит его тип и сразу разберёт.",
+    tr: "Herhangi bir dosya yükleyin, araç türünü tanıyıp hemen inceler.",
+    zh: "上传任何文件，工具会识别类型并立即分析。",
+    hi: "कोई भी फ़ाइल अपलोड करें, टूल उसका प्रकार पहचानकर तुरंत जाँच करता है।",
+    id: "Unggah berkas apa pun, alat mengenali jenisnya dan langsung menganalisisnya.",
+    ur: "کوئی بھی فائل اپ لوڈ کریں، ٹول اس کی قسم پہچان کر فوراً جانچ لیتا ہے۔"
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; if (!cat[l][K]) cat[l][K] = T[l]; });
+})();

@@ -99,6 +99,8 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 <style id="pg-split">
 /* صفحة واحدة مقسومة: الرئيسية = الرفع والحكم، والأدوات في صفحتها. مفيش حذف — كل الأقسام موجودة في الاتنين. */
 body.pg-home #modeSeg, body.pg-home #morePanel, body.pg-home #dash, body.pg-home #proofStrip, body.pg-home #modeNote, body.pg-home .mq-today {display:none !important}
+body.pg-home #qnav{display:none !important}
+body.pg-home.has-qnav{padding-bottom:0 !important}
 body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg-tools .mq-today {display:none !important}
 .pgnav{display:flex;gap:8px;align-items:center}
 .pgnav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid rgba(0,0,0,.16);border-radius:9px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;background:#fff}
@@ -123,7 +125,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
       </div>
     </div>
     <div class="lsub" id="leadLine2" style="font-weight:600"><span class="i18n-ar">إنْتَ المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح.</span><span class="i18n-en">Manager, accountant and storekeeper all at once? Upload your file — invoices, stock and what is owed on one screen. Every calculation runs on your device, and nothing leaves the browser.</span></div>
-    <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.</div>
+    <div class="lsub" id="leadLine"><span class="i18n-ar">ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.</span><span class="i18n-en">Upload any file, the tool recognises its type and analyses it right away.</span></div>
     <div class="segrow">
       <nav class="steps" aria-label="Étapes de vérification">
         <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
@@ -1314,13 +1316,13 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-detect.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n.js?v=5"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-catalog.js?v=144"></script>
-<script src="https://qalabi.github.io/invoice-check/madq-i18n-new.js?v=13"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-i18n-new.js?v=14"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-spans.js?v=15"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-verdict.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=2"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=88"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=89"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=21"></script>
 

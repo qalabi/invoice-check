@@ -7214,6 +7214,8 @@ function renderAging(){
   }
   function build() {
     if (document.getElementById('qnav')) return;
+    /* الرئيسية = رفع وحكم وبس: الشريط بيتبني في صفحة الأدوات وحدها */
+    if (document.body.classList.contains('pg-home')) return;
     var nav = document.createElement('nav');
     nav.id = 'qnav';
     nav.setAttribute('aria-label', 'التنقّل السريع');
