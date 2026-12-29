@@ -13,7 +13,7 @@ for (const m of html.matchAll(/<span class="i18n-ar">([^<]{2,200})<\/span>/g)) k
 // 2) نصوص T('ar','en')
 for (const f of files) {
   const src = fs.readFileSync(path.join(root, f), 'utf8');
-  for (const m of src.matchAll(/\bT\(\s*'((?:[^'\\]|\\.){2,300})'\s*,\s*'/g)) {
+  for (const m of src.matchAll(/\b(?:T|tr)\(\s*'((?:[^'\\]|\\.){2,300})'\s*,\s*'/g)) {
     const k = m[1].replace(/\\'/g, "'").trim();
     if (/[\u0600-\u06FF]/.test(k)) keys.add(k);
   }
