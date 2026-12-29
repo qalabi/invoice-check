@@ -8329,10 +8329,10 @@
     var lbl = document.createElement('label');
     lbl.className = 'mq-fbl';
     lbl.setAttribute('for', inp.id);
-    lbl.textContent = tr('اختر ملف', 'Choose file');
+    lbl.textContent = tr('اختيار ملف', 'Choose file');
     var nm = document.createElement('span');
     nm.className = 'mq-fbn';
-    nm.textContent = tr('ما فيش ملف مختار', 'No file chosen');
+    nm.textContent = tr('لم يُختر ملف', 'No file chosen');
     wrap.appendChild(inp);
     wrap.appendChild(lbl);
     wrap.appendChild(nm);
@@ -8346,7 +8346,7 @@
         nm.textContent = names.join(' · ');
         nm.style.opacity = '.95';
       } else {
-        nm.textContent = tr('ما فيش ملف مختار', 'No file chosen');
+        nm.textContent = tr('لم يُختر ملف', 'No file chosen');
         nm.style.opacity = '.7';
       }
     });
