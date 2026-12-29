@@ -7962,6 +7962,31 @@
           if (sd > 0 && g > mean + 2 * sd) { hits.push({ w: 20, t: T('المبلغ أعلى بكتير من تاريخ نفس العميل: متوسط {m} وأعلى مبلغ معتاد {h}، والفاتورة هذه {g}.', 'Much higher than this customer\u2019s history: average {m}, usual ceiling {h}, this invoice {g}.', { m: money(mean, ''), h: money(mean + 2 * sd, ''), g: money(g, '') }) }); score += 20; }
         }
       }
+      /* ٨) تغيّر الحساب البنكي: بنقرا IBAN من خلايا الملف، وبنقارنه بآخر واحد اتشاف لنفس الاسم.
+         لو مفيش IBAN في الملف، الفحص بيتخطى — مش بنخترع حساب. */
+      (function () {
+        var blob = [];
+        try {
+          (inv.headers || []).forEach(function (h) { blob.push(String(h || '')); });
+          (inv.data || []).forEach(function (row) {
+            var cells = (row && row.cells) || [];
+            for (var i = 0; i < cells.length; i++) blob.push(String(cells[i] == null ? '' : cells[i]));
+          });
+          (inv.lines || []).forEach(function (l) { if (l && l.desc) blob.push(String(l.desc)); });
+        } catch (e) {}
+        var flat = blob.join(' ').toUpperCase().replace(/[ \t]/g, '');
+        var found = (flat.match(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/g) || []).filter(function (x) { return x.length <= 34; });
+        if (!found.length || !cust) return;
+        var iban = found[0];
+        var key = 'madq-iban:' + cust;
+        var prev = '';
+        try { prev = localStorage.getItem(key) || ''; } catch (e) {}
+        if (prev && prev !== iban) {
+          hits.push({ w: 45, t: T('الحساب البنكي المسجّل لهذا الاسم اتغيّر: كان {a} وبقى {b}. ده أخطر نوع تغيير في الفواتير — أكّده بمكالمة على رقم معروف عندك، مش من نفس الفاتورة.', 'The bank account on record for this name changed: it was {a} and is now {b}. This is the riskiest kind of invoice change — confirm it with a call to a number you already know, not from this invoice.', { a: prev, b: iban }) });
+          score += 45;
+        }
+        try { localStorage.setItem(key, iban); } catch (e) {}
+      })();
       /* ٦) مورد/عميل جديد: الاسم مش في الأرشيف ولا في الدفعة — أول تعامل. */
       if (cust) {
         var seenBefore = arch.some(function (r) { return norm(r.customer) === cust && !isThisBatch(r); })
