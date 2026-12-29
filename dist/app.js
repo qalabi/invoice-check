@@ -7351,9 +7351,32 @@ function renderAging(){
             hf.seller = pick(/^(?:من|البائع|المورد|seller|from)\s*[:：]\s*(.+)$/im)
               || (t.split(/\r?\n/).map(function(x){ return String(x).trim(); })
                     .filter(function(x){ return x && /(شركة|مؤسسة|مصنع|مورد|مكتب|مركز|Ltd|LLC|Company|Co\.)/i.test(x) && !/فاتورة/.test(x); })[0] || '').trim();
-            hf.total = pick(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)\s*[:：]?\s*([\d.,]+)/i);
-            hf.vat = pick(/(?:ضريبة\s*القيمة\s*المضافة|ضريبة\s*القيمة|vat|sales\s*tax)\s*(?:%\s*\d{1,2}|\d{1,2}\s*%)?\s*[:：]?\s*([\d.,]{2,})/i)
-              || pick(/(?:^|\n)\s*(?:ضريبة|vat)\s*(?:%\s*\d{1,2}|\d{1,2}\s*%)?\s*[:：]\s*([\d.,]{2,})/i);
+            /* رقم من صورة ما يتكتبش إلا لو واثقين فيه: التسمية ملتصقة بالرقم، والرقم معقول،
+               والإجمالي أكبر من الضريبة. غير كده يفضل فاضي ويقول المستخدم «راجعه». */
+            var numOf = function(x){ var v = Number(String(x || '').replace(/[^\d.]/g, '')); return isFinite(v) ? v : null; };
+            var lineWith = function(re){
+              var lines = String(t).split(/\r?\n/);
+              for (var i = 0; i < lines.length; i++){ if (re.test(lines[i])) return lines[i]; }
+              return '';
+            };
+            var lastNum = function(line){
+              var m = String(line).match(/\d[\d.,]*/g);
+              return m && m.length ? m[m.length - 1] : '';
+            };
+            var totLine = lineWith(/(?:الإجمالي|الاجمالي|إجمالي|total|amount due)/i);
+            if (totLine && !/(قبل الضريبة|subtotal|before tax)/i.test(totLine)) hf.total = lastNum(totLine);
+            var vatLine = lineWith(/(?:ضريبة|vat|tax)/i);
+            if (vatLine) hf.vat = lastNum(vatLine);
+            /* فحص المعقولية: رقم الإجمالي لازم يكون أكبر من الضريبة، وما يكونش رقم هاتف أو رقم ضريبي. */
+            var tv = numOf(hf.total), vv = numOf(hf.vat);
+            if (tv != null && (tv <= 0 || tv > 1e7 || /\d{9,}/.test(String(hf.total).replace(/[.,]/g, '')))) { hf.total = ''; tv = null; }
+            if (vv != null && (vv <= 0 || vv > 1e7)) { hf.vat = ''; vv = null; }
+            if (tv != null && vv != null && tv < vv) { hf.total = ''; }
+            /* رقم الفاتورة: الصور بتلخبط التسمية، فبنقبل شكل الرقم نفسه. */
+            if (!hf.invoiceNo){
+              var invm = String(t).match(/\b(INV|FA|INVOICE|BILL)[\s\-\/]?\d{2,}[\-\/]?\d*/i);
+              if (invm) hf.invoiceNo = invm[0].replace(/\s+/g, '');
+            }
           })();
           var box = function(id, label, val){
             return '<label style="display:block;margin-top:8px;font-size:13px">' + esc(label)
