@@ -77,6 +77,12 @@
   function load() { try { var s = JSON.parse(localStorage.getItem(KEY) || '{"rows":[]}'); if (!s || !Array.isArray(s.rows)) s = { rows: [] }; return s; } catch (e) { return { rows: [] }; } }
   function save(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
+  var KIND_ORDER = ['client', 'supplier', 'nda', 'employment', 'lease', 'licence', 'other'];
+  function kindLabel(r) {
+    var t = d(), i = KIND_ORDER.indexOf(r && r.kind);
+    return i >= 0 ? t.kinds[i] : ((r && r.kind) || '');
+  }
+
   function status(r) {
     var t = d(), dd = daysTo(r.end);
     if (!r.end) return { key: 'open', label: t.kNoEnd, cls: 'info' };
@@ -108,7 +114,7 @@
     var head = '<tr>' + t.th.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>';
     var body = st.rows.slice().reverse().map(function (r, i) {
       var s = status(r), idx = st.rows.length - 1 - i;
-      return '<tr><td>' + esc(r.kind) + '</td><td>' + esc(r.party) + '</td>' +
+      return '<tr><td>' + esc(kindLabel(r)) + '</td><td>' + esc(r.party) + '</td>' +
         '<td dir="ltr">' + esc(r.start || '') + '</td><td dir="ltr">' + esc(r.end || '') + '</td>' +
         '<td><span class="chip ' + s.cls + '">' + esc(s.label) + '</span>' + (r.auto ? ' <span class="chip info">' + esc(t.auto) + '</span>' : '') + '</td>' +
         '<td>' + (r.value === '' || r.value == null ? '—' : n2(r.value) + (r.cur ? ' ' + esc(r.cur) : '')) + '</td>' +
@@ -147,7 +153,7 @@
   function csv() {
     var st = load();
     var rows = [['kind', 'party', 'start', 'end', 'value', 'currency', 'auto_renews', 'note', 'status']];
-    st.rows.forEach(function (r) { rows.push([r.kind, r.party, r.start, r.end, r.value, r.cur, r.auto ? 'yes' : 'no', r.note, status(r).key]); });
+    st.rows.forEach(function (r) { rows.push([kindLabel(r), r.party, r.start, r.end, r.value, r.cur, r.auto ? 'yes' : 'no', r.note, status(r).key]); });
     var text = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
     var blob = new Blob(['\ufeff' + text], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a');
