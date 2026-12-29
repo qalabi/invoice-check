@@ -2298,3 +2298,52 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* وحدة فحص الفاتورة الإلكترونية Peppol BIS 3.0 / UBL 2.1. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Vérification de facture électronique (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Importez un fichier XML et voyez chaque écart avec l’identifiant officiel de sa règle et sa source."
+    },
+    es: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Verificación de factura electrónica (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Suba un archivo XML y vea cada infracción con el identificador oficial de su regla y su fuente."
+    },
+    de: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Prüfung elektronischer Rechnungen (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Laden Sie eine XML-Datei hoch und sehen Sie jede Abweichung mit der offiziellen Regelkennung und Quelle."
+    },
+    pt: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Verificação de fatura eletrónica (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Envie um arquivo XML e veja cada infração com o identificador oficial da regra e a fonte."
+    },
+    ru: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Проверка электронного счёта (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Загрузите файл XML и увидите каждое нарушение с официальным идентификатором правила и источником."
+    },
+    tr: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Elektronik fatura kontrolü (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Bir XML dosyası yükleyin; her ihlali resmî kural kimliği ve kaynağıyla görün."
+    },
+    zh: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "电子发票检查（Peppol BIS 3.0 · UBL 2.1）",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "上传 XML 文件，查看每处违规及其官方规则编号和来源。"
+    },
+    hi: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "ई-इनवॉइस जाँच (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "XML फ़ाइल अपलोड करें और हर उल्लंघन उसके आधिकारिक नियम पहचान और स्रोत के साथ देखें।"
+    },
+    id: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "Pemeriksaan faktur elektronik (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "Unggah berkas XML dan lihat setiap pelanggaran dengan pengenal aturan resmi dan sumbernya."
+    },
+    ur: {
+      "فحص الفاتورة الإلكترونية (Peppol BIS 3.0 · UBL 2.1)": "الیکٹرانک انوائس جانچ (Peppol BIS 3.0 · UBL 2.1)",
+      "ارفع ملف XML وترى كل مخالفة بمعرّف قاعدتها الرسمي ومصدرها.": "XML فائل اپ لوڈ کریں اور ہر خلاف ورزی اس کے سرکاری قاعدے کی شناخت اور ماخذ کے ساتھ دیکھیں۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

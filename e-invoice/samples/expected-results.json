@@ -1,0 +1,48 @@
+{
+  "valid-invoice.xml": {
+    "errors": 0,
+    "warnings": 0,
+    "rule_ids": []
+  },
+  "invalid-math.xml": {
+    "errors": 6,
+    "warnings": 0,
+    "rule_ids": [
+      "BR-CO-13",
+      "BR-CO-14",
+      "BR-CO-15",
+      "BR-CO-16",
+      "BR-CO-17",
+      "BR-S-09"
+    ]
+  },
+  "invalid-structure.xml": {
+    "errors": 16,
+    "warnings": 0,
+    "rule_ids": [
+      "BR-09",
+      "BR-23",
+      "BR-25",
+      "BR-27",
+      "BR-CL-03",
+      "BR-CL-17",
+      "BR-S-08",
+      "PEPPOL-EN16931-R001",
+      "PEPPOL-EN16931-R003",
+      "PEPPOL-EN16931-R004",
+      "PEPPOL-EN16931-R005",
+      "PEPPOL-EN16931-R008",
+      "PEPPOL-EN16931-R010",
+      "PEPPOL-EN16931-R051",
+      "PEPPOL-EN16931-R054",
+      "PEPPOL-EN16931-R120"
+    ]
+  },
+  "_notes": {
+    "generated": "2026-12-29T12:21:05.041Z",
+    "pack": "peppol-bis-billing-3-ubl v1.0.0",
+    "rules": 119,
+    "release": "Peppol BIS Billing 3.0 — إصدار مايو 2026",
+    "meaning": "rule_ids هي كل قاعدة أطلقتها الحزمة على العيّنة. العيّنات المعطوبة تُنتج أخطاء متتابعة إضافية فوق المتوقع."
+  }
+}
