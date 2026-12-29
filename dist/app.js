@@ -7090,7 +7090,9 @@ function renderAging(){
       + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، بنعرض النص اللي فيه، وبنقول الناقص إيه قبل أي تحليل. مفيش رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
       + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
       + '<div id="mqReaderOut"></div>';
-    host.insertBefore(el, host.firstChild);
+    /* بعد الهيرو وزر الرفع بالظبط، قبل منطقة السحب: أول حاجة تحت الزرار، مش فوق العنوان */
+    var anchor = document.getElementById('drop');
+    if (anchor && anchor.parentNode === host) host.insertBefore(el, anchor); else host.appendChild(el);
     document.getElementById('mqReaderFile').onchange = function(){
       var f = this.files && this.files[0];
       if (!f) return;
