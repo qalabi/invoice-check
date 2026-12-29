@@ -7434,6 +7434,14 @@ function renderAging(){
             var pick = function(re){ var m = t.match(re); return m ? String(m[1] || '').trim() : ''; };
             hf.invoiceNo = pick(/رقم\s*الفاتور[^\d\n]{0,12}([A-Za-z0-9\-\/]{2,})/i) || pick(/invoice\s*(?:no|number|#)[^A-Za-z0-9\n]{0,8}([A-Za-z0-9\-\/]{2,})/i);
             hf.date = pick(/(\d{1,4}[-\/.]\d{1,2}[-\/.]\d{1,4})/);
+            /* الرقم الضريبي: القراءة من صورة عربية بتعكس ترتيب المجموعات (200-145-678 → 678-145-200). */
+            (function(){
+              var m = String(t).match(/(?:الرقم\s*الضريبي|رقم\s*التسجيل|vat\s*no|tax\s*no)[^\d\n]{0,14}(\d{2,4}[\-\/]\d{2,4}[\-\/]\d{2,4})/i);
+              if (!m) return;
+              var parts = m[1].split(/[\-\/]/).filter(Boolean);
+              if (parts.length >= 3 && parts.every(function(x){ return x.length === 3; })) parts = parts.reverse();
+              hf.taxNo = parts.join('-');
+            })();
             hf.seller = pick(/^(?:من|البائع|المورد|seller|from)\s*[:：]\s*(.+)$/im)
               || (t.split(/\r?\n/).map(function(x){ return String(x).trim(); })
                     .filter(function(x){ return x && /(شركة|مؤسسة|مصنع|مورد|مكتب|مركز|Ltd|LLC|Company|Co\.)/i.test(x) && !/فاتورة/.test(x); })[0] || '').trim();
@@ -7509,6 +7517,7 @@ function renderAging(){
             + box('seller', T('اسم البائع', 'Seller'), hf.seller)
             + box('total', T('الإجمالي', 'Total'), hf.total)
             + box('vat', T('الضريبة', 'VAT'), hf.vat)
+            + box('taxNo', T('الرقم الضريبي', 'Tax number'), hf.taxNo)
             + '<button type="button" id="mqHfCopy" class="btn ghost" style="margin-top:10px">' + esc(T('انسخ التي كتبته', 'Copy what I typed')) + '</button>'
             + photoCheck
             + '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.', 'The table read from the picture is approximate: review the numbers before relying on it.')) + '</div>'
