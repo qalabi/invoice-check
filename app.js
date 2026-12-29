@@ -1665,6 +1665,13 @@ function runChecks(inv){
         const eqNet = Math.abs(l.lt - net) <= tol;
         const eqGross = l.lv != null && Math.abs(l.lt - (net + l.lv)) <= tol;
         if (!eqNet && !eqGross){
+          /* إجمالي أقل من الكمية × السعر ممكن يكون خصم سطر. مش خطأ مؤكد. */
+          if (l.lt < net){
+            findings.push(Object.assign({}, base, {sev:'warn', type: T('فرق بين الكمية × السعر والإجمالي', 'Gap between quantity × price and the total'),
+              why: T('المسجل {a}، والكمية × السعر {b}. الفرق {d} — ممكن خصم على السطر، ومش مؤكد إنه خطأ.', 'Recorded {a}, quantity × price {b}. The gap is {d} — that may be a line discount, not a confirmed mistake.', {a: money(l.lt, dp), b: money(net, dp), d: money(roundN(net - l.lt, dp), dp)}),
+              fix: T('راجعه: لو فيه خصم على السطر اكتبه في عمود الخصم، ولو مفيش خلي الإجمالي {v}.', 'Check it: if the line has a discount, put it in the discount column; if not, set the total to {v}.', {v: money(net, dp)})}));
+            return;
+          }
           findings.push(Object.assign({}, base, {sev:'bad', type: T('إجمالي السطر غلط', 'Wrong line total'),
             why: T('المسجل {a}، والصح {b}.', 'Recorded {a}, and the right figure is {b}.', {a: money(l.lt, dp), b: L(l.qty + ' × ' + money(l.price, dp) + (l.disc ? ' − ' + T('خصم', 'discount') + ' ' + money(l.disc, dp) : '') + ' = ' + money(net, dp))}),
             fix: T('خلي الإجمالي {v} أو راجع الكمية والسعر.', 'Set the total to {v}, or check the quantity and price.', {v: money(net, dp)})}));
