@@ -35,10 +35,8 @@
     return Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function curOf(inv) {
-    var declared = String((inv.hdr || {}).currency || '').trim().toUpperCase();
-    if (declared) return declared;
-    var p = String((inv.profile || {}).currency || '').trim().toUpperCase();
-    return p;
+    /* العملة اللي في الفاتورة بس — مفيش افتراضي من البروفايل */
+    return String((inv.hdr || {}).currency || '').trim().toUpperCase();
   }
   function money(n, cur) { return fmt(n) + (cur ? ' ' + cur : ''); }
 

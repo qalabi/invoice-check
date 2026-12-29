@@ -1398,3 +1398,52 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* مفيش عملة مكتوبة = مفيش رمز. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "العملة مش مكتوبة في الفاتورة": "La devise n'est pas indiquée sur la facture",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Les nombres sont affichés sans symbole de devise : nous lisons ce qui est écrit, nous ne supposons rien."
+    },
+    es: {
+      "العملة مش مكتوبة في الفاتورة": "La moneda no está escrita en la factura",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Los números se muestran sin símbolo de moneda: leemos lo que está escrito, no suponemos."
+    },
+    de: {
+      "العملة مش مكتوبة في الفاتورة": "Die Währung steht nicht auf der Rechnung",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Die Zahlen werden ohne Währungssymbol angezeigt: Wir lesen, was geschrieben steht, und nehmen nichts an."
+    },
+    pt: {
+      "العملة مش مكتوبة في الفاتورة": "A moeda não está escrita na fatura",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Os números aparecem sem símbolo de moeda: lemos o que está escrito, não presumimos."
+    },
+    ru: {
+      "العملة مش مكتوبة في الفاتورة": "Валюта не указана в счёте",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Числа показаны без символа валюты: мы читаем то, что написано, и ничего не предполагаем."
+    },
+    tr: {
+      "العملة مش مكتوبة في الفاتورة": "Para birimi faturada yazılı değil",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Sayılar para birimi simgesi olmadan gösteriliyor: yazılanı okuruz, varsaymayız."
+    },
+    zh: {
+      "العملة مش مكتوبة في الفاتورة": "发票上没有写货币",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "数字不带货币符号显示：我们只读上面写的内容，不做假设。"
+    },
+    hi: {
+      "العملة مش مكتوبة في الفاتورة": "बिल पर मुद्रा नहीं लिखी है",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "संख्याएँ बिना मुद्रा चिह्न के दिखाई जा रही हैं: हम वही पढ़ते हैं जो लिखा है, अनुमान नहीं लगाते।"
+    },
+    id: {
+      "العملة مش مكتوبة في الفاتورة": "Mata uangnya tidak tertulis di faktur",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "Angkanya ditampilkan tanpa simbol mata uang: kami membaca yang tertulis, bukan mengira-ngira."
+    },
+    ur: {
+      "العملة مش مكتوبة في الفاتورة": "بل پر کرنسی نہیں لکھی ہے",
+      "الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.": "اعداد کرنسی کی علامت کے بغیر دکھائے جا رہے ہیں: ہم وہی پڑھتے ہیں جو لکھا ہے، اندازہ نہیں لگاتے۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

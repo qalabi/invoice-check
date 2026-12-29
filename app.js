@@ -1079,9 +1079,9 @@ function dpOf(inv){
 /* عملة العرض: عملة الملف نفسه الأول (لو فيه عمود عملة)، وبعدها عملة معايير الفحص.
    عشان ما نعرضش مبالغ بعملة بروفايل محفوظ على ملف بعملة تانية. */
 function curOf(inv){
+  /* العملة اللي في الفاتورة بس. مفيش عملة مكتوبة = مفيش رمز، ومفيش اختراع من البروفايل. */
   const own = (inv && inv.hdr && inv.hdr.currency) ? String(inv.hdr.currency).trim() : '';
-  if (own) return own;
-  return (inv && inv.profile && inv.profile.currency) ? String(inv.profile.currency) : '';
+  return own;
 }
 function moneyC(inv, n){ const c = curOf(inv); return money(n, dpOf(inv)) + (c ? ' ' + c : ''); }
 function showRemembered(inv){
@@ -1472,12 +1472,12 @@ function runChecks(inv){
     }
 
     if (!String(l.desc || '').trim()){
-      findings.push(Object.assign({}, base, {sev:'bad', type: T('وصف الصنف ناقص', 'Item description missing'),
+      findings.push(Object.assign({}, base, {sev:'warn', type: T('وصف الصنف ناقص', 'Item description missing'),
         why: T('خانة وصف الصنف فاضية. الفاتورة محتاجة وصف لكل سطر.', 'The item description cell is empty. The invoice needs a description on every line.'),
         fix: T('اكتب وصف الصنف.', 'Write the item description.')}));
     }
     if (!String(l.unit || '').trim()){
-      findings.push(Object.assign({}, base, {sev:'bad', type: T('الوحدة ناقصة', 'Unit missing'),
+      findings.push(Object.assign({}, base, {sev:'warn', type: T('الوحدة ناقصة', 'Unit missing'),
         why: T('خانة الوحدة فاضية (شيكارة، متر، قطعة...).', 'The unit cell is empty (bag, metre, piece...).'),
         fix: T('اكتب وحدة القياس.', 'Write the unit of measure.')}));
     }
@@ -1889,6 +1889,7 @@ function renderSheet(){
       '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + money(sumNet, dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
     + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة مش محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '') + '</div></div>'
+    + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة مش مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة من غير رمز عملة — إحنا بنقرا اللي مكتوب، مش بنفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
     + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور محتاجة تصحيح', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('مفيش مشاكل', 'No problems') + '</span>') : T('لسه ما اتفحصتش', 'Not checked yet'))
     + '</div></div>';
