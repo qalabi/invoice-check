@@ -26,7 +26,7 @@
   }
   function num(n) {
     if (n == null || !isFinite(n)) return '·';
-    var s = new Intl.NumberFormat(lang === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
+    var s = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
     return s;
   }
   function pct(n) { return (n > 0 ? '+' : '') + num(Math.round(n * 10) / 10) + '%'; }
@@ -398,7 +398,7 @@
     };
     var h = '<table class="rep"><thead><tr><th>' + esc(T('الوقت', 'Time')) + '</th><th>' + esc(T('الملف', 'File')) + '</th><th>' + esc(T('المراجع', 'Reviewer')) + '</th><th>' + esc(T('القرار', 'Decision')) + '</th><th>' + esc(T('المبلغ', 'Amount')) + '</th><th>' + esc(T('ملاحظة', 'Note')) + '</th><th></th></tr></thead><tbody>';
     list.forEach(function (e) {
-      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-GB')) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '·' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
+      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString('en-GB')) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '·' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
     });
     h += '</tbody></table>';
     out.innerHTML = h;

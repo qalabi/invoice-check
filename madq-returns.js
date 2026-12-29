@@ -59,7 +59,7 @@
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function invLoad() { try { var o = JSON.parse(localStorage.getItem(INV) || 'null'); return (o && o.items) ? o : null; } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
-  function n2(x) { var v = Number(x) || 0; return (Math.round(v * 100) / 100).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-US').replace(/\u061c/g, ''); }
+  function n2(x) { var v = Number(x) || 0; return (Math.round(v * 100) / 100).toLocaleString('en-US').replace(/\u061c/g, ''); }
   function today() { return new Date().toISOString().slice(0, 10); }
   function money(v, cur) { return n2(v) + (cur ? ' ' + cur : ''); }
 

@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) {
     if (n == null || !isFinite(n)) return '·';
-    return new Intl.NumberFormat(langNow() === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 }).format(n);
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(n);
   }
   function parseCSV(text) {
     var rows = [], row = [], cur = '', q = false;

@@ -37,7 +37,6 @@
   /* أرقام عربية في الواجهة العربية — الأرقام كانت مخلوطة في نفس السطر */
   function arN(n) {
     var str = String(n);
-    try { if (document.documentElement.lang === 'ar') return str.replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.charAt(+d); }); } catch (e) {}
     return str;
   }
   function curOf(inv) {
