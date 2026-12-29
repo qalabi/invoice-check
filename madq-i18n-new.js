@@ -873,3 +873,134 @@
     Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
   });
 })();
+/* دفعة ٨ — نص التفاصيل والحالة */
+(function () {
+  'use strict';
+  var ADD = {
+   "fr": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Ces factures ont le même client et les mêmes lignes par code, quantité et prix, même si le nom du fichier ou le numéro de facture diffèrent :",
+    "عدد مرات ظهور الكود:": "Nombre d’apparitions du code :",
+    "حسب ملف:": "par profil :",
+    "اتفحص بملف:": "Vérifié avec le profil :",
+    "الملف:": "Fichier :",
+    "اتطبع في": "imprimé le",
+    "· قواعد عامة": " · règles générales",
+    "— {n} سطر فيهم مشاكل.": " — {n} lignes posent problème.",
+    "— مفيش مشاكل.": " — aucun problème."
+   },
+   "es": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas facturas tienen el mismo cliente y las mismas líneas por código, cantidad y precio, aunque el nombre del archivo o el número de factura cambien:",
+    "عدد مرات ظهور الكود:": "Veces que aparece el código:",
+    "حسب ملف:": "por perfil:",
+    "اتفحص بملف:": "Comprobado con el perfil:",
+    "الملف:": "Archivo:",
+    "اتطبع في": "impreso el",
+    "· قواعد عامة": " · reglas generales",
+    "— {n} سطر فيهم مشاكل.": " — {n} filas con problemas.",
+    "— مفيش مشاكل.": " — sin problemas."
+   },
+   "de": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Diese Rechnungen haben denselben Kunden und dieselben Zeilen nach Code, Menge und Preis, auch wenn Dateiname oder Rechnungsnummer abweichen:",
+    "عدد مرات ظهور الكود:": "Wie oft der Code vorkommt:",
+    "حسب ملف:": "pro Profil:",
+    "اتفحص بملف:": "Geprüft mit Profil:",
+    "الملف:": "Datei:",
+    "اتطبع في": "gedruckt am",
+    "· قواعد عامة": " · allgemeine Regeln",
+    "— {n} سطر فيهم مشاكل.": " — {n} Zeilen mit Problemen.",
+    "— مفيش مشاكل.": " — keine Probleme."
+   },
+   "pt": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Estas faturas têm o mesmo cliente e as mesmas linhas por código, quantidade e preço, mesmo que o nome do ficheiro ou o número da fatura sejam diferentes:",
+    "عدد مرات ظهور الكود:": "Quantas vezes o código aparece:",
+    "حسب ملف:": "por perfil:",
+    "اتفحص بملف:": "Verificado com o perfil:",
+    "الملف:": "Ficheiro:",
+    "اتطبع في": "impresso em",
+    "· قواعد عامة": " · regras gerais",
+    "— {n} سطر فيهم مشاكل.": " — {n} linhas com problemas.",
+    "— مفيش مشاكل.": " — sem problemas."
+   },
+   "ru": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "У этих счетов тот же клиент и те же строки по коду, количеству и цене, даже если имя файла или номер счёта отличаются:",
+    "عدد مرات ظهور الكود:": "Сколько раз встречается код:",
+    "حسب ملف:": "по профилю:",
+    "اتفحص بملف:": "Проверено по профилю:",
+    "الملف:": "Файл:",
+    "اتطبع في": "напечатано",
+    "· قواعد عامة": " · общие правила",
+    "— {n} سطر فيهم مشاكل.": " — {n} строк с проблемами.",
+    "— مفيش مشاكل.": " — проблем нет."
+   },
+   "tr": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Bu faturalar aynı müşteriye ve kod, miktar ve fiyat bazında aynı satırlara sahip; dosya adı veya fatura numarası farklı olsa bile:",
+    "عدد مرات ظهور الكود:": "Kodun görünme sayısı:",
+    "حسب ملف:": "profile göre:",
+    "اتفحص بملف:": "Şu profille denetlendi:",
+    "الملف:": "Dosya:",
+    "اتطبع في": "yazdırma:",
+    "· قواعد عامة": " · genel kurallar",
+    "— {n} سطر فيهم مشاكل.": " — {n} satırda sorun var.",
+    "— مفيش مشاكل.": " — sorun yok."
+   },
+   "zh": {
+    "،": "，",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "这些发票的客户相同，按代码、数量和价格的明细行也相同，即使文件名或发票号码不同：",
+    "عدد مرات ظهور الكود:": "代码出现次数：",
+    "حسب ملف:": "按配置：",
+    "اتفحص بملف:": "使用配置检查：",
+    "الملف:": "文件：",
+    "اتطبع في": "打印于",
+    "· قواعد عامة": " · 通用规则",
+    "— {n} سطر فيهم مشاكل.": " — {n} 行有问题。",
+    "— مفيش مشاكل.": " — 没有问题。"
+   },
+   "hi": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "इन बिलों का ग्राहक एक ही है और कोड, मात्रा व कीमत के हिसाब से पंक्तियाँ भी एक जैसी हैं, चाहे फ़ाइल का नाम या बिल नंबर अलग हो:",
+    "عدد مرات ظهور الكود:": "कोड कितनी बार आया:",
+    "حسب ملف:": "प्रोफ़ाइल के अनुसार:",
+    "اتفحص بملف:": "इस प्रोफ़ाइल से जाँचा:",
+    "الملف:": "फ़ाइल:",
+    "اتطبع في": "प्रिंट हुआ",
+    "· قواعد عامة": " · सामान्य नियम",
+    "— {n} سطر فيهم مشاكل.": " — {n} पंक्तियों में समस्या है।",
+    "— مفيش مشاكل.": " — कोई समस्या नहीं।"
+   },
+   "id": {
+    "،": ",",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "Faktur-faktur ini punya pelanggan yang sama dan baris yang sama menurut kode, jumlah, dan harga, meski nama berkas atau nomor faktur berbeda:",
+    "عدد مرات ظهور الكود:": "Berapa kali kode muncul:",
+    "حسب ملف:": "per profil:",
+    "اتفحص بملف:": "Diperiksa dengan profil:",
+    "الملف:": "Berkas:",
+    "اتطبع في": "dicetak pada",
+    "· قواعد عامة": " · aturan umum",
+    "— {n} سطر فيهم مشاكل.": " — {n} baris bermasalah.",
+    "— مفيش مشاكل.": " — tidak ada masalah."
+   },
+   "ur": {
+    "،": "،",
+    "الفواتير دي ليها نفس العميل ونفس السطور بالكود والكمية والسعر، حتى لو اسم الملف أو رقم الفاتورة مختلف:": "ان بلوں کا گاہک ایک ہی ہے اور کوڈ، مقدار اور قیمت کے لحاظ سے سطریں بھی یکساں ہیں، چاہے فائل کا نام یا بل نمبر مختلف ہو:",
+    "عدد مرات ظهور الكود:": "کوڈ کتنی بار آیا:",
+    "حسب ملف:": "پروفائل کے مطابق:",
+    "اتفحص بملف:": "اس پروفائل سے جانچا:",
+    "الملف:": "فائل:",
+    "اتطبع في": "پرنٹ ہوا",
+    "· قواعد عامة": " · عام قواعد",
+    "— {n} سطر فيهم مشاكل.": " — {n} سطروں میں مسئلہ ہے۔",
+    "— مفيش مشاكل.": " — کوئی مسئلہ نہیں۔"
+   }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(ADD).forEach(function (lang) {
+    cat[lang] = cat[lang] || {};
+    Object.keys(ADD[lang]).forEach(function (k) { if (!cat[lang][k]) cat[lang][k] = ADD[lang][k]; });
+  });
+})();
