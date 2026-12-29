@@ -4,6 +4,10 @@
   'use strict';
   var ADD = {
     fr: {
+      'اللوحة': "Tableau de bord",
+      'فحص': "Contrôle",
+      'المنافسون': "Concurrents",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Vérifiez votre facture avant que le portail ne la rejette',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Importez la facture : l’outil vous montre les erreurs et l’argent en jeu avant l’envoi.',
       'ارفع فاتورتك': 'Importer votre facture',
@@ -14,6 +18,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tout ce qui n’est pas un contrôle de facture, au même endroit. Le contrôle a sa propre page ci-dessus.'
     },
     es: {
+      'اللوحة': "Panel",
+      'فحص': "Revisión",
+      'المنافسون': "Competidores",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Revisa tu factura antes de que el portal la rechace',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Sube la factura y la herramienta te muestra los errores y el dinero en riesgo antes de enviarla.',
       'ارفع فاتورتك': 'Sube tu factura',
@@ -24,6 +32,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Todo lo que no es revisión de facturas, en un solo lugar. La revisión tiene su propia página arriba.'
     },
     de: {
+      'اللوحة': "Übersicht",
+      'فحص': "Prüfung",
+      'المنافسون': "Wettbewerber",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Prüfen Sie Ihre Rechnung, bevor das Portal sie ablehnt',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Laden Sie die Rechnung hoch: Das Werkzeug zeigt Fehler und gefährdetes Geld vor dem Versand.',
       'ارفع فاتورتك': 'Rechnung hochladen',
@@ -34,6 +46,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Alles außer der Rechnungsprüfung an einem Ort. Die Prüfung hat ihre eigene Seite oben.'
     },
     pt: {
+      'اللوحة': "Painel",
+      'فحص': "Verificação",
+      'المنافسون': "Concorrentes",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Verifique a sua fatura antes de o portal a rejeitar',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Carregue a fatura e a ferramenta mostra os erros e o dinheiro em risco antes do envio.',
       'ارفع فاتورتك': 'Carregar a fatura',
@@ -44,6 +60,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Tudo o que não é verificação de faturas num só lugar. A verificação tem a sua própria página acima.'
     },
     ru: {
+      'اللوحة': "Панель",
+      'فحص': "Проверка",
+      'المنافسون': "Конкуренты",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Проверьте счёт до того, как портал его отклонит',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Загрузите счёт — инструмент покажет ошибки и сумму под угрозой до отправки.',
       'ارفع فاتورتك': 'Загрузить счёт',
@@ -54,6 +74,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Всё, что не проверка счетов, в одном месте. У проверки своя страница выше.'
     },
     tr: {
+      'اللوحة': "Panel",
+      'فحص': "Kontrol",
+      'المنافسون': "Rakipler",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Portal reddetmeden faturanızı kontrol edin',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Faturayı yükleyin; araç göndermeden önce hataları ve risk altındaki tutarı gösterir.',
       'ارفع فاتورتك': 'Faturanızı yükleyin',
@@ -64,6 +88,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Fatura kontrolü dışındaki her şey tek yerde. Kontrolün kendi sayfası yukarıda.'
     },
     zh: {
+      'اللوحة': "面板",
+      'فحص': "检查",
+      'المنافسون': "竞争对手",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': '在门户拒绝之前检查你的发票',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': '上传发票，工具会在发送前告诉你错误和受影响的金额。',
       'ارفع فاتورتك': '上传发票',
@@ -74,6 +102,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': '所有非发票检查的功能都在一处。检查有单独的页面在上方。'
     },
     hi: {
+      'اللوحة': "डैशबोर्ड",
+      'فحص': "जाँच",
+      'المنافسون': "प्रतिस्पर्धी",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'पोर्टल के मना करने से पहले अपना बिल जाँचें',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'बिल अपलोड करें; भेजने से पहले टूल गलतियाँ और दाँव पर लगी रकम दिखाता है।',
       'ارفع فاتورتك': 'अपना बिल अपलोड करें',
@@ -84,6 +116,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'बिल जाँच के अलावा सब कुछ एक जगह। जाँच का अपना पेज ऊपर है।'
     },
     id: {
+      'اللوحة': "Dasbor",
+      'فحص': "Pemeriksaan",
+      'المنافسون': "Pesaing",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'Periksa faktur Anda sebelum portal menolaknya',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'Unggah faktur; alat ini menunjukkan kesalahan dan uang yang berisiko sebelum dikirim.',
       'ارفع فاتورتك': 'Unggah faktur Anda',
@@ -94,6 +130,10 @@
       'كل اللي مش فحص فواتير، في مكان واحد. الفحص ليه صفحته لوحده فوق.': 'Semua yang bukan pemeriksaan faktur ada di satu tempat. Pemeriksaan punya halaman sendiri di atas.'
     },
     ur: {
+      'اللوحة': "ڈیش بورڈ",
+      'فحص': "جانچ",
+      'المنافسون': "حریف",
+
       'افحص فاتورتك قبل ما البوابة ترفضها': 'پورٹل کے مسترد کرنے سے پہلے اپنا بل جانچیں',
       'ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.': 'بل اپ لوڈ کریں؛ بھیجنے سے پہلے اوزار غلطیاں اور داؤ پر لگی رقم دکھاتا ہے۔',
       'ارفع فاتورتك': 'اپنا بل اپ لوڈ کریں',
