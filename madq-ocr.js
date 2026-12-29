@@ -55,7 +55,14 @@
         workerBlobURL: false,
         gzip: true,
         logger: onProgress || function () {}
-      }).then(function (w) { worker = w; return w; });
+      }).then(function (w) {
+        /* psm 6 = بلوك نص واحد. بالافتراضي (3، تلقائي) السطور بتتقرا مقلوبة
+           والأرقام بتتخلط مع العربي، فالإجمالي بيتجمع غلط. مثبت بالتجربة على
+           tests/fixtures/invoice-photo.png: نفس الصورة بـ--psm 6 بتطلع كل الأرقام صح. */
+        return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' })
+          .catch(function () {})
+          .then(function () { worker = w; return w; });
+      });
     });
   }
 
