@@ -362,10 +362,14 @@ function findHeaderValues(rows, upto){
       for (let h = 0; h < HKEYS.length; h++){
         const key = HKEYS[h][0], kws = HKEYS[h][1];
         if (out[key] !== undefined) continue;
-        const hit = kws.some(k => { const kk = normTxt(k); return t === kk || t.startsWith(kk + ' ') || t.startsWith(kk + ':') || t.startsWith(kk + ' :'); });
+        let km = null;
+        const hit = kws.some(k => { const kk = normTxt(k); if (t === kk || t.startsWith(kk + ' ') || t.startsWith(kk + ':') || t.startsWith(kk + ' :')){ km = kk; return true; } return false; });
         if (!hit) continue;
         let v = '';
-        for (let d = c + 1; d < r.length; d++){ const x = String(r[d] == null ? '' : r[d]).trim(); if (x !== ''){ v = x; break; } }
+        /* القيمة في نفس الخلية: «رقم الفاتورة: 1024» — كده الـPDF بيطلّعها، خلية واحدة لكل سطر */
+        const rest = km ? t.slice(km.length).replace(/^[\s:：\-\u2013\u2014]+/, '').trim() : '';
+        if (rest && !kws.some(k => normTxt(rest).startsWith(normTxt(k)))) v = rest;
+        if (!v) for (let d = c + 1; d < r.length; d++){ const x = String(r[d] == null ? '' : r[d]).trim(); if (x !== ''){ v = x; break; } }
         if (!v) for (let d = c - 1; d >= 0; d--){ const x = String(r[d] == null ? '' : r[d]).trim(); if (x !== ''){ v = x; break; } }
         if (!v) continue;
         if (kws.some(k => normTxt(v).startsWith(normTxt(k)))) continue;
