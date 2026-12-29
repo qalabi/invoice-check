@@ -1494,7 +1494,10 @@ function runChecks(inv){
   const taxRaw = String(inv.hdr.taxNo == null ? '' : inv.hdr.taxNo).trim();
   const taxLatin = toLatinDigits(taxRaw);
   const taxDigits = taxLatin.replace(/[^0-9]/g, '');
-  if (!taxRaw){
+  const hasTaxContext = (inv.mapping.lineVat !== '' && inv.mapping.lineVat != null)
+    || toNum(inv.hdr.statedVat) != null
+    || inv.lines.some(function(l){ return l.lv != null && Math.abs(Number(l.lv)) > 0; });
+  if (!taxRaw && hasTaxContext){
     findings.push({scope:'header', sev:'bad', type: T('الرقم الضريبي ناقص', 'Tax number missing'),
       why: T('لا يوجد رقم تسجيل ضريبي للعميل. البوابة محتاجاه في كل فاتورة.', 'There is no customer tax registration number. The portal needs it on every invoice.'),
       fix: T('اكتب الرقم الضريبي للعميل في بيانات الفاتورة.', 'Write the customer tax number in the invoice details.')});
@@ -6235,7 +6238,7 @@ function renderVerdictInv(){
           fmt('السطور هذه قيمتها {v} من {t} في الملف — أي {p} من قيمة الفواتير.', shareVars),
           fmt('Those rows carry {v} of {t} in the file — {p} of the invoices value.', shareVars))
       : VS('verdict.badNoValue', {},
-          'غير كل السطور التي عليها أخطاء فيها إجمالي أو كمية وسعر، فغير كلها ليها قيمة تتحسب.',
+          'ليست كل السطور المعلَّمة فيها إجمالي أو كمية وسعر، فليست كلها ذات قيمة تُحسب.',
           'Not every flagged row has a line total or a quantity and price, so not all of them have a value to count.');
   } else if (D.warnRows || D.headerWarn){
     kind = 'warn';

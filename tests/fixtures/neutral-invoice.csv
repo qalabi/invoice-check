@@ -1,0 +1,4 @@
+Invoice No,Invoice Date,Customer,Item Code,Description,Quantity,Unit Price,Discount,Line Total
+INV-1001,2026-11-02,Northwind Ltd,SKU-01,Steel bracket 40mm,4,25.00,0,100.00
+INV-1001,2026-11-02,Northwind Ltd,SKU-02,Steel bracket 60mm,2,30.00,0,60.00
+INV-1001,2026-11-02,Northwind Ltd,SKU-03,Anchor bolt pack,1,40.00,5.00,35.00
