@@ -31,6 +31,14 @@
         return 'الباقي على الهدف: ' + left + ' · الشهور الباقية: ' + months + ' · اللازم شهريًا: ' + perMonth + ' · الإنجاز: ' + pct + '%';
       },
       goalDoneMsg: 'الهدف اتحقق.',
+      readHead: 'اقرا مستند وطلّع بنوده', readIntro: 'PDF نصّي أو ملف نصي — بيتقرا على جهازك. الممسوح الضوئي (صورة) مش هنا.',
+      readBtn: 'اقرا وحلّل', reading: 'بقرا المستند…', readFail: 'مقدرتش أقرا الملف ده. جرّب PDF نصّي أو ملف txt.',
+      readEmpty: 'مفيش نص كفاية في الملف.', fDates: 'تواريخ', fAmounts: 'مبالغ ونِسب', fDurations: 'مدد', fClauses: 'بنود محتملة',
+      fNote: 'قواعد نصية: كل بند معروض بجملته. ده استخراج من نص المستند، مش رأي قانوني.',
+      planHead: 'خطة الوصول لهدف الإنتاج', planNow: 'الطاقة الحالية شهريًا', planWant: 'هدف الإنتاج شهريًا', planMonths: 'خطة على كام شهر',
+      planBtn: 'احسب الخطة', planNeed: 'اكتب الطاقة الحالية والهدف، والاتنين أكبر من صفر.',
+      planDone: 'الطاقة الحالية كافية للهدف.',
+      planRes: function (gap, pct, months, monthly) { return 'الفرق: ' + gap + ' وحدة شهريًا · نسبة الزيادة: ' + pct + '%' + (months > 0 ? ' · على ' + months + ' شهر: ' + monthly + ' وحدة زيادة كل شهر' : ''); },
       kinds: ['عقد عميل', 'عقد مورد', 'اتفاقية سرية', 'عقد عمل', 'عقد إيجار', 'ترخيص', 'مستند تاني']
     },
     en: {
@@ -57,6 +65,14 @@
         return 'Left to target: ' + left + ' · months left: ' + months + ' · needed per month: ' + perMonth + ' · achieved: ' + pct + '%';
       },
       goalDoneMsg: 'Target reached.',
+      readHead: 'Read a document and list its clauses', readIntro: 'Text PDF or a text file — read on your device. Scanned images are not handled here.',
+      readBtn: 'Read and analyse', reading: 'Reading the document…', readFail: 'Could not read this file. Try a text PDF or a txt file.',
+      readEmpty: 'Not enough text in the file.', fDates: 'Dates', fAmounts: 'Amounts and percentages', fDurations: 'Durations', fClauses: 'Possible clauses',
+      fNote: 'Rule-based: each clause is shown with its sentence. This extracts text, it is not legal advice.',
+      planHead: 'Plan to reach the production target', planNow: 'Current monthly capacity', planWant: 'Monthly production target', planMonths: 'Plan over how many months',
+      planBtn: 'Calculate the plan', planNeed: 'Enter the current capacity and the target, both above zero.',
+      planDone: 'Current capacity already covers the target.',
+      planRes: function (gap, pct, months, monthly) { return 'Gap: ' + gap + ' units per month · increase: ' + pct + '%' + (months > 0 ? ' · over ' + months + ' months: ' + monthly + ' more units each month' : ''); },
       kinds: ['Client contract', 'Supplier contract', 'NDA', 'Employment contract', 'Lease', 'Licence', 'Other document']
     }
   };
@@ -98,6 +114,9 @@
     q('docFormHead', t.formHead); q('docLblKind', t.kind); q('docLblParty', t.party);
     q('docLblStart', t.start); q('docLblEnd', t.end); q('docLblValue', t.value); q('docLblCur', t.cur);
     q('docLblAuto', t.auto); q('docLblNote', t.note); q('docAdd', t.add); q('docCsv', t.csv);
+    q('readHead', t.readHead); q('readIntro', t.readIntro); q('docRead', t.readBtn);
+    q('planHead', t.planHead); q('planLblNow', t.planNow); q('planLblWant', t.planWant);
+    q('planLblMonths', t.planMonths); q('planCalc', t.planBtn);
     q('goalHead', t.goalHead); q('goalIntro', t.goalIntro); q('goalLblTarget', t.goalTarget);
     q('goalLblDone', t.goalDone); q('goalLblEnd', t.goalEnd); q('goalCalc', t.goalCalc);
     var sel = g('docKind');
@@ -187,6 +206,150 @@
     } catch (e) {}
   }
 
+
+  /* ============ قراءة مستند وتحليله (لوكال) ============
+     قواعد نصية بسيطة: تواريخ، مبالغ، نِسب، مدد، وبنود (تجديد · إنهاء · غرامة · سرية · حصرية · سداد · تسليم).
+     كل بند بيتعرض مع الجملة اللي جواه — مفيش استنتاج من غير نص. مفيش رفع لأي سيرفر. */
+  var RULES = [
+    { key: 'renew', ar: 'تجديد', en: 'Renewal', re: /(يتجدد|تجديد|يجدد تلقائ|renew|auto-renew)/i },
+    { key: 'term', ar: 'إنهاء أو فسخ', en: 'Termination', re: /(إنهاء|انهاء|فسخ|إلغاء|terminat|cancel)/i },
+    { key: 'penalty', ar: 'غرامة أو جزاء', en: 'Penalty', re: /(غرامة|جزاء|تعويض|penalt|liquidated damages)/i },
+    { key: 'conf', ar: 'سرية', en: 'Confidentiality', re: /(سرية|سري|confidential|non-disclosure)/i },
+    { key: 'excl', ar: 'حصرية', en: 'Exclusivity', re: /(حصرية|حصري|exclusiv)/i },
+    { key: 'pay', ar: 'سداد ودفع', en: 'Payment', re: /(سداد|دفع|فاتورة|payment|invoice|due)/i },
+    { key: 'deliver', ar: 'تسليم ومواعيد', en: 'Delivery', re: /(تسليم|موعد التسليم|delivery|deadline)/i },
+    { key: 'notice', ar: 'إشعار', en: 'Notice', re: /(إشعار|اخطار|إخطار|notice)/i },
+    { key: 'law', ar: 'قانون حاكم أو تحكيم', en: 'Governing law or arbitration', re: /(قانون|تحكيم|محكمة|arbitration|governing law|jurisdiction)/i }
+  ];
+
+  function sentences(text) {
+    return String(text || '')
+      .replace(/\r/g, '\n')
+      .split(/(?<=[\.\!\?؟\n])\s+|\n+/)
+      .map(function (s) { return s.replace(/\s+/g, ' ').trim(); })
+      .filter(function (s) { return s.length > 3; });
+  }
+
+  function findDates(text) {
+    var out = [], re = /(\b\d{1,4}[\/\-.]\d{1,2}[\/\-.]\d{1,4}\b)/g, m;
+    while ((m = re.exec(text)) && out.length < 40) if (out.indexOf(m[1]) < 0) out.push(m[1]);
+    return out;
+  }
+
+  function findAmounts(text) {
+    var out = [], seen = {}, m;
+    var re = /(\d[\d.,]*)\s*(USD|EUR|SAR|AED|GBP|EGP|TRY|PLN|ريال|درهم|دينار|جنيه|دولار|يورو|\$|€|£|%)?/g;
+    while ((m = re.exec(text)) && out.length < 40) {
+      var raw = m[1], v = raw.replace(/,/g, '').replace(/\.$/, '');
+      if (!/^\d+(\.\d+)?$/.test(v)) continue;
+      /* رقم جوه تاريخ (01/01/2026) مش مبلغ */
+      var before = text.charAt(m.index - 1), after = text.charAt(m.index + raw.length);
+      if (/[\/\-.]/.test(before) || /[\/\-.]/.test(after)) continue;
+      if (!m[2] && v.length < 3) continue;
+      var key = v + '|' + (m[2] || '');
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push({ value: v, unit: m[2] || '' });
+    }
+    return out;
+  }
+
+  function findDurations(text) {
+    var out = [], seen = {}, m;
+    var re = /(?<![\u0621-\u064A])(\d{1,3})?\s*(يوم|أيام|ايام|شهر|أشهر|اشهر|سنة|سنوات|سنين|days?|months?|years?)(?![\u0621-\u064A])/gi;
+    while ((m = re.exec(text)) && out.length < 30) {
+      var k = (m[1] ? m[1] + ' ' : '') + m[2];
+      if (seen[k]) continue; seen[k] = 1; out.push(k);
+    }
+    return out;
+  }
+
+  function analyze(text) {
+    var t = String(text || '');
+    var ss = sentences(t);
+    var hits = [];
+    RULES.forEach(function (r) {
+      var found = [];
+      for (var i = 0; i < ss.length && found.length < 3; i++) if (r.re.test(ss[i])) found.push(ss[i].slice(0, 220));
+      if (found.length) hits.push({ key: r.key, label: r.ar, labelEn: r.en, count: found.length, samples: found });
+    });
+    return {
+      chars: t.length,
+      sentences: ss.length,
+      dates: findDates(t),
+      amounts: findAmounts(t),
+      durations: findDurations(t),
+      clauses: hits
+    };
+  }
+
+  function readFileText(file) {
+    var name = (file && file.name) || '';
+    if (/\.pdf$/i.test(name) && window.MADQ_PDF && window.MADQ_PDF.rows) {
+      return window.MADQ_PDF.rows(file).then(function (res) {
+        return (res.rows || []).map(function (r) { return r.join(' '); }).join('\n');
+      });
+    }
+    return file.text();
+  }
+
+  function renderAnalysis(a, fileName) {
+    var out = g('docAnalysisOut');
+    if (!out) return;
+    var t = d();
+    if (!a || !a.chars) { out.innerHTML = '<div class="muted" style="font-size:12.5px">' + esc(t.readEmpty) + '</div>'; return; }
+    var head = '<div class="muted" style="font-size:12.5px;margin:8px 0">' + esc(fileName || '') + ' · ' + a.chars + ' حرف · ' + a.sentences + ' جملة</div>';
+    function chips(arr, cls) {
+      return arr.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">' + arr.map(function (x) { return '<span class="chip ' + cls + '" dir="auto">' + esc(x) + '</span>'; }).join('') + '</div>' : '';
+    }
+    var amounts = a.amounts.map(function (x) { return x.value + (x.unit ? ' ' + x.unit : ''); });
+    var clauses = a.clauses.map(function (c) {
+      return '<div style="margin:8px 0"><b>' + esc(isEN() ? c.labelEn : c.label) + '</b> <span class="muted">(' + c.count + ')</span>' +
+        c.samples.map(function (s) { return '<div class="muted" style="font-size:11.5px;border-inline-start:2px solid #dfe7e3;padding-inline-start:8px;margin-top:3px" dir="auto">' + esc(s) + '</div>'; }).join('') + '</div>';
+    }).join('');
+    out.innerHTML = head +
+      (a.dates.length ? '<div style="margin-top:6px"><b>' + esc(t.fDates) + '</b>' + chips(a.dates, 'info') + '</div>' : '') +
+      (amounts.length ? '<div style="margin-top:6px"><b>' + esc(t.fAmounts) + '</b>' + chips(amounts, 'info') + '</div>' : '') +
+      (a.durations.length ? '<div style="margin-top:6px"><b>' + esc(t.fDurations) + '</b>' + chips(a.durations, 'info') + '</div>' : '') +
+      (clauses ? '<div style="margin-top:10px"><b>' + esc(t.fClauses) + '</b>' + clauses + '</div>' : '') +
+      '<div class="muted" style="font-size:11px;margin-top:8px">' + esc(t.fNote) + '</div>';
+  }
+
+  function readDoc() {
+    var inp = g('docFile');
+    if (!inp || !inp.files || !inp.files.length) return;
+    var f = inp.files[0];
+    var out = g('docAnalysisOut');
+    if (out) out.innerHTML = '<div class="muted" style="font-size:12.5px">' + esc(d().reading) + '</div>';
+    readFileText(f).then(function (txt) {
+      renderAnalysis(analyze(txt), f.name);
+    }).catch(function () {
+      if (out) out.innerHTML = '<div class="muted" style="font-size:12.5px">' + esc(d().readFail) + '</div>';
+    });
+    inp.value = '';
+  }
+
+  /* خطة الوصول للهدف: من الطاقة الحالية وهدف الإنتاج — أرقام المستخدم فقط */
+  function planGoal() {
+    var t = d(), out = g('planOut');
+    var now = Number(g('planNow').value) || 0;
+    var want = Number(g('planWant').value) || 0;
+    var months = Number(g('planMonths').value) || 0;
+    if (!(now > 0) || !(want > 0)) { if (out) out.textContent = t.planNeed; return; }
+    var gap = want - now;
+    var pct = Math.round(gap / now * 10000) / 100;
+    var monthly = months > 0 ? gap / months : gap;
+    if (out) out.textContent = (gap <= 0 ? t.planDone : t.planRes(n2(gap), n2(Math.abs(pct)), months, n2(monthly)));
+    try { localStorage.setItem('madq:plan:v1', JSON.stringify({ now: now, want: want, months: months })); } catch (e) {}
+  }
+
+  function restorePlan() {
+    try {
+      var p = JSON.parse(localStorage.getItem('madq:plan:v1') || 'null');
+      if (p && g('planNow')) { g('planNow').value = p.now || ''; g('planWant').value = p.want || ''; g('planMonths').value = p.months || ''; planGoal(); }
+    } catch (e) {}
+  }
+
   function mount() {
     if (!g('docOut')) return;
     labels(); render(); restoreGoal();
@@ -194,9 +357,14 @@
     var b = g('docAdd'); if (b) b.addEventListener('click', function (e) { e.preventDefault(); addDoc(); });
     var c = g('docCsv'); if (c) c.addEventListener('click', csv);
     var gc = g('goalCalc'); if (gc) gc.addEventListener('click', goal);
+    var rd = g('docRead'); if (rd) rd.addEventListener('click', function (e) { e.preventDefault(); readDoc(); });
+    var pl = g('planCalc'); if (pl) pl.addEventListener('click', planGoal);
+    restorePlan();
     var lb = g('mqLang');
     if (lb) lb.addEventListener('change', function () { setTimeout(function () { labels(); render(); }, 60); });
   }
+
+  window.MQ_DOCS = { analyze: analyze, sentences: sentences, findDates: findDates, findAmounts: findAmounts, findDurations: findDurations };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
