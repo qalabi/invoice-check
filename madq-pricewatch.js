@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var HIST_KEY = 'madq:prices:v1';
-  var TOL_AGREED = 0.005;   /* نصف بالمئة: أقل من كده تقريب/كسور */
+  var TOL_AGREED = 0.005;   /* نصف بالمئة: أقل من ذلك تقريب/كسور */
   var TOL_HISTORY = 0.02;   /* ٢٪ فوق آخر سعر = تنبيه */
 
   function num(v) {
