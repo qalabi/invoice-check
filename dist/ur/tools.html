@@ -244,6 +244,28 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <div style="flex:1"></div>
       <button class="btn ghost sm" id="btnModePanel" type="button">اختار الوضع بنفسك</button>
     </div>
+<style>
+.secwrap-h b{font-size:16px}
+.secwrap-h i{display:block;font-size:13px;opacity:.75;font-style:normal;margin-top:3px}
+.secgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.sec{border:1px solid #e6ece9;border-radius:12px;padding:10px 12px;background:#fbfdfc}
+.sec-h b{font-size:14px}
+.sec-h i{display:block;font-size:12.5px;opacity:.75;font-style:normal;margin-top:3px;line-height:1.5}
+.sec-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.secb{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid #cfded7;background:#fff;border-radius:999px;cursor:pointer}
+.secb:hover{background:#f0f7f3}
+</style>
+    <section class="card secwrap" id="platformSections" style="margin-bottom:14px;padding:14px">
+      <div class="secwrap-h"><b><span class="i18n-ar">أقسام المنصة</span><span class="i18n-en">Platform sections</span></b><i><span class="i18n-ar">ستة أقسام. كل قسم يفتح الأداة التي تنفّذه فعلاً — لا شيء هنا للعرض فقط.</span><span class="i18n-en">Six sections. Each opens the tool that actually does the work — nothing here is for display only.</span></i></div>
+      <div class="secgrid">
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">سطر مكرر، فاتورة مكررة، تغيّر بيانات مورد، مبلغ شاذ — من نفس فحص الفواتير.</span><span class="i18n-en">Duplicate lines, duplicate invoices, changed supplier details, unusual amounts — from the same invoice check.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">افحص فاتورة</span><span class="i18n-en">Check an invoice</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء الفواتير</span><span class="i18n-en">Invoice intelligence</span></b><i><span class="i18n-ar">فاتورة أو صورة أو PDF أو ملف إلكتروني، والحساب يتفحص من الملف نفسه.</span><span class="i18n-en">Invoice, photo, PDF or e-invoice file; the arithmetic is checked from the file itself.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">فحص فواتير</span><span class="i18n-en">Invoice check</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء المخزون</span><span class="i18n-en">Inventory intelligence</span></b><i><span class="i18n-ar">أصناف وحركة ومرتجع، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items, movements and returns; the balance is computed from the movements.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="inventory"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></button><button type="button" class="secb" data-sec="returns"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></button><button type="button" class="secb" data-sec="purchases"><span class="i18n-ar">المشتريات</span><span class="i18n-en">Purchases</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">الذكاء المالي</span><span class="i18n-en">Financial intelligence</span></b><i><span class="i18n-ar">تكلفة الوحدة والتعادل والتدفق، وتحليل ملف الشركة، والتقرير الشهري.</span><span class="i18n-en">Unit cost, break-even and cash flow, company-file analysis and the monthly report.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="bud"><span class="i18n-ar">التكلفة والجدوى</span><span class="i18n-en">Cost and feasibility</span></button><button type="button" class="secb" data-sec="co"><span class="i18n-ar">تحليل شركة</span><span class="i18n-en">Company analysis</span></button><button type="button" class="secb" data-sec="month"><span class="i18n-ar">تقرير شهري</span><span class="i18n-en">Monthly report</span></button><button type="button" class="secb" data-sec="profit"><span class="i18n-ar">تكلفة وصافي ربح</span><span class="i18n-en">Cost and net profit</span></button><button type="button" class="secb" data-sec="expenses"><span class="i18n-ar">مصروفات وإيرادات</span><span class="i18n-en">Expenses and income</span></button><button type="button" class="secb" data-sec="reports"><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ضبط الأعمال</span><span class="i18n-en">Business control</span></b><i><span class="i18n-ar">متطلباتك، وأي ملف، والعملاء والموردون، والديون والمشاريع.</span><span class="i18n-en">Your requirements, any file, customers and suppliers, debts and projects.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="file"><span class="i18n-ar">متطلباتك</span><span class="i18n-en">Requirements</span></button><button type="button" class="secb" data-sec="any"><span class="i18n-ar">أي ملف</span><span class="i18n-en">Any file</span></button><button type="button" class="secb" data-sec="parties"><span class="i18n-ar">العملاء والموردون</span><span class="i18n-en">Customers and suppliers</span></button><button type="button" class="secb" data-sec="debts"><span class="i18n-ar">دفتر الديون</span><span class="i18n-en">Debt ledger</span></button><button type="button" class="secb" data-sec="projects"><span class="i18n-ar">المشاريع</span><span class="i18n-en">Projects</span></button><button type="button" class="secb" data-sec="cashier"><span class="i18n-ar">ورق الكاشير</span><span class="i18n-en">Cashier sheets</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء التجارة</span><span class="i18n-en">Trade intelligence</span></b><i><span class="i18n-ar">فواتير الشحن وسجل الشحنات واقتراح كود HS.</span><span class="i18n-en">Freight invoices, shipments log and HS code suggestion.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="freight"><span class="i18n-ar">فواتير الشحن</span><span class="i18n-en">Freight invoices</span></button><button type="button" class="secb" data-sec="ship"><span class="i18n-ar">سجل الشحنات</span><span class="i18n-en">Shipments log</span></button><button type="button" class="secb" data-sec="hs"><span class="i18n-ar">اقتراح كود HS</span><span class="i18n-en">HS code suggestion</span></button></div></div>
+      </div>
+    </section>
     <div class="card modesbar" style="margin-bottom:14px;padding:12px 14px">
       <div class="pseg modecards" id="modeSeg">
         <span class="msep"><b class="i18n-ar">فحص الملفات</b><b class="i18n-en">File checks</b></span>
@@ -1395,5 +1417,6 @@ window.loadXLSX = function(){
   });
 })();
 </script>
+<script>(function(){document.querySelectorAll("[data-sec]").forEach(function(b){b.addEventListener("click",function(){var t=document.querySelector('.psegbtn[data-m="'+b.getAttribute("data-sec")+'"]');if(t){t.click();t.scrollIntoView({block:"center"});}});});})();</script>
 </body>
 </html>
