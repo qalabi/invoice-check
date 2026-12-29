@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-tools="1">مدقق — فحص الملفات قبل الإرسال — Tools</title>
+<title>Mudaqqiq — Dateien prüfen, bevor Sie sie einreichen — Tools</title>
 <meta name="description" content="Mudaqqiq — prüfen Sie Ihre Rechnungen und Dateien, bevor Sie sie freigeben: Artikelcodes, Positionsdaten, Berechnungen, Ihre Anforderungen oder die vollständige Analyse einer Firmendatei. Alles läuft im Browser.">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/app.css?v=39">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/restyle.css?v=21">
@@ -22,7 +22,8 @@
 
 <meta property="og:title" content="Mudaqqiq — Dateien prüfen, bevor Sie sie einreichen"><meta property="og:description" content="Mudaqqiq — prüfen Sie Ihre Rechnungen und Dateien, bevor Sie sie freigeben: Artikelcodes, Positionsdaten, Berechnungen, Ihre Anforderungen oder die vollständige Analyse einer Firmendatei. Alles läuft im Browser."><meta property="og:url" content="https://qalabi.github.io/invoice-check/"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Mudaqqiq"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mudaqqiq", "url": "https://qalabi.github.io/invoice-check/", "inLanguage": "ar", "description": "Mudaqqiq — prüfen Sie Ihre Rechnungen und Dateien, bevor Sie sie freigeben: Artikelcodes, Positionsdaten, Berechnungen, Ihre Anforderungen oder die vollständige Analyse einer Firmendatei. Alles läuft im Browser.", "applicationCategory": "WebApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/madq-modules.css?v=21">
-<style>a.btn{text-decoration:none}html:not([lang="ar"]) .i18n-ar{display:none}html[lang="ar"] .i18n-en{display:none}</style>
+<style>a.btn{text-decoration:none}html:not([lang="ar"]) .i18n-ar{display:none}html[lang="ar"] .i18n-en{display:none}body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg-tools .mq-today {display:none !important}
+</style>
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/brand/identity.css?v=26">
 <link rel="stylesheet" href="https://qalabi.github.io/invoice-check/madq-theme.css?v=2">
 <link rel="icon" href="https://qalabi.github.io/invoice-check/brand/favicon.svg" type="image/svg+xml">
@@ -99,7 +100,7 @@ html[dir="rtl"] .psegbtn b,html[dir="rtl"] .psegbtn i,html[dir="rtl"] .muted,htm
 <style id="pg-split">
 /* صفحة واحدة مقسومة: الرئيسية = الرفع والحكم، والأدوات في صفحتها. مفيش حذف — كل الأقسام موجودة في الاتنين. */
 body.pg-home #modeSeg, body.pg-home #morePanel, body.pg-home #dash, body.pg-home #proofStrip, body.pg-home #modeNote, body.pg-home .mq-today {display:none !important}
-body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg-tools .mq-today {display:none !important}
+
 .pgnav{display:flex;gap:8px;align-items:center}
 .pgnav a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid rgba(0,0,0,.16);border-radius:9px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;background:#fff}
 .pgnav a:hover{background:#f6f3ea}
@@ -122,8 +123,8 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
         <div class="langsw" id="langSw" role="group" aria-label="Language"></div>
       </div>
     </div>
-    <div class="lsub" id="leadLine2" style="font-weight:600"><span class="i18n-ar">إنت المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح من غير ما تسجّل دخول بنفسك.</span><span class="i18n-en">Manager, accountant and storekeeper all at once? Upload your file — invoices, stock and what is owed on one screen. Every calculation runs on your device, and nothing leaves the browser unless you sign in yourself.</span></div>
-    <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتعمله التحليل.</div>
+    <div class="lsub" id="leadLine2" style="font-weight:600"><span class="i18n-ar">إنْتَ المدير والمحاسب وأمين المخزن؟ ارفع ملفك — الفواتير والمخزون والمستحقات في شاشة واحدة. وكل حساباتك على جهازك، ومفيش ملف بيطلع من المتصفح.</span><span class="i18n-en">Manager, accountant and storekeeper all at once? Upload your file — invoices, stock and what is owed on one screen. Every calculation runs on your device, and nothing leaves the browser.</span></div>
+    <div class="lsub" id="leadLine">ارفع أي ملف، والأداة تعرف نوعه وتحلّله على طول.</div>
     <div class="segrow">
       <nav class="steps" aria-label="Prüfschritte">
         <div class="step active" data-go="upload" data-mode="invoice">الملف</div>
@@ -154,18 +155,17 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
   <div class="autoNotice hidden" id="autoNotice"></div>
 
   <!-- ================= 1. الملف ================= -->
-  <div class="pgnav" style="margin:10px 4px 0;justify-content:flex-end"><a href="https://qalabi.github.io/invoice-check/index.html"><span class="i18n-ar">فحص فاتورة</span><span class="i18n-en">Check an invoice</span></a></div>
-  <section id="s-upload" class="screen on">
+    <section id="s-upload" class="screen on">
   <!-- ===== الهيرو: شغلة واحدة بس فوق ===== -->
   <div class="hero-top" id="heroTop">
     <h1 class="hero-h1" id="heroTitle"><span class="i18n-ar">افحص فاتورتك قبل ما البوابة ترفضها</span><span class="i18n-en">Check your invoice before the portal rejects it</span></h1>
     <p class="hero-sub" id="heroSub"><span class="i18n-ar">ارفع الفاتورة، والأداة تقولك الأخطاء والفلوس على المحك قبل ما تبعتها.</span><span class="i18n-en">Upload the invoice and see the errors and the money at risk before you send it.</span></p>
     <div class="hero-acts">
       <button class="btn primary hero-btn" id="heroPick" type="button"><span class="i18n-ar">ارفع فاتورتك</span><span class="i18n-en">Upload your invoice</span></button>
-      <button class="btn ghost hero-btn" id="heroSample" type="button"><span class="i18n-ar">اجذب نموذج</span><span class="i18n-en">Get a sample</span></button>
+      <button class="btn ghost hero-btn" id="heroSample" type="button"><span class="i18n-ar">نزّل نموذج</span><span class="i18n-en">Download a sample</span></button>
     </div>
     <p class="hero-note" id="heroNote"><span class="i18n-ar">ملف ما بيطلع من جهازك.</span><span class="i18n-en">Your file never leaves your device.</span></p>
-    <p class="hero-price" id="heroPrice"><span class="i18n-ar">مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.</span><span class="i18n-en">Completely free — no subscription, no card, no sign-in.</span></p>
+    <p class="hero-price" id="heroPrice"><span class="i18n-ar">مجاني بالكامل — مفيش اشتراك، ولا كارت، ولا تسجيل دخول.</span><span class="i18n-en">Completely free — no subscription, no card, no sign-in.</span></p><p class="hero-more" style="margin:6px 0 0;font-size:13.5px"><a href="https://qalabi.github.io/invoice-check/index.html" style="color:inherit;font-weight:600;text-decoration:underline"><span class="i18n-ar">رجوع لفحص الفاتورة →</span><span class="i18n-en">Back to the invoice check →</span></a></p>
   </div>
 
     <div class="card sheet hero" style="padding:26px 20px 22px">
@@ -1368,5 +1368,6 @@ window.loadXLSX = function(){
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script src="https://qalabi.github.io/invoice-check/madq-filebtn.js?v=1" defer></script>
 <script src="https://qalabi.github.io/masar-mail.js?v=7" defer></script>
+<script>/* أي لينك قديم كان بيوصل لقسم اتنقل لصفحة الأدوات — مفيش ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="https://qalabi.github.io/invoice-check/tools.html"+a.getAttribute("href");}},true);})();</script>
 </body>
 </html>
