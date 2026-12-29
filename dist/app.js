@@ -1430,17 +1430,8 @@ function codeFinding(l, prof){
   /* كود مركّب بصيغة <حرفين>-<٩ أرقام>-<كود داخلي>: الشرطة جزء من الكود نفسه، فمنعلّمهاش غلط
      إلا لو ملف الفحص بيطلب أرقام فقط أو طول معيّن (وساعتها اتفحصت فوق). */
   if (/^[A-Z]{2}-\d{9}-[A-Za-z0-9._-]+$/i.test(String(l.code == null ? '' : l.code).trim())) return null;
-  if (a.hadO || a.hadSep){
-    const what = a.hadO ? T('حرف O بدل صفر', 'the letter O instead of a zero') : T('مسافة أو شرطة', 'a space or a dash');
-    if (p.checkScheme && p.checkScheme !== 'none' && !a.ok && a.correct){
-      return {sev:'bad', type: T('كود غير صالح', 'Invalid code'), from:from,
-        why: T('الكود فيه {w}، وبعد التصحيح رقم التحقق أيضًا غلط.', 'The code has {w}, and even after fixing it the check digit is still wrong.', {w: what}),
-        fix: T('الكود الصح: {c}', 'The right code: {c}', {c: a.correct})};
-    }
-    return {sev:'bad', type: T('شكل الكود', 'Code format'), from:shapeFrom,
-      why: T('الكود فيه {w}. الأكواد بتتكتب أرقام متلزقة من غير حروف ولا مسافات.', 'The code has {w}. Codes are written as digits stuck together, with no letters or spaces.', {w: what}),
-      fix: T('اكتبه من غير حروف ولا مسافات: {c}', 'Write it without letters or spaces: {c}', {c: a.clean})};
-  }
+  /* الشُرَط والمسافات في الكود مقبولة: ما في قاعدة عامة تمنعها، وما نعلّمش كود بالغلط
+     من غير ملف فحص يطلب شكلًا معيّنًا (والشكل بيتفحص فوق لو الملف حدده). */
   if (p.checkScheme && p.checkScheme !== 'none' && need && a.clean.length === need && !a.ok){
     return {sev:'bad', type: T('رقم التحقق غلط', 'Wrong check digit'), from:from,
       why: T('الكود {n} خانة، فقط آخر خانة (رقم التحقق) غير مطابقة لحساب {s}.', 'The code is {n} digits, but the last digit (the check digit) does not match the {s} calculation.', {n: need, s: (p.checkScheme === 'gs1' ? 'GS1' : 'Luhn')}),
@@ -1632,6 +1623,24 @@ function runChecks(inv){
       }
     }
   });
+
+  /* ---------- سطر مكرر حرفيًا داخل نفس الفاتورة ---------- */
+  (function(){
+    const seen = {}, groups = [];
+    inv.lines.forEach(function(l){
+      const cells = (l.cells || []).map(function(c){ return String(c == null ? '' : c).trim(); }).join('\u0001');
+      if (!cells.replace(/\u0001/g, '').trim()) return;
+      if (seen[cells] == null) { seen[cells] = groups.length; groups.push({rows:[l.row], line:l}); }
+      else groups[seen[cells]].rows.push(l.row);
+    });
+    groups.forEach(function(g){
+      if (g.rows.length < 2) return;
+      findings.push({scope:'header', sev:'bad', type: T('سطر مكرر', 'Duplicate row'),
+        row: g.rows[1],
+        why: T('السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.', 'Row {r} is identical to row {f}: same code, quantity, price and total. The amount is counted twice.', {r: g.rows[1], f: g.rows[0]}),
+        fix: T('احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.', 'Delete duplicate row {r}, or correct its data if it is a different item.', {r: g.rows[1]})});
+    });
+  })();
 
   /* ---------- إجماليات الفاتورة ---------- */
   const sumNet = roundN(inv.lines.reduce((a, l) => a + lineNet(l), 0), dp);
@@ -2018,7 +2027,7 @@ function issueCard(f, invIndex){
     + '<div class="why">' + esc(f.why) + '</div>'
     + '<div class="fix"><b>' + esc(T('الإجراء:', 'Action:')) + '</b> ' + esc(f.fix) + '</div></div>'
     + '<div class="act">' + (isH
-        ? '<button class="btn sm" onclick="openInv(' + invIndex + ', true)" type="button">' + esc(T('روح لبيانات الفاتورة', 'Go to invoice details')) + '</button>'
+        ? '<button class="btn sm" onclick="openInv(' + invIndex + ', true)" type="button">' + esc(T('انتقل إلى بيانات الفاتورة', 'Go to invoice details')) + '</button>'
         : '<button class="btn sm" onclick="showLine(' + invIndex + ',' + f.row + ')" type="button">' + esc(T('وريني السطر', 'Show me the row')) + '</button>')
     + '</div></div>';
 }

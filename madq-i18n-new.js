@@ -2347,3 +2347,62 @@
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
 })();
+
+/* سطر مكرر داخل الفاتورة. */
+(function () {
+  'use strict';
+  var T = {
+    fr: {
+      "سطر مكرر": "Ligne en double",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "La ligne {r} est identique à la ligne {f} : même code, quantité, prix et total. Le montant est compté deux fois.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Supprimez la ligne en double {r}, ou corrigez ses données s’il s’agit d’un autre article."
+    },
+    es: {
+      "سطر مكرر": "Fila duplicada",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "La fila {r} es idéntica a la fila {f}: mismo código, cantidad, precio y total. El importe se cuenta dos veces.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Elimine la fila duplicada {r} o corrija sus datos si es otro artículo."
+    },
+    de: {
+      "سطر مكرر": "Doppelte Zeile",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "Zeile {r} ist identisch mit Zeile {f}: gleicher Code, Menge, Preis und Summe. Der Betrag wird doppelt gezählt.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Löschen Sie die doppelte Zeile {r}, oder korrigieren Sie ihre Daten, wenn es ein anderer Artikel ist."
+    },
+    pt: {
+      "سطر مكرر": "Linha duplicada",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "A linha {r} é idêntica à linha {f}: mesmo código, quantidade, preço e total. O valor é contado duas vezes.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Apague a linha duplicada {r} ou corrija os dados se for outro artigo."
+    },
+    ru: {
+      "سطر مكرر": "Дублирующая строка",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "Строка {r} полностью совпадает со строкой {f}: тот же код, количество, цена и сумма. Сумма учитывается дважды.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Удалите дублирующую строку {r} или исправьте данные, если это другой товар."
+    },
+    tr: {
+      "سطر مكرر": "Yinelenen satır",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "{r}. satır {f}. satırla birebir aynı: aynı kod, miktar, fiyat ve toplam. Tutar iki kez sayılıyor.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Yinelenen {r}. satırı silin veya farklı bir kalemse verilerini düzeltin."
+    },
+    zh: {
+      "سطر مكرر": "重复行",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "第 {r} 行与第 {f} 行完全相同：代码、数量、单价和合计都一样。金额被计算了两次。",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "删除重复的第 {r} 行，或在其为不同品项时修正数据。"
+    },
+    hi: {
+      "سطر مكرر": "दोहराई गई पंक्ति",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "पंक्ति {r} पंक्ति {f} से पूरी तरह मिलती है: वही कोड, मात्रा, मूल्य और कुल। राशि दो बार गिनी गई है।",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "दोहराई गई पंक्ति {r} हटाएँ, या अलग मद होने पर उसका डेटा सुधारें।"
+    },
+    id: {
+      "سطر مكرر": "Baris ganda",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "Baris {r} identik dengan baris {f}: kode, jumlah, harga, dan total sama. Nilainya terhitung dua kali.",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "Hapus baris ganda {r}, atau perbaiki datanya bila itu barang lain."
+    },
+    ur: {
+      "سطر مكرر": "دہرائی گئی سطر",
+      "السطر {r} مطابق حرفيًا للسطر {f}: نفس الكود والكمية والسعر والإجمالي. المجموع محسوب مرتين.": "سطر {r} سطر {f} سے بالکل مطابق ہے: وہی کوڈ، مقدار، قیمت اور کل۔ رقم دو بار شمار ہوئی ہے۔",
+      "احذف السطر المكرر {r} أو صحّح بياناته لو كان صنفًا مختلفًا.": "دہرائی گئی سطر {r} حذف کریں، یا مختلف شے ہونے پر اس کا ڈیٹا درست کریں۔"
+    }
+  };
+  var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
+  Object.keys(T).forEach(function (l) { cat[l] = cat[l] || {}; Object.keys(T[l]).forEach(function (k) { if (!cat[l][k]) cat[l][k] = T[l][k]; }); });
+})();

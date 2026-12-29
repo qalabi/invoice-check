@@ -1399,27 +1399,26 @@ window.loadXLSX = function(){
   window.addEventListener('load', function(){
     setTimeout(async function(){
       try{
-        var r = await fetch('../tests/fixtures/test-invoice-errors.csv');
+        var r = await fetch('../tests/fixtures/test-invoice-errors.csv?x=2');
         var b = await r.blob();
         var f = new File([b], 'test-invoice-errors.csv', {type:'text/csv'});
         var inp = document.getElementById('file') || document.querySelector('input[type=file]');
         try {
           var dt = new DataTransfer(); dt.items.add(f);
           if (inp) { inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles:true})); }
-          else { await window.loadFiles([f]); }
-        } catch(e) { await window.loadFiles([f]); }
+          else { var b2=document.querySelector('#modeSeg .psegbtn[data-m="invoice"]'); if(b2) b2.click(); await new Promise(function(z){setTimeout(z,300)}); await window.loadFiles([f]); }
+        } catch(e) { var b2=document.querySelector('#modeSeg .psegbtn[data-m="invoice"]'); if(b2) b2.click(); await new Promise(function(z){setTimeout(z,300)}); await window.loadFiles([f]); }
         for (var i=0;i<30;i++){
           await new Promise(function(x){ setTimeout(x, 400); });
           if (window.S && S.invoices && S.invoices.length) break;
         }
-        var inv = (window.S && S.invoices && S.invoices[0]) ? S.invoices[0] : null;
-        if(!inv){ out({error:'no invoice'}); return; }
         out({
-          rows: (inv.lines||[]).length,
-          mapping: inv.mapping,
-          hdr: inv.hdr,
-          findings: (inv.findings||[]).map(function(f){ return {sev:f.sev, type:f.type, row:f.row, fix:f.fix, why:(f.why||'').slice(0,120)}; }),
-          lines: (inv.lines||[]).slice(0,8)
+          screen: (document.querySelector('.screen.on')||{}).id,
+          err: (document.getElementById('loadErr')||{}).textContent||null,
+          verdict: (document.getElementById('verdict')||{}).innerText,
+          count: (document.getElementById('issueCount')||{}).textContent,
+          stats: (document.getElementById('stats')||{}).innerText,
+          issues: (document.getElementById('issues')||{}).innerText ? document.getElementById('issues').innerText.slice(0,1500) : null
         });
       }catch(e){ out({error:String(e && e.message)}); }
     }, 800);
