@@ -278,7 +278,7 @@
       'th,td{border:1px solid #dfe4e0;padding:7px;text-align:right;vertical-align:top}th{background:#f2f5f2}small{color:#5c6a63}</style></head><body>' +
       '<h1>تقرير فحص فاتورة Peppol BIS Billing 3.0</h1>' +
       '<p>الملف: ' + esc(current.name) + '<br>رقم الفاتورة: ' + esc(m.invoiceNumber || '—') +
-      '<br>التاريخ: ' + new Date().toLocaleString('ar-EG') +
+      '<br>التاريخ: ' + new Date().toLocaleString('ar-u-nu-latn') +
       '<br>النتيجة: ' + rep.counts.errors + ' مخالفة و' + rep.counts.warnings + ' تحذير.</p>' +
       '<table><thead><tr><th>الشدة</th><th>القاعدة</th><th>المسار</th><th>التفاصيل</th><th>المصدر</th></tr></thead><tbody>' +
       rows + '</tbody></table>' +

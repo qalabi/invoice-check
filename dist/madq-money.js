@@ -20,7 +20,7 @@ window.MQMONEY = (function () {
   function cur(v) { var c = String(v == null ? '' : v).trim(); return c ? c.toUpperCase() : base(); }
   function num(n) {
     if (n == null || n === '' || isNaN(n)) return '0';
-    return Number(n).toLocaleString(lang() === 'ar' ? 'ar-EG' : 'en-US', { maximumFractionDigits: 2 })
+    return Number(n).toLocaleString(lang() === 'ar' ? 'ar-u-nu-latn' : 'en-US', { maximumFractionDigits: 2 })
       .replace(/\u061c/g, '');
   }
   function fmt(n, c) { return num(n) + ' ' + cur(c); }
