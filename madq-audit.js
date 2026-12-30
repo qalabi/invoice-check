@@ -198,6 +198,28 @@
     };
   }
 
+  /* ---------- الدفعة: تقرير لكل فاتورة + ملخص ---------- */
+  function labelOf(inv, i) {
+    var no = (inv.hdr && (inv.hdr.invoiceNo || inv.hdr.invoiceNo === 0)) ? inv.hdr.invoiceNo : '';
+    var name = inv.fileName || ('#' + (i + 1));
+    return (no ? no + ' · ' : '') + name;
+  }
+
+  function buildBatch(invoices) {
+    var list = (invoices || []).map(function (inv, i) {
+      var r = build(inv);
+      var c = { ok: 0, warn: 0, bad: 0, missing: 0 };
+      r.items.forEach(function (it) { c[it.status] = (c[it.status] || 0) + 1; });
+      return { label: labelOf(inv, i), items: r.items, counts: c, source: r.source };
+    });
+    var sum = { files: list.length, ok: 0, warn: 0, bad: 0, missing: 0, clean: 0 };
+    list.forEach(function (x) {
+      sum.ok += x.counts.ok; sum.warn += x.counts.warn; sum.bad += x.counts.bad; sum.missing += x.counts.missing;
+      if (!x.counts.bad && !x.counts.missing) sum.clean++;
+    });
+    return { summary: sum, per: list };
+  }
+
   /* ---------- الرسم ---------- */
   var STATUS_TXT = {
     ok: function () { return T('سليم', 'ok'); },
@@ -210,8 +232,10 @@
     if (typeof document === 'undefined') return;
     var host = document.getElementById('auditOut');
     if (!host) return;
-    var inv = (typeof S !== 'undefined' && S && S.invoices && S.invoices[S.cur]) ? S.invoices[S.cur] : null;
-    if (!inv) { host.innerHTML = ''; return; }
+    var invs = (typeof S !== 'undefined' && S && S.invoices) ? S.invoices : [];
+    if (!invs.length) { host.innerHTML = ''; return; }
+    if (invs.length > 1) return renderBatch(host, invs);
+    var inv = invs[(typeof S !== 'undefined' && S.cur) || 0] || invs[0];
     var r = build(inv);
     var counts = { ok: 0, warn: 0, bad: 0, missing: 0 };
     r.items.forEach(function (i) { counts[i.status] = (counts[i.status] || 0) + 1; });
@@ -242,7 +266,45 @@
     host.innerHTML = '<div class="card" style="padding:14px 16px">' + head + body + '</div>';
   }
 
-  window.MQ_AUDIT = { build: build, render: render };
+  function itemRow(i) {
+    var ev = (i.evidence || []).map(function (e) {
+      return '<tr><td>' + esc(e.label) + '</td><td style="text-align:start">' + esc(e.value) + '</td><td class="muted">' + esc(e.where) + '</td></tr>';
+    }).join('');
+    return '<div class="audit-item" style="border-top:1px solid var(--line-2,#e6e8ec);padding:8px 0">' +
+      '<div style="display:flex;gap:8px;align-items:flex-start">' +
+      '<span class="chip ' + (i.status === 'ok' ? 'ok' : i.status === 'bad' ? 'err' : i.status === 'missing' ? 'warn' : 'info') + '">' + esc(STATUS_TXT[i.status]()) + '</span>' +
+      '<div style="flex:1"><div>' + esc(i.title) + '</div>' +
+      (i.note ? '<div class="muted" style="font-size:12px;margin-top:2px">' + esc(i.note) + '</div>' : '') +
+      (ev ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12.5px">' + esc(T('من فين الرقم', 'Where the figure comes from')) + '</summary>' +
+            '<table class="tbl" style="margin-top:6px"><thead><tr><th>' + esc(T('البند', 'Item')) + '</th><th>' + esc(T('القيمة', 'Value')) + '</th><th>' + esc(T('المصدر في الملف', 'Source in the file')) + '</th></tr></thead><tbody>' + ev + '</tbody></table></details>' : '') +
+      '</div></div></div>';
+  }
+
+  function renderBatch(host, invs) {
+    var b = buildBatch(invs);
+    var s = b.summary;
+    var head = '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+      '<h2 class="sec">' + esc(T('التقرير الموحّد للدفعة', 'Unified batch report')) + '</h2>' +
+      '<span class="chip info">' + esc(T('كل رقم متتبَّع لسطره', 'Every figure traced to its row')) + '</span></div>' +
+      '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' +
+      esc(T(s.files + ' فاتورة في الدفعة · ' + s.clean + ' سليمة بالكامل · ' + s.bad + ' مخالف · ' + s.missing + ' ناقص · ' + s.warn + ' للمراجعة.',
+             s.files + ' invoices in the batch · ' + s.clean + ' fully clean · ' + s.bad + ' mismatch · ' + s.missing + ' missing · ' + s.warn + ' to review.')) + '</div>';
+
+    var body = b.per.map(function (x) {
+      var open = (x.counts.bad || x.counts.missing) ? ' open' : '';
+      return '<details class="audit-inv" style="border-top:1px solid var(--line-2,#e6e8ec);padding:8px 0"' + open + '>' +
+        '<summary style="cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+        '<strong>' + esc(x.label) + '</strong>' +
+        '<span class="chip ' + (x.counts.bad ? 'err' : x.counts.missing ? 'warn' : 'ok') + '">' +
+        esc(T(x.counts.bad + ' مخالف · ' + x.counts.missing + ' ناقص · ' + x.counts.warn + ' للمراجعة · ' + x.counts.ok + ' سليم',
+               x.counts.bad + ' mismatch · ' + x.counts.missing + ' missing · ' + x.counts.warn + ' to review · ' + x.counts.ok + ' ok')) +
+        '</span></summary>' + x.items.map(itemRow).join('') + '</details>';
+    }).join('');
+
+    host.innerHTML = '<div class="card" style="padding:14px 16px">' + head + body + '</div>';
+  }
+
+  window.MQ_AUDIT = { build: build, buildBatch: buildBatch, render: render };
 
   if (typeof document !== 'undefined') {
     var lastSig = '';

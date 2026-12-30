@@ -1379,6 +1379,7 @@ function setSteps(){
     batch: S.invoices.length > 1,
     sheet: !!(inv && inv.lines.length),
     issues: S.invoices.some(i => i.checked),
+    invoices: S.invoices.some(i => i.checked),
     review: !!(inv && inv.checked),
     file: !!(S.file && S.file.sheets && S.file.sheets.length),
     'co-map': !!S.co,
