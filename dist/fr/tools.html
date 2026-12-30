@@ -1476,6 +1476,17 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
   <section id="s-mv-opt" class="screen"></section>
   <section id="s-mv-audit" class="screen"></section>
 
+
+    <div class="card" style="padding:16px 18px;margin-bottom:14px">
+      <h2 class="sec" style="margin:0 0 10px"><span class="i18n-ar">كل الأدوات في نظرة</span><span class="i18n-en">All tools at a glance</span></h2>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" data-id-go="upload"><b><span class="i18n-ar">فحص فاتورة</span><span class="i18n-en">Check an invoice</span></b><i><span class="i18n-ar">PDF أو صورة</span><span class="i18n-en">PDF or a picture</span></i></button>
+        <button type="button" class="btn sm" data-id-go="issues"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">تحليل المخاطر</span><span class="i18n-en">Risk analysis</span></i></button>
+        <button type="button" class="btn sm" data-id-go="sheet"><b><span class="i18n-ar">تدقيق الحسابات</span><span class="i18n-en">Audit the figures</span></b><i><span class="i18n-ar">ضرائب ومجاميع</span><span class="i18n-en">Tax and totals</span></i></button>
+        <button type="button" class="btn sm" data-id-go="review"><b><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></b><i><span class="i18n-ar">نتائج وتحليلات</span><span class="i18n-en">Results and analysis</span></i></button>
+      </div>
+    </div>
+
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقق — أداة تفحص ملفاتك قبل اعتمادها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/api/">API</a>
@@ -1533,20 +1544,11 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-spans.js?v=15"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-verdict.js?v=1"></script>
 
-    <div class="card" style="padding:16px 18px;margin-bottom:14px">
-      <h2 class="sec" style="margin:0 0 10px"><span class="i18n-ar">كل الأدوات في نظرة</span><span class="i18n-en">Start here</span></h2>
-      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn sm" data-id-go="upload"><b><span class="i18n-ar">فحص فاتورة</span><span class="i18n-en">Check an invoice</span></b><i><span class="i18n-ar">PDF أو صورة</span><span class="i18n-en">PDF or a picture</span></i></button>
-        <button type="button" class="btn sm" data-id-go="issues"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">تحليل المخاطر</span><span class="i18n-en">Risk analysis</span></i></button>
-        <button type="button" class="btn sm" data-id-go="sheet"><b><span class="i18n-ar">تدقيق الحسابات</span><span class="i18n-en">Audit the figures</span></b><i><span class="i18n-ar">ضرائب ومجاميع</span><span class="i18n-en">Tax and totals</span></i></button>
-        <button type="button" class="btn sm" data-id-go="review"><b><span class="i18n-ar">التقارير</span><span class="i18n-en">Reports</span></b><i><span class="i18n-ar">نتائج وتحليلات</span><span class="i18n-en">Results and analysis</span></i></button>
-      </div>
-    </div>
 
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=175"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=176"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-dates.js?v=1"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=128"></script>
