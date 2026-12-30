@@ -1513,6 +1513,12 @@ function codeFinding(l, prof){
       why: T('الكود {n} خانة، وملف «{p}» يقول {m} خانة.', 'The code is {n} digits, and the "{p}" profile says {m} digits.', {n: a.clean.length, p: from, m: need}),
       fix: T('راجع الكود: لازم يكون {m} خانة بالضبط.', 'Check the code: it must be exactly {m} digits.', {m: need})};
   }
+  /* حرف O أو I أو l بدل رقم: الصفحة كانت بتحوّلهم بصمت، وما كانتش تقول للعميل إن الكود مكتوب غلط. */
+  if (a.hadO){
+    return {sev:'warn', type: T('حرف O بدل صفر', 'Letter O instead of zero'), from:from,
+      why: T('الكود مكتوب فيه حرف O («{c}») — غالبًا الصفر اتكتب O، والنظام قراه صفرًا.', 'The code contains the letter O ("{c}") — most likely a zero typed as O, and the system read it as zero.', {c: String(l.code)}),
+      fix: T('اكتب الكود أرقامًا فقط: {v}', 'Write the code in digits only: {v}', {v: a.clean})};
+  }
   const codeRules = !!(Number(p.codeLen) || p.codeNumeric || (p.checkScheme && p.checkScheme !== 'none'));
   const shapeFrom = codeRules ? from : '';
   /* كود مركّب بصيغة <حرفين>-<٩ أرقام>-<كود داخلي>: الشرطة جزء من الكود نفسه، فمنعلّمهاش غلط
@@ -6655,7 +6661,7 @@ function renderVerdictInv(){
       fmt('The invoices come to {t}. No row has an arithmetic error or missing data.', {t: money0(D.totalVal)})) : '';
   }
 
-  /* الترتيب: ماذا التي تبدأ بيه */
+  /* الترتيب: ما الذي تبدأ به */
   const steps = [];
   D.types.filter(t => t.bad).slice(0, 2).forEach(t => {
     steps.push(VS('verdict.stepBlock', {type: t.type, rows: t.rows},
