@@ -263,7 +263,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <section class="card secwrap" id="platformSections" style="margin-bottom:14px;padding:14px">
       <div class="secwrap-h"><b><span class="i18n-ar">أقسام المنصة</span><span class="i18n-en">Platform sections</span></b><i><span class="i18n-ar">ستة أقسام. كل قسم يفتح الأداة التي تنفّذه فعليًا — لا شيء هنا للعرض فقط.</span><span class="i18n-en">Six sections. Each opens the tool that actually does the work — nothing here is for display only.</span></i></div>
       <div class="secgrid">
-      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">سطر مكرر، فاتورة مكررة، تغيّر بيانات مورد، مبلغ شاذ — من نفس فحص الفواتير.</span><span class="i18n-en">Duplicate lines, duplicate invoices, changed supplier details, unusual amounts — from the same invoice check.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">افحص فاتورة</span><span class="i18n-en">Check an invoice</span></button></div></div>
+      <div class="sec"><div class="sec-h"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">سطر مكرر، كود مكرر، وفاتورة مكررة داخل الدفعة — من نفس فحص الفواتير.</span><span class="i18n-en">Duplicate lines, duplicate invoices, changed supplier details, unusual amounts — from the same invoice check.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">افحص فاتورة</span><span class="i18n-en">Check an invoice</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء الفواتير</span><span class="i18n-en">Invoice intelligence</span></b><i><span class="i18n-ar">فاتورة أو صورة أو PDF أو ملف إلكتروني، والحساب يتفحص من الملف نفسه.</span><span class="i18n-en">Invoice, photo, PDF or e-invoice file; the arithmetic is checked from the file itself.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">فحص فواتير</span><span class="i18n-en">Invoice check</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">مراقبة الأسعار</span><span class="i18n-en">Price watch</span></b><i><span class="i18n-ar">قارن سعر كل سطر في الفاتورة بسعر متفق عليه من ملف، أو بآخر سعر لنفس الصنف من نفس المورد.</span><span class="i18n-en">Compare each invoice line with an agreed price from a file, or the last price for the same item from the same supplier.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="prices"><span class="i18n-ar">افتح المراقبة</span><span class="i18n-en">Open price watch</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء المخزون</span><span class="i18n-en">Inventory intelligence</span></b><i><span class="i18n-ar">أصناف وحركة ومرتجع، والرصيد يتحسب من الحركة.</span><span class="i18n-en">Items, movements and returns; the balance is computed from the movements.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="inventory"><span class="i18n-ar">المخزون</span><span class="i18n-en">Inventory</span></button><button type="button" class="secb" data-sec="returns"><span class="i18n-ar">المرتجعات</span><span class="i18n-en">Returns</span></button><button type="button" class="secb" data-sec="purchases"><span class="i18n-ar">المشتريات</span><span class="i18n-en">Purchases</span></button></div></div>
@@ -422,6 +422,9 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <li><span class="n">9</span><span><b>بيانات الفاتورة</b> — رقم الفاتورة، التاريخ (وشكله)، اسم العميل، والرقم الضريبي (طوله وشكله حسب معايير الفحص).</span></li>
         <li><span class="n">10</span><span><b>إجماليات الفاتورة</b> — غير مطابقة لمجموع السطور.</span></li>
         <li><span class="n">11</span><span><b>حروف ومسافات غير طبيعية</b> — حروف مخفية أو تالفة في الوصف أو الكود أو الاسم.</span></li>
+        <li><span class="n">12</span><span><b>سطر مكرر</b> — سطر مطابق لسطر آخر في نفس الفاتورة، مع رقم السطر الأصلي.</span></li>
+        <li><span class="n">13</span><span><b>كود مكرر</b> — كود الصنف متكرر بأكثر من وصف في نفس الملف.</span></li>
+        <li><span class="n">14</span><span><b>فاتورة مكررة في الدفعة</b> — نفس الفاتورة موجودة مرتين بين الملفات المرفوعة، مع تحديد النسخة الأصلية.</span></li>
       </ul>
       <div class="note">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
@@ -1548,7 +1551,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-pdf.js?v=1" defer></script>
 <script src="https://qalabi.github.io/invoice-check/madq-pay.js?v=4" defer></script>
 <script src="https://qalabi.github.io/invoice-check/reader.js?v=4"></script>
-<script src="https://qalabi.github.io/invoice-check/app.js?v=176"></script>
+<script src="https://qalabi.github.io/invoice-check/app.js?v=177"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-dates.js?v=1"></script>
 
 <script src="https://qalabi.github.io/invoice-check/app2.js?v=128"></script>
