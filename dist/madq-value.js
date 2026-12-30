@@ -123,7 +123,7 @@
     if (rule.g === 'invoice') { out.amt = grossOf(inv); out.basis = T('قيمة الفاتورة كلها', 'the whole invoice value'); return out; }
     if (rule.g === 'vat') {
       var v = nz((s.expVat != null) ? s.expVat : s.vat);
-      out.amt = v; out.basis = T('الضريبة التي لن تتخصم', 'VAT that will not be deducted'); return out;
+      out.amt = v; out.basis = T('الضريبة التي لن تُخصم', 'VAT that will not be deducted'); return out;
     }
     if (rule.g === 'line') {
       var val = Math.abs(netOf(l));
@@ -320,7 +320,7 @@
       : '')
       + '<div class="mv-fixrow mv-noprint">'
       + '<button class="btn primary mv-fixbtn" id="mvFix" type="button">' + E(T('نزّل الملف المصحّح', 'Download the corrected file')) + '</button>'
-      + '<span class="mv-fixnote">' + E(T('ملف واحد جاهز لإعادة الرفع: الحسابات والأكواد التي الأداة تعرفها بتتصحح، والتي محتاج إدخال منك متعلّم عليه.', 'One file ready to re-upload: the arithmetic and the codes the tool can fix are corrected, and whatever needs your input is marked.')) + '</span>'
+      + '<span class="mv-fixnote">' + E(T('ملف واحد جاهز لإعادة الرفع: الحسابات والأكواد التي الأداة تعرفها بتتصحح، وما يحتاج إدخالًا منك معلَّم عليه.', 'One file ready to re-upload: the arithmetic and the codes the tool can fix are corrected, and whatever needs your input is marked.')) + '</span>'
       + '</div>'
       + '<div class="mv-bar mv-noprint">'
       + '<button class="btn" id="mvExec" type="button">' + E(T('تقرير تنفيذي (PDF)', 'Executive report (PDF)')) + '</button>'
@@ -426,16 +426,16 @@
       var best = null, bestN = -1;
       list.forEach(function (i) { (i.lines || []).forEach(function (l) { var n = (i.findings || []).filter(function (f) { return f.row === l.rowNo; }).length; if (n > bestN) { bestN = n; best = { l: l, i: i }; } }); });
       if (!best) return T('لا يوجد سطور.', 'No rows.');
-      return T('السطر التي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
+      return T('السطر الذي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
     }
     if (/ملاحظ|مشاكل|أخطاء|notes|issues|errors/.test(s)) {
       return T('الملاحظات {f}، منها {b} خطأ مؤكد. المبلغ المعرّض للخطر {e}.', '{f} notes, {b} confirmed errors. Money exposed {e}.', { f: F.findings, b: F.bad, e: fm(F.money.exposure, inv) });
     }
     if (/صحّح|اصلح|fix|correct/.test(s)) {
-      return T('اضغط «نزّل الملف المصحّح» فوق: بيتنزّل ملف فيه السطور بعد تصحيح الحسابات والأكواد التي الأداة تعرفها، والتي محتاج إدخال منك متعلّم عليه.',
+      return T('اضغط «نزّل الملف المصحّح» فوق: بيتنزّل ملف فيه السطور بعد تصحيح الحسابات والأكواد التي الأداة تعرفها، وما يحتاج إدخالًا منك معلَّم عليه.',
         'Press "Download the corrected file": it comes with the arithmetic and the codes the tool can fix already corrected, and the cells that need your input are marked.');
     }
-    return T('الأرقام التي عندي من الملف: {n} فاتورة، إجمالي {t}، ضريبة {v}، {f} ملاحظة، والمبلغ المعرّض للخطر {e}. اسأل عن أي واحد فيهم.',
+    return T('الأرقام التي لديّ من الملف: {n} فاتورة، إجمالي {t}، ضريبة {v}، {f} ملاحظة، والمبلغ المعرّض للخطر {e}. اسأل عن أي واحد فيهم.',
       'What I have from the file: {n} invoice(s), total {t}, VAT {v}, {f} notes, money exposed {e}. Ask about any of them.',
       { n: F.invoices, t: fm(F.net, inv), v: fm(F.vat, inv), f: F.findings, e: fm(F.money.exposure, inv) });
   }
@@ -478,7 +478,7 @@
       var dp = dpI(inv), rate = effRate(inv), cur = curI(inv);
       var head = [T('السطر', 'Row'), T('كود الصنف', 'Item code'), T('الوصف', 'Description'), T('الوحدة', 'Unit'),
         T('الكمية', 'Qty'), T('سعر الوحدة', 'Unit price'), T('الخصم', 'Discount'),
-        T('إجمالي السطر', 'Line total'), T('ضريبة السطر', 'Line VAT'), T('الحالة', 'Status'), T('ماذا التي اتصلح', 'What was fixed')];
+        T('إجمالي السطر', 'Line total'), T('ضريبة السطر', 'Line VAT'), T('الحالة', 'Status'), T('ما الذي أُصلح', 'What was fixed')];
       var rows = [head];
       var fixedN = 0, needN = 0, okN = 0;
       inv.lines.forEach(function (l) {
@@ -623,7 +623,7 @@
       + '<span class="chip ok">' + E(T('اعتمد {n}', 'Approved {n}', { n: appr })) + '</span>'
       + '<span class="chip bad">' + E(T('رفض {n}', 'Rejected {n}', { n: rej })) + '</span>'
       + '<div style="flex:1"></div><button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض بيتسجل بوقته واسم التي راجع والمبلغ التي كان على المحك. السجل على الجهاز هذا فقط.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض بيتسجل بوقته واسم من راجع والمبلغ الذي كان على المحك. السجل على الجهاز هذا فقط.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
       + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr><th>' + E(T('الوقت', 'When')) + '</th><th>' + E(T('الفاتورة', 'Invoice')) + '</th><th>' + E(T('الملف', 'File')) + '</th><th>' + E(T('المراجع', 'Reviewer')) + '</th><th>' + E(T('القرار', 'Decision')) + '</th><th>' + E(T('ملاحظة', 'Note')) + '</th><th class="num">' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '</div>';
     bindGoExt(el);
@@ -725,7 +725,7 @@
     }
     var cur = m.cur || '';
     var bullets = [];
-    bullets.push(T('قيمة الفواتير التي اتفحصت {v}{c}، والضريبة {t}.', 'Invoices checked {v}{c}, VAT {t}.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '', t: fm(now.vat, inv) }));
+    bullets.push(T('قيمة الفواتير التي فُحصت {v}{c}، والضريبة {t}.', 'Invoices checked {v}{c}, VAT {t}.', { v: fm(now.net || 0, inv), c: cur ? ' ' + cur : '', t: fm(now.vat, inv) }));
     bullets.push(T('المال على المحك {r}، منها فروق حسابية {a}.', 'Money at stake {r}, of which arithmetic gaps {a}.', { r: fm(m.total, inv), a: fm(m.arith, inv) }));
     bullets.push(T('{n} ملاحظة على {f} فاتورة، منها {b} خطأ مؤكد.', '{n} notes across {f} invoice(s), {b} confirmed errors.', { n: (now.findings || list.reduce(function (a, i) { return a + i.findings.length; }, 0)), f: (now.invoices || list.length), b: (now.bad || list.reduce(function (a, i) { return a + i.findings.filter(function (x) { return x.sev === 'bad'; }).length; }, 0)) }));
     if (tops.length) bullets.push(T('أكبر بند: {t} بمبلغ {a}.', 'Biggest item: {t}, {a}.', { t: tops[0].type, a: fmc(tops[0].amt, inv) }));
@@ -946,7 +946,7 @@
           'Seasonality is included: month {a} runs {p}% above trend and month {b} {q}% below.',
           { a: bestM, p: Math.round((res.seasonal[bestM] - 1) * 1000) / 10, b: worstM, q: Math.round((1 - res.seasonal[worstM]) * 1000) / 10 });
       } else {
-        se = T('الموسمية محتاجة 12 شهر على الأقل لكي تتحسب؛ التي عندك {n} شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
+        se = T('الموسمية محتاجة 12 شهر على الأقل لكي تتحسب؛ لديك {n} شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
       }
       out = '<div class="mv-bars">' + bars + '</div>'
         + '<div class="mv-verdict"><b>' + E(T('التوقع: ', 'Forecast: ')) + '</b>'
@@ -1117,7 +1117,7 @@
           + '<td class="num">' + E(String(sol.plan[i])) + '</td>'
           + '<td class="num">' + E(fm(sol.plan[i] * (nz(it.price) - nz(it.cost)))) + '</td></tr>';
       }).join('');
-      body = '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الميزانية التي معاك، وتكلفة وسعر وأقصى كمية لكل صنف. المحرك يوزّع الميزانية على أعلى ربح.', 'Your budget, and each item cost, price and maximum quantity. The engine spreads the budget for the highest profit.')) + '</div>'
+      body = '<div class="muted" style="font-size:12.5px;margin:6px 0 10px">' + E(T('الميزانية المتوفرة لديك، وتكلفة وسعر وأقصى كمية لكل صنف. المحرك يوزّع الميزانية على أعلى ربح.', 'Your budget, and each item cost, price and maximum quantity. The engine spreads the budget for the highest profit.')) + '</div>'
         + '<div class="mv-grid" style="max-width:280px;margin-bottom:10px"><label>' + E(T('الميزانية', 'Budget')) + '</label><input id="mvMixBud" type="number" step="any" value="' + E(mx.budget) + '"></div>'
         + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr><th>' + E(T('الصنف', 'Item')) + '</th><th>' + E(T('التكلفة', 'Cost')) + '</th><th>' + E(T('سعر البيع', 'Price')) + '</th><th>' + E(T('أقصى كمية', 'Max qty')) + '</th><th class="num">' + E(T('الكمية في الخطة', 'Planned qty')) + '</th><th class="num">' + E(T('ربحها', 'Profit')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         + '<div class="mv-verdict"><b>' + E(T('أفضل مزيج لقيته: ', 'Best mix found: ')) + '</b>'

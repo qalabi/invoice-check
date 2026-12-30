@@ -149,7 +149,7 @@
     var h = '';
     h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة محتاجة مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('لا يوجد علامة خطر', 'No risk flag'))) + '</span></div>';
     if (!rows.length) {
-      h += '<p class="dwhy">' + E(T('لا يوجد تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير التي اتفحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
+      h += '<p class="dwhy">' + E(T('لا يوجد تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير التي فُحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
     } else {
       h += '<ul class="flist">';
       rows.slice(0, 6).forEach(function (r) {

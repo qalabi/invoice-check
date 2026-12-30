@@ -180,7 +180,7 @@
 
     var out = document.getElementById('payOut');
     function run(payments, keepForced) {
-      if (!payments.length) { out.innerHTML = '<div class="muted">' + esc(T('لا يوجد دفعات مقروءة في التي دخلته.', 'No readable payments in what you entered.')) + '</div>'; return; }
+      if (!payments.length) { out.innerHTML = '<div class="muted">' + esc(T('لا يوجد دفعات مقروءة في ما أدخلته.', 'No readable payments in what you entered.')) + '</div>'; return; }
       PAY = payments;
       if (!keepForced) FORCED = {};
       var res = reconcile(invs, payments, FORCED);
@@ -207,7 +207,7 @@
       html += '</tbody></table></div>';
       if (res.candidates && res.candidates.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #2b6cb0"><b>'
-          + esc(T('مرشّحات — إنت التي تقرر', 'Candidates — you decide')) + '</b>'
+          + esc(T('مرشّحات — أنت من يقرر', 'Candidates — you decide')) + '</b>'
           + '<div class="muted" style="margin:6px 0 10px">' + esc(T('دفعات غير متطابقة بالرقم، وربما تخص إحدى الفواتير. نحن لا نضعها وحدنا — اضغط «طبّق» إذا كان صحيحًا.', 'Payments that did not match by number, with an invoice that may belong to them. We do not apply them on our own — press Apply if it is right.')) + '</div>';
         res.candidates.forEach(function (c) {
           html += '<div style="margin:10px 0;padding:10px;border:1px solid #e6e2da;border-radius:10px">'
@@ -230,7 +230,7 @@
       if (res.unmatched.length) {
         html += '<div class="card" style="padding:12px 14px;margin-top:12px;border-left:3px solid #b45309"><b>' + esc(T('دفعات ما اتطابقتش', 'Payments that did not match')) + ' (' + res.unmatched.length + ')</b><ul style="margin:8px 0 0;padding-inline-start:20px">'
           + res.unmatched.map(function (u) { return '<li dir="auto">' + esc(((u.p && u.p.id) || T('بدون رقم', 'no number')) + ' — ' + money(u.p ? u.p.amount : 0)) + '</li>'; }).join('')
-          + '</ul><div class="muted" style="margin-top:6px">' + esc(T('لا نخمّن: الدفعة التي غير متأكدين منها تظهر هنا وغير تُحسب على أي فاتورة.', 'We do not guess: a payment we are not sure about shows here and is not counted against any invoice.')) + '</div></div>';
+          + '</ul><div class="muted" style="margin-top:6px">' + esc(T('لا نخمّن: الدفعة التي لسنا متأكدين منها تظهر هنا ولا تُحسب على أي فاتورة.', 'We do not guess: a payment we are not sure about shows here and is not counted against any invoice.')) + '</div></div>';
       }
       out.innerHTML = html;
       Array.prototype.forEach.call(out.querySelectorAll('button[data-pi]'), function (b) {

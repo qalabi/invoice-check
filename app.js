@@ -210,15 +210,15 @@ function detectHTML(){
     + '<select id="dtSel" class="dtsel" onchange="detectPick(this.value)">' + opts + '</select>';
   if (!d.country){
     const weak = d.confidence === 'low'
-      ? T('الإشارات التي في الملف متعادلة أو ضعيفة، فغير هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
+      ? T('الإشارات ما في الملف متعادلة أو ضعيفة، فغير هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
       : T('لا يوجد إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
     const savedNote = savedFromFile;
     const applied = (pNow && pNow.key !== 'custom')
       ? T('القواعد المطبقة الآن: معايير «', 'Rules now applied: "') + profName(pNow) + T('» — ', '" — ')
         + (savedNote ? T('محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف. ', 'saved from an earlier file with the same columns, not from detection. ')
                      : T('غير من التعرّف. ', 'not from detection. '))
-        + T('تقدر تغيّرها من القايمة التي فوق.', 'You can change it from the list above.')
-      : T('الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة التي فوق.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.');
+        + T('تقدر تغيّرها من القائمة أعلاه.', 'You can change it from the list above.')
+      : T('الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القائمة أعلاه.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.');
     return '<div class="dtcard unknown"><div class="dthead">'
       + '<span class="chip warn">' + esc(T('غير عارف بلد الفاتورة', 'Invoice country not detected')) + '</span>'
       + stdChip + '<div style="flex:1"></div>' + sel + '</div>'
@@ -1278,7 +1278,7 @@ function renderMap(){
     + (S.invoices.length > 1 ? ' · ' + T('فاتورة {a} من {b}', 'invoice {a} of {b}', {a: S.cur + 1, b: S.invoices.length}) : '');
   fillInvSelect($('mapInvSel'), S.cur, i => { S.cur = i; renderMap(); renderHdrForm(); });
   $('sheetWrap').classList.add('hidden');
-  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة التي حفظتها سابقًا لنفس العناوين — عدّله لو محتاج.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
+  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله لو محتاج.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
 
   const grid = $('mapGrid');
   grid.innerHTML = FIELDS.map(f => {
@@ -1802,7 +1802,7 @@ function runChecks(inv){
     findings.push({scope:'header', sev:'bad', type: T('ضريبة الفاتورة غير مطابقة', 'Invoice VAT does not match'), from:prof.name,
       why:whyVat,
       fix: T('اجعل ضريبة الفاتورة {v}', 'Set the invoice VAT to {v}', {v: money(sumVat, dp)})
-        + (vatFromLines && Math.abs(sumVat - expVat) > Math.max(tol, 0.05) ? T('، وراجع ضريبة السطور التي غير {p}%', ', and check the lines whose VAT is not {p}%', {p: rateN}) : '') + '.'});
+        + (vatFromLines && Math.abs(sumVat - expVat) > Math.max(tol, 0.05) ? T('، وراجع ضريبة السطور التي ليست {p}%', ', and check the lines whose VAT is not {p}%', {p: rateN}) : '') + '.'});
   }
   if (statedGross != null){
     const grossNet = (statedNet != null ? statedNet : sumNet);
@@ -2183,7 +2183,7 @@ function profReportBlock(list){
     + '<span class="muted" style="font-size:12.5px">' + esc(profShort(g.p)) + '</span></div>'
     + (g.skipped.length
         ? '<div class="skipped"><b>' + esc(T('فحوص اتخطت لكي معايير الفحص:', 'Checks skipped because of the country profile:')) + '</b><ul>' + g.skipped.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></div>'
-        : '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('كل الفحوص اشتغلت — معايير الفحص فيه كل القيم التي محتاجاها.', 'All checks ran — the country profile has every value they need.')) + '</div>')
+        : '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('كل الفحوص اشتغلت — معايير الفحص فيه كل القيم التي تحتاجها.', 'All checks ran — the country profile has every value they need.')) + '</div>')
     + (profNote(g.p) ? '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(profNote(g.p)) + '</div>' : '')
     + (profSources(g.p) ? '<div class="muted" style="font-size:11.5px;margin-top:3px">' + esc(profSources(g.p)) + '</div>' : '')
     + '</div>').join('');
@@ -2749,7 +2749,7 @@ function markChecked(){
   cb.classList.add('scan');
   cb.querySelector('.txt').innerHTML = '<b>' + esc(T('خلص الفحص:', 'Check done:')) + '</b> ' + T('{n} على {r}', '{n} across {r}', {n: noteCount(inv.findings.length), r: rowCount(inv.lines.length)})
     + (badRows ? T(' — {n} سطر فيهم مشاكل.', ' — {n} rows have problems.', {n: badRows}) : T(' — لا توجد مشاكل.', ' — no problems.'))
-    + '<br><span style="color:var(--ink2);font-size:12.5px">' + esc(T('كل ملاحظة مكتوب جنبها سببها والإجراء المطلوب. الملاحظات التي على بيانات الفاتورة فوق في خطوة الأعمدة.', 'Every note shows its reason and the action needed. Notes about the invoice details are up in the columns step.')) + '</span>';
+    + '<br><span style="color:var(--ink2);font-size:12.5px">' + esc(T('كل ملاحظة مكتوب جنبها سببها والإجراء المطلوب. الملاحظات التي على بيانات الفاتورة أعلاه في خطوة الأعمدة.', 'Every note shows its reason and the action needed. Notes about the invoice details are up in the columns step.')) + '</span>';
   const b2 = $('btnCheck2');
   b2.textContent = T('انظر الملاحظات ({n})', 'See the notes ({n})', {n: inv.findings.length});
   b2.onclick = () => go('issues');
@@ -3224,12 +3224,12 @@ function applyConstraint(out, nums){
   if (nums.textCount > nums.length){
     out.status = 'notEval';
     out.condOk = false;
-    out.why = T('الشرط رقمي، والعمود التي طابقته فيه نص غير أرقام{e}، فمقدرتش أقيّم الشرط بدل ما أخمّن.', 'The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.', {e: nums.textSample ? T(' (مثال: «' + nums.textSample + '»)', ' (example: "' + nums.textSample + '")') : ''});
+    out.why = T('الشرط رقمي، والعمود الذي طابقته فيه نص غير أرقام{e}، فمقدرتش أقيّم الشرط بدل ما أخمّن.', 'The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.', {e: nums.textSample ? T(' (مثال: «' + nums.textSample + '»)', ' (example: "' + nums.textSample + '")') : ''});
     return;
   }
   if (!nums.length){
     out.status = 'notEval';
-    out.why = T('الشرط التي كتبته على أرقام، والعمود هذا غير فيه أرقام أقدر أقيّمها.', 'Your condition is numeric, and this column has no numbers I can evaluate.');
+    out.why = T('الشرط الذي كتبته على أرقام، والعمود هذا غير فيه أرقام أقدر أقيّمها.', 'Your condition is numeric, and this column has no numbers I can evaluate.');
     return;
   }
   const bad = nums.filter(x => {
@@ -3325,7 +3325,7 @@ async function loadFileForReqs(fileList){
   $('loadErr').textContent = '';
   const ext = (String(f.name || '').split('.').pop() || '').toLowerCase();
   if (ext === 'pdf'){
-    $('loadErr').textContent = T('ملفات PDF غير مدعومة ما زال في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات التي عندك.', 'PDF files are not supported yet. Convert the file to Excel or CSV, or use the invoice mode for the files you have.');
+    $('loadErr').textContent = T('ملفات PDF غير مدعومة حتى الآن في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات التي عندك.', 'PDF files are not supported yet. Convert the file to Excel or CSV, or use the invoice mode for the files you have.');
     return;
   }
   if (['xlsx', 'xls', 'csv'].indexOf(ext) < 0){
@@ -3435,12 +3435,12 @@ function setModeCopy(){
     : am ? T('ارفع أي ملف جدول', 'Upload any table file')
     : bm ? T('ارفع ملف المصنع أو الإنتاج', 'Upload the factory or production file')
     : cm ? T('ارفع ملف الشركة', 'Upload the company file')
-    : (fm ? T('ارفع الملف التي تريد تفحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
+    : (fm ? T('ارفع الملف الذي تريد فحصه', 'Upload the file you want to check') : T('ارفع ملفات الفواتير', 'Upload your invoices'));
   if (us) us.textContent = au
     ? T('أي ملف Excel أو CSV — والأداة تعرف نوعه وتظهر النتيجة فورًا.',
         'Any Excel or CSV file — the tool works out what it is and gives you the result straight away.')
     : am
-    ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا التي فيه، تخبرك فيه ماذا، وتطلعلك خطة عمل من أرقامه.',
+    ? T('أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرأ ما فيه، وتخبرك بما فيه، وتطلعلك خطة عمل من أرقامه.',
         'Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.')
     : bm
     ? T('ملف واحد (xlsx / xls / csv) فيه أصناف وكميات وأسعار وتكلفة الوحدة. الأداة تحسب تكلفة الوحدة وربحها ونقطة التعادل لكل منتج، وبنفس شكل التقرير.',
@@ -3449,7 +3449,7 @@ function setModeCopy(){
     ? T('ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه كيف اتحسب.',
         'One file at a time (xlsx / xls / csv). It analyses shortages and surpluses, pricing, budget and data errors, and shows how every finding was calculated.')
     : (fm
-      ? T('ملف واحد في المرة. الأداة تخبرك ما هذا الملف؟، وإيه التي موجود فيه وإيه التي ناقص وليه.',
+      ? T('ملف واحد في المرة. الأداة تخبرك ما هذا الملف؟، وما الموجود فيه وما الناقص ولماذا.',
           'One file at a time. It tells you what the file is, what it has, what is missing and why.')
       : T('ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.',
           'One file or more, or one file with a sheet per invoice. It checks codes, data and totals, and produces a review sheet you can print.'));
@@ -3475,7 +3475,7 @@ function setModeCopy(){
     ? T('الوضع التالت: تحليل ملف شركة — جرد وتسعير وموازنة وأخطاء بيانات، وخطط مكتوبة لكل مشكلة.',
         'Third mode: company file analysis — stock counts, pricing, budget and data errors, with a written plan for each problem.')
     : (fm
-      ? T('اكتب متطلباتك سطر لكل شيء، ارفع الملف، والأداة تخبرك ما هذا الملف؟، وإيه التي موجود وإيه التي ناقص وليه.',
+      ? T('اكتب متطلباتك سطر لكل شيء، ارفع الملف، والأداة تخبرك ما هذا الملف؟، وما الموجود وما الناقص ولماذا.',
           'Write your requirements one per line, upload the file, and it tells you what the file is, what it has, what is missing and why.')
       : T('الوضع الأصلي: فحص فاتورة أو دفعة فواتير بالفحوص التسعة والعشرين، مع معايير الفحص وورقة المراجعة.',
           'The original mode: check one invoice or a batch, with the country profile and the review sheet.'));
@@ -3661,7 +3661,7 @@ function renderCoMap(){
   sel.innerHTML = co.sheets.map((s, i) => '<option value="' + i + '"' + (i === co.idx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ' سطر)</option>').join('');
   sel.onchange = () => { coPickSheet(Number(sel.value)); renderCoMap(); };
   $('coMapRemembered').textContent = co.remembered
-    ? T('استخدمت تعيين الأعمدة التي حفظتها سابقًا لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
+    ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
     : T('خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.', 'I guessed the mapping from the headers. Check every field and correct it if it is wrong.');
 
   const be = $('budFileExtra'); if (be) be.classList.toggle('hidden', S.mode !== 'bud');
@@ -4073,7 +4073,7 @@ function coFindings(R){
   }
   if (E.blank.length){
     add('low', 'data', T('{n} سطر ناقص بيانات', '{n} rows with missing data', {n: E.blank.length}),
-      T('الحكم: سطر لا يوجد فيه اسم ولا كود صنف، أو الكمية التي عليها الحساب فاضية.', 'Rule: a row with no item name or code, or an empty quantity that a calculation depends on.'),
+      T('الحكم: سطر لا يوجد فيه اسم ولا كود صنف، أو الكمية التي عليها الحساب فارغة.', 'Rule: a row with no item name or code, or an empty quantity that a calculation depends on.'),
       '<div class="cfoot">' + T('السطور: {r}', 'Rows: {r}', {r: E.blank.slice(0, 12).map(r => r.rowNo).join(', ') + (E.blank.length > 12 ? '…' : '')}) + '</div>', E.blank.map(r => r.rowNo));
   }
   if (E.neg.length){
@@ -4128,7 +4128,7 @@ function coSummary(R){
         ? T('إجمالي العجز {u} وحدة بقيمة {v} في {n} سطر.', 'Total shortage is {u} units, worth {v}, across {n} rows.', {u: coNF(R.shortU), v: coMF(R.shortV), n: R.shortRows.length})
         : T('إجمالي العجز {u} وحدة في {n} سطر.', 'Total shortage is {u} units across {n} rows.', {u: coNF(R.shortU), n: R.shortRows.length}));
       if (R.topItems.length) P.push(T('أكبر صنف ناقص هو «{n}» بـ{u} وحدة{v}.', 'The largest short item is "{n}", {u} units{v}.', {n: R.topItems[0].label, u: coNF(R.topItems[0].units), v: R.basis !== 'none' ? ' (' + coMF(R.topItems[0].value) + ')' : ''}));
-      if (R.repeat.length) P.push(T('{n} صنف عجزهم متكرر في أكتر من جرد، وهذا التي يستاهل مراجعة الأول.', '{n} items were short in more than one count, and that is what deserves attention first.', {n: R.repeat.length}));
+      if (R.repeat.length) P.push(T('{n} صنف عجزهم متكرر في أكتر من جرد، وهذا هو الذي يستحق المراجعة أولًا.', '{n} items were short in more than one count, and that is what deserves attention first.', {n: R.repeat.length}));
       if (R.dates.length > 1){
         const f = R.dates[0], l = R.dates[R.dates.length - 1];
         P.push(T('قيمة العجز {d} من {a} لـ{b}.', 'Shortage value went {d} from {a} to {b}.', {d: l.shortV > f.shortV ? T('زادت', 'up') : (l.shortV < f.shortV ? T('قلت', 'down') : T('فضلت مثل ما هي', 'flat')), a: coMF(f.shortV), b: coMF(l.shortV)}));
@@ -4205,7 +4205,7 @@ function renderCo(){
     + '<div class="am">' + esc(s.who) + '</div></li>').join('') + '</ol>');
 
   if (R.notes.length || R.ambig){
-    h.push('<h3 class="pt">' + esc(T('التي ماتحسبش وليه', 'Not computed, and why')) + '</h3><ul class="conotes">'
+    h.push('<h3 class="pt">' + esc(T('ما لا يُحتسب ولماذا', 'Not computed, and why')) + '</h3><ul class="conotes">'
       + R.notes.map(n => '<li>' + esc(n) + '</li>').join('')
       + (R.ambig ? '<li>' + esc(T('التواريخ التي شكلها يوم/شهر اتقريت على إنها يوم/شهر. لو ملفك شهر/يوم، رتّب التواريخ في الملف أو اكتبها سنة-شهر-يوم.', 'Dates written day/month were read as day/month. If your file is month/day, sort the dates or write them as year-month-day.')) + '</li>' : '')
       + '</ul>');
@@ -4229,7 +4229,7 @@ function coProblem(R){
   }
   if (R.belowItems.length) bits.push(T('{n} صنف بيتباع تحت التكلفة', '{n} items sold below cost', {n: R.belowItems.length}));
   if (R.canBudget && R.bDiff > 0) bits.push(T('مصروف فوق الموازنة بـ{v}', 'spending over budget by {v}', {v: coMF(R.bDiff)}));
-  if (!bits.length) return T('الملف مافيهوش عجز محسوب ولا بيع تحت التكلفة ولا فرق موازنة. المشكلة غير في الأرقام التي في الملف — انظر التي غير متحسب تحت.',
+  if (!bits.length) return T('الملف لا يحتوي على عجز محسوب ولا بيع تحت التكلفة ولا فرق موازنة. المشكلة غير في الأرقام التي في الملف — انظر التي غير متحسب تحت.',
     'The file shows no computed shortage, no selling below cost and no budget gap. The problem is not in the numbers in this file — see what was not computed below.');
   return bits.slice(0, 2).join(T('، و', ', and ')) + '.';
 }
@@ -4248,7 +4248,7 @@ function coPlans(R){
   });
   if (R.repeat.length){
     s1.push({
-      t: T('ابدأ بالأصناف التي عجزها متكرر: {l}. عدّهم فعليًا وسجّل سبب كل فرق (سرقة / تلف / استلام غير مسجل / خطأ تسجيل) جنب السطر.',
+      t: T('ابدأ بالأصناف التي تكرر عجزها: {l}. عدّهم فعليًا وسجّل سبب كل فرق (سرقة / تلف / استلام غير مسجل / خطأ تسجيل) جنب السطر.',
         'Start with the repeat offenders: {l}. Count them physically and record the cause of every difference (theft / damage / unrecorded receipt / recording error) next to the row.', {l: R.repeat.slice(0, 5).map(g => '«' + g.label + '»').join(T('، ', ', '))}),
       who: T('مسؤول المخزن يسجّل السبب، والمحاسب يتأكد إن السبب مكتوب غير تقدير.', 'The storekeeper records the cause; the accountant checks it is written down, not estimated.'),
       m: T('قيمة عجز الأصناف هذه في الجرد الجاي', 'the shortage value of these items in the next count')
@@ -4263,15 +4263,15 @@ function coPlans(R){
   }
   if (locTxt){
     s1.push({
-      t: T('قلّل صلاحية الوصول للمخازن التي عليها أكبر عجز ({l}): ما يعدّ مايكونش هو ما يصرف.', 'Limit access to the stores carrying the biggest shortage ({l}): the person who counts should not be the person who issues stock.', {l: locTxt}),
+      t: T('قلّل صلاحية الوصول للمخازن التي عليها أكبر عجز ({l}): من يعدّ لا يكون هو من يصرف.', 'Limit access to the stores carrying the biggest shortage ({l}): the person who counts should not be the person who issues stock.', {l: locTxt}),
       who: T('المدير يحدد صلاحيات الصرف لكل موقع.', 'The manager sets issue permissions per location.'),
       m: T('قيمة العجز لكل موقع', 'the shortage value per location')
     });
   }
   s1.push({
     t: T('اعتماد مزدوج: كل جرد عليه توقيع التي عدّ والتي راجع، والفرق فوق حد معين يتوقف ويتشرح قبل ما يتقفل.', 'Double sign-off: every count is signed by the counter and the reviewer, and any difference above a set limit is held and explained before it is closed.'),
-    who: T('التي عدّ + المراجع + المدير يعتمد.', 'Counter + reviewer + manager approval.'),
-    m: T('عدد الفروق التي اتقفلت من غير سبب مكتوب', 'the number of differences closed without a written cause')
+    who: T('من عدّ + المراجع + المدير يعتمد.', 'Counter + reviewer + manager approval.'),
+    m: T('عدد الفروق التي أُغلقت دون سبب مكتوب', 'the number of differences closed without a written cause')
   });
   P.push({
     key: 'short',
@@ -4305,7 +4305,7 @@ function coPlans(R){
   s2.push({
     t: T('حدّد لكل صنف سعر أدنى مسموح (أرضية) ومحدش يبيع تحته من غير موافقة.', 'Set a minimum allowed price (floor) per item, and nobody sells below it without approval.'),
     who: T('المدير يحدد الأرضية، والمحاسب يراجع الفواتير التي تحت الأرضية.', 'The manager sets the floor; the accountant reviews invoices below it.'),
-    m: T('عدد السطور التي اتباعت تحت الأرضية', 'the number of rows sold below the floor')
+    m: T('عدد السطور التي بِيعت تحت الأرضية', 'the number of rows sold below the floor')
   });
   s2.push({
     t: T('قيس كل شهر: متوسط الهامش، وعدد الأصناف التي هامشها أقل من المتوسط.', 'Measure every month: average margin, and how many items sit below that average.'),
@@ -4322,14 +4322,14 @@ function coPlans(R){
     title: T('خطة زيادة المبيعات', 'Sales growth plan'),
     why: R.margins.length
       ? T('مبنية على هامش كل صنف من السعر والتكلفة التي في الملف. الملف مافيهوش كميات مبيعات، فلا يوجد تقدير للطلب — هذه توصية هامش غير توقع مبيعات.', 'Built on each item\'s margin from the price and cost in the file. The file has no sales quantities, so there is no demand estimate — this is a margin recommendation, not a sales forecast.')
-      : T('مبنية على التي في الملف؛ لا يوجد تكلفة، فالهامش غير محسوب.', 'Built on what the file has; there is no cost, so margin is not computed.'),
+      : T('مبنية على ما في الملف؛ لا يوجد تكلفة، فالهامش غير محسوب.', 'Built on what the file has; there is no cost, so margin is not computed.'),
     steps: s2
   });
 
   const s3 = [];
   if (R.belowItems.length){
     s3.push({
-      t: T('عدّل سعر {n} التي تحت التكلفة (أقل هامش {m}%).', 'Fix the price of {n} sold below cost (lowest margin {m}%).', {n: R.belowItems.length === 1 ? T('الصنف الوحيد', 'the single item') : T('{c} أصناف', '{c} items', {c: R.belowItems.length}), m: coMF(R.belowItems[0].margin * 100)}),
+      t: T('عدّل سعر {n} الذي تحت التكلفة (أقل هامش {m}%).', 'Fix the price of {n} sold below cost (lowest margin {m}%).', {n: R.belowItems.length === 1 ? T('الصنف الوحيد', 'the single item') : T('{c} أصناف', '{c} items', {c: R.belowItems.length}), m: coMF(R.belowItems[0].margin * 100)}),
       who: T('المدير يعتمد السعر الجديد.', 'The manager approves the new price.'),
       m: T('الهامش لكل صنف منهم', 'the margin on each of them')
     });
@@ -4339,7 +4339,7 @@ function coPlans(R){
       t: T('راجع قفزات السعر: {l}. لو غير مقصودة، فيه سطر بسعر غلط.', 'Review the price jumps: {l}. If they were not intended, a row carries a wrong price.',
         {l: R.priceJumps.slice(0, 4).map(g => '«' + g.label + '» (' + coMF(g.pct) + '%)').join(T('، ', ', '))}),
       who: T('المحاسب يقارن بفواتير الشراء.', 'The accountant compares with purchase invoices.'),
-      m: T('عدد الأصناف التي سعرها اتغير من غير سبب', 'the number of items whose price changed without a reason')
+      m: T('عدد الأصناف التي تغيّر سعرها دون سبب', 'the number of items whose price changed without a reason')
     });
   }
   if (R.canBudget && R.bDiff > 0 && R.bTop.length){
@@ -4378,7 +4378,7 @@ function coMethod(R){
   const locs = (R.byLoc || []).filter(x => x.key !== '—').slice(0, 3).map(x => x.key);
   const M = [];
   M.push({
-    t: T('التقسيم: ما يعدّ هو ما يسجّل السبب، والمحاسب بيراجع الورقة، والمدير بيعتمد الفرق التي فوق الحد. لا يوجد حد يعمل التلاتة لوحده.', 'Division of work: the counter records the cause, the accountant reviews the sheet, and the manager approves differences above the limit. No one does all three alone.'),
+    t: T('التقسيم: ما يعدّ هو ما يسجّل السبب، والمحاسب بيراجع الورقة، والمدير يعتمد الفرق الذي يتجاوز الحد. لا يوجد حد يعمل التلاتة لوحده.', 'Division of work: the counter records the cause, the accountant reviews the sheet, and the manager approves differences above the limit. No one does all three alone.'),
     who: T('عدّ / مراجعة / اعتماد', 'count / review / approve')
   });
   if (locs.length){
@@ -4401,7 +4401,7 @@ function coMethod(R){
     who: T('مواعيد ثابتة', 'fixed dates')
   });
   M.push({
-    t: T('الورقة: استخدم نفس الأعمدة التي في الملف هذا كل مرة، لكي الأداة تقراها وتقارن من غير تعيين جديد.', 'The sheet: use the same columns as this file every time, so the tool reads and compares it without a new mapping.'),
+    t: T('الورقة: استخدم نفس الأعمدة التي في هذا الملف كل مرة، لكي الأداة تقراها وتقارن من غير تعيين جديد.', 'The sheet: use the same columns as this file every time, so the tool reads and compares it without a new mapping.'),
     who: T('قالب واحد ثابت', 'one fixed template')
   });
   return M;
@@ -4695,7 +4695,7 @@ function budCalc(inp){
   const must = [];
   if (R.beU != null && unitsM){
     must.push(R.fromFile
-      ? T('تبيع على الأقل {u} وحدة شهرياً، أي {p} من الحجم التي في الملف.', 'Sell at least {u} units a month, which is {p} of the volume in the file.', {u: budInt(R.beU), p: budShare(R.beShare)})
+      ? T('تبيع على الأقل {u} وحدة شهرياً، أي {p} من الحجم الذي في الملف.', 'Sell at least {u} units a month, which is {p} of the volume in the file.', {u: budInt(R.beU), p: budShare(R.beShare)})
       : T('تبيع على الأقل {u} وحدة شهرياً ({d} يومياً)، أي {p} من طاقتك المُدخلة.', 'Sell at least {u} units a month ({d} a day), which is {p} of the volume you entered.', {u: budInt(R.beU), d: budInt(R.beDays), p: budShare(R.beShare)}));
   }
   if (R.beRev != null) must.push(T('يغطي الإيراد الشهري {r} على الأقل.', 'Monthly revenue covers at least {r}.', {r: money(R.beRev)}));
@@ -4803,7 +4803,7 @@ function renderBudForm(){
     + '</div>';
 
   html += '<div class="note" style="margin-top:14px"><div>ℹ</div><div>'
-    + esc(T('كل خانة اختيارية. الأداة بتحسب التي تقدر عليه، والتي غير قادرة تحسبه تخبرك ناقص ماذا بدل ما تخمّن. الأرقام هذه بتتحفظ في المتصفح بتاعك فقط.',
+    + esc(T('كل خانة اختيارية. الأداة تحسب ما تقدر عليه، وما لا تقدر على حسابه تخبرك بسبب نقصه بدل التخمين. الأرقام هذه بتتحفظ في المتصفح بتاعك فقط.',
            'Every field is optional. The tool computes what it can and tells you what is missing instead of guessing. These numbers are saved in your browser only.'))
     + '</div></div>';
 
@@ -4922,7 +4922,7 @@ function renderBudRep(){
     charts.push('<div class="budchartbox"><h4>' + esc(T('التعادل مقابل طاقتك', 'Break-even against your volume')) + '</h4>'
       + budBars([
           {n:T('طاقتك المُدخلة', 'Volume entered'), t:budInt(R.unitsM), v:R.unitsM},
-          {n:T('التي لازم تبيعه', 'Needed to break even'), t:budInt(R.beU), v:R.beU, col:'var(--amber)'}
+          {n:T('ما يجب بيعه', 'Needed to break even'), t:budInt(R.beU), v:R.beU, col:'var(--amber)'}
         ], {labelW:120})
       + '<div class="bsum">' + esc(T('لازم تبيع {p} من طاقتك لكي تغطي التكاليف.', 'You need to sell {p} of your volume to cover costs.', {p: budShare(R.beShare)})) + '</div></div>');
   }
@@ -4948,7 +4948,7 @@ function renderBudRep(){
       (r.price == null || r.cost == null || !r.price) ? '—' : Math.round((r.price - r.cost) / r.price * 1000) / 10 + '%']);
     fileSec = '<h3 class="pt">' + esc(T('المنتجات في الملف', 'The products in the file')) + '</h3>'
       + tbl(body, [T('الصنف', 'Item'), T('الكمية', 'Quantity'), T('سعر الوحدة', 'Unit price'), T('تكلفة الوحدة', 'Unit cost'), T('الهامش', 'Margin')])
-      + '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أرقام التقرير فوق متوسط مرجح على كل المنتجات التي في الملف، غير منتج واحد.', 'The report figures above are a weighted average across every product in the file, not one product.')) + '</div>';
+      + '<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('أرقام التقرير فوق متوسط مرجح على كل المنتجات التي في الملف، إلا منتجًا واحدًا.', 'The report figures above are a weighted average across every product in the file, not one product.')) + '</div>';
   }
 
 
@@ -4957,7 +4957,7 @@ function renderBudRep(){
 
   const parts = [];
   parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
-    + '<div class="cosub">' + esc([b.place, R.fromFile ? T('من ملف: ' + R.fromFile, 'From the file: ' + R.fromFile) : T('من غير ملف — أرقامك التي كتبتها', 'No file: the numbers you entered')].filter(Boolean).join(' · ')) + '</div></div>');
+    + '<div class="cosub">' + esc([b.place, R.fromFile ? T('من ملف: ' + R.fromFile, 'From the file: ' + R.fromFile) : T('بدون ملف — أرقامك التي كتبتها', 'No file: the numbers you entered')].filter(Boolean).join(' · ')) + '</div></div>');
   parts.push(verdict);
   if (fileSec) parts.push(fileSec);
   parts.push(tiles);
@@ -4996,7 +4996,7 @@ function renderBudRep(){
   }
 
   if (R.must && R.must.length){
-    parts.push('<h3 class="pt">' + esc(T('التي لازم يتحقق', 'What must be true')) + '</h3>');
+    parts.push('<h3 class="pt">' + esc(T('ما يجب التحقق منه', 'What must be true')) + '</h3>');
     parts.push('<ul class="budmust">' + R.must.map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>');
   }
 
@@ -5017,15 +5017,15 @@ function renderBudRep(){
     [T('كم وحدة بيشتريها عملاؤك المحتملون فعلاً كل شهر بسعرك؟', 'How many units do your likely customers actually buy each month at your price?'),
      T('إن كل ما تعمله بيتباع', 'That everything you make sells')],
     [T('بكم بيبيع غيرك شيء زيها لنفس نوع العميل؟', 'What do others charge for something similar to the same kind of customer?'),
-     T('السعر التي إنت حاططه', 'The price you entered')],
-    [T('هل العميل بيقبل أقل سعر؟ وأعلى سعر؟ وإيه التي يخليه يرفض؟', 'Will the customer accept your lowest price? Your highest? What would make them refuse?'),
+     T('السعر الذي وضعته', 'The price you entered')],
+    [T('هل يقبل العميل أقل سعر؟ وأعلى سعر؟ وما الذي يجعله يرفض؟', 'Will the customer accept your lowest price? Your highest? What would make them refuse?'),
      T('السعر وسعر التعادل', 'The price and the break-even price')],
     [T('هل سعر الخام أو المورد يتغير خلال السنة، وممكن تثبته؟', 'Does the raw material price change during the year, and can you fix it?'),
      T('التكلفة المتغيرة للوحدة', 'Variable cost per unit')],
-    [T('ماذا تكاليف النقل والتخزين والتوزيع التي ما زال ما دخلتهاش؟', 'What transport, storage and distribution costs have you not entered yet?'),
+    [T('ماذا تكاليف النقل والتخزين والتوزيع التي لم تُدخلها بعد؟', 'What transport, storage and distribution costs have you not entered yet?'),
      T('التكلفة المتغيرة', 'Variable cost')],
     [T('العميل بيدفع كاش ولا بأجل؟ وبيتأخر قد ماذا؟', 'Do customers pay at once or later, and how late do payments run?'),
-     T('الكاش التي في إيدك', 'The cash you have')],
+     T('النقد الذي في يدك', 'The cash you have')],
     [T('كام شهر ممكن يعدي من غير بيع من أول ما تصرف؟', 'How many months can pass with no sales after you spend?'),
      T('الكاش على 12 شهر', 'Cash over 12 months')],
     [T('فيه مواسم بيقف فيها البيع أو الشغل؟', 'Are there seasons when selling or work stops?'),
@@ -5035,7 +5035,7 @@ function renderBudRep(){
   ];
   parts.push('<h3 class="pt">' + esc(T('السوق', 'The market')) + '</h3>');
   parts.push('<div class="note"><div>ℹ</div><div><b>' + esc(T('بيانات السوق غير مضمّنة في هذه الدراسة.', 'Market data is not included in this study.')) + '</b> ' + esc(T('لا يوجد أرقام طلب ولا أسعار منافسين ولا معدلات نمو.', 'No demand figures, competitor prices or growth rates.')) + '</div></div>');
-  parts.push('<div class="muted" style="font-size:12.5px;margin:10px 0 6px">' + esc(T('اسأل عن الحاجات هذه بنفسك. كل سؤال مربوط بافتراض في الأرقام التي فوق:', 'Find these out yourself. Each question is tied to an assumption in the numbers above:')) + '</div>');
+  parts.push('<div class="muted" style="font-size:12.5px;margin:10px 0 6px">' + esc(T('اسأل عن الحاجات هذه بنفسك. كل سؤال مربوط بافتراض في الأرقام أعلاه:', 'Find these out yourself. Each question is tied to an assumption in the numbers above:')) + '</div>');
   parts.push(tbl(MQ.map(q => [q[0], q[1]]), [T('سؤال تسأله', 'Question to find out'), T('الافتراض ما يختبره', 'The assumption it tests')]));
 
   if (R.missing && R.missing.length){
@@ -5125,7 +5125,7 @@ function budLoadFileExtras(){
 
 /* ============================================================
    الوضع الخامس: «أي ملف» — تحليل عام لأي جدول، وخطة عمل من أرقامه
-   لا يوجد تعيين أعمدة ولا يوجد افتراضات: بنقرا التي في الملف مثل ما هو.
+   لا يوجد تعيين أعمدة ولا يوجد افتراضات: بنقرا ما في الملف مثل ما هو.
    كل رقم في التقرير محسوب من خلايا الملف، ومكتوب جنبه كيف اتحسب.
    ============================================================ */
 
@@ -5344,7 +5344,7 @@ function anPlan(P, F){
   if (P.totalRows.length)
     push(T('احذف سطر الإجمالي ({r}) من البيانات، واجعل المجاميع تُحسب من الأداة؛ وإلا فكل مجموع في هذا التقرير يُحسب مرتين.', 'Delete the totals row ({r}) from the data and let the tool add things up. Otherwise every total here counts it twice.', {r: P.totalRows.map(n => '#' + n).join(', ')}));
   if (P.dupRows.length)
-    push(T('اشيل {n} سطر مكرر قبل أي رفع أو تسليم، وراجع السطور التي حواليهم.', 'Remove the {n} duplicate rows before you send or submit the file, and check the rows around them.', {n: P.dupRows.length}));
+    push(T('اشيل {n} سطر مكرر قبل أي رفع أو تسليم، وراجع السطور التي حولها.', 'Remove the {n} duplicate rows before you send or submit the file, and check the rows around them.', {n: P.dupRows.length}));
   if (P.idCol && P.idCol.distinct < P.rows * 0.9)
     push(T('راجع عمود «{c}»: فيه {n} قيمة مختلفة فقط لـ {r} سطر. لو المفروض كل سطر رقمه مختلف، فيه تكرار.', 'Check column "{c}": {n} distinct values for {r} rows. If every row should have its own number, something repeats.', {c: P.idCol.name, n: P.idCol.distinct, r: P.rows}));
   if (P.blanks && P.blankPct > 0.02)
@@ -5356,7 +5356,7 @@ function anPlan(P, F){
     if (!rows.length) return;
     const tot = rows.reduce((a, r) => a + r.v, 0);
     const share = tot ? rows[0].v / tot : 0;
-    push(T('«{n}» لوحده {p} من «{c}» ({v} من {t}). هذا البند التي يستاهل مراجعة الأول: راجع سعره أو تكلفته قبل أي شيء تانية.', '"{n}" alone is {p} of "{c}" ({v} of {t}). That is the line to review first: check its price or cost before anything else.', {n: rows[0].label, p: anPct(share), c: c.name, v: money(rows[0].v), t: money(tot)}));
+    push(T('«{n}» لوحده {p} من «{c}» ({v} من {t}). هذا البند الذي يستحق المراجعة أولًا: راجع سعره أو تكلفته قبل أي شيء تانية.', '"{n}" alone is {p} of "{c}" ({v} of {t}). That is the line to review first: check its price or cost before anything else.', {n: rows[0].label, p: anPct(share), c: c.name, v: money(rows[0].v), t: money(tot)}));
   });
   if (P.dates.length && P.money.length){
     const dcol = P.dates[0], mcol = P.money[0];
@@ -5468,7 +5468,7 @@ function renderAny(){
     parts.push('<h3 class="pt">' + esc(T('الملفات داخل الملف', 'The files inside')) + '</h3>');
     parts.push(anTable(A.perFile.map(f => [f.file, budInt(f.sheets), budInt(f.rows), budInt(f.cols)]),
       [T('الملف', 'File'), T('شيتات', 'Sheets'), T('سطور', 'Rows'), T('أعمدة', 'Columns')]));
-    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('التحليل تحت مجمّع على كل الملفات. العمود التي غير موجود في ملف بيسيب خانته فاضية.', 'The analysis below combines every file. A column that a file does not have is left blank for its rows.')) + '</div>');
+    parts.push('<div class="muted" style="font-size:12px;margin-top:6px">' + esc(T('التحليل تحت مجمّع على كل الملفات. العمود الذي ليس موجودًا في ملف يبقى فارغًا.', 'The analysis below combines every file. A column that a file does not have is left blank for its rows.')) + '</div>');
     if (A.skipped && A.skipped.length) parts.push('<div class="muted" style="font-size:12px;margin-top:4px">' + esc(T('اتخطى: ', 'Skipped: ') + A.skipped.slice(0, 8).join(' · ')) + '</div>');
   }
   parts.push(tiles);
@@ -5482,7 +5482,7 @@ function renderAny(){
   const planSec = anPlanSection(P, I);
   if (planSec) parts.push(planSec);
 
-  parts.push('<h3 class="pt">' + esc(T('التي في الملف', 'What the file holds')) + '</h3>');
+  parts.push('<h3 class="pt">' + esc(T('ما في الملف', 'What the file holds')) + '</h3>');
   parts.push(anTable(P.cols.map(c => [c.name, anTypeLabel(c), c.filled + '/' + c.total, budInt(c.distinct), anStatLine(c)]),
     [T('العمود', 'Column'), T('النوع', 'Type'), T('مليان', 'Filled'), T('قيم مختلفة', 'Distinct'), T('الأرقام', 'Figures')]));
 
@@ -5623,7 +5623,7 @@ function anPlanFindings(I){
 
   if (I.overdue.length)
     add('high', T('مهام فات تاريخها', 'Tasks past their date'),
-      T('{n} مهمة من {t} تاريخها عدّى ومكتوب إنها ما زال غير خلصت، أولها «{x}». الخطة التي فيها مهام فايتة بقت قائمة متأخرات.', '{n} of {t} tasks are past their date and not marked done; the first is "{x}". A plan with overdue tasks has become a backlog.', {n: I.overdue.length, t: I.tasks, x: cell(I.overdue[0], I.taskCol) || '#' + I.overdue[0].rowNo}),
+      T('{n} مهمة من {t} تاريخها عدّى ومكتوب إنها ما زال غير خلصت، أولها «{x}». الخطة التي فيها مهام فائتة أصبحت قائمة متأخرات.', '{n} of {t} tasks are past their date and not marked done; the first is "{x}". A plan with overdue tasks has become a backlog.', {n: I.overdue.length, t: I.tasks, x: cell(I.overdue[0], I.taskCol) || '#' + I.overdue[0].rowNo}),
       T('القاعدة: تاريخ النهاية قبل اليوم والحالة غير «تم».', 'Rule: the end date is before today and the status is not done.'));
 
   if (I.badOrder.length)
@@ -5634,7 +5634,7 @@ function anPlanFindings(I){
   const noOwner = I.tasks - I.owned.length;
   if (I.ownerCol && noOwner > 0)
     add(noOwner > I.tasks * 0.3 ? 'med' : 'low', T('مهام من غير مسؤول', 'Tasks with no owner'),
-      T('{n} مهمة من {t} لا يوجد جنبها اسم حد. المهمة التي ملهاش مسؤول لا تتنفذ.', '{n} of {t} tasks have no name against them. A task with no owner does not get done.', {n: noOwner, t: I.tasks}),
+      T('{n} مهمة من {t} لا يوجد جنبها اسم حد. المهمة التي لا مسؤول لها لا تُنفَّذ.', '{n} of {t} tasks have no name against them. A task with no owner does not get done.', {n: noOwner, t: I.tasks}),
       T('القاعدة: خانة المسؤول فاضية.', 'Rule: the owner cell is empty.'));
   else if (!I.ownerCol)
     add('med', T('لا يوجد عمود مسؤول', 'No owner column'),
@@ -5644,7 +5644,7 @@ function anPlanFindings(I){
   const noDate = I.tasks - I.dated.length;
   if (noDate > 0)
     add(noDate > I.tasks * 0.3 ? 'med' : 'low', T('مهام من غير تاريخ', 'Tasks with no date'),
-      T('{n} مهمة من {t} لا يوجد ليها تاريخ. التي ملهوش تاريخ مينفعش يتحسب في أي جدول زمني، وغير هيظهر إنه اتأخر.', '{n} of {t} tasks have no date. Anything without a date cannot sit on a timeline and will never show up as late.', {n: noDate, t: I.tasks}),
+      T('{n} مهمة من {t} لا يوجد ليها تاريخ. ما لا تاريخ له لا يُحسب في أي جدول زمني، وسيظهر أنه متأخر.', '{n} of {t} tasks have no date. Anything without a date cannot sit on a timeline and will never show up as late.', {n: noDate, t: I.tasks}),
       T('القاعدة: خانة التاريخ فاضية.', 'Rule: the date cell is empty.'));
 
   if (I.costCol && I.costed.length < I.tasks)
@@ -5654,7 +5654,7 @@ function anPlanFindings(I){
 
   if (I.revTotal != null && I.costed.length && I.revTotal < I.totalCost)
     add('high', T('الإيراد في الخطة أقل من التكلفة', 'The plan earns less than it costs'),
-      T('الإيراد التي في الخطة {r} والتكلفة {c}، فالفرق {d}. الخطة كذلك بتخسر بأرقامها هي، قبل أي ظرف خارجي.', 'The plan shows {r} of revenue against {c} of cost, a gap of {d}. On its own numbers it loses money before anything external goes wrong.', {r: money(I.revTotal), c: money(I.totalCost), d: money(I.revTotal - I.totalCost)}),
+      T('الإيراد الذي في الخطة {r} والتكلفة {c}، فالفرق {d}. الخطة كذلك بتخسر بأرقامها هي، قبل أي ظرف خارجي.', 'The plan shows {r} of revenue against {c} of cost, a gap of {d}. On its own numbers it loses money before anything external goes wrong.', {r: money(I.revTotal), c: money(I.totalCost), d: money(I.revTotal - I.totalCost)}),
       T('القاعدة: مجموع الإيراد − مجموع التكلفة.', 'Rule: total revenue − total cost.'));
   return F;
 }
@@ -6273,7 +6273,7 @@ runChecks = function(inv){
       inv.findings = keep;
       if (dropped){
         inv.notes = inv.notes || [];
-        inv.notes.push(T('الملف مافيهوش عمود كود أصناف واضح، ففحوص الأكواد (التكرار والطول ورقم التحقق) اتخطت. لو عندك عمود كود، غيّر الأعمدة من زرار «غيّر الأعمدة» التي تحت الحكم.', 'The file has no clear item-code column, so the code checks (duplicates, length, check digit) were skipped. If you do have a code column, change the columns with the "Change columns" button under the verdict.'));
+        inv.notes.push(T('الملف لا يحتوي على عمود كود أصناف واضح، ففحوص الأكواد (التكرار والطول ورقم التحقق) لم تُنفَّذ. لو عندك عمود كود، غيّر الأعمدة من زرار «غيّر الأعمدة» التي تحت الحكم.', 'The file has no clear item-code column, so the code checks (duplicates, length, check digit) were skipped. If you do have a code column, change the columns with the "Change columns" button under the verdict.'));
       }
     }
   } catch (e) {}
@@ -7598,7 +7598,7 @@ function renderAging(){
     el.id = 'mqReaderCard';
     el.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
     el.innerHTML = '<div style="font-weight:700;font-size:16px">' + esc(T('ارفع أي ملف — شيت أو PDF أو صورة', 'Upload any file: spreadsheet, PDF or image')) + '</div>'
-      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، بنعرض النص التي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، ونعرض النص الذي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
       + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
       + '<div id="mqReaderOut"></div>';
     /* بعد الهيرو وزر الرفع بالضبط، قبل منطقة السحب: أول شيء تحت الزرار، غير فوق العنوان */
@@ -7741,7 +7741,7 @@ function renderAging(){
               + esc(T('افحص الجدول المقروء (' + photoRows.length + ' سطور)', 'Check the table I read (' + photoRows.length + ' rows)')) + '</button>'
             : '';
           h += '<div style="margin-top:12px;padding:12px 14px;border:1px solid #cfe3d8;background:#f3fbf6;border-radius:12px">'
-            + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('الحقول التي قدرت أقراها من الصورة', 'The fields I could read from the picture')) + '</div>'
+            + '<div style="font-weight:700;margin-bottom:4px">' + esc(T('الحقول التي استطعت قراءتها من الصورة', 'The fields I could read from the picture')) + '</div>'
             + '<div style="font-size:13px;margin-bottom:6px">' + esc(T('راجعها وصحّحها — هذه قراءة تقريبية، غير جدول كامل.', 'Check and correct them — this is a rough reading, not a full table.')) + '</div>'
             + box('invoiceNo', T('رقم الفاتورة', 'Invoice number'), hf.invoiceNo)
             + box('date', T('التاريخ', 'Date'), hf.date)
@@ -7749,7 +7749,7 @@ function renderAging(){
             + box('total', T('الإجمالي', 'Total'), hf.total)
             + box('vat', T('الضريبة', 'VAT'), hf.vat)
             + box('taxNo', T('الرقم الضريبي', 'Tax number'), hf.taxNo)
-            + '<button type="button" id="mqHfCopy" class="btn ghost" style="margin-top:10px">' + esc(T('انسخ التي كتبته', 'Copy what I typed')) + '</button>'
+            + '<button type="button" id="mqHfCopy" class="btn ghost" style="margin-top:10px">' + esc(T('انسخ ما كتبته', 'Copy what I typed')) + '</button>'
             + photoCheck
             + '<div class="muted" style="font-size:12.5px;margin-top:6px">' + esc(T('الجدول المقروء من الصورة تقريبي: راجع الأرقام قبل الاعتماد.', 'The table read from the picture is approximate: review the numbers before relying on it.')) + '</div>'
             + '</div>';

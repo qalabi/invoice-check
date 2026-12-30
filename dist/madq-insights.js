@@ -205,7 +205,7 @@
     var st = stats(recs);
     var head = '<div class="mi-head"><div>'
       + '<h2 class="mi-title">' + esc(T('تحليل الأرشيف', 'Archive analysis')) + '</h2>'
-      + '<div class="mi-sub">' + esc(T('أرقام فحوصاتك التي اتحفظت، مجمّعة بالشهر ونوع الملاحظة والاسم التي في الفاتورة.',
+      + '<div class="mi-sub">' + esc(T('أرقام فحوصاتك التي اتحفظت، مجمّعة بالشهر ونوع الملاحظة والاسم الذي في الفاتورة.',
         'Your saved checks, grouped by month, note type and the name on the invoice.')) + '</div>'
       + '</div><button class="btn" type="button" data-mi-go="archive">' + esc(T('الأرشيف', 'Archive')) + '</button></div>';
 
