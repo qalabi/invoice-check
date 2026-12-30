@@ -9,7 +9,7 @@
    ]
   },
   {
-   "key": "استخدمت تعيين الأعمدة اللي حفظته قبل كده لنفس العناوين — عدّله لو محتاج.",
+   "key": "استُخدم تعيين الأعمدة الذي حفظته سابقًا للعناوين نفسها — عدّله إن لزم.",
    "en": "I used the column mapping you saved before for the same headers — change it if you need.",
    "uses": [
     "app.js:1055",
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "key": "من غيره مش هقدر أفحص الحسابات.",
+   "key": "بدونه لا أستطيع فحص الحسابات.",
    "en": "Without it I cannot check the arithmetic.",
    "uses": [
     "app.js:1065"
@@ -60,7 +60,7 @@
    ]
   },
   {
-   "key": "التاريخ المكتوب «{v}» مش بصيغة أقدر أقراها (سنة-شهر-يوم مثلًا).",
+   "key": "التاريخ «{v}» ليس بصيغة يمكن قراءتها (سنة-شهر-يوم مثلًا).",
    "en": "The date written as \"{v}\" is not a format I can read (year-month-day, for example).",
    "uses": [
     "app.js:1218"
@@ -271,35 +271,35 @@
    ]
   },
   {
-   "key": "الكود {n} خانة، بس آخر خانة (رقم التحقق) مش مطابقة لحساب {s}.",
+   "key": "الكود {n} خانة، لكن الخانة الأخيرة (رقم التحقق) لا تطابق حساب {s}.",
    "en": "The code is {n} digits, but the last digit (the check digit) does not match the {s} calculation.",
    "uses": [
     "app.js:1301"
    ]
   },
   {
-   "key": "نسبة الضريبة مش متحددة في معايير الفحص، ففحوص الضريبة (على السطر وعلى إجمالي الفاتورة) اتخطت.",
+   "key": "نسبة الضريبة غير محددة في معايير الفحص، لذا تُخطّيت فحوص الضريبة (على السطر وعلى إجمالي الفاتورة).",
    "en": "The VAT rate is not set in the country profile, so the VAT checks (on the line and on the invoice total) were skipped.",
    "uses": [
     "app.js:1319"
    ]
   },
   {
-   "key": "طول كود الصنف مش متحدد في معايير الفحص، ففحص طول الكود اتخطى.",
+   "key": "طول كود الصنف غير محدد في معايير الفحص، لذا تُخطّي فحص طول الكود.",
    "en": "The item code length is not set in the country profile, so the code length check was skipped.",
    "uses": [
     "app.js:1320"
    ]
   },
   {
-   "key": "رقم التحقق (Check digit) مش متحدد في معايير الفحص، ففحص رقم التحقق اتخطى.",
+   "key": "رقم التحقق (Check digit) غير محدد في معايير الفحص، لذا تُخطّي فحص رقم التحقق.",
    "en": "The check digit scheme is not set in the country profile, so the check digit check was skipped.",
    "uses": [
     "app.js:1321"
    ]
   },
   {
-   "key": "طول الرقم الضريبي مش متحدد في معايير الفحص، ففحص طول الرقم الضريبي اتخطى.",
+   "key": "طول الرقم الضريبي غير محدد في معايير الفحص، لذا تُخطّي فحص طول الرقم الضريبي.",
    "en": "The tax number length is not set in the country profile, so the tax number length check was skipped.",
    "uses": [
     "app.js:1322"
@@ -334,7 +334,7 @@
    ]
   },
   {
-   "key": "رقم الفاتورة فيه {w}. الحروف دي مش بتظهر لكن بتخلي البحث والترتيب غلط.",
+   "key": "رقم الفاتورة يحتوي {w}. هذه الحروف لا تظهر لكنها تُفسد البحث والترتيب.",
    "en": "The invoice number contains {w}. These characters do not show, but they break searching and sorting.",
    "uses": [
     "app.js:1332"
@@ -506,7 +506,7 @@
    ]
   },
   {
-   "key": "الرقم الضريبي مش زي المتوقع",
+   "key": "الرقم الضريبي ليس كما هو متوقع",
    "en": "Tax number is not as expected",
    "uses": [
     "app.js:1374",
@@ -514,7 +514,7 @@
    ]
   },
   {
-   "key": "الرقم مش بيبدأ بـ {v}، وده الشكل اللي كتبته في معايير الفحص.",
+   "key": "الرقم لا يبدأ بـ {v}، وهذا هو الشكل المكتوب في معايير الفحص.",
    "en": "The number does not start with {v}, which is the shape you set in the country profile.",
    "uses": [
     "app.js:1375"
@@ -529,7 +529,7 @@
    ]
   },
   {
-   "key": "الرقم مش بينتهي بـ {v}، وده الشكل اللي كتبته في معايير الفحص.",
+   "key": "الرقم لا ينتهي بـ {v}، وهذا هو الشكل المكتوب في معايير الفحص.",
    "en": "The number does not end with {v}, which is the shape you set in the country profile.",
    "uses": [
     "app.js:1380"
@@ -627,7 +627,7 @@
    ]
   },
   {
-   "key": "الكمية مش رقم أو فاضية، فمش قادر أحسب إجمالي السطر.",
+   "key": "الكمية ليست رقمًا أو أنها فارغة، لذا لا يمكن حساب إجمالي السطر.",
    "en": "The quantity is not a number or is empty, so I cannot compute the line total.",
    "uses": [
     "app.js:1436"
@@ -655,7 +655,7 @@
    ]
   },
   {
-   "key": "الكمية {q}. الفواتير مش بتقبل كميات صفر أو سالبة.",
+   "key": "الكمية {q}. الفواتير لا تقبل كميات صفرية أو سالبة.",
    "en": "The quantity is {q}. Invoices do not accept zero or negative quantities.",
    "uses": [
     "app.js:1440"
@@ -676,7 +676,7 @@
    ]
   },
   {
-   "key": "سعر الوحدة مش رقم أو فاضي، فمش قادر أحسب إجمالي السطر.",
+   "key": "سعر الوحدة ليس رقمًا أو أنه فارغ، لذا لا يمكن حساب إجمالي السطر.",
    "en": "The unit price is not a number or is empty, so I cannot compute the line total.",
    "uses": [
     "app.js:1445"
@@ -809,7 +809,7 @@
    ]
   },
   {
-   "key": "الضريبة مش {p}%",
+   "key": "الضريبة ليست {p}%",
    "en": "VAT is not {p}%",
    "uses": [
     "app.js:1483"
@@ -838,7 +838,7 @@
    ]
   },
   {
-   "key": "إجمالي الفاتورة مش مطابق",
+   "key": "إجمالي الفاتورة غير مطابق",
    "en": "Invoice subtotal does not match",
    "uses": [
     "app.js:1501"
@@ -880,7 +880,7 @@
    ]
   },
   {
-   "key": "ضريبة الفاتورة مش مطابقة",
+   "key": "ضريبة الفاتورة غير مطابقة",
    "en": "Invoice VAT does not match",
    "uses": [
     "app.js:1511"
@@ -894,14 +894,14 @@
    ]
   },
   {
-   "key": "، وراجع ضريبة السطور اللي مش {p}%",
+   "key": "، وراجع ضريبة السطور التي ليست {p}%",
    "en": ", and check the lines whose VAT is not {p}%",
    "uses": [
     "app.js:1514"
    ]
   },
   {
-   "key": "الإجمالي المستحق مش مطابق",
+   "key": "الإجمالي المستحق غير مطابق",
    "en": "Amount due does not match",
    "uses": [
     "app.js:1521",
@@ -923,7 +923,7 @@
    ]
   },
   {
-   "key": "الملف مش فيه إجماليات فاتورة (قبل الضريبة / الضريبة / المستحق)، فمقارنة الإجماليات مااتعملتش. الأداة حسبت الإجمالي من السطور.",
+   "key": "الملف لا يحتوي إجماليات فاتورة (قبل الضريبة / الضريبة / المستحق)، لذا لم تُجرَ مقارنة الإجماليات. حسبت الأداة الإجمالي من السطور.",
    "en": "The file has no invoice totals (subtotal / VAT / amount due), so the totals comparison did not run. The tool computed the total from the lines.",
    "uses": [
     "app.js:1527"
@@ -1188,7 +1188,7 @@
    ]
   },
   {
-   "key": "اتأكد إنها مش نفس الفاتورة اتبعتت مرتين. ده اشتباه مش خطأ مؤكد.",
+   "key": "تأكد أنها ليست الفاتورة نفسها أُرسلت مرتين. هذا اشتباه وليس خطأً مؤكدًا.",
    "en": "Make sure it is not the same invoice sent twice. This is a suspicion, not a confirmed error.",
    "uses": [
     "app.js:1658"
@@ -1209,7 +1209,7 @@
    ]
   },
   {
-   "key": "اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت لا يوجد مشكلة.",
+   "key": "اختر نسختين من الفاتورة نفسها. تقارن المقارنة السطور بالكود لا بالترتيب، فإن تبدّلت الصفوف فلا مشكلة.",
    "en": "Pick two versions of the same invoice. Rows are matched by item code, not by order, so reordered rows are fine.",
    "uses": [
     "app.js:1668"
@@ -1554,7 +1554,7 @@
    ]
   },
   {
-   "key": "الضريبة — النسبة مش محددة في معايير الفحص",
+   "key": "الضريبة — النسبة غير محددة في معايير الفحص",
    "en": "VAT — the rate is not set in the country profile",
    "uses": [
     "app.js:1797"
@@ -1679,7 +1679,7 @@
    ]
   },
   {
-   "key": "فحوص اتخطت عشان معايير الفحص:",
+   "key": "فحوص تُخطّيت بسبب معايير الفحص:",
    "en": "Checks skipped because of the country profile:",
    "uses": [
     "app.js:1863"
@@ -1905,7 +1905,7 @@
    ]
   },
   {
-   "key": "الضريبة — النسبة مش محددة",
+   "key": "الضريبة — النسبة غير محددة",
    "en": "VAT: the rate is not set",
    "uses": [
     "app.js:2011"
@@ -1963,7 +1963,7 @@
    ]
   },
   {
-   "key": "مش ده؟ غيّره",
+   "key": "ليس هذا؟ غيّره",
    "en": "Not this? Change it",
    "uses": [
     "app.js:203"
@@ -2020,7 +2020,7 @@
    ]
   },
   {
-   "key": "الأداة مش بتتأكد إن الكود بتاع الصنف الصح — ده محتاج دليل الأصناف الرسمي للجهة اللي بتتعامل معاها. رفع الفاتورة على البوابة مسؤولية المحاسب.",
+   "key": "لا تتحقق الأداة من أن الكود يخص الصنف الصحيح — فهذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها. ورفع الفاتورة على البوابة مسؤولية المحاسب.",
    "en": "The tool does not verify that a code belongs to the right item. That needs the official item list of the entity you deal with. Uploading the invoice to the portal is the accountant responsibility.",
    "uses": [
     "app.js:2054"
@@ -2180,42 +2180,42 @@
    ]
   },
   {
-   "key": "الأرشيف محفوظ في المتصفح ده بس، على الجهاز ده. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني مش هيوريك الفحوصات دي.",
+   "key": "الأرشيف محفوظ في هذا المتصفح على هذا الجهاز فقط. مسح بيانات المتصفح أو فتح الأداة من جهاز آخر لن يُظهر هذه الفحوصات.",
    "en": "The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.",
    "uses": [
     "app.js:2119"
    ]
   },
   {
-   "key": "محفوظة من ملف سابق بنفس الأعمدة، مش من التعرّف. ",
+   "key": "محفوظة من ملف سابق بالعناوين نفسها، لا من التعرّف. ",
    "en": "saved from an earlier file with the same columns, not from detection. ",
    "uses": [
     "app.js:212"
    ]
   },
   {
-   "key": "الأرقام دي سجل فحص، مش إقرار ضريبي.",
+   "key": "هذه الأرقام سجل فحص، وليست إقرارًا ضريبيًا.",
    "en": "These figures are a check log, not a tax filing.",
    "uses": [
     "app.js:2120"
    ]
   },
   {
-   "key": "مش من التعرّف. ",
+   "key": "لا من التعرّف. ",
    "en": "not from detection. ",
    "uses": [
     "app.js:213"
    ]
   },
   {
-   "key": "تقدر تغيّرها من القايمة اللي فوق.",
+   "key": "يمكنك تغييرها من القائمة أعلاه.",
    "en": "You can change it from the list above.",
    "uses": [
     "app.js:214"
    ]
   },
   {
-   "key": "الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.",
+   "key": "تعمل الأداة على «عام / دولي»: لا توجد نسبة ضريبة ولا طول رقم ضريبي مفروض. يمكنك اختيار البلد من القائمة أعلاه.",
    "en": "The tool is on \"General / international\": no VAT rate or tax-number length is assumed. You can pick a country from the list above.",
    "uses": [
     "app.js:215"
@@ -2243,7 +2243,7 @@
    ]
   },
   {
-   "key": "مش قادر أحمّل مكتبة الإكسل",
+   "key": "تعذّر تحميل مكتبة الإكسل",
    "en": "Could not load the spreadsheet library",
    "uses": [
     "app.js:2210",
@@ -2260,7 +2260,7 @@
    ]
   },
   {
-   "key": "التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة الآن: معايير «",
+   "key": "هذا التعرّف مبني على إشارات الملف نفسه، وليس تصنيفًا ضريبيًا. القواعد المطبقة الآن: معايير «",
    "en": "This comes from the file's own signals, not a tax classification. Rules now applied: \"",
    "uses": [
     "app.js:228"
@@ -2456,7 +2456,7 @@
    ]
   },
   {
-   "key": "اكتب النهاية العظمى عشان نعرف الدرجة المطلوبة.",
+   "key": "اكتب النهاية العظمى لنعرف الدرجة المطلوبة.",
    "en": "Enter the maximum total to work out the marks you need.",
    "uses": [
     "app.js:2510"
@@ -2470,7 +2470,7 @@
    ]
   },
   {
-   "key": "اكتب مجموعك عشان تشوف الفرق.",
+   "key": "اكتب مجموعك لترى الفرق.",
    "en": "Enter your total to see the gap.",
    "uses": [
     "app.js:2515"
@@ -2596,14 +2596,14 @@
    ]
   },
   {
-   "key": "لقيتها كخانة في الملف، مش كعمود في جدول.",
+   "key": "وجدتها خانة في الملف، لا عمودًا في جدول.",
    "en": "found as a cell in the file, not as a table column",
    "uses": [
     "app.js:2838"
    ]
   },
   {
-   "key": "لا يوجد عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.",
+   "key": "لا يوجد عمود ولا خانة في الملف باسم قريب من «{f}». تحقق من الاسم أو اكتبه كما هو في الملف.",
    "en": "No column or cell in the file is close to \"{f}\". Check the name or write it exactly as it appears in the file.",
    "uses": [
     "app.js:2843"
@@ -2645,7 +2645,7 @@
    ]
   },
   {
-   "key": "الشرط رقمي، والعمود اللي طابقته فيه نص مش أرقام{e}، فمقدرتش أقيّم الشرط بدل ما أخمّن.",
+   "key": "الشرط رقمي، والعمود المطابق يحتوي نصًا لا أرقامًا{e}، فلم أستطع تقييم الشرط بدل التخمين.",
    "en": "The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.",
    "uses": [
     "app.js:2899"
@@ -2659,7 +2659,7 @@
    ]
   },
   {
-   "key": "الشرط اللي كتبته على أرقام، والعمود ده مش فيه أرقام أقدر أقيّمها.",
+   "key": "الشرط الذي كتبته على أرقام، وهذا العمود لا يحتوي أرقامًا يمكن تقييمها.",
    "en": "Your condition is numeric, and this column has no numbers I can evaluate.",
    "uses": [
     "app.js:2904"
@@ -2673,7 +2673,7 @@
    ]
   },
   {
-   "key": "{b} قيمة من {n} مش مطابقة للشرط ({op}) — مثلًا السطر {r} = {v}{r2}.",
+   "key": "{b} قيمة من {n} غير مطابقة للشرط ({op}) — مثلًا السطر {r} = {v}{r2}.",
    "en": "{b} of {n} values are outside the condition ({op}) — for example row {r} = {v}{r2}.",
    "uses": [
     "app.js:2917"
@@ -2729,7 +2729,7 @@
    ]
   },
   {
-   "key": "مكتبتش متطلبات. ارجع لخطوة الملف واكتب اللي بتدور عليه، سطر لكل حاجة، وبعدها دوس «افحص المتطلبات».",
+   "key": "لم تكتب متطلبات. ارجع إلى خطوة الملف واكتب ما تبحث عنه، سطرًا لكل بند، ثم اضغط «افحص المتطلبات».",
    "en": "You wrote no requirements. Go back to the file step, write what you are looking for one per line, then press \"Check requirements\".",
    "uses": [
     "app.js:2961"
@@ -2743,7 +2743,7 @@
    ]
   },
   {
-   "key": "، {s} مش متقيّم",
+   "key": "، {s} غير متقيّم",
    "en": ", {s} not evaluated",
    "uses": [
     "app.js:2968"
@@ -2778,7 +2778,7 @@
    ]
   },
   {
-   "key": "مش متقيّم",
+   "key": "غير متقيّم",
    "en": "Not evaluated",
    "uses": [
     "app.js:2977"
@@ -2827,7 +2827,7 @@
    ]
   },
   {
-   "key": "ملفات PDF مش مدعومة ما زال في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات اللي عندك.",
+   "key": "ملفات PDF غير مدعومة في الأداة حتى الآن. حوّل الملف إلى Excel أو CSV، أو استخدم وضع فحص الفواتير لملفاتك.",
    "en": "PDF files are not supported yet. Convert the file to Excel or CSV, or use the invoice mode for the files you have.",
    "uses": [
     "app.js:3000"
@@ -2841,7 +2841,7 @@
    ]
   },
   {
-   "key": "مش قادر أقرا الملف.",
+   "key": "تعذّرت قراءة الملف.",
    "en": "I cannot read this file.",
    "uses": [
     "app.js:3008",
@@ -2859,7 +2859,7 @@
    ]
   },
   {
-   "key": "اتفحص أول ملف بس ({n}). لو عايز ملف تاني، ارفعه لوحده.",
+   "key": "فُحص أول ملف فقط ({n}). لفحص ملف آخر، ارفعه منفردًا.",
    "en": "Only the first file was checked ({n}). For another file, upload it on its own.",
    "uses": [
     "app.js:3016"
@@ -2926,14 +2926,14 @@
    ]
   },
   {
-   "key": "وضع فواتير الشحن: فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة. الفرق بيتسمى «للمراجعة» مش مسترد.",
+   "key": "وضع فواتير الشحن: فاتورة الناقل مقابل ورقة الأسعار المتفق عليها، بأي عملة. يُسمّى الفرق «للمراجعة» وليس مستردًا.",
    "en": "Freight mode: the carrier invoice against the agreed rate sheet, in any currency. Every difference is “to review”, not a refund.",
    "uses": [
     "app.js:3050"
    ]
   },
   {
-   "key": "وضع اقتراح كود HS: اقتراح من جدول تعريفة رسمي مع لينك المصدر — اقتراح مش تصنيف معتمد، ومش بديل عن مخلّص جمركي.",
+   "key": "وضع اقتراح كود HS: اقتراح من جدول تعريفة رسمي مع لينك المصدر — اقتراح لا تصنيف معتمد، وليس بديلًا عن مخلّص جمركي.",
    "en": "HS suggestion mode: a suggestion from an official tariff with its source link — not an approved classification, and not a substitute for a customs broker.",
    "uses": [
     "app.js:3051"
@@ -2961,7 +2961,7 @@
    ]
   },
   {
-   "key": "وضع تقدير: حاسبة نسبة مئوية لأي درجات — مش تحليل مالي. اكتب مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة.",
+   "key": "وضع تقدير: حاسبة نسبة مئوية لأي درجات — وليست تحليلًا ماليًا. اكتب مجموعك والنهاية العظمى، وكم درجة تحتاجها لنسبة معينة.",
    "en": "Taqdeer mode: a percentage calculator for any marks — not financial analysis. Enter your total and the maximum, and see the marks missing for a target percentage.",
    "uses": [
     "app.js:3066"
@@ -2983,7 +2983,7 @@
    ]
   },
   {
-   "key": "ملف xlsx أو csv فيه تاريخ ومبلغ. ارفع ملف الشهر اللي فات معاه لو عايز مقارنة.",
+   "key": "ملف xlsx أو csv يحتوي تاريخًا ومبلغًا. ارفع ملف الشهر الماضي معه إن أردت المقارنة.",
    "en": "An xlsx or csv with a date and an amount. Add last month's file too if you want the comparison.",
    "uses": [
     "app.js:3073"
@@ -3039,7 +3039,7 @@
    ]
   },
   {
-   "key": "ارفع الملف اللي عايز تفحصه",
+   "key": "ارفع الملف الذي تريد فحصه",
    "en": "Upload the file you want to check",
    "uses": [
     "app.js:3086"
@@ -3060,7 +3060,7 @@
    ]
   },
   {
-   "key": "أي جدول xlsx / xls / csv، بأي أعمدة. الأداة تقرا اللي فيه، تقولك فيه إيه، وتطلعلك خطة عمل من أرقامه.",
+   "key": "أي جدول xlsx / xls / csv، بأي أعمدة. تقرأ الأداة محتواه، وتخبرك بما فيه، وتُخرج لك خطة عمل من أرقامه.",
    "en": "Any xlsx / xls / csv table, whatever its columns. It reads what is in the file, tells you what it holds, and gives you a plan built from its numbers.",
    "uses": [
     "app.js:3091"
@@ -3081,7 +3081,7 @@
    ]
   },
   {
-   "key": "ملف واحد في المرة. الأداة تقولك الملف ده إيه، وإيه اللي موجود فيه وإيه اللي ناقص وليه.",
+   "key": "ملف واحد في المرة. تخبرك الأداة بما في الملف، وما هو موجود فيه، وما ينقص ولماذا.",
    "en": "One file at a time. It tells you what the file is, what it has, what is missing and why.",
    "uses": [
     "app.js:3100"
@@ -3159,7 +3159,7 @@
    ]
   },
   {
-   "key": "الوضع التلقائي: ارفع الملف والأداة تختار. الاختيار اليدوي تحت لو عايز تتحكم إنت.",
+   "key": "الوضع التلقائي: ارفع الملف وتختار الأداة. والاختيار اليدوي أدناه إن أردت التحكم بنفسك.",
    "en": "Automatic: upload and the tool picks. Pick manually below if you want control.",
    "uses": [
     "app.js:3114"
@@ -3187,7 +3187,7 @@
    ]
   },
   {
-   "key": "اكتب متطلباتك سطر لكل حاجة، ارفع الملف، والأداة تقولك الملف ده إيه، وإيه اللي موجود وإيه اللي ناقص وليه.",
+   "key": "اكتب متطلباتك سطرًا لكل بند، وارفع الملف، وتخبرك الأداة بما في الملف، وما هو موجود، وما ينقص ولماذا.",
    "en": "Write your requirements one per line, upload the file, and it tells you what the file is, what it has, what is missing and why.",
    "uses": [
     "app.js:3126"
@@ -3230,7 +3230,7 @@
    ]
   },
   {
-   "key": "مش في الملف",
+   "key": "غير موجود في الملف",
    "en": "not in the file",
    "uses": [
     "app.js:3320"
