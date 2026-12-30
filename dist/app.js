@@ -6410,7 +6410,7 @@ function paintIdentityScore(){
   const st = window.MQ_STATS;
   if (!st || !st.run){
     v.textContent = '—';
-    n.textContent = T('تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميمي.', 'Computed from real checks once you upload a file. No decorative number.');
+    n.textContent = T('تُحسب من فحوص فعلية بعد رفع ملف. لا يوجد رقم تجميلي.', 'Computed from real checks once you upload a file. No decorative number.');
     return;
   }
   const score = Math.round(100 * st.pass / st.run);
