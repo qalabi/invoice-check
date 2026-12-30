@@ -187,7 +187,7 @@
     if (kpi.desc) sub.push(T(kpi.desc + ' سطر وصفه مختلف', kpi.desc + ' lines with a different description'));
     if (kpi.format) sub.push(T(kpi.format + ' كود بصيغة مختلفة', kpi.format + ' codes in a different format'));
     if (sub.length) h += '<div class="alert warn">' + esc(sub.join(' · ')) + '</div>';
-    if (!results.length) { out.innerHTML = h + '<div class="alert bad">' + esc(T('لا يوجد سطور اتقريت من ملف الفاتورة. راجع عمود الكود.', 'No lines were read from the invoice file. Check the code column.')) + '</div>'; return; }
+    if (!results.length) { out.innerHTML = h + '<div class="alert bad">' + esc(T('لا توجد سطور اتقريت من ملف الفاتورة. راجع عمود الكود.', 'No lines were read from the invoice file. Check the code column.')) + '</div>'; return; }
     var bad = results.filter(function (x) { return x.status !== 'ok'; });
     h += '<table><thead><tr><th>' + esc(T('الكود', 'Code')) + '</th><th>' + esc(T('الوصف في الفاتورة', 'Invoice description')) + '</th><th>' + esc(T('الحالة', 'Status')) + '</th><th>' + esc(T('وصف الدليل', 'Catalogue description')) + '</th><th>' + esc(T('سعر الفاتورة', 'Invoice price')) + '</th><th>' + esc(T('سعر الدليل', 'Catalogue price')) + '</th><th>' + esc(T('الكمية', 'Qty')) + '</th><th>' + esc(T('القيمة', 'Value')) + '</th></tr></thead><tbody>';
     bad.forEach(function (x) {

@@ -168,7 +168,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
     /* ٤) الناقص */
     h += section('الناقص للحكم', res.missing.length);
     if (!res.missing.length) {
-      h += '<div class="chips"><span class="chip ok">مفيش ناقص من اللي بنقدر نحكم عليه</span></div>';
+      h += '<div class="chips"><span class="chip ok">لا يوجد ناقص من اللي بنقدر نحكم عليه</span></div>';
     } else {
       h += '<div class="chips">'+res.missing.map(function(m){ return '<span class="chip">'+esc(m.label)+'</span>'; }).join('')+'</div>';
     }
@@ -198,7 +198,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
         var chars = lines.reduce(function(a,l){ return a + l.text.replace(/\s+/g,'').length; }, 0);
         if (chars < 120) {
           msg.textContent = '';
-          render({ ok:false, needOriginal:true, reason:'الملف PDF لكن مفيش فيه طبقة نص (يبدو ممسوحًا ضوئيًا). ارفع الصفحة كصورة JPG أو PNG عشان تتقرأ، أو ارفع النسخة الأصلية.' });
+          render({ ok:false, needOriginal:true, reason:'الملف PDF لكن لا يوجد فيه طبقة نص (يبدو ممسوحًا ضوئيًا). ارفع الصفحة كصورة JPG أو PNG عشان تتقرأ، أو ارفع النسخة الأصلية.' });
         } else {
           msg.textContent = 'خلصت القراءة: ' + lines.length + ' سطر.';
           run(lines, null);
@@ -208,7 +208,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
       return;
     }
     if (/\.(png|jpe?g|webp)$/.test(name)) {
-      if (!window.MQ_OCR || !window.MQ_OCR.read) { msg.textContent = 'قارئ الصور مش متاح دلوقتي.'; go.disabled = false; demo.disabled = false; return; }
+      if (!window.MQ_OCR || !window.MQ_OCR.read) { msg.textContent = 'قارئ الصور مش متاح الآن.'; go.disabled = false; demo.disabled = false; return; }
       msg.textContent = 'بقرأ الصورة على جهازك… 0%';
       window.MQ_OCR.read(file, function(p){ if (p && p.progress != null) msg.textContent = 'بقرأ الصورة على جهازك… ' + Math.round(p.progress*100) + '%'; })
         .then(function(r){

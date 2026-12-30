@@ -232,7 +232,7 @@
     }
 
     html += '<div class="frmuted frfoot">' + L(
-      'الملفات بتتقرا في المتصفح فقط. الأداة بتقارن بالورقة التي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «غير في الاتفاق».',
+      'الملفات تُقرأ في المتصفح فقط. الأداة بتقارن بالورقة التي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «غير في الاتفاق».',
       'Files are read in the browser only. The tool compares against the rate sheet you uploaded; if that sheet is missing a charge, it shows as “not in agreement”.'
     ) + '</div>';
 

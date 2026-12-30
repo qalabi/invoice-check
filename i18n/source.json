@@ -17,7 +17,7 @@
    ]
   },
   {
-   "key": "مش موجود",
+   "key": "غير موجود",
    "en": "not present",
    "uses": [
     "app.js:1060",
@@ -25,7 +25,7 @@
    ]
   },
   {
-   "key": "لازم تحدده — من غيره مفيش فحص.",
+   "key": "لازم تحدده — من غيره لا يوجد فحص.",
    "en": "You must set it — without it there is no check.",
    "uses": [
     "app.js:1064"
@@ -46,7 +46,7 @@
    ]
   },
   {
-   "key": "مفيش عمود كمية أو سعر — الفحص هيشتغل على الأكواد والبيانات بس.",
+   "key": "لا يوجد عمود كمية أو سعر — الفحص هيشتغل على الأكواد والبيانات بس.",
    "en": "No quantity or price column — the check will run on codes and data only.",
    "uses": [
     "app.js:1088"
@@ -172,7 +172,7 @@
    ]
   },
   {
-   "key": "الكود فيه حروف ({c}) — وملف «{p}» بيقول إن أكواد الأصناف أرقام بس.",
+   "key": "الكود فيه حروف ({c}) — وملف «{p}» يقول إن أكواد الأصناف أرقام بس.",
    "en": "The code contains letters ({c}) — and the \"{p}\" profile says item codes are digits only.",
    "uses": [
     "app.js:1274"
@@ -193,7 +193,7 @@
    ]
   },
   {
-   "key": "الكود {n} خانة، وملف «{p}» بيقول {m} خانة.",
+   "key": "الكود {n} خانة، وملف «{p}» يقول {m} خانة.",
    "en": "The code is {n} digits, and the \"{p}\" profile says {m} digits.",
    "uses": [
     "app.js:1280"
@@ -228,7 +228,7 @@
    ]
   },
   {
-   "key": "الكود فيه {w}، وبعد التصحيح رقم التحقق برضه غلط.",
+   "key": "الكود فيه {w}، وبعد التصحيح رقم التحقق أيضًا غلط.",
    "en": "The code has {w}, and even after fixing it the check digit is still wrong.",
    "uses": [
     "app.js:1292"
@@ -450,7 +450,7 @@
    ]
   },
   {
-   "key": "مفيش رقم تسجيل ضريبي للعميل. البوابة محتاجاه في كل فاتورة.",
+   "key": "لا يوجد رقم تسجيل ضريبي للعميل. البوابة محتاجاه في كل فاتورة.",
    "en": "There is no customer tax registration number. The portal needs it on every invoice.",
    "uses": [
     "app.js:1360"
@@ -471,7 +471,7 @@
    ]
   },
   {
-   "key": "الرقم فيه حروف، وملف «{p}» بيقول الرقم أرقام بس.",
+   "key": "الرقم فيه حروف، وملف «{p}» يقول الرقم أرقام بس.",
    "en": "The number contains letters, and the \"{p}\" profile says the number is digits only.",
    "uses": [
     "app.js:1365"
@@ -492,7 +492,7 @@
    ]
   },
   {
-   "key": "الرقم فيه {n} رقم، وملف «{p}» بيقول {m} رقم.",
+   "key": "الرقم فيه {n} رقم، وملف «{p}» يقول {m} رقم.",
    "en": "The number has {n} digits, and the \"{p}\" profile says {m} digits.",
    "uses": [
     "app.js:1370"
@@ -521,7 +521,7 @@
    ]
   },
   {
-   "key": "راجع الرقم، أو عدّل الشكل في معايير الفحص لو مش صح.",
+   "key": "راجع الرقم، أو عدّل الشكل في معايير الفحص لو غير صحيح.",
    "en": "Check the number, or change the shape in the country profile if it is wrong.",
    "uses": [
     "app.js:1376",
@@ -831,7 +831,7 @@
    ]
   },
   {
-   "key": "خلي الضريبة {v}، أو عدّل النسبة في معايير الفحص لو مش صح.",
+   "key": "خلي الضريبة {v}، أو عدّل النسبة في معايير الفحص لو غير صحيح.",
    "en": "Set VAT to {v}, or change the rate in the country profile if it is wrong.",
    "uses": [
     "app.js:1485"
@@ -930,7 +930,7 @@
    ]
   },
   {
-   "key": "مفيش عمود ضريبة على السطر، فالضريبة اتفحصت على مستوى إجمالي الفاتورة بس.",
+   "key": "لا يوجد عمود ضريبة على السطر، فالضريبة اتفحصت على مستوى إجمالي الفاتورة بس.",
    "en": "There is no per-line VAT column, so VAT was checked at the invoice total level only.",
    "uses": [
     "app.js:1530"
@@ -1018,7 +1018,7 @@
    ]
   },
   {
-   "key": "لسه ما اتفحصتش",
+   "key": "ما زال ما اتفحصتش",
    "en": "Not checked yet",
    "uses": [
     "app.js:1597",
@@ -1035,7 +1035,7 @@
    ]
   },
   {
-   "key": "كل الخانات فاضية — مفيش فحص بلد هيتطبق",
+   "key": "كل الخانات فاضية — لا يوجد فحص بلد هيتطبق",
    "en": "All fields are empty — no country check will apply",
    "uses": [
     "app.js:160"
@@ -1209,7 +1209,7 @@
    ]
   },
   {
-   "key": "اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت مفيش مشكلة.",
+   "key": "اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود مش بالترتيب، فلو الصفوف اتبدلت لا يوجد مشكلة.",
    "en": "Pick two versions of the same invoice. Rows are matched by item code, not by order, so reordered rows are fine.",
    "uses": [
     "app.js:1668"
@@ -1585,7 +1585,7 @@
    ]
   },
   {
-   "key": "مفيش مشاكل",
+   "key": "لا يوجد مشاكل",
    "en": "No problems",
    "uses": [
     "app.js:1800"
@@ -1733,7 +1733,7 @@
    ]
   },
   {
-   "key": "مفيش ملاحظات",
+   "key": "لا يوجد ملاحظات",
    "en": "No notes",
    "uses": [
     "app.js:1891",
@@ -1831,14 +1831,14 @@
    ]
   },
   {
-   "key": "مفيش ملاحظات — كل السطور عدّت الفحص.",
+   "key": "لا يوجد ملاحظات — كل السطور عدّت الفحص.",
    "en": "No notes. Every row passed the check.",
    "uses": [
     "app.js:1970"
    ]
   },
   {
-   "key": "مفيش سطور سليمة.",
+   "key": "لا توجد سطور سليمة.",
    "en": "No clean rows.",
    "uses": [
     "app.js:1977",
@@ -2034,21 +2034,21 @@
    ]
   },
   {
-   "key": "مفيش فحوصات لسه.",
+   "key": "لا يوجد فحوصات ما زال.",
    "en": "No checks yet.",
    "uses": [
     "app.js:2076"
    ]
   },
   {
-   "key": "مفيش إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).",
+   "key": "لا توجد إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).",
    "en": "Not enough signals in the file (currency, IBAN, tax number, address).",
    "uses": [
     "app.js:208"
    ]
   },
   {
-   "key": "مفيش فحوصات في الأرشيف لسه. افحص فاتورة وهتلاقيها هنا.",
+   "key": "لا يوجد فحوصات في الأرشيف ما زال. افحص فاتورة وهتلاقيها هنا.",
    "en": "Nothing in the archive yet. Check an invoice and it will appear here.",
    "uses": [
     "app.js:2087"
@@ -2140,7 +2140,7 @@
    ]
   },
   {
-   "key": "القواعد المطبقة دلوقتي: معايير «",
+   "key": "القواعد المطبقة الآن: معايير «",
    "en": "Rules now applied: \"",
    "uses": [
     "app.js:211"
@@ -2215,14 +2215,14 @@
    ]
   },
   {
-   "key": "الأداة ماشية على «عام / دولي»: مفيش نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.",
+   "key": "الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القايمة اللي فوق.",
    "en": "The tool is on \"General / international\": no VAT rate or tax-number length is assumed. You can pick a country from the list above.",
    "uses": [
     "app.js:215"
    ]
   },
   {
-   "key": "مش عارف بلد الفاتورة",
+   "key": "لا أعرف بلد الفاتورة",
    "en": "Invoice country not detected",
    "uses": [
     "app.js:217"
@@ -2260,7 +2260,7 @@
    ]
   },
   {
-   "key": "التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة دلوقتي: معايير «",
+   "key": "التعرّف ده من إشارات الملف نفسه، مش تصنيف ضريبي. القواعد المطبقة الآن: معايير «",
    "en": "This comes from the file's own signals, not a tax classification. Rules now applied: \"",
    "uses": [
     "app.js:228"
@@ -2302,7 +2302,7 @@
    ]
   },
   {
-   "key": "سيبه فاضي لو مش عارف النسبة — فحوص الضريبة هتتخطى.",
+   "key": "سيبه فاضي لو لا أعرف النسبة — فحوص الضريبة هتتخطى.",
    "en": "Leave it empty if you do not know the rate: the VAT checks will be skipped.",
    "uses": [
     "app.js:2327"
@@ -2344,7 +2344,7 @@
    ]
   },
   {
-   "key": " — مفيش مشاكل.",
+   "key": " — لا يوجد مشاكل.",
    "en": " — no problems.",
    "uses": [
     "app.js:2428"
@@ -2505,14 +2505,14 @@
    ]
   },
   {
-   "key": "مفيش سطور بيانات في الشيت ده.",
+   "key": "لا توجد سطور بيانات في الشيت ده.",
    "en": "No data rows in this sheet.",
    "uses": [
     "app.js:2615"
    ]
   },
   {
-   "key": "تمسح أرشيف الفحص كله من المتصفح ده؟ مش هينفع نرجّعه.",
+   "key": "تمسح أرشيف الفحص كله من المتصفح ده؟ لا يمكن نرجّعه.",
    "en": "Delete the whole check archive from this browser? It cannot be undone.",
    "uses": [
     "app.js:2633"
@@ -2603,7 +2603,7 @@
    ]
   },
   {
-   "key": "مفيش عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.",
+   "key": "لا يوجد عمود ولا خانة في الملف اسمها قريب من «{f}». اتأكد من الاسم أو اكتبه زي ما هو في الملف.",
    "en": "No column or cell in the file is close to \"{f}\". Check the name or write it exactly as it appears in the file.",
    "uses": [
     "app.js:2843"
@@ -2722,7 +2722,7 @@
    ]
   },
   {
-   "key": "مفيش متطلبات",
+   "key": "لا يوجد متطلبات",
    "en": "No requirements",
    "uses": [
     "app.js:2960"
@@ -2785,7 +2785,7 @@
    ]
   },
   {
-   "key": "فين:",
+   "key": "أين:",
    "en": "Where:",
    "uses": [
     "app.js:2979"
@@ -2827,7 +2827,7 @@
    ]
   },
   {
-   "key": "ملفات PDF مش مدعومة لسه في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات اللي عندك.",
+   "key": "ملفات PDF مش مدعومة ما زال في الأداة. حوّل الملف لـ Excel أو CSV، أو استخدم وضع فحص الفواتير للملفات اللي عندك.",
    "en": "PDF files are not supported yet. Convert the file to Excel or CSV, or use the invoice mode for the files you have.",
    "uses": [
     "app.js:3000"
@@ -2851,7 +2851,7 @@
    ]
   },
   {
-   "key": "مفيش جدول مفهوم في الملف ده (مفيش صف عناوين وسطور بيانات تحته).",
+   "key": "لا يوجد جدول مفهوم في الملف ده (لا يوجد صف عناوين وسطور بيانات تحته).",
    "en": "No readable table in this file (no header row with data under it).",
    "uses": [
     "app.js:3012",
@@ -2997,7 +2997,7 @@
    ]
   },
   {
-   "key": "xlsx / xls / csv / xml / json · بيتقرا في المتصفح بس",
+   "key": "xlsx / xls / csv / xml / json · يُقرأ في المتصفح بس",
    "en": "xlsx / xls / csv / xml / json · read in the browser only",
    "uses": [
     "app.js:3075"
@@ -3074,7 +3074,7 @@
    ]
   },
   {
-   "key": "ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه إزاي اتحسب.",
+   "key": "ملف واحد في المرة (xlsx / xls / csv). الأداة تحلله: العجز والزيادة، التسعير، الموازنة، وأخطاء البيانات — وكل حكم جنبه كيف اتحسب.",
    "en": "One file at a time (xlsx / xls / csv). It analyses shortages and surpluses, pricing, budget and data errors, and shows how every finding was calculated.",
    "uses": [
     "app.js:3097"
@@ -3131,7 +3131,7 @@
    ]
   },
   {
-   "key": "xlsx / xls / csv · بيتقرا في المتصفح بس",
+   "key": "xlsx / xls / csv · يُقرأ في المتصفح بس",
    "en": "xlsx / xls / csv · read in the browser only",
    "uses": [
     "app.js:3109"
@@ -3237,28 +3237,28 @@
    ]
   },
   {
-   "key": "حدد عمود سعر البيع — من غيره مفيش ربح للوحدة.",
+   "key": "حدد عمود سعر البيع — من غيره لا يوجد ربح للوحدة.",
    "en": "Pick the selling price column — without it there is no profit per unit.",
    "uses": [
     "app.js:3344"
    ]
   },
   {
-   "key": "حدد عمود تكلفة الوحدة — من غيره مفيش تكلفة تتحسب.",
+   "key": "حدد عمود تكلفة الوحدة — من غيره لا يوجد تكلفة تتحسب.",
    "en": "Pick the unit cost column — without it there is no cost to work out.",
    "uses": [
     "app.js:3345"
    ]
   },
   {
-   "key": "حدد عمود الكمية — من غيره مفيش حجم يتحسب عليه.",
+   "key": "حدد عمود الكمية — من غيره لا يوجد حجم يتحسب عليه.",
    "en": "Pick the quantity column — without it there is no volume to work on.",
    "uses": [
     "app.js:3346"
    ]
   },
   {
-   "key": "حدد عمود اسم الصنف أو كوده — من غيرهم مفيش تحليل أصناف.",
+   "key": "حدد عمود اسم الصنف أو كوده — من غيرهم لا يوجد تحليل أصناف.",
    "en": "Pick the item name or code column — without one there is no item analysis.",
    "uses": [
     "app.js:3355"
@@ -3272,14 +3272,14 @@
    ]
   },
   {
-   "key": "مفيش تكلفة ولا سعر — العجز هيتحسب بالوحدات بس من غير فلوس.",
+   "key": "لا يوجد تكلفة ولا سعر — العجز هيتحسب بالوحدات بس من غير فلوس.",
    "en": "No cost and no price — the shortage will be counted in units only, without money.",
    "uses": [
     "app.js:3357"
    ]
   },
   {
-   "key": "مفيش تاريخ جرد — مفيش تتبع من جرد للتاني.",
+   "key": "لا يوجد تاريخ جرد — لا يوجد تتبع من جرد للتاني.",
    "en": "No count date — no count-to-count trend.",
    "uses": [
     "app.js:3358"
@@ -3293,35 +3293,35 @@
    ]
   },
   {
-   "key": "مفيش عمود تاريخ جرد، فمفيش تتبع من أول جرد لآخره ولا مقارنة بين الجردات.",
+   "key": "لا يوجد عمود تاريخ جرد، فمفيش تتبع من أول جرد لآخره ولا مقارنة بين الجردات.",
    "en": "There is no count date column, so there is no trend from the first count to the last, and no comparison between counts.",
    "uses": [
     "app.js:3579"
    ]
   },
   {
-   "key": "العجز اتعدّ بالوحدات بس: مفيش عمود تكلفة ولا سعر يتحوّل بيه لفلوس.",
+   "key": "العجز اتعدّ بالوحدات بس: لا يوجد عمود تكلفة ولا سعر يتحوّل بيه لفلوس.",
    "en": "The shortage is counted in units only: there is no cost or price column to turn it into money.",
    "uses": [
     "app.js:3580"
    ]
   },
   {
-   "key": "قيمة العجز اتحسبت بسعر البيع (مفيش عمود تكلفة) — دي قيمة بيع مش تكلفة.",
+   "key": "قيمة العجز اتحسبت بسعر البيع (لا يوجد عمود تكلفة) — دي قيمة بيع مش تكلفة.",
    "en": "The shortage value used the selling price (no cost column) — that is a sales value, not a cost.",
    "uses": [
     "app.js:3581"
    ]
   },
   {
-   "key": "فحص التسعير ماتحسبش: مفيش عمود سعر بيع.",
+   "key": "فحص التسعير ماتحسبش: لا يوجد عمود سعر بيع.",
    "en": "Pricing was not checked: there is no selling price column.",
    "uses": [
     "app.js:3582"
    ]
   },
   {
-   "key": "الهامش والبيع تحت التكلفة ماتحسبوش: مفيش عمود تكلفة.",
+   "key": "الهامش والبيع تحت التكلفة ماتحسبوش: لا يوجد عمود تكلفة.",
    "en": "Margin and selling below cost were not computed: there is no cost column.",
    "uses": [
     "app.js:3583"
@@ -3335,14 +3335,14 @@
    ]
   },
   {
-   "key": "تجميع العجز بالتصنيف ماتحسبش: مفيش عمود تصنيف.",
+   "key": "تجميع العجز بالتصنيف ماتحسبش: لا يوجد عمود تصنيف.",
    "en": "Grouping the shortage by category was not computed: there is no category column.",
    "uses": [
     "app.js:3585"
    ]
   },
   {
-   "key": "تجميع العجز بالموقع ماتحسبش: مفيش عمود موقع أو مخزن.",
+   "key": "تجميع العجز بالموقع ماتحسبش: لا يوجد عمود موقع أو مخزن.",
    "en": "Grouping the shortage by location was not computed: there is no location or store column.",
    "uses": [
     "app.js:3586"
@@ -3574,7 +3574,7 @@
    ]
   },
   {
-   "key": "الحكم: نفس الصنف ليه أكتر من سعر في الملف، والفرق بين أقل سعر وأعلى سعر 20% أو أكتر.",
+   "key": "الحكم: نفس الصنف لماذا أكتر من سعر في الملف، والفرق بين أقل سعر وأعلى سعر 20% أو أكتر.",
    "en": "Rule: the same item has more than one price in the file, and the gap between its lowest and highest price is 20% or more.",
    "uses": [
     "app.js:3686"
@@ -3673,7 +3673,7 @@
    ]
   },
   {
-   "key": "مفيش عجز في الموازنة",
+   "key": "لا يوجد عجز في الموازنة",
    "en": "No budget overspend",
    "uses": [
     "app.js:3711"
@@ -3866,7 +3866,7 @@
    ]
   },
   {
-   "key": "مفيش فرق بين الكمية المسجلة والمعدودة في أي سطر.",
+   "key": "لا يوجد فرق بين الكمية المسجلة والمعدودة في أي سطر.",
    "en": "Recorded and counted quantities match on every row.",
    "uses": [
     "app.js:3784"
@@ -3975,7 +3975,7 @@
    ]
   },
   {
-   "key": "مفيش مشاكل محسوبة",
+   "key": "لا يوجد مشاكل محسوبة",
    "en": "No computed issues",
    "uses": [
     "app.js:3809"
@@ -4060,7 +4060,7 @@
    ]
   },
   {
-   "key": "طريقة الشغل — إزاي يتقسم العمل",
+   "key": "طريقة الشغل — كيف يتقسم العمل",
    "en": "How the work is split",
    "uses": [
     "app.js:3850"
@@ -4081,7 +4081,7 @@
    ]
   },
   {
-   "key": "مفيش مقارنة بشركات تانية، ولا متوسط صناعة، ولا نسبة من عندنا: كل رقم فوق متحسب من سطور ملفك، وكل حكم مكتوب جنبه إزاي اتاخد. الحاجات اللي الملف مافيهاش بياناتها مكتوبة فوق إنها مش متحسبة. الأداة مابتعرفش سبب العجز من الملف لوحده — بتقولك فين وكام، والسبب انت اللي تسجله.",
+   "key": "لا يوجد مقارنة بشركات تانية، ولا متوسط صناعة، ولا نسبة من عندنا: كل رقم فوق متحسب من سطور ملفك، وكل حكم مكتوب جنبه كيف اتاخد. الحاجات اللي الملف مافيهاش بياناتها مكتوبة فوق إنها مش متحسبة. الأداة مابتعرفش سبب العجز من الملف لوحده — بتقولك أين وكام، والسبب انت اللي تسجله.",
    "en": "No comparison with other companies, no industry average, no figure of our own: every number above is computed from your rows, and every finding shows how it was reached. Anything the file has no data for is listed above as not computed. The tool cannot know the cause of a shortage from the file alone — it tells you where and how much; you record the cause.",
    "uses": [
     "app.js:3861"
@@ -4137,7 +4137,7 @@
    ]
   },
   {
-   "key": "ثبّت طريقة عدّ واحدة: نفس الأصناف، نفس اليوم من الشهر، نفس الترتيب. مفيش مقارنة بين جردين بطريقتين مختلفتين.",
+   "key": "ثبّت طريقة عدّ واحدة: نفس الأصناف، نفس اليوم من الشهر، نفس الترتيب. لا يوجد مقارنة بين جردين بطريقتين مختلفتين.",
    "en": "Fix one counting method: same items, same day of the month, same order. You cannot compare two counts taken two different ways.",
    "uses": [
     "app.js:3891"
@@ -4270,7 +4270,7 @@
    ]
   },
   {
-   "key": "مفيش عجز في الملف — الخطة دي وقائية عشان يفضل كده.",
+   "key": "لا يوجد عجز في الملف — الخطة دي وقائية عشان يفضل كده.",
    "en": "No shortage in this file — this plan is preventive so it stays that way.",
    "uses": [
     "app.js:3928"
@@ -4362,7 +4362,7 @@
    ]
   },
   {
-   "key": "ملفك مافيهوش سعر وتكلفة مع بعض، فمش قادر أقولك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع ده.",
+   "key": "ملفك مافيهوش سعر وتكلفة مع بعض، فمش قادر أخبرك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع ده.",
    "en": "Your file has no price and cost together, so I cannot tell you which item has the higher margin. Add a cost column and come back to this mode.",
    "uses": [
     "app.js:3963"
@@ -4397,7 +4397,7 @@
    ]
   },
   {
-   "key": "مبنية على اللي في الملف؛ مفيش تكلفة، فالهامش مش محسوب.",
+   "key": "مبنية على اللي في الملف؛ لا يوجد تكلفة، فالهامش مش محسوب.",
    "en": "Built on what the file has; there is no cost, so margin is not computed.",
    "uses": [
     "app.js:3972"
@@ -4537,7 +4537,7 @@
    ]
   },
   {
-   "key": "التقسيم: اللي بيعدّ هو اللي بيسجّل السبب، والمحاسب بيراجع الورقة، والمدير بيعتمد الفرق اللي فوق الحد. مفيش حد يعمل التلاتة لوحده.",
+   "key": "التقسيم: اللي بيعدّ هو اللي بيسجّل السبب، والمحاسب بيراجع الورقة، والمدير بيعتمد الفرق اللي فوق الحد. لا يوجد حد يعمل التلاتة لوحده.",
    "en": "Division of work: the counter records the cause, the accountant reviews the sheet, and the manager approves differences above the limit. No one does all three alone.",
    "uses": [
     "app.js:4028"
@@ -4551,7 +4551,7 @@
    ]
   },
   {
-   "key": "كل موقع ليه مسؤول عدّ لوحده ({l})، والأرقام بتتجمع في ورقة واحدة قبل المراجعة.",
+   "key": "كل موقع لماذا مسؤول عدّ لوحده ({l})، والأرقام بتتجمع في ورقة واحدة قبل المراجعة.",
    "en": "Each location has its own counter ({l}), and the numbers are collected into one sheet before review.",
    "uses": [
     "app.js:4033"
@@ -4628,14 +4628,14 @@
    ]
   },
   {
-   "key": "مفيش تعادل: سعر البيع مش أعلى من التكلفة المتغيرة للوحدة، فكل وحدة بتبيعها بتزوّد الخسارة.",
+   "key": "لا يوجد تعادل: سعر البيع مش أعلى من التكلفة المتغيرة للوحدة، فكل وحدة بتبيعها بتزوّد الخسارة.",
    "en": "No break-even: the price is not above the variable cost per unit, so every unit sold adds to the loss.",
    "uses": [
     "app.js:4251"
    ]
   },
   {
-   "key": "مفيش تكاليف شهرية مُدخلة، فالتعادل مش محسوب.",
+   "key": "لا يوجد تكاليف شهرية مُدخلة، فالتعادل مش محسوب.",
    "en": "No monthly costs entered, so break-even is not computed.",
    "uses": [
     "app.js:4253"
@@ -4656,7 +4656,7 @@
    ]
   },
   {
-   "key": "مسار الحجم مش ممكن: هامش الوحدة صفر أو سالب.",
+   "key": "مسار الحجم غير ممكن: هامش الوحدة صفر أو سالب.",
    "en": "The volume path is not possible: contribution per unit is zero or negative.",
    "uses": [
     "app.js:4309"
@@ -4790,7 +4790,7 @@
    ]
   },
   {
-   "key": "مش كفاية أرقام للحكم لسه. الناقص: {l}.",
+   "key": "مش كفاية أرقام للحكم ما زال. الناقص: {l}.",
    "en": "Not enough numbers to judge yet. Missing: {l}.",
    "uses": [
     "app.js:4370"
@@ -4860,14 +4860,14 @@
    ]
   },
   {
-   "key": "مفيش مواسم: الشغل ثابت طول السنة.",
+   "key": "لا يوجد مواسم: الشغل ثابت طول السنة.",
    "en": "No seasonality: work is flat all year.",
    "uses": [
     "app.js:4390"
    ]
   },
   {
-   "key": "مفيش سعر سوق مُضمَّن: كل رقم هنا من إدخالك أو مُعلَّم إنه تقدير.",
+   "key": "لا يوجد سعر سوق مُضمَّن: كل رقم هنا من إدخالك أو مُعلَّم إنه تقدير.",
    "en": "No market prices are included: every number here is yours or marked as an estimate.",
    "uses": [
     "app.js:4391"
@@ -5136,7 +5136,7 @@
    ]
   },
   {
-   "key": "فين الفلوس بتروح كل شهر",
+   "key": "أين الفلوس بتروح كل شهر",
    "en": "Where the money goes each month",
    "uses": [
     "app.js:4582"
@@ -5391,7 +5391,7 @@
    ]
   },
   {
-   "key": "إيه تكاليف النقل والتخزين والتوزيع اللي لسه ما دخلتهاش؟",
+   "key": "إيه تكاليف النقل والتخزين والتوزيع اللي ما زال ما دخلتهاش؟",
    "en": "What transport, storage and distribution costs have you not entered yet?",
    "uses": [
     "app.js:4672"
@@ -5468,7 +5468,7 @@
    ]
   },
   {
-   "key": "مافيش أرقام طلب ولا أسعار منافسين ولا معدلات نمو.",
+   "key": "لا يوجد أرقام طلب ولا أسعار منافسين ولا معدلات نمو.",
    "en": "No demand figures, competitor prices or growth rates.",
    "uses": [
     "app.js:4684"
@@ -5524,7 +5524,7 @@
    ]
   },
   {
-   "key": "مفيش سطر فيه كمية وسعر أو تكلفة. راجع تعيين الأعمدة.",
+   "key": "لا يوجد سطر فيه كمية وسعر أو تكلفة. راجع تعيين الأعمدة.",
    "en": "No row has a quantity with a price or a cost. Check the column mapping.",
    "uses": [
     "app.js:4723"
@@ -5919,7 +5919,7 @@
    ]
   },
   {
-   "key": "مفيش حاجة غلط في البيانات نفسها: مفيش تكرار، مفيش سطر إجمالي جوّه البيانات، ومفيش قيم شاذة واضحة.",
+   "key": "لا يوجد حاجة غلط في البيانات نفسها: لا يوجد تكرار، لا يوجد سطر إجمالي جوّه البيانات، ومفيش قيم شاذة واضحة.",
    "en": "Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.",
    "uses": [
     "app.js:5108"
@@ -5955,7 +5955,7 @@
    ]
   },
   {
-   "key": "التحليل تحت مجمّع على كل الملفات. العمود اللي مش موجود في ملف بيسيب خانته فاضية.",
+   "key": "التحليل تحت مجمّع على كل الملفات. العمود اللي غير موجود في ملف بيسيب خانته فاضية.",
    "en": "The analysis below combines every file. A column that a file does not have is left blank for its rows.",
    "uses": [
     "app.js:5118"
@@ -5983,7 +5983,7 @@
    ]
   },
   {
-   "key": "الأرقام كلها من الملف. مفيش أي رقم سوق أو متوسط قطاعي أو تخمين.",
+   "key": "الأرقام كلها من الملف. لا يوجد أي رقم سوق أو متوسط قطاعي أو تخمين.",
    "en": "Every figure comes from the file. No market figure, sector average or guess.",
    "uses": [
     "app.js:5127"
@@ -6104,14 +6104,14 @@
    ]
   },
   {
-   "key": "التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف اللي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.",
+   "key": "التواريخ تُقرأ بالشكل يوم/شهر/سنة، والملف اللي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.",
    "en": "Dates are read day/month/year; dates written with month names are left out rather than guessed.",
    "uses": [
     "app.js:5155"
    ]
   },
   {
-   "key": "مفيش بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل ده.",
+   "key": "لا توجد بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل ده.",
    "en": "There is no market data, competitor pricing or sector average in this analysis.",
    "uses": [
     "app.js:5156"
@@ -6125,7 +6125,7 @@
    ]
   },
   {
-   "key": "مفيش جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.",
+   "key": "لا يوجد جدول مفهوم في الملف ده. لازم يكون فيه صف عناوين وسطور تحته.",
    "en": "No readable table in this file. It needs a header row with data under it.",
    "uses": [
     "app.js:5181"
@@ -6139,7 +6139,7 @@
    ]
   },
   {
-   "key": "{n} مهمة من {t} تاريخها عدّى ومكتوب إنها لسه مش خلصت، أولها «{x}». الخطة اللي فيها مهام فايتة بقت قائمة متأخرات.",
+   "key": "{n} مهمة من {t} تاريخها عدّى ومكتوب إنها ما زال مش خلصت، أولها «{x}». الخطة اللي فيها مهام فايتة بقت قائمة متأخرات.",
    "en": "{n} of {t} tasks are past their date and not marked done; the first is \"{x}\". A plan with overdue tasks has become a backlog.",
    "uses": [
     "app.js:5273"
@@ -6181,7 +6181,7 @@
    ]
   },
   {
-   "key": "{n} مهمة من {t} مفيش جنبها اسم حد. المهمة اللي ملهاش مسؤول مش بتتنفذ.",
+   "key": "{n} مهمة من {t} لا يوجد جنبها اسم حد. المهمة اللي ملهاش مسؤول مش بتتنفذ.",
    "en": "{n} of {t} tasks have no name against them. A task with no owner does not get done.",
    "uses": [
     "app.js:5284"
@@ -6195,7 +6195,7 @@
    ]
   },
   {
-   "key": "مفيش عمود مسؤول",
+   "key": "لا يوجد عمود مسؤول",
    "en": "No owner column",
    "uses": [
     "app.js:5287"
@@ -6209,7 +6209,7 @@
    ]
   },
   {
-   "key": "القاعدة: مفيش عمود عناوينه فيها «مسؤول / مالك / owner».",
+   "key": "القاعدة: لا يوجد عمود عناوينه فيها «مسؤول / مالك / owner».",
    "en": "Rule: no column headed owner, assignee or responsible.",
    "uses": [
     "app.js:5289"
@@ -6223,7 +6223,7 @@
    ]
   },
   {
-   "key": "{n} مهمة من {t} مفيش ليها تاريخ. اللي ملهوش تاريخ مينفعش يتحسب في أي جدول زمني، ومش هيظهر إنه اتأخر.",
+   "key": "{n} مهمة من {t} لا يوجد ليها تاريخ. اللي ملهوش تاريخ مينفعش يتحسب في أي جدول زمني، ومش هيظهر إنه اتأخر.",
    "en": "{n} of {t} tasks have no date. Anything without a date cannot sit on a timeline and will never show up as late.",
    "uses": [
     "app.js:5294"
@@ -6244,7 +6244,7 @@
    ]
   },
   {
-   "key": "{n} مهمة من {t} مفيش ليها تكلفة، فالإجمالي {c} أقل من الحقيقة.",
+   "key": "{n} مهمة من {t} لا يوجد ليها تكلفة، فالإجمالي {c} أقل من الحقيقة.",
    "en": "{n} of {t} tasks have no cost, so the total of {c} is below the real one.",
    "uses": [
     "app.js:5299"
@@ -6526,7 +6526,7 @@
    ]
   },
   {
-   "key": "مفيش ملف جدول مفهوم جوه الملف المضغوط.",
+   "key": "لا يوجد ملف جدول مفهوم جوه الملف المضغوط.",
    "en": "No readable spreadsheet inside the archive.",
    "uses": [
     "app.js:5600"
@@ -6540,7 +6540,7 @@
    ]
   },
   {
-   "key": "مفيش جدول مفهوم في الملفات دي.",
+   "key": "لا يوجد جدول مفهوم في الملفات دي.",
    "en": "No readable table in these files.",
    "uses": [
     "app.js:5656"
@@ -6698,7 +6698,7 @@
    ]
   },
   {
-   "key": "مفيش تكرار ولا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف زي ما هو.",
+   "key": "لا يوجد تكرار ولا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف زي ما هو.",
    "en": "No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.",
    "uses": [
     "app.js:6332"
@@ -6770,14 +6770,14 @@
    ]
   },
   {
-   "key": "مفيش فيه شيت فيه جدول سطور",
+   "key": "لا يوجد فيه شيت فيه جدول سطور",
    "en": "no sheet in it has a line table",
    "uses": [
     "app.js:951"
    ]
   },
   {
-   "key": "مفيش فواتير في الملفات دي.",
+   "key": "لا يوجد فواتير في الملفات دي.",
    "en": "No invoices in these files.",
    "uses": [
     "app.js:954"
@@ -6814,7 +6814,7 @@
    ]
   },
   {
-   "key": "مفيش نسبة ضريبة في الفاتورة ولا في معايير الفحص، فمفيش نسبة أحسب بيها.",
+   "key": "لا يوجد نسبة ضريبة في الفاتورة ولا في معايير الفحص، فمفيش نسبة أحسب بيها.",
    "en": "There is no VAT rate on the invoice or in the check settings, so there is no rate to compute with.",
    "uses": [
     "app2.js:114"
@@ -6962,7 +6962,7 @@
    ]
   },
   {
-   "key": "بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. مفيش قواعد بلد هنا.",
+   "key": "بنقارن أرقام الفاتورة ببعضها: إجمالي كل سطر، ضريبته، مجموع السطور، الضريبة، والإجمالي المستحق. لا يوجد قواعد بلد هنا.",
    "en": "We compare the invoice numbers with each other: each line total, its VAT, the line sum, the VAT and the amount due. No country rules here.",
    "uses": [
     "app2.js:210"
@@ -7055,7 +7055,7 @@
    ]
   },
   {
-   "key": "مفيش عمود ضريبة على السطر في الملف.",
+   "key": "لا يوجد عمود ضريبة على السطر في الملف.",
    "en": "The file has no per-line VAT column.",
    "uses": [
     "app2.js:94"
@@ -7182,14 +7182,14 @@
    ]
   },
   {
-   "key": "ملاحظة: الأرقام في أعمدة الكمية والسعر والإجمالي اتحفظت كأرقام، وباقي الخانات كنص زي ما اتقرت من الملف. مفيش رقم اتغيّر.",
+   "key": "ملاحظة: الأرقام في أعمدة الكمية والسعر والإجمالي اتحفظت كأرقام، وباقي الخانات كنص زي ما اتقرت من الملف. لا يوجد رقم اتغيّر.",
    "en": "Note: quantity, price and total columns are saved as numbers; other cells are text as read. No amount was changed.",
    "uses": [
     "madq-autofix.js:61"
    ]
   },
   {
-   "key": "مفيش تغييرات",
+   "key": "لا يوجد تغييرات",
    "en": "No changes",
    "uses": [
     "madq-autofix.js:63"
@@ -7217,7 +7217,7 @@
    ]
   },
   {
-   "key": "مفيش حاجة محتاجة تصليح تلقائي. الملاحظات الباقية لازم تتصلّح يدويًا.",
+   "key": "لا يوجد حاجة محتاجة تصليح تلقائي. الملاحظات الباقية لازم تتصلّح يدويًا.",
    "en": "Nothing to fix automatically. Remaining findings need a manual fix.",
    "uses": [
     "madq-autofix.js:76"
@@ -7327,7 +7327,7 @@
    ]
   },
   {
-   "key": "لسه مفيش فحوصات في الأرشيف",
+   "key": "ما زال لا يوجد فحوصات في الأرشيف",
    "en": "No checks in the archive yet",
    "uses": [
     "madq-insights.js:216"
@@ -7467,7 +7467,7 @@
    ]
   },
   {
-   "key": "كل رقم هنا محسوب من سجلات الفحص نفسها. مفيش رقم مقدّر ولا رقم من برّه الأرشيف.",
+   "key": "كل رقم هنا محسوب من سجلات الفحص نفسها. لا يوجد رقم مقدّر ولا رقم من برّه الأرشيف.",
    "en": "Every number here is computed from the check records themselves. Nothing is estimated or taken from outside the archive.",
    "uses": [
     "madq-insights.js:267"
@@ -7481,7 +7481,7 @@
    ]
   },
   {
-   "key": "مقدرناش نقرا من الحساب دلوقتي (",
+   "key": "مقدرناش نقرا من الحساب الآن (",
    "en": null,
    "uses": [
     "madq-insights.js:273"
@@ -7502,14 +7502,14 @@
    ]
   },
   {
-   "key": "مفيش تذكير مطلوب",
+   "key": "لا يوجد تذكير مطلوب",
    "en": "No reminders needed",
    "uses": [
     "madq-invoices.js:215"
    ]
   },
   {
-   "key": "مفيش فاتورة مستحقة خلال 7 أيام أو متأخرة.",
+   "key": "لا يوجد فاتورة مستحقة خلال 7 أيام أو متأخرة.",
    "en": "No invoice is due within 7 days or overdue.",
    "uses": [
     "madq-invoices.js:216"
@@ -7530,7 +7530,7 @@
    ]
   },
   {
-   "key": "لسه مسودة: علّمها مرسلة بعد ما تبعتها.",
+   "key": "ما زال مسودة: علّمها مرسلة بعد ما تبعتها.",
    "en": "Still a draft: mark it sent once you send it.",
    "uses": [
     "madq-invoices.js:224"
@@ -7594,7 +7594,7 @@
    ]
   },
   {
-   "key": "الحساب متصل، بس جدول madq_invoices لسه مش متعمل في قاعدة البيانات، فالفواتير على الجهاز ده لحد ما يتعمل.",
+   "key": "الحساب متصل، بس جدول madq_invoices ما زال مش متعمل في قاعدة البيانات، فالفواتير على الجهاز ده لحد ما يتعمل.",
    "en": "The account is connected, but the madq_invoices table does not exist yet, so invoices stay on this device until it is created.",
    "uses": [
     "madq-invoices.js:245"
@@ -7624,14 +7624,14 @@
    ]
   },
   {
-   "key": "مدقق بيعمل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو مش بيبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل مش موجود هنا.",
+   "key": "مدقق بيعمل الفاتورة وبيتابع حالتها وبيجهّز التذكير. هو مش بيبعت بريد ولا بيحصّل فلوس: الإرسال من بريدك، والتحصيل غير موجود هنا.",
    "en": "Mudaqqiq builds the invoice, tracks its state and prepares the reminder. It does not send mail or collect money: you send from your own mail, and collection is not part of this.",
    "uses": [
     "madq-invoices.js:257"
    ]
   },
   {
-   "key": "مفيش فواتير لسه",
+   "key": "لا يوجد فواتير ما زال",
    "en": "No invoices yet",
    "uses": [
     "madq-invoices.js:263"
@@ -7694,7 +7694,7 @@
    ]
   },
   {
-   "key": "الإجمالي بيتحسب من السطور اللي بتكتبها. مفيش رقم بيتكتب لوحده.",
+   "key": "الإجمالي بيتحسب من السطور اللي بتكتبها. لا يوجد رقم بيتكتب لوحده.",
    "en": "The total is computed from the lines you type. No number is filled in for you.",
    "uses": [
     "madq-invoices.js:349"
@@ -7943,7 +7943,7 @@
    ]
   },
   {
-   "key": "مفيش شهر سابق في الملف، فمفيش مقارنة. لو عندك ملف الشهر اللي فات ارفعه معاه.",
+   "key": "لا يوجد شهر سابق في الملف، فمفيش مقارنة. لو عندك ملف الشهر اللي فات ارفعه معاه.",
    "en": "There is no earlier month in the file, so there is no comparison. Drop last month's file with it if you have it.",
    "uses": [
     "madq-month.js:111"

@@ -9,7 +9,7 @@
    7) تحليل بالكلام على أرقام الملف
    8) محرك تحسين صغير (توزيع مخزون، مزيج شراء، ورديات)
 
-   كل الحسابات داخل المتصفح. لا يوجد بيانات تُخرج من الجهاز.
+   كل الحسابات داخل المتصفح. لا توجد بيانات تُخرج من الجهاز.
    ========================================================================== */
 (function () {
   'use strict';
@@ -425,7 +425,7 @@
     if (/سطر|row/.test(s) && /أكتر|أكثر|مشاكل|errors|most/.test(s)) {
       var best = null, bestN = -1;
       list.forEach(function (i) { (i.lines || []).forEach(function (l) { var n = (i.findings || []).filter(function (f) { return f.row === l.rowNo; }).length; if (n > bestN) { bestN = n; best = { l: l, i: i }; } }); });
-      if (!best) return T('لا يوجد سطور.', 'No rows.');
+      if (!best) return T('لا توجد سطور.', 'No rows.');
       return T('السطر الذي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
     }
     if (/ملاحظ|مشاكل|أخطاء|notes|issues|errors/.test(s)) {
@@ -761,7 +761,7 @@
       + '<h2>' + E(T('الاتجاه', 'Trend')) + '</h2><div>' + E(trend) + '</div>'
       + '<h2>' + E(T('أكبر 3 بنود بالأموال', 'Top 3 money items')) + '</h2>'
       + '<table><thead><tr><th>' + E(T('الملاحظة', 'Note')) + '</th><th>' + E(T('المكان', 'Where')) + '</th><th>' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
+      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا توجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }

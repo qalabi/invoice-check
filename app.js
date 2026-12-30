@@ -211,7 +211,7 @@ function detectHTML(){
   if (!d.country){
     const weak = d.confidence === 'low'
       ? T('الإشارات ما في الملف متعادلة أو ضعيفة، فغير هخمّن بلد.', 'The signals in the file are weak or tied, so I will not guess a country.')
-      : T('لا يوجد إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
+      : T('لا توجد إشارات كفاية في الملف (عملة، IBAN، رقم ضريبي، عنوان).', 'Not enough signals in the file (currency, IBAN, tax number, address).');
     const savedNote = savedFromFile;
     const applied = (pNow && pNow.key !== 'custom')
       ? T('القواعد المطبقة الآن: معايير «', 'Rules now applied: "') + profName(pNow) + T('» — ', '" — ')
@@ -325,7 +325,7 @@ function guessField(head){
   if (has('باركود','بار كود','barcode','gtin','ean','كود الصنف','كود صنف','كود المنتج','item code','item no','sku','upc')) return 'code';
   if (has('رقم ضريبي','رقم التسجيل','التسجيل الضريبي','tax registration','tax no','trn','vat no','vat number')) return (sellerCol && !buyerCol) ? null : 'taxNo';
   /* «الإجمالي قبل الضريبة» فيه كلمة «ضريبة»، فلو فحصنا الضريبة الأول كان عمود الصافي
-     بيتقرا ضريبة. الصافي يتفحص قبلها. */
+     يُقرأ ضريبة. الصافي يتفحص قبلها. */
   if (has('قبل الضريبة','قبل ضريبه','subtotal','net total','net amount','before tax','excl')) return 'lineTotal';
   if (has('ضريبة السطر','ضريبه السطر','vat','tax','ضريبة','ضريبه')) return 'lineVat';
   if (has('خصم','discount')) return 'discount';
@@ -481,7 +481,7 @@ const EN = {
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
   'مقارنة بالسعر المتفق عليه': 'Compared with the agreed rate',
-  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن سطر بسطر، وتفصل المؤكد عن التي محتاج مراجعة. الملفات بتتقرا في المتصفح فقط.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
+  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن سطر بسطر، وتفصل المؤكد عن التي محتاج مراجعة. الملفات تُقرأ في المتصفح فقط.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
   'فاتورة الناقل': 'Carrier invoice',
   'ورقة الأسعار المتفق عليها': 'Agreed rate sheet',
   'قارن الفاتورة': 'Compare the invoice',
@@ -588,7 +588,7 @@ const EN = {
   'مطابقة تقريبية': 'Approximate match',
   '— إذا كان الاسم قريبًا من عمود موجود، تخبرك الأداة بالعمود الذي طابقه ونسبة التشابه.': '— when a name is close to an existing column, it shows which column matched and how close.',
   'غير متقيّم': 'Not evaluated',
-  '— أي متطلب غير قادر أقيّمه بيقولك السبب، وغير يُحسب ناقص.': '— anything that cannot be evaluated says why, and is not counted as missing.',
+  '— أي متطلب غير قادر أقيّمه يخبرك السبب، وغير يُحسب ناقص.': '— anything that cannot be evaluated says why, and is not counted as missing.',
   'xlsx و xls و csv مدعومين.': 'xlsx, xls and csv are supported.',
   'ملفات PDF غير مدعومة حتى الآن': 'PDF is not supported',
   '— قراءة نص PDF داخل المتصفح من غير سيرفر غير موثوقة، فغير بنعملها نصّها.': '— reading PDF text in the browser without a server is not reliable, so we do not fake it.',
@@ -649,7 +649,7 @@ const EN = {
   'الأداة': 'The tool',
   'غير': 'does not',
   'قادرة على التأكد من صحة كود الصنف. هذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها، ولم يتوفر لدينا بعد.': 'verify that a code belongs to the right item. That needs the official item catalogue of the authority you deal with, which we do not have yet.',
-  'الملفات بتتقرا داخل المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
+  'الملفات تُقرأ داخل المتصفح فقط. لا يوجد شيء بتترفع على أي سيرفر، والبيانات لا تسيب جهازك.': 'Files are read inside the browser only. Nothing is uploaded to any server and your data does not leave your device.',
   'الشيت': 'Sheet',
   'ملفات تانية': 'Other files',
   'الأعمدة في ملفك': 'The columns in your file',
@@ -2321,7 +2321,7 @@ function renderPaper(){
     + '<td><span class="code">' + esc(l.code || '—') + '</span></td>'
     + '<td class="c num">' + (l.qty == null ? '—' : l.qty) + '</td>'
     + '<td class="money">' + (l.lt == null ? '—' : money(l.lt)) + '</td></tr>').join('')
-    || '<tr><td colspan="5" style="text-align:center;padding:14px">' + esc(T('لا يوجد سطور سليمة.', 'No clean rows.')) + '</td></tr>';
+    || '<tr><td colspan="5" style="text-align:center;padding:14px">' + esc(T('لا توجد سطور سليمة.', 'No clean rows.')) + '</td></tr>';
 
   const lineBad = badRowsOf(inv), lineWarn = warnOnlyRowsOf(inv);
   const ref = 'CHK-' + String(inv.checkedAt).replace(/[^0-9]/g, '').slice(0, 12);
@@ -2336,7 +2336,7 @@ function renderPaper(){
   const cardClean = inv.lines.filter(l => !findingsForRow(inv, l.rowNo).length).map(l =>
       '<div class="cl"><div>' + l.rowNo + ' — ' + esc(l.desc || '—') + '</div>'
     + '<div class="code">' + esc(l.code || '—') + '</div></div>').join('')
-    || '<div class="cl">' + esc(T('لا يوجد سطور سليمة.', 'No clean rows.')) + '</div>';
+    || '<div class="cl">' + esc(T('لا توجد سطور سليمة.', 'No clean rows.')) + '</div>';
 
   const rateNow = vatRateOf(inv);
   $('paper').innerHTML = `
@@ -2964,7 +2964,7 @@ function init(){
     const inv = CUR();
     if (!inv) return;
     if (inv.mapping.code === '' || inv.mapping.code == null){ updateMapErr(); return; }
-    if (!buildLines(inv)){ $('mapErr').textContent = T('لا يوجد سطور بيانات في الشيت هذا.', 'No data rows in this sheet.'); return; }
+    if (!buildLines(inv)){ $('mapErr').textContent = T('لا توجد سطور بيانات في الشيت هذا.', 'No data rows in this sheet.'); return; }
     inv.needsMap = false;
     saveMapping(signature(inv.headers), inv.mapping, inv.profile);
     inv.checked = false; inv.findings = [];
@@ -4338,7 +4338,7 @@ function coPlans(R){
     m: T('متوسط الهامش ونصيب أعلى 5 أصناف من المبيعات', 'average margin and the share of the top 5 items')
   });
   if (!best.length) s2.push({
-    t: T('ملفك مافيهوش سعر وتكلفة مع بعض، فغير قادر أقولك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع هذا.', 'Your file has no price and cost together, so I cannot tell you which item has the higher margin. Add a cost column and come back to this mode.'),
+    t: T('ملفك مافيهوش سعر وتكلفة مع بعض، فغير قادر أخبرك أي صنف هامشه أعلى. ضيف عمود التكلفة وارجع للوضع هذا.', 'Your file has no price and cost together, so I cannot tell you which item has the higher margin. Add a cost column and come back to this mode.'),
     who: T('المحاسب.', 'The accountant.'),
     m: T('الهامش لكل صنف', 'the margin per item')
   });
@@ -5530,8 +5530,8 @@ function renderAny(){
   parts.push('<ul class="budmust">'
     + '<li>' + esc(T('كل رقم هنا مجموع أو متوسط أو عدد محسوب من خلايا الشيت هذا، ولا يوجد رقم من خارج الملف.', 'Every figure here is a sum, average or count computed from this sheet. Nothing comes from outside the file.')) + '</li>'
     + '<li>' + esc(T('الخانة الفاضية تُحسب فاضية غير صفر، والمتوسطات على المليان فقط.', 'An empty cell counts as empty, not zero, and averages are over filled cells only.')) + '</li>'
-    + '<li>' + esc(T('التواريخ بتتقرا بالشكل يوم/شهر/سنة، والملف التي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.', 'Dates are read day/month/year; dates written with month names are left out rather than guessed.')) + '</li>'
-    + '<li>' + esc(T('لا يوجد بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل هذا.', 'There is no market data, competitor pricing or sector average in this analysis.')) + '</li>'
+    + '<li>' + esc(T('التواريخ تُقرأ بالشكل يوم/شهر/سنة، والملف التي فيه تواريخ مكتوبة بأسماء الشهور بتتساب من غير تخمين.', 'Dates are read day/month/year; dates written with month names are left out rather than guessed.')) + '</li>'
+    + '<li>' + esc(T('لا توجد بيانات سوق ولا أسعار منافسين ولا متوسطات قطاعية في التحليل هذا.', 'There is no market data, competitor pricing or sector average in this analysis.')) + '</li>'
     + '</ul>');
 
   parts.push('<div class="pfoot"><div>' + esc(T('الأداة تقرأ الملف في المتصفح فقط، وغير بترفع شيء لأي سيرفر. لو تريد تحليل أعمق لعمود معيّن أو مقارنة بمتطلباتك، قول وأنا أحسبها من نفس الأرقام.', 'The file is read in the browser only and nothing is uploaded. If you want a deeper look at one column or a check against your requirements, say so and I work it out from the same numbers.')) + '</div></div>');
@@ -6750,7 +6750,7 @@ function renderVerdictAny(){
       'الملف نضيف من ناحية البيانات: لا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.',
       'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
     sub = VS('verdict.anyOkSub', {},
-      'الخطوة ما عده: قوللي تريد تعرف ماذا منه، وأنا أحسبه من نفس الأرقام.',
+      'الخطوة ما عده: أخبرني تريد تعرف ماذا منه، وأنا أحسبه من نفس الأرقام.',
       'Next: tell me what you want out of it and I work it out from the same numbers.');
   }
   let plan = [];
@@ -7494,7 +7494,7 @@ function renderAging(){
     var sec = document.createElement('div');
     sec.className = 'abc-sec';
     var h = '<h3 class="pt">' + esc(T('تصنيف الأصناف بقيمة المخزون (A / B / C)', 'Items ranked by stock value (A / B / C)')) + '</h3>';
-    h += '<p class="cosum">' + esc(T('الطريقة: قيمة كل صنف = الكمية المسجلة × سعره، مرتّبة من الأعلى. أول ٨٠٪ من قيمة المخزون = A، ما عده لحد ٩٥٪ = B، والباقي = C. التصنيف بيقولك أين أموالك واقفة لكي تراقبها الأول.', 'Method: each item value = recorded quantity × its price, sorted high to low. The first 80% of stock value is A, the next up to 95% is B, the rest is C. The class tells you where your money sits, so you watch it first.')) + '</p>';
+    h += '<p class="cosum">' + esc(T('الطريقة: قيمة كل صنف = الكمية المسجلة × سعره، مرتّبة من الأعلى. أول ٨٠٪ من قيمة المخزون = A، ما عده لحد ٩٥٪ = B، والباقي = C. التصنيف يخبرك أين أموالك واقفة لكي تراقبها الأول.', 'Method: each item value = recorded quantity × its price, sorted high to low. The first 80% of stock value is A, the next up to 95% is B, the rest is C. The class tells you where your money sits, so you watch it first.')) + '</p>';
     h += '<div style="display:flex;gap:14px;flex-wrap:wrap;margin:10px 0">'
       + ['A', 'B', 'C'].map(function(k){
           return '<div class="box" style="padding:10px 14px;border:1px solid #e4e4e4;border-radius:12px"><div style="font-size:12px;opacity:.7">' + esc(T('فئة ', 'Class ') + k) + '</div><div style="font-weight:700;font-size:18px">' + a.counts[k] + '</div><div style="font-size:12px">' + esc(f(a.vals[k])) + '</div></div>';

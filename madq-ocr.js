@@ -56,7 +56,7 @@
         gzip: true,
         logger: onProgress || function () {}
       }).then(function (w) {
-        /* psm 6 = بلوك نص واحد. بالافتراضي (3، تلقائي) السطور بتتقرا مقلوبة
+        /* psm 6 = بلوك نص واحد. بالافتراضي (3، تلقائي) السطور تُقرأ مقلوبة
            والأرقام بتتخلط مع العربي، فالإجمالي بيتجمع غلط. مثبت بالتجربة على
            tests/fixtures/invoice-photo.png: نفس الصورة بـ--psm 6 بتطلع كل الأرقام صح. */
         return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' })

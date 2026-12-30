@@ -2,11 +2,11 @@
    ملف واحد يرفعه صاحب الشركة → تقرير واحد بيجمع اللي الأقسام بتقوله، بدل ما يفتح ١١ أداة.
 
    تلات قواعد ثابتة:
-   ١) كل رقم بيقول جا من أنهي سطر في الملف (rowNo). مفيش رقم من غير مصدر.
+   ١) كل رقم يقول جا من أنهي سطر في الملف (rowNo). لا يوجد رقم من غير مصدر.
    ٢) الخانة الفاضية بتتكتب «ناقص» — مش صفر. الصفر الكاذب أسوأ من الخطأ الظاهر.
    ٣) جملة واحدة لكل بند؛ التفاصيل بتفتح لما يدوس.
 
-   ما بيحسبش حاجة من برّه الملف: مفيش أسعار سوق، مفيش نسب مفترضة. */
+   ما بيحسبش حاجة من برّه الملف: لا يوجد أسعار سوق، لا يوجد نسب مفترضة. */
 (function () {
   'use strict';
 
@@ -42,7 +42,7 @@
                'The file has ' + lines.length + ' item rows, from row ' + (first || '—') + ' to row ' + (last || '—') + '.'),
       status: lines.length ? 'ok' : 'missing',
       value: String(lines.length),
-      note: lines.length ? '' : T('مفيش سطور مقروءة، فالتقرير كله واقف على ده.', 'No rows were read, so the whole report depends on this.'),
+      note: lines.length ? '' : T('لا توجد سطور مقروءة، فالتقرير كله واقف على ده.', 'No rows were read, so the whole report depends on this.'),
       evidence: [{ label: T('السطور', 'Rows'), value: lines.length + ' ' + T('سطر', 'rows'), where: first ? '#' + first + '–#' + last : '—' }]
     });
 
@@ -92,7 +92,7 @@
       });
     } else if (!counted) {
       items.push({
-        key: 'net', title: T('الملف فيه صافي الفاتورة (' + n2(statedNet) + ') بس مفيش إجمالي على مستوى السطر.', 'The file has an invoice net (' + n2(statedNet) + ') but no per-row total.'),
+        key: 'net', title: T('الملف فيه صافي الفاتورة (' + n2(statedNet) + ') بس لا يوجد إجمالي على مستوى السطر.', 'The file has an invoice net (' + n2(statedNet) + ') but no per-row total.'),
         status: 'missing', value: missing(), note: '',
         evidence: [{ label: T('صافي الفاتورة', 'Invoice net'), value: n2(statedNet), where: T('من رأس الفاتورة', 'from the invoice header') }]
       });
@@ -130,9 +130,9 @@
         evidence: [{ label: T('ضريبة السطور', 'Row VAT'), value: n2(sumVat), where: vatRows + ' ' + T('سطر', 'rows') }]
       });
     } else if (!vatRows) {
-      /* ضريبة الإجمالي موجودة بس مفيش ضريبة على مستوى السطر — ده «ناقص» مش «مخالف» */
+      /* ضريبة الإجمالي موجودة بس لا يوجد ضريبة على مستوى السطر — ده «ناقص» مش «مخالف» */
       items.push({
-        key: 'vat', title: T('الملف فيه ضريبة إجمالي (' + n2(statedVat) + ') بس مفيش ضريبة على مستوى السطر.', 'The file has a VAT total (' + n2(statedVat) + ') but no per-row VAT.'),
+        key: 'vat', title: T('الملف فيه ضريبة إجمالي (' + n2(statedVat) + ') بس لا يوجد ضريبة على مستوى السطر.', 'The file has a VAT total (' + n2(statedVat) + ') but no per-row VAT.'),
         status: 'missing', value: missing(),
         note: T('مينفعش نقول مطابق ولا مخالف من غير ضريبة السطور.', 'It cannot be called matching or different without the row VAT.'),
         evidence: [{ label: T('ضريبة الفاتورة', 'Invoice VAT'), value: n2(statedVat), where: T('من رأس الفاتورة', 'from the invoice header') }]
@@ -161,7 +161,7 @@
       key: 'dups',
       title: dups.length
         ? T(dups.length + ' كود صنف متكرر في أكتر من سطر.', dups.length + ' item codes repeat across rows.')
-        : T('مفيش كود صنف متكرر.', 'No item code repeats.'),
+        : T('لا يوجد كود صنف متكرر.', 'No item code repeats.'),
       status: dups.length ? 'warn' : 'ok',
       value: String(dups.length),
       note: '',
@@ -174,7 +174,7 @@
     items.push({
       key: 'date',
       title: hdr.date ? T('تاريخ الفاتورة: ' + hdr.date + '.', 'Invoice date: ' + hdr.date + '.')
-                      : T('تاريخ الفاتورة مش موجود في الملف.', 'The invoice date is not in the file.'),
+                      : T('تاريخ الفاتورة غير موجود في الملف.', 'The invoice date is not in the file.'),
       status: hdr.date ? 'ok' : 'missing',
       value: hdr.date || missing(),
       note: hdr.date ? '' : T('من غير تاريخ ما ينفعش نحسب تأخير ولا استحقاق.', 'Without a date, no ageing or due date can be computed.'),
@@ -258,7 +258,7 @@
         '<span class="chip ' + (i.status === 'ok' ? 'ok' : i.status === 'bad' ? 'err' : i.status === 'missing' ? 'warn' : 'info') + '">' + esc(STATUS_TXT[i.status]()) + '</span>' +
         '<div style="flex:1"><div>' + esc(i.title) + '</div>' +
         (i.note ? '<div class="muted" style="font-size:12px;margin-top:2px">' + esc(i.note) + '</div>' : '') +
-        (ev ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12.5px">' + esc(T('من فين الرقم', 'Where the figure comes from')) + '</summary>' +
+        (ev ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12.5px">' + esc(T('من أين الرقم', 'Where the figure comes from')) + '</summary>' +
               '<table class="tbl" style="margin-top:6px"><thead><tr><th>' + esc(T('البند', 'Item')) + '</th><th>' + esc(T('القيمة', 'Value')) + '</th><th>' + esc(T('المصدر في الملف', 'Source in the file')) + '</th></tr></thead><tbody>' + ev + '</tbody></table></details>' : '') +
         '</div></div></div>';
     }).join('');
@@ -275,7 +275,7 @@
       '<span class="chip ' + (i.status === 'ok' ? 'ok' : i.status === 'bad' ? 'err' : i.status === 'missing' ? 'warn' : 'info') + '">' + esc(STATUS_TXT[i.status]()) + '</span>' +
       '<div style="flex:1"><div>' + esc(i.title) + '</div>' +
       (i.note ? '<div class="muted" style="font-size:12px;margin-top:2px">' + esc(i.note) + '</div>' : '') +
-      (ev ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12.5px">' + esc(T('من فين الرقم', 'Where the figure comes from')) + '</summary>' +
+      (ev ? '<details style="margin-top:6px"><summary style="cursor:pointer;font-size:12.5px">' + esc(T('من أين الرقم', 'Where the figure comes from')) + '</summary>' +
             '<table class="tbl" style="margin-top:6px"><thead><tr><th>' + esc(T('البند', 'Item')) + '</th><th>' + esc(T('القيمة', 'Value')) + '</th><th>' + esc(T('المصدر في الملف', 'Source in the file')) + '</th></tr></thead><tbody>' + ev + '</tbody></table></details>' : '') +
       '</div></div></div>';
   }

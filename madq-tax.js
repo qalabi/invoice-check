@@ -301,7 +301,7 @@
     /* R5 تكويد الأصناف */
     var noCode = lines.filter(function (l) { return !String(l.code == null ? '' : l.code).trim(); });
     if (!lines.length) {
-      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('لا يوجد سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
+      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('لا توجد سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else if (!noCode.length) {
       out.push({ id: 'R5', sev: 'ok', title: t('تكويد الأصناف', 'Item coding'), why: t('كل السطور ({n}) ليها كود صنف مكتوب.', 'All {n} lines carry an item code.', { n: lines.length }), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else {

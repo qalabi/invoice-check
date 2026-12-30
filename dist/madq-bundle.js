@@ -1276,7 +1276,7 @@
     /* R5 تكويد الأصناف */
     var noCode = lines.filter(function (l) { return !String(l.code == null ? '' : l.code).trim(); });
     if (!lines.length) {
-      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('لا يوجد سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
+      out.push({ id: 'R5', sev: 'note', title: t('تكويد الأصناف', 'Item coding'), why: t('لا توجد سطور في الفاتورة، فالتكويد مااتفحصش.', 'The invoice has no lines, so coding was not checked.'), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else if (!noCode.length) {
       out.push({ id: 'R5', sev: 'ok', title: t('تكويد الأصناف', 'Item coding'), why: t('كل السطور ({n}) ليها كود صنف مكتوب.', 'All {n} lines carry an item code.', { n: lines.length }), ref: t('كود لكل سطر', 'a code on every line'), src: SRC_GS1 });
     } else {
@@ -2658,7 +2658,7 @@
     }
 
     html += '<div class="frmuted frfoot">' + L(
-      'الملفات بتتقرا في المتصفح فقط. الأداة بتقارن بالورقة التي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «غير في الاتفاق».',
+      'الملفات تُقرأ في المتصفح فقط. الأداة بتقارن بالورقة التي رفعتها؛ لو الورقة نفسها ناقصة بند، البند هيظهر «غير في الاتفاق».',
       'Files are read in the browser only. The tool compares against the rate sheet you uploaded; if that sheet is missing a charge, it shows as “not in agreement”.'
     ) + '</div>';
 
@@ -4313,7 +4313,7 @@
       cashHead: 'الكاشير', receipts: 'إيصالات', salesTotal: 'إجمالي المبيعات', avgReceipt: 'متوسط الإيصال',
       expHead: 'المصروفات والإيرادات الأخرى', exp: 'مصروفات', inc: 'إيرادات أخرى', expNet: 'الصافي',
       sumHead: 'الملخص', grossSales: 'المبيعات', minusReturns: 'ناقص المرتجعات', minusExpenses: 'ناقص المصروفات', result: 'الناتج',
-      party: 'الطرف', amount: 'المبلغ', count: 'العدد', empty: 'لا يوجد بيانات في الفترة هذه.',
+      party: 'الطرف', amount: 'المبلغ', count: 'العدد', empty: 'لا توجد بيانات في الفترة هذه.',
       note: 'الفترة تُحسب بتاريخ الحركة نفسها. العملات مثل ما هي — لا يوجد تحويل بين عملات.'
     },
     en: {
@@ -5028,7 +5028,7 @@
         gzip: true,
         logger: onProgress || function () {}
       }).then(function (w) {
-        /* psm 6 = بلوك نص واحد. بالافتراضي (3، تلقائي) السطور بتتقرا مقلوبة
+        /* psm 6 = بلوك نص واحد. بالافتراضي (3، تلقائي) السطور تُقرأ مقلوبة
            والأرقام بتتخلط مع العربي، فالإجمالي بيتجمع غلط. مثبت بالتجربة على
            tests/fixtures/invoice-photo.png: نفس الصورة بـ--psm 6 بتطلع كل الأرقام صح. */
         return w.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' })
@@ -6494,7 +6494,7 @@
    7) تحليل بالكلام على أرقام الملف
    8) محرك تحسين صغير (توزيع مخزون، مزيج شراء، ورديات)
 
-   كل الحسابات داخل المتصفح. لا يوجد بيانات تُخرج من الجهاز.
+   كل الحسابات داخل المتصفح. لا توجد بيانات تُخرج من الجهاز.
    ========================================================================== */
 (function () {
   'use strict';
@@ -6910,7 +6910,7 @@
     if (/سطر|row/.test(s) && /أكتر|أكثر|مشاكل|errors|most/.test(s)) {
       var best = null, bestN = -1;
       list.forEach(function (i) { (i.lines || []).forEach(function (l) { var n = (i.findings || []).filter(function (f) { return f.row === l.rowNo; }).length; if (n > bestN) { bestN = n; best = { l: l, i: i }; } }); });
-      if (!best) return T('لا يوجد سطور.', 'No rows.');
+      if (!best) return T('لا توجد سطور.', 'No rows.');
       return T('السطر الذي عليه أكبر عدد ملاحظات هو {r} ({d}) وفيه {n} ملاحظة.', 'The row with the most notes is {r} ({d}) with {n} notes.', { r: best.l.rowNo, d: best.l.desc || '—', n: bestN });
     }
     if (/ملاحظ|مشاكل|أخطاء|notes|issues|errors/.test(s)) {
@@ -7246,7 +7246,7 @@
       + '<h2>' + E(T('الاتجاه', 'Trend')) + '</h2><div>' + E(trend) + '</div>'
       + '<h2>' + E(T('أكبر 3 بنود بالأموال', 'Top 3 money items')) + '</h2>'
       + '<table><thead><tr><th>' + E(T('الملاحظة', 'Note')) + '</th><th>' + E(T('المكان', 'Where')) + '</th><th>' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا يوجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
+      + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا توجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';
     var w = window.open('', '_blank');
     if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }
@@ -7838,7 +7838,7 @@
     Object.keys(types).forEach(function (k) { if (/مخزون|كمية|صنف|جرد|stock|quantit/i.test(k)) inventory += types[k]; });
     var decision, why;
     if (bad) { decision = T('متستلمش الفاتورة قبل التصحيح', 'Do not accept the invoice until it is corrected'); why = T('فيها {n} خطأ حرج بيغيّر المبلغ أو البيانات الأساسية.', '{n} hard errors that change the amount or the core details.', { n: bad }); }
-    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('لا يوجد أخطاء حرجة، فقط فيه {n} تنبيه محتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
+    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('لا توجد أخطاء حرجة، فقط فيه {n} تنبيه محتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
     else { decision = T('اعتمد الفاتورة', 'Approve the invoice'); why = T('الفحص ملقاش أي ملاحظة.', 'The audit found nothing.'); }
 
     var h = '';

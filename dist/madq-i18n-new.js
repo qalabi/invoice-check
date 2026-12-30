@@ -725,16 +725,16 @@
 (function () {
   'use strict';
   var ADD = {
-    fr: { "اختر ملف": "Choisir un fichier", "ما فيش ملف مختار": "Aucun fichier choisi" },
-    es: { "اختر ملف": "Elegir archivo", "ما فيش ملف مختار": "Ningún archivo elegido" },
-    de: { "اختر ملف": "Datei auswählen", "ما فيش ملف مختار": "Keine Datei ausgewählt" },
-    pt: { "اختر ملف": "Escolher ficheiro", "ما فيش ملف مختار": "Nenhum ficheiro escolhido" },
-    ru: { "اختر ملف": "Выбрать файл", "ما فيش ملف مختار": "Файл не выбран" },
-    tr: { "اختر ملف": "Dosya seç", "ما فيش ملف مختار": "Dosya seçilmedi" },
-    zh: { "اختر ملف": "选择文件", "ما فيش ملف مختار": "未选择文件" },
-    hi: { "اختر ملف": "फ़ाइल चुनें", "ما فيش ملف مختار": "कोई फ़ाइल नहीं चुनी" },
-    id: { "اختر ملف": "Pilih berkas", "ما فيش ملف مختار": "Belum ada berkas dipilih" },
-    ur: { "اختر ملف": "فائل منتخب کریں", "ما فيش ملف مختار": "کوئی فائل منتخب نہیں" }
+    fr: { "اختر ملف": "Choisir un fichier", "لا يوجد ملف مختار": "Aucun fichier choisi" },
+    es: { "اختر ملف": "Elegir archivo", "لا يوجد ملف مختار": "Ningún archivo elegido" },
+    de: { "اختر ملف": "Datei auswählen", "لا يوجد ملف مختار": "Keine Datei ausgewählt" },
+    pt: { "اختر ملف": "Escolher ficheiro", "لا يوجد ملف مختار": "Nenhum ficheiro escolhido" },
+    ru: { "اختر ملف": "Выбрать файл", "لا يوجد ملف مختار": "Файл не выбран" },
+    tr: { "اختر ملف": "Dosya seç", "لا يوجد ملف مختار": "Dosya seçilmedi" },
+    zh: { "اختر ملف": "选择文件", "لا يوجد ملف مختار": "未选择文件" },
+    hi: { "اختر ملف": "फ़ाइल चुनें", "لا يوجد ملف مختار": "कोई फ़ाइल नहीं चुनी" },
+    id: { "اختر ملف": "Pilih berkas", "لا يوجد ملف مختار": "Belum ada berkas dipilih" },
+    ur: { "اختر ملف": "فائل منتخب کریں", "لا يوجد ملف مختار": "کوئی فائل منتخب نہیں" }
   };
   var cat = window.MQ_I18N_CATALOG || (window.MQ_I18N_CATALOG = {});
   Object.keys(ADD).forEach(function (lang) {
