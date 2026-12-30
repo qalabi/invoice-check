@@ -1,6 +1,6 @@
 
 /* ============================================================
-   فحص قبل الإرسال — أداة فحص فواتير قبل رفعها على بوابة الضرائب
+   فحص قبل الإرسال — أداة فحص فواتير قبل رفعها على بوابة الفوترة الإلكترونية
    كل الحسابات في المتصفح. لا يوجد أي رفع لأي سيرفر.
    ============================================================ */
 const $ = id => document.getElementById(id);
@@ -668,7 +668,7 @@ const EN = {
   'كل شيت فيه جدول سطور يُعامل كفاتورة مستقلة. لو ملف فيه شيت لكل فاتورة، ارفعه مرة واحدة وهتلاقي كل الفواتير هنا.': 'Every sheet with a line table is treated as one invoice. If a file has a sheet per invoice, upload it once and all invoices appear here.',
   'استخدمت تعيين الأعمدة الذي حفظته سابقًا، لأن عناوين الأعمدة هي نفسها. إذا كان الملف مختلفًا، اضغط «تعديل الأعمدة».': 'Reused the column mapping you saved before, because the headers are the same. If the file is different, press "Edit columns".',
   'الفاتورة الإلكترونية — فحص قبل الإرسال': 'E-invoice — check before submission',
-  'مراجعة بيانات السطور قبل رفعها على بوابة الضرائب': 'Review line data before submitting to the tax portal',
+  'مراجعة بيانات السطور قبل رفعها على بوابة الفوترة الإلكترونية': 'Review line data before submitting to the e-invoicing portal',
   'فاتورة إلكترونية — شركات': 'E-invoice — businesses',
   'سطور الفاتورة': 'Invoice lines',
   'الكل': 'All',
@@ -683,7 +683,7 @@ const EN = {
   'الملاحظات بالتفصيل': 'The findings in detail',
   'الأداة بتفحص': 'The tool checks',
   'شكل البيانات والحسابات': 'the shape of the data and the totals',
-  'فقط. التحقق من إن الكود الخاص الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — هذه على المحاسب وعلى بوابة الضرائب.': 'only. Verifying that a code belongs to the right item, that the tax number is actually registered, and submitting the invoice itself are up to the accountant and the tax portal.',
+  'فقط. التحقق من إن الكود الخاص الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — هذه على المحاسب وعلى بوابة الفوترة الإلكترونية.': 'only. Verifying that a code belongs to the right item, that the tax number is actually registered, and submitting the invoice itself are up to the accountant and the e-invoicing portal.',
   'اعمل ورقة المراجعة': 'Create the review sheet',
   'ارجع للفاتورة': 'Back to the invoice',
   'افحص ملفات تانية': 'Check other files',
@@ -1213,7 +1213,12 @@ function buildLines(inv){
     const price = toNum(val(d.cells, 'price'));
     const disc = toNum(val(d.cells, 'discount'));
     const lt = toNum(val(d.cells, 'lineTotal'));
-    const lv = toNum(val(d.cells, 'lineVat'));
+    const lvRaw = toNum(val(d.cells, 'lineVat'));
+    /* سقف منطقي: ضريبة أكبر من وعاء السطر (أو رقم فلكي) مش ضريبة — دي غالبًا خانة رقم ضريبي.
+       الرقم الغلط أسوأ من «ناقص»، فبنحوّلها لـ«ناقص» بدل ما تطلع للعميل. */
+    const vatBase = lt != null ? lt : (qty != null && price != null ? round2(qty * price - (disc == null ? 0 : disc)) : null);
+    const lv = saneVat(lvRaw, vatBase);
+    if (lvRaw != null && lv == null) inv.vatSuspect = (inv.vatSuspect || 0) + 1;
     if (!code && !desc && qty == null && price == null && lt == null) return;
     lines.push({rowNo: d.rowNo, code, desc, unit, qty, price, disc: disc == null ? 0 : disc,
                 lt, lv, qr: val(d.cells, 'qr'), taxNo: val(d.cells, 'taxNo')});
@@ -1523,6 +1528,15 @@ function codeFinding(l, prof){
   return null;
 }
 
+/* ضريبة معقولة؟ لازم تكون ≥ 0 وأقل من وعاء السطر. أي حاجة غير كده بتترجع null («ناقص»). */
+function saneVat(v, base){
+  if (v == null || !isFinite(v)) return null;
+  if (v < 0) return null;
+  if (v > 1e9) return null;
+  if (base != null && base > 0 && v > base + 0.005) return null;
+  return v;
+}
+
 function lineNet(l){ return l.lt != null ? l.lt : (l.qty != null && l.price != null ? round2(l.qty * l.price - l.disc) : 0); }
 
 function runChecks(inv){
@@ -1535,6 +1549,10 @@ function runChecks(inv){
   const tol = Math.max(0.02, 2 * Math.pow(10, -dp));
 
   /* ---------- ما يتخطى ---------- */
+  if (inv.vatSuspect){
+    notes.push(T('عمود الضريبة فيه ' + inv.vatSuspect + ' قيمة أكبر من قيمة السطر نفسه (تبدو أرقامًا ضريبية لا مبالغ)، فحُسبت «ناقصة» ولم تُستخدم في أي حساب.',
+      'The VAT column holds ' + inv.vatSuspect + ' value(s) larger than the line amount itself (they look like tax numbers, not amounts), so they were treated as missing and left out of every calculation.'));
+  }
   if (!hasRate) skipped.push(T('نسبة الضريبة غير متحددة في معايير الفحص، ففحوص الضريبة (على السطر وعلى إجمالي الفاتورة) اتخطت.', 'The VAT rate is not set in the country profile, so the VAT checks (on the line and on the invoice total) were skipped.'));
   if (!Number(prof.codeLen)) skipped.push(T('طول كود الصنف غير متحدد في معايير الفحص، ففحص طول الكود اتخطى.', 'The item code length is not set in the country profile, so the code length check was skipped.'));
   if (!prof.checkScheme || prof.checkScheme === 'none') skipped.push(T('رقم التحقق (Check digit) غير متحدد في معايير الفحص، ففحص رقم التحقق اتخطى.', 'The check digit scheme is not set in the country profile, so the check digit check was skipped.'));
@@ -6075,18 +6093,29 @@ const AF_KEYS = {
   price:     ['سعر الوحدة','سعر الوحده','سعر','السعر','price','unit price','rate'],
   discount:  ['الخصم','خصم','discount','disc'],
   lineTotal: ['إجمالي السطر','اجمالي السطر','إجمالي البند','قيمة السطر','إجمالي','اجمالي','القيمة','line total','linetotal','total','amount','net','subtotal'],
-  lineVat:   ['ضريبة السطر','الضريبة','ضريبة','vat','tax'],
-  taxNo:     ['الرقم الضريبي','رقم التسجيل الضريبي','رقم ضريبي','tax number','tax no','vat no','trn','tin']
+  lineVat:   ['ضريبة السطر','الضريبة','ضريبة','vat amount','vat total','vat','tax amount','tax','ضريبة القيمة المضافة'],
+  taxNo:     ['الرقم الضريبي','رقم التسجيل الضريبي','رقم ضريبي','رقم الضريبة','tax id','taxid','tax number','tax no','tax code','vat id','vatid','vat number','vat no','trn','tin']
 };
+
+/* عنوان عمود رقم ضريبي: tax_id · Tax No. · TRN · الرقم الضريبي — مش عمود مبلغ. */
+function isTaxNumberHead(h){
+  const x = normHead(String(h == null ? '' : h));
+  return /(رقم\s*(ال)?ضريبي|الرقم\s*(ال)?ضريبي|رقم\s*التسجيل|tax\s*(id|number|no|code|reg)|vat\s*(id|number|no|reg)|\btrn\b|\btin\b)/.test(x);
+}
 
 function afHit(h, list){
   let sc = 0;
+  const hh = normHead(h);
   for (let i = 0; i < list.length; i++){
     const n = normTxt(list[i]);
     if (!n) continue;
-    if (h === n) return 100;
-    if (h.indexOf(n) === 0) sc = Math.max(sc, 60);
-    else if (h.indexOf(n) >= 0) sc = Math.max(sc, 30);
+    const nh = normHead(n);
+    /* التطابق الكامل أقوى من أي تطابق جزئي — «tax id» لازم يغلب «tax». */
+    if (h === n || hh === nh) return 100;
+    /* كلمة كاملة جوه العنوان: «tax» في «tax id» مش كلمة كاملة، في «vat tax» آه. */
+    if ((' ' + hh + ' ').indexOf(' ' + nh + ' ') >= 0) sc = Math.max(sc, 90);
+    if (h.indexOf(n) === 0) sc = Math.max(sc, Math.max(40, 60 - (h.length - n.length) * 4));
+    else if (h.indexOf(n) >= 0) sc = Math.max(sc, Math.max(20, 30 - (h.length - n.length) * 3));
   }
   return sc;
 }
@@ -6120,7 +6149,7 @@ function autoFillMapping(inv){
     if (v !== '' && v != null) taken[Number(v)] = k;
   });
   const guess = {};
-  const order = ['code','desc','unit','qty','price','discount','lineVat','lineTotal','taxNo'];
+  const order = ['code','desc','unit','qty','price','discount','taxNo','lineVat','lineTotal'];
   order.forEach(k => {
     if (inv.mapping[k] !== '' && inv.mapping[k] != null) return;
     let best = 0, bi = -1;
@@ -6128,7 +6157,7 @@ function autoFillMapping(inv){
       if (!h || taken[i]) return;
       let sc = afHit(h, AF_KEYS[k] || []);
       /* «Tax Number» فيه كلمة tax، فعمود الضريبة كان بياخده قبل الرقم الضريبي. */
-      if (k === 'lineVat' && /(رقم\s*ضريبي|الرقم\s*الضريبي|tax\s*(number|no)|vat\s*no|\btrn\b|\btin\b)/.test(h)) sc = 0;
+      if (k === 'lineVat' && isTaxNumberHead(h)) sc = 0;
       /* الرقم الضريبي المطلوب الخاص العميل: عمود البائع/المورد ما يأخذه، والعميل يترجّح. */
       if (k === 'taxNo'){
         const hh = normTxt(h);
@@ -6243,7 +6272,7 @@ function autoFillMapping(inv){
     const li = inv.mapping.lineVat;
     if (li == null || li === '') return;
     const h = normTxt(inv.headers[li] || '');
-    if (/(رقم\s*ضريبي|الرقم\s*الضريبي|tax\s*(number|no)|vat\s*no|\btrn\b|\btin\b)/.test(h)){
+    if (isTaxNumberHead(h)){
       inv.mapping.lineVat = '';
       if (inv.mapping.taxNo === '' || inv.mapping.taxNo == null){ inv.mapping.taxNo = li; }
       if (guess.lineVat != null) delete guess.lineVat;

@@ -1,6 +1,6 @@
 
 /* ============================================================
-   فحص قبل الإرسال — أداة فحص فواتير قبل رفعها على بوابة الضرائب
+   فحص قبل الإرسال — أداة فحص فواتير قبل رفعها على بوابة الفوترة الإلكترونية
    كل الحسابات في المتصفح. لا يوجد أي رفع لأي سيرفر.
    ============================================================ */
 const $ = id => document.getElementById(id);
@@ -668,7 +668,7 @@ const EN = {
   'كل شيت فيه جدول سطور يُعامل كفاتورة مستقلة. لو ملف فيه شيت لكل فاتورة، ارفعه مرة واحدة وهتلاقي كل الفواتير هنا.': 'Every sheet with a line table is treated as one invoice. If a file has a sheet per invoice, upload it once and all invoices appear here.',
   'استخدمت تعيين الأعمدة الذي حفظته سابقًا، لأن عناوين الأعمدة هي نفسها. إذا كان الملف مختلفًا، اضغط «تعديل الأعمدة».': 'Reused the column mapping you saved before, because the headers are the same. If the file is different, press "Edit columns".',
   'الفاتورة الإلكترونية — فحص قبل الإرسال': 'E-invoice — check before submission',
-  'مراجعة بيانات السطور قبل رفعها على بوابة الضرائب': 'Review line data before submitting to the tax portal',
+  'مراجعة بيانات السطور قبل رفعها على بوابة الفوترة الإلكترونية': 'Review line data before submitting to the e-invoicing portal',
   'فاتورة إلكترونية — شركات': 'E-invoice — businesses',
   'سطور الفاتورة': 'Invoice lines',
   'الكل': 'All',
@@ -683,7 +683,7 @@ const EN = {
   'الملاحظات بالتفصيل': 'The findings in detail',
   'الأداة بتفحص': 'The tool checks',
   'شكل البيانات والحسابات': 'the shape of the data and the totals',
-  'فقط. التحقق من إن الكود الخاص الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — هذه على المحاسب وعلى بوابة الضرائب.': 'only. Verifying that a code belongs to the right item, that the tax number is actually registered, and submitting the invoice itself are up to the accountant and the tax portal.',
+  'فقط. التحقق من إن الكود الخاص الصنف الصح، ومن إن الرقم الضريبي مسجّل فعلاً على البوابة، ورفع الفاتورة نفسه — هذه على المحاسب وعلى بوابة الفوترة الإلكترونية.': 'only. Verifying that a code belongs to the right item, that the tax number is actually registered, and submitting the invoice itself are up to the accountant and the e-invoicing portal.',
   'اعمل ورقة المراجعة': 'Create the review sheet',
   'ارجع للفاتورة': 'Back to the invoice',
   'افحص ملفات تانية': 'Check other files',
