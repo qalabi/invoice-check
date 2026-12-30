@@ -90,6 +90,12 @@
         note: T('مجموع السطور اللي اتقرا: ' + n2(sumLt) + ' من ' + counted + ' سطر. ما ينفعش نقول مطابق ولا مخالف من غير الرقم اللي في الفاتورة.', 'Read line total: ' + n2(sumLt) + ' across ' + counted + ' rows. It cannot be called matching or different without the invoice figure.'),
         evidence: [{ label: T('مجموع السطور', 'Sum of lines'), value: n2(sumLt), where: counted + ' ' + T('سطر فيه إجمالي', 'rows with a total') }]
       });
+    } else if (!counted) {
+      items.push({
+        key: 'net', title: T('الملف فيه صافي الفاتورة (' + n2(statedNet) + ') بس مفيش إجمالي على مستوى السطر.', 'The file has an invoice net (' + n2(statedNet) + ') but no per-row total.'),
+        status: 'missing', value: missing(), note: '',
+        evidence: [{ label: T('صافي الفاتورة', 'Invoice net'), value: n2(statedNet), where: T('من رأس الفاتورة', 'from the invoice header') }]
+      });
     } else {
       var diff = Math.round((sumLt - statedNet) * 100) / 100;
       items.push({
@@ -122,6 +128,14 @@
         status: 'missing', value: missing(),
         note: T('مجموع ضريبة السطور: ' + n2(sumVat) + '.', 'Sum of row VAT: ' + n2(sumVat) + '.'),
         evidence: [{ label: T('ضريبة السطور', 'Row VAT'), value: n2(sumVat), where: vatRows + ' ' + T('سطر', 'rows') }]
+      });
+    } else if (!vatRows) {
+      /* ضريبة الإجمالي موجودة بس مفيش ضريبة على مستوى السطر — ده «ناقص» مش «مخالف» */
+      items.push({
+        key: 'vat', title: T('الملف فيه ضريبة إجمالي (' + n2(statedVat) + ') بس مفيش ضريبة على مستوى السطر.', 'The file has a VAT total (' + n2(statedVat) + ') but no per-row VAT.'),
+        status: 'missing', value: missing(),
+        note: T('مينفعش نقول مطابق ولا مخالف من غير ضريبة السطور.', 'It cannot be called matching or different without the row VAT.'),
+        evidence: [{ label: T('ضريبة الفاتورة', 'Invoice VAT'), value: n2(statedVat), where: T('من رأس الفاتورة', 'from the invoice header') }]
       });
     } else {
       var vdiff = Math.round((sumVat - statedVat) * 100) / 100;
