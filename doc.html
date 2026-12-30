@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدقق — خلاصة مستند</title>
+<meta name="description" content="مدقق — خلاصة مستند: ارفع عقدًا أو مستندًا فيقرأه مدقق على جهازك ويرجّع النقط الأساسية، وما في صالحك وما هو ضدك، والتناقضات، وما ينقص. الملف لا يخرج من جهازك.">
+<link rel="stylesheet" href="app.css?v=43">
+<link rel="stylesheet" href="restyle.css?v=21">
+<link rel="stylesheet" href="madq-theme.css?v=2">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--ok:#0a7d5a;--bad:#b3261e;--warn:#9a6b00;--ink:#111;--mut:#5d6b66;--line:#e3e9e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f7faf9;color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+header.top{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#0A5C43;color:#fff}
+header.top .brand{font-weight:700;font-size:17px}
+header.top a{color:#dff0e9;text-decoration:none;font-size:13.5px;margin-inline-start:auto;border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px}
+main{max-width:860px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:25px;margin:6px 0 8px}
+.lead{color:var(--mut);font-size:15px;line-height:1.8;margin:0 0 18px}
+.pick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick input[type=file]{font-size:13.5px;max-width:100%}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#0A5C43;color:#fff;font-weight:600}
+button.ghost{background:#eef4f1;color:#0A5C43}
+button:disabled{opacity:.55;cursor:progress}
+#msg{font-size:13px;color:var(--mut);flex-basis:100%}
+section.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 16px 6px;margin:16px 0}
+section.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+section.card h2 .n{background:#eef4f1;color:#0A5C43;font-size:12.5px;border-radius:999px;padding:2px 9px;font-weight:600}
+.row{border-top:1px solid var(--line);padding:10px 0;font-size:14.5px;line-height:1.85}
+.row:first-of-type{border-top:0}
+.k{color:var(--mut);font-size:13px}
+.v{font-weight:600}
+.src{display:inline-block;font-size:12px;background:#f1f5f3;color:#41524c;border-radius:6px;padding:1px 7px;margin-inline-start:6px}
+q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px}
+.box.good{border-color:#bfe0d3;background:#f4fbf7}
+.box.bad{border-color:#f0cfcb;background:#fdf6f5}
+.box h3{margin:0 0 8px;font-size:14.5px}
+.box.good h3{color:var(--ok)} .box.bad h3{color:var(--bad)}
+.box ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.8}
+.cx{border:1px solid #f0cfcb;background:#fdf6f5;border-radius:12px;padding:12px;margin:10px 0}
+.cx .t{font-weight:700;color:var(--bad);font-size:14.5px}
+.cx .p{font-size:13.5px;line-height:1.85;margin-top:6px}
+.cx .note{font-size:13px;color:#6b3f3b;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
+.chip{background:#fdf6f5;border:1px solid #f0cfcb;color:#8a3b34;border-radius:999px;padding:5px 12px;font-size:13px}
+.chip.ok{background:#f4fbf7;border-color:#bfe0d3;color:#0a6b4d}
+.need{border:1px solid #f2d9a8;background:#fffaf0;border-radius:14px;padding:16px}
+.need h2{margin:0 0 8px;font-size:17px;color:var(--warn)}
+.need p{margin:0;font-size:14px;line-height:1.8}
+.disc{color:var(--mut);font-size:12.5px;margin-top:18px;line-height:1.8}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">مدقق</span>
+  <a href="tools.html">كل الأدوات</a>
+</header>
+<main>
+  <h1>خلاصة مستند</h1>
+  <p class="lead">ارفع عقدًا أو مستندًا، فيقرأه مدقق على جهازك ويرجّع خلاصة: النقط الأساسية، وما هو في صالحك وما هو ضدك، والتناقضات، وما ينقص للحكم. الملف لا يُرسل إلى أي جهة.</p>
+
+  <div class="pick">
+    <input type="file" id="file" accept=".pdf,.png,.jpg,.jpeg,.webp">
+    <button id="go" type="button">اقرأ وطلّع الخلاصة</button>
+    <button id="demo" class="ghost" type="button">جرّب بعقد نموذجي</button>
+    <span id="msg"></span>
+  </div>
+
+  <div id="out"></div>
+
+  <p class="disc">قراءة آلية لنص المستند، وليست استشارة قانونية. كل بند في الخلاصة مربوط بسطره في النص، فراجع البند نفسه قبل التوقيع. وإذا كان النص غير مقروء فلن يعطيك مدقق خلاصة، بل يطلب النسخة الأصلية.</p>
+</main>
+
+<script src="madq-text.js?v=1"></script>
+<script src="madq-doc.js?v=1"></script>
+<script src="madq-ocr.js?v=1"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var out = $('out'), msg = $('msg'), go = $('go'), demo = $('demo'), fileEl = $('file');
+  var PDF_SRC = 'vendor/pdf.min.js?v=1', PDF_WORKER = 'vendor/pdf.worker.min.js?v=1';
+  var SAMPLES = ['tests/doc/lease-sample.pdf'];
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }
+  function ltr(s){ return '<span class="ltr">'+esc(s)+'</span>'; }
+
+  function loadPdf(){
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = PDF_SRC;
+      s.onload = function(){ if(!window.pdfjsLib) return rej(new Error('engine')); try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER; }catch(e){} res(window.pdfjsLib); };
+      s.onerror = function(){ rej(new Error('engine')); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function pdfLines(file){
+    return loadPdf().then(function(pdfjs){
+      return file.arrayBuffer().then(function(buf){
+        return pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
+      }).then(function(doc){
+        var rows = [], i = 1;
+        function step(){
+          if (i > doc.numPages) return Promise.resolve(rows);
+          return doc.getPage(i).then(function(p){ return p.getTextContent(); }).then(function(tc){
+            var r = window.MADQ_TEXT.rowsFromItems(tc.items || []);
+            if (r.length) { if (rows.length) rows.push(['']); rows = rows.concat(r); }
+            i++; return step();
+          });
+        }
+        return step();
+      });
+    });
+  }
+
+  function section(title, n){
+    return '<section class="card"><h2>'+esc(title)+(n!=null?' <span class="n">'+n+'</span>':'')+'</h2>';
+  }
+
+  function render(res){
+    var h = '';
+    if (!res.ok || res.needOriginal) {
+      h += '<div class="need"><h2>محتاج النسخة الأصلية</h2><p>'+esc(res.reason || 'النص المستخرج من الملف غير كافٍ للحكم.')+'</p>'
+        + '<p style="margin-top:8px;color:#6b5a34;font-size:13px">جرّب رفع نسخة أوضح، أو ملف PDF فيه نص قابل للتحديد بدل صورة ممسوحة.</p></div>';
+      out.innerHTML = h; return;
+    }
+    /* ١) النقط الأساسية */
+    h += section('النقط الأساسية', res.points.length);
+    res.points.forEach(function(p){
+      h += '<div class="row"><div class="k">'+esc(p.label)+'</div><div class="v">'+esc(p.value)
+        + (p.src && p.src.length ? '<span class="src">سطر '+p.src.join(' · ')+'</span>' : '')+'</div>'
+        + (p.quote ? '<q>'+esc(p.quote)+'</q>' : '')+'</div>';
+    });
+    h += '</section>';
+
+    /* ٢) في صالحك / ضدك */
+    h += section('في صالحك وضدك');
+    h += '<div class="two">';
+    h += '<div class="box good"><h3>في صالحك ('+res.forYou.length+')</h3>';
+    h += res.forYou.length ? '<ul>'+res.forYou.map(function(x){ return '<li>'+esc(x.why)+' <span class="src">سطر '+x.n+'</span><q>'+esc(x.quote)+'</q></li>'; }).join('')+'</ul>' : '<div class="k">ما لقيناش بندًا مكتوبًا في صالحك.</div>';
+    h += '</div>';
+    h += '<div class="box bad"><h3>ضدك ('+res.againstYou.length+')</h3>';
+    h += res.againstYou.length ? '<ul>'+res.againstYou.map(function(x){ return '<li>'+esc(x.why)+' <span class="src">سطر '+x.n+'</span><q>'+esc(x.quote)+'</q></li>'; }).join('')+'</ul>' : '<div class="k">ما لقيناش بندًا مكتوبًا ضدك.</div>';
+    h += '</div></div></section>';
+
+    /* ٣) التناقضات */
+    h += section('التناقضات', res.contradictions.length);
+    if (!res.contradictions.length) {
+      h += '<div class="row"><div class="k">ما لقيناش تناقض في النص ده: لا رقم بشكلين، ولا تاريخ غير متطابق، ولا اسم مكتوب بشكلين.</div></div>';
+    } else {
+      res.contradictions.forEach(function(c){
+        h += '<div class="cx"><div class="t">'+esc(c.label)+'</div>'
+          + '<div class="p">الأول: '+esc(c.a.value)+' <span class="src">سطر '+c.a.n+'</span><q>'+esc(c.a.quote)+'</q></div>'
+          + '<div class="p">الثاني: '+esc(c.b.value)+' <span class="src">سطر '+c.b.n+'</span><q>'+esc(c.b.quote)+'</q></div>'
+          + (c.note ? '<div class="note">'+esc(c.note)+'</div>' : '')+'</div>';
+      });
+    }
+    h += '</section>';
+
+    /* ٤) الناقص */
+    h += section('الناقص للحكم', res.missing.length);
+    if (!res.missing.length) {
+      h += '<div class="chips"><span class="chip ok">مفيش ناقص من اللي بنقدر نحكم عليه</span></div>';
+    } else {
+      h += '<div class="chips">'+res.missing.map(function(m){ return '<span class="chip">'+esc(m.label)+'</span>'; }).join('')+'</div>';
+    }
+    h += '</section>';
+
+    /* ٥) جودة النص */
+    var q = res.quality;
+    h += '<p class="disc">جودة النص: '+q.lines+' سطر · '+q.chars+' حرف · نسبة الحروف '+Math.round(q.letterRatio*100)+'٪'
+      + (q.ocrConfidence!=null ? ' · دقة القراءة من الصورة '+q.ocrConfidence+'٪' : ' · النص مقروء من طبقة الملف مباشرة')+'.</p>';
+    out.innerHTML = h;
+  }
+
+  function run(lines, conf){
+    var res = window.MadqDoc.summarize(lines, { ocrConfidence: conf });
+    render(res);
+  }
+
+  function handle(file){
+    if (!file) { msg.textContent = 'اختار ملف الأول.'; return; }
+    go.disabled = true; demo.disabled = true;
+    out.innerHTML = '';
+    var name = String(file.name || '').toLowerCase();
+    if (/\.pdf$/.test(name)) {
+      msg.textContent = 'بقرأ الملف على جهازك…';
+      pdfLines(file).then(function(rows){
+        var lines = window.MADQ_TEXT.rowsToLines(rows);
+        var chars = lines.reduce(function(a,l){ return a + l.text.replace(/\s+/g,'').length; }, 0);
+        if (chars < 120) {
+          msg.textContent = '';
+          render({ ok:false, needOriginal:true, reason:'الملف PDF لكن مفيش فيه طبقة نص (يبدو ممسوحًا ضوئيًا). ارفع الصفحة كصورة JPG أو PNG عشان تتقرأ، أو ارفع النسخة الأصلية.' });
+        } else {
+          msg.textContent = 'خلصت القراءة: ' + lines.length + ' سطر.';
+          run(lines, null);
+        }
+        go.disabled = false; demo.disabled = false;
+      }).catch(function(){ msg.textContent = 'مقدرتش أقرأ الملف. جرّب ملفًا آخر.'; go.disabled = false; demo.disabled = false; });
+      return;
+    }
+    if (/\.(png|jpe?g|webp)$/.test(name)) {
+      if (!window.MQ_OCR || !window.MQ_OCR.read) { msg.textContent = 'قارئ الصور مش متاح دلوقتي.'; go.disabled = false; demo.disabled = false; return; }
+      msg.textContent = 'بقرأ الصورة على جهازك… 0%';
+      window.MQ_OCR.read(file, function(p){ if (p && p.progress != null) msg.textContent = 'بقرأ الصورة على جهازك… ' + Math.round(p.progress*100) + '%'; })
+        .then(function(r){
+          msg.textContent = 'خلصت القراءة: دقة ' + r.confidence + '٪.';
+          var lines = String(r.text || '').split('\n').map(function(t,i){ return { n:i+1, text:t }; });
+          run(lines, r.confidence);
+          go.disabled = false; demo.disabled = false;
+        })
+        .catch(function(){ msg.textContent = 'مقدرتش أقرا الصورة. جرّب صورة أوضح.'; go.disabled = false; demo.disabled = false; });
+      return;
+    }
+    msg.textContent = 'الأنواع المدعومة: PDF أو صورة JPG/PNG.';
+    go.disabled = false; demo.disabled = false;
+  }
+
+  go.addEventListener('click', function(){ handle(fileEl.files && fileEl.files[0]); });
+  fileEl.addEventListener('change', function(){ if (fileEl.files && fileEl.files[0]) handle(fileEl.files[0]); });
+  demo.addEventListener('click', function(){
+    demo.disabled = true; go.disabled = true; msg.textContent = 'بجيب العقد النموذجي…';
+    fetch(SAMPLES[0]).then(function(r){ if (!r.ok) throw new Error('404'); return r.blob(); })
+      .then(function(b){ handle(new File([b], 'lease-sample.pdf', { type:'application/pdf' })); })
+      .catch(function(){ msg.textContent = 'مقدرتش أجيب الملف النموذجي.'; demo.disabled = false; go.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
