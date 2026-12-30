@@ -2,71 +2,71 @@
    بيقرا إشارات من الملف: العملة، IBAN، شكل الرقم الضريبي، العنوان/البلد، مقدمة الهاتف،
    ومعيار الفاتورة (UBL / Peppol / ZUGFeRD-Factur-X / XRechnung / FatturaPA / CII).
    لو الإشارات كفاية بيرجّع بلد واحد، ولو غير كفاية بيرجّع null — والأداة تقول
-   إنها غير عارفة وتمشي على «عام / دولي» بدل ما تخمّن.
+   إنها غير عارفة وتمشي على «نسبة ضريبة غير مفروضة · طول الرقم الضريبي غير مفروض» بدل ما تخمّن.
    كل الحساب في المتصفح، ولا يوجد أي شيء تُخرج من الجهاز. */
 (function () {
   'use strict';
 
-  /* بلد = اسم + إشارات. لا يوجد بلد مفروض: الافتراضي عند الأداة «عام / دولي». */
+  /* بلد = اسم + إشارات. لا يوجد بلد مفروض: الافتراضي عند الأداة «نسبة ضريبة غير مفروضة · طول الرقم الضريبي غير مفروض». */
   var C = [
-    { key:'sa', ar:'السعودية', en:'Saudi Arabia', iban:'SA', cur:'SAR', vat:15,
+    { key:'sa', ar:'ضريبة قيمة مضافة 15% · طول الرقم الضريبي غير مفروض', en:'VAT 15% · tax number length not fixed', iban:'SA', cur:'SAR', vat:15,
       phone:['+966','00966'],
       tax:[[/^3\d{13}3$/, 3, 'رقم ضريبي 15 رقم يبدأ وينتهي بـ 3', '15-digit tax number starting and ending with 3']],
-      names:['saudi arabia','ksa','kingdom of saudi arabia','riyadh','jeddah','السعودية','السعوديه','المملكة العربية السعودية','الرياض','جدة'] },
+      names:['saudi arabia','ksa','kingdom of saudi arabia','riyadh','jeddah','ضريبة قيمة مضافة 15% · طول الرقم الضريبي غير مفروض','السعوديه','المملكة العربية ضريبة قيمة مضافة 15% · طول الرقم الضريبي غير مفروض','الرياض','جدة'] },
 
-    { key:'ae', ar:'الإمارات', en:'United Arab Emirates', iban:'AE', cur:'AED', vat:5,
+    { key:'ae', ar:'ضريبة قيمة مضافة 5% · طول الرقم الضريبي غير مفروض', en:'VAT 5% · tax number length not fixed', iban:'AE', cur:'AED', vat:5,
       phone:['+971','00971'],
       tax:[[/^1\d{14}$/, 3, 'رقم تسجيل ضريبي 15 رقم يبدأ بـ 1', '15-digit tax registration number starting with 1']],
-      names:['united arab emirates','uae','dubai','abu dhabi','sharjah','الإمارات','الامارات','دبي','أبوظبي','ابوظبي','الشارقة'] },
+      names:['united arab emirates','uae','dubai','abu dhabi','sharjah','ضريبة قيمة مضافة 5% · طول الرقم الضريبي غير مفروض','الامارات','دبي','أبوظبي','ابوظبي','الشارقة'] },
 
-    { key:'gb', ar:'بريطانيا', en:'United Kingdom', iban:'GB', cur:'GBP', vat:20,
+    { key:'gb', ar:'ضريبة قيمة مضافة 20% · رقم ضريبي 9 خانة', en:'VAT 20% · tax number 9 digits', iban:'GB', cur:'GBP', vat:20,
       phone:['+44','0044'],
       tax:[[/^GB\d{9}$/, 3, 'رقم ضريبي GB + 9 أرقام', 'VAT number GB + 9 digits'],
            [/^\d{12}$/, 2, 'رقم ضريبي 12 رقم', '12-digit VAT number'],
            [/^\d{9}$/, 1, '9 أرقام (شكل مشترك بين أكتر من بلد)', '9 digits (a shape shared with other countries)']],
-      names:['united kingdom','great britain','england','scotland','wales','london','manchester','بريطانيا','المملكة المتحدة','لندن','إنجلترا','انجلترا'] },
+      names:['united kingdom','great britain','england','scotland','wales','london','manchester','ضريبة قيمة مضافة 20% · رقم ضريبي 9 خانة','المملكة المتحدة','لندن','إنجلترا','انجلترا'] },
 
-    { key:'de', ar:'ألمانيا', en:'Germany', iban:'DE', cur:'EUR', vat:19,
+    { key:'de', ar:'ضريبة قيمة مضافة 19% · طول الرقم الضريبي غير مفروض', en:'VAT 19% · tax number length not fixed', iban:'DE', cur:'EUR', vat:19,
       phone:['+49','0049'],
       tax:[[/^DE\d{9}$/, 3, 'رقم ضريبي DE + 9 أرقام', 'VAT number DE + 9 digits'],
            [/^\d{9}$/, 1, '9 أرقام (شكل مشترك بين أكتر من بلد)', '9 digits (a shape shared with other countries)']],
-      names:['germany','deutschland','berlin','munich','hamburg','ألمانيا','المانيا','برلين','ميونخ'] },
+      names:['germany','deutschland','berlin','munich','hamburg','ضريبة قيمة مضافة 19% · طول الرقم الضريبي غير مفروض','المانيا','برلين','ميونخ'] },
 
-    { key:'fr', ar:'فرنسا', en:'France', iban:'FR', cur:'EUR', vat:20,
+    { key:'fr', ar:'ضريبة قيمة مضافة 20% · طول الرقم الضريبي غير مفروض', en:'VAT 20% · tax number length not fixed', iban:'FR', cur:'EUR', vat:20,
       phone:['+33','0033'],
       tax:[[/^FR[A-Z0-9]{2}\d{9}$/, 3, 'رقم ضريبي FR + حرفين + 9 أرقام', 'VAT number FR + 2 characters + 9 digits'],
            [/^[A-Z]{2}\d{9}$/, 2, 'رقم ضريبي حرفين + 9 أرقام', 'VAT number: 2 characters + 9 digits']],
-      names:['france','paris','lyon','marseille','فرنسا','باريس','ليون'] },
+      names:['france','paris','lyon','marseille','ضريبة قيمة مضافة 20% · طول الرقم الضريبي غير مفروض','باريس','ليون'] },
 
-    { key:'tr', ar:'تركيا', en:'Turkey', iban:'TR', cur:'TRY', vat:20,
+    { key:'tr', ar:'ضريبة قيمة مضافة 20% · طول الرقم الضريبي غير مفروض', en:'VAT 20% · tax number length not fixed', iban:'TR', cur:'TRY', vat:20,
       phone:['+90','0090'],
-      tax:[[/^\d{10}$/, 1, '10 أرقام (شكل مشترك مع بولندا)', '10 digits (a shape shared with Poland)']],
-      names:['turkey','türkiye','turkiye','istanbul','ankara','izmir','تركيا','اسطنبول','إسطنبول','أنقرة','انقرة'] },
+      tax:[[/^\d{10}$/, 1, '10 أرقام (شكل مشترك مع ضريبة قيمة مضافة 23% · رقم ضريبي 10 خانة)', '10 digits (a shape shared with VAT 23% · tax number 10 digits)']],
+      names:['turkey','türkiye','turkiye','istanbul','ankara','izmir','ضريبة قيمة مضافة 20% · طول الرقم الضريبي غير مفروض','اسطنبول','إسطنبول','أنقرة','انقرة'] },
 
-    { key:'it', ar:'إيطاليا', en:'Italy', iban:'IT', cur:'EUR', vat:22,
+    { key:'it', ar:'ضريبة قيمة مضافة 22% · رقم ضريبي 11 خانة', en:'VAT 22% · tax number 11 digits', iban:'IT', cur:'EUR', vat:22,
       phone:['+39','0039'],
       tax:[[/^IT\d{11}$/, 3, 'رقم ضريبي IT + 11 رقم', 'VAT number IT + 11 digits'],
            [/^\d{11}$/, 2, 'رقم ضريبي 11 رقم', '11-digit VAT number']],
-      names:['italy','italia','rome','milan','torino','إيطاليا','ايطاليا','روما','ميلانو'] },
+      names:['italy','italia','rome','milan','torino','ضريبة قيمة مضافة 22% · رقم ضريبي 11 خانة','ايطاليا','روما','ميلانو'] },
 
-    { key:'es', ar:'إسبانيا', en:'Spain', iban:'ES', cur:'EUR', vat:21,
+    { key:'es', ar:'ضريبة قيمة مضافة 21% · طول الرقم الضريبي غير مفروض', en:'VAT 21% · tax number length not fixed', iban:'ES', cur:'EUR', vat:21,
       phone:['+34','0034'],
       tax:[[/^ES[A-Z0-9]{9}$/, 3, 'رقم ضريبي ES + 9 خانات', 'VAT number ES + 9 characters'],
            [/^[A-Z]\d{7}[A-Z0-9]$/, 2, 'رقم ضريبي 9 خانات (حرف + أرقام)', '9-character tax number (letter + digits)'],
            [/^\d{8}[A-Z]$/, 2, 'رقم ضريبي 9 خانات (أرقام + حرف)', '9-character tax number (digits + letter)']],
-      names:['spain','españa','espana','madrid','barcelona','إسبانيا','اسبانيا','مدريد','برشلونة'] },
+      names:['spain','españa','espana','madrid','barcelona','ضريبة قيمة مضافة 21% · طول الرقم الضريبي غير مفروض','اسبانيا','مدريد','برشلونة'] },
 
-    { key:'nl', ar:'هولندا', en:'Netherlands', iban:'NL', cur:'EUR', vat:21,
+    { key:'nl', ar:'ضريبة قيمة مضافة 21% · طول الرقم الضريبي غير مفروض', en:'VAT 21% · tax number length not fixed', iban:'NL', cur:'EUR', vat:21,
       phone:['+31','0031'],
       tax:[[/^NL\d{9}B\d{2}$/, 3, 'رقم ضريبي NL + 9 أرقام + B + رقمين', 'VAT number NL + 9 digits + B + 2 digits'],
            [/^\d{9}B\d{2}$/, 2, 'رقم ضريبي 9 أرقام + B + رقمين', 'VAT number: 9 digits + B + 2 digits']],
-      names:['netherlands','holland','nederland','amsterdam','rotterdam','هولندا','أمستردام','امستردام'] },
+      names:['netherlands','holland','nederland','amsterdam','rotterdam','ضريبة قيمة مضافة 21% · طول الرقم الضريبي غير مفروض','أمستردام','امستردام'] },
 
-    { key:'pl', ar:'بولندا', en:'Poland', iban:'PL', cur:'PLN', vat:23,
+    { key:'pl', ar:'ضريبة قيمة مضافة 23% · رقم ضريبي 10 خانة', en:'VAT 23% · tax number 10 digits', iban:'PL', cur:'PLN', vat:23,
       phone:['+48','0048'],
       tax:[[/^PL\d{10}$/, 3, 'رقم ضريبي PL + 10 أرقام', 'VAT number PL + 10 digits'],
-           [/^\d{10}$/, 1, '10 أرقام (شكل مشترك مع تركيا)', '10 digits (a shape shared with Turkey)']],
-      names:['poland','polska','warsaw','krakow','بولندا','وارسو'] }
+           [/^\d{10}$/, 1, '10 أرقام (شكل مشترك مع ضريبة قيمة مضافة 20% · طول الرقم الضريبي غير مفروض)', '10 digits (a shape shared with VAT 20% · tax number length not fixed)']],
+      names:['poland','polska','warsaw','krakow','ضريبة قيمة مضافة 23% · رقم ضريبي 10 خانة','وارسو'] }
   ];
 
   /* معايير الفاتورة الإلكترونية — بنعرضها للمستخدم مثل ما هي، من غير ما ندّعي تصنيف ضريبي. */
@@ -250,7 +250,7 @@
     if (topScore >= 5 && margin >= 2) conf = 'high';
     else if (topScore >= 3 && margin >= 1) conf = 'medium';
     else if (topScore > 0) conf = 'low';
-    /* إشارات ضعيفة أو متعادلة = غير عارف. بنمشي على «عام / دولي» بدل ما نخمّن بلد. */
+    /* إشارات ضعيفة أو متعادلة = غير عارف. بنمشي على «نسبة ضريبة غير مفروضة · طول الرقم الضريبي غير مفروض» بدل ما نخمّن بلد. */
     if (conf === 'low' || conf === 'none') top = null;
 
     var reasons = top ? (why[top] || []).slice().sort(function (a, b) { return b.w - a.w; }).slice(0, 5) : [];
