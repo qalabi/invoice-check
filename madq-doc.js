@@ -141,7 +141,7 @@
   /* ---------- مدد ---------- */
   function durationsIn(line) {
     var out = [], t = stripTashkeel(digits(line)), m;
-    var re = /(\d+)\s*(سنه|سنة|سنوات|سنين|شهر|شهور|اشهر|أشهر|يوم|ايام|أيام|months?|years?|days?)/g;
+    var re = /(\d+)[\s\u064B-\u0652\u0670]*(سنه|سنة|سنوات|سنين|شهر|شهور|اشهر|أشهر|يوم|ايام|أيام|months?|years?|days?)/g;
     while ((m = re.exec(t)) !== null) {
       var n = Number(m[1]), u = m[2], months = null;
       if (/سنه|سنة|سنوات|سنين|year/.test(u)) months = n * 12;
@@ -213,7 +213,21 @@
       return { n: (l.n != null ? l.n : i + 1), text: String(l.text == null ? '' : l.text) };
     }).filter(function (l) { return l.text.trim(); });
 
-    var joined = lines.map(function (l) { return l.text; }).join('\n');
+    /* محارف التحكم بالاتجاه اللي بتطلع من PDF عربي بتكسر الأرقام والتواريخ */
+    var BIDI = /[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g;
+    lines.forEach(function (l) { l.text = String(l.text).replace(BIDI, '').replace(/\u00A0/g, ' '); });
+
+    /* النص المتصل: السطر في PDF العربي بيتقسم في نص الرقم («ولمدة 12» ثم «شهرًا»)،
+       فبنقرا النص كله مرة واحدة وبنرجّع رقم السطر من موضع المطابقة. */
+    var buf = [], pos = 0, lmap = [];
+    lines.forEach(function (l) {
+      if (pos) { buf.push(' '); pos += 1; }
+      lmap.push({ start: pos, n: l.n, text: l.text });
+      buf.push(l.text); pos += l.text.length;
+    });
+    var full = buf.join('');
+    function lineAt(off) { var hit = lmap[0] || { n: null, text: '' }; for (var i = 0; i < lmap.length; i++) { if (lmap[i].start <= off) hit = lmap[i]; else break; } return hit; }
+    var joined = full;
     var chars = joined.replace(/\s+/g, '').length;
     var letters = (joined.match(/[\u0621-\u064A\u0660-\u0669a-zA-Z]/g) || []).length;
     var ratio = chars ? letters / chars : 0;
@@ -238,11 +252,13 @@
 
     /* ١) النقط الأساسية */
     var allAmounts = [], allDates = [], allDur = [];
-    lines.forEach(function (ln) {
-      amountsIn(ln.text).forEach(function (a) { a.n = ln.n; a.line = ln.text; allAmounts.push(a); });
-      datesIn(ln.text).forEach(function (d) { d.n = ln.n; d.line = ln.text; allDates.push(d); });
-      durationsIn(ln.text).forEach(function (d) { d.n = ln.n; d.line = ln.text; allDur.push(d); });
-    });
+    function stamp(arr) {
+      arr.forEach(function (x) { var h = lineAt(x.at); x.n = h.n; x.line = h.text; x.atInLine = x.at - h.start; });
+      return arr;
+    }
+    allAmounts = stamp(amountsIn(full));
+    allDates = stamp(datesIn(full));
+    allDur = stamp(durationsIn(full));
     var parties = partiesIn(lines);
     var curs = {};
     allAmounts.forEach(function (a) { if (a.currency) curs[a.currency] = (curs[a.currency] || 0) + 1; });
@@ -269,7 +285,7 @@
       allAmounts.forEach(function (a) {
         var k = a.value + '|' + (a.currency || '');
         if (seen[k]) return; seen[k] = 1;
-        var slot = slotOf(a.line, a.at) || 'مبلغ';
+        var slot = slotOf(a.line, a.atInLine != null ? a.atInLine : a.at) || 'مبلغ';
         listed.push({ v: num(a.value) + (a.currency ? ' ' + a.currency : ' (العملة ناقصة)'), slot: slot, n: a.n, line: a.line });
       });
       listed.slice(0, 5).forEach(function (x) {
@@ -292,7 +308,7 @@
     /* (أ) نفس البند بمبلغين مختلفين */
     var bySlot = {};
     allAmounts.forEach(function (a) {
-      var slot = slotOf(a.line, a.at);
+      var slot = slotOf(a.line, a.atInLine != null ? a.atInLine : a.at);
       if (!slot) return;
       (bySlot[slot] = bySlot[slot] || []).push(a);
     });
