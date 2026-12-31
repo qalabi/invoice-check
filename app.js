@@ -754,7 +754,7 @@ function dynAncestor(node){
    فلازم يظهر بعنوانه هو مش بعنوان أداة الفواتير. */
 const META_DEFAULT = { title:null, desc:null };
 function applyModeMeta(){
-  const score = !!(window.S && S.mode === 'score');
+  const score = !!(typeof S !== 'undefined' && S && S.mode === 'score');
   const md = document.querySelector('meta[name="description"]');
   if (md && META_DEFAULT.desc == null) META_DEFAULT.desc = md.getAttribute('content');
   const title = score
