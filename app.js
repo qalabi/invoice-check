@@ -2139,10 +2139,13 @@ function renderSheet(){
   const totalsBox = $('totals'); if (totalsBox) totalsBox.hidden = !inv.lines.length;
   const sumNet = inv.checked ? inv.sums.net : roundN(inv.lines.reduce((a, l) => a + lineNet(l), 0), dp);
   const sumVat = inv.checked ? (inv.sums.expVat != null ? inv.sums.expVat : inv.sums.vat) : (hasRate ? roundN(sumNet * rateN / 100, dp) : 0);
+  /* الضريبة اللي في الملف رقم معروف حتى لو النسبة مش محددة: تتكتب، مش شرطة.
+     الشرطة معناها «مافيش معلومة»، والصفر معناه «مفيش ضريبة». */
+  const vatKnown = inv.checked ? (inv.sums && (inv.sums.expVat != null || inv.sums.vat != null)) : hasRate;
   const badRows = inv.checked ? inv.lines.filter(l => findingsForRow(inv, l.rowNo).length).length : 0;
   $('totals').innerHTML =
       '<div class="box"><div class="k">' + esc(T('الإجمالي قبل الضريبة', 'Subtotal')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(sumNet, dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
-    + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة غير محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (hasRate ? money(sumVat, dp) : '—') + '</div></div>'
+    + '<div class="box"><div class="k">' + (hasRate ? T('ضريبة القيمة المضافة {p}%', 'VAT {p}%', {p: rateN}) : esc(T('الضريبة — النسبة غير محددة في معايير الفحص', 'VAT — the rate is not set in the country profile'))) + '</div><div class="v num">' + (vatKnown ? money(sumVat, dp) : '—') + '</div></div>'
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة غير مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
