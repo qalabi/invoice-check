@@ -2146,7 +2146,7 @@ function renderSheet(){
     + '<div class="box"><div class="k">' + esc(T('الإجمالي المستحق', 'Amount due')) + '</div><div class="v num">' + (inv.incompleteRows ? esc(inv.incompleteRows === 1 ? T('غير محسوب — فيه سطر واحد غير متقرّي', 'not computed: one row was not read') : T('غير محسوب — فيه {n} سطور غير متقرّية', 'not computed: {n} rows were not read', {n: inv.incompleteRows})) : money(roundN(sumNet + sumVat, dp), dp) + (cur ? ' ' + esc(cur) : '')) + '</div></div>'
     + (!cur ? '<div class="box" style="border-left:0;grid-column:1/-1"><div class="k">' + esc(T('العملة غير مكتوبة في الفاتورة', 'The currency is not written on the invoice')) + '</div><div class="v" style="font-size:13px;opacity:.8">' + esc(T('الأرقام معروضة دون رمز عملة — نقرأ ما هو مكتوب، ولا نفترض.', 'The numbers are shown without a currency symbol — we read what is written, we do not assume.')) + '</div></div>' : '')
     + '<div class="box" style="border-left:0"><div class="k">' + esc(T('حالة الفاتورة', 'Invoice status')) + '</div><div class="v" id="fileState">'
-    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + T('{n} سطور تحتاج تصحيحًا', '{n} rows need fixing', {n: badRows}, '{n} row needs fixing') + '</span>' : '<span style="color:var(--green)">' + T('لا توجد مشاكل', 'No problems') + '</span>') : T('ما زال ما اتفحصتش', 'Not checked yet'))
+    + (inv.checked ? (badRows ? '<span style="color:var(--red)">' + esc(T('فيها أخطاء', 'Has errors')) + '</span>' : '<span style="color:var(--green)">' + esc(T('سليمة', 'Clean')) + '</span>') : esc(T('ما زال ما اتفحصتش', 'Not checked yet')))
     + '</div></div>';
 }
 
