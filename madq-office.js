@@ -2,8 +2,16 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  if (window.__mqOfficeStarted) return;
-  window.__mqOfficeStarted = 1;
+  var OC_VER = '3';
+  if (window.__mqOfficeStarted === OC_VER) return;
+  window.__mqOfficeStarted = OC_VER;
+  /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
+  try {
+    var oldSec = document.getElementById('s-client'); if (oldSec) oldSec.remove();
+    var oldStep = document.querySelector('.step[data-go="client"]'); if (oldStep) oldStep.remove();
+    var oldB1 = document.getElementById('ocBatchBtn'); if (oldB1) oldB1.remove();
+    var oldB2 = document.getElementById('ocRevBtn'); if (oldB2) oldB2.remove();
+  } catch (e) {}
 
   var LS_OFFICE = 'madq:office:v1';
   var LS_REPORTS = 'madq:clientreports:v1';
