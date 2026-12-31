@@ -750,21 +750,31 @@ function dynAncestor(node){
   return false;
 }
 
+/* عنوان الصفحة ووصفها بيتغيّروا مع الوضع. وضع «تقدير» صفحة حاسبة مستقلة في نظر البحث،
+   فلازم يظهر بعنوانه هو مش بعنوان أداة الفواتير. */
+const META_DEFAULT = { title:null, desc:null };
+function applyModeMeta(){
+  const score = !!(window.S && S.mode === 'score');
+  const md = document.querySelector('meta[name="description"]');
+  if (md && META_DEFAULT.desc == null) META_DEFAULT.desc = md.getAttribute('content');
+  const title = score
+    ? T('حاسبة مجموع الثانوية العامة والنسبة المئوية — تقدير', 'Secondary-school total and percentage calculator — Taqdeer')
+    : (META_DEFAULT.title || T('مدقق — فحص الملفات قبل الإرسال', 'Mudaqqiq — check your files before you submit'));
+  if (META_DEFAULT.title == null && !score) META_DEFAULT.title = title;
+  document.title = title;
+  if (md){
+    md.setAttribute('content', score
+      ? T('اكتب مجموعك والنهاية العظمى، واحسب نسبتك المئوية فورًا، وكم درجة تفصلك عن النسبة التي تريدها. حاسبة مجانية تعمل على الموبايل بدون تسجيل.', 'Enter your total and the maximum, see your percentage at once, and how many marks you need for the grade you want. Free, no sign-up, works on mobile.')
+      : (META_DEFAULT.desc || ''));
+  }
+}
 function applyStaticLang(){
   const en = isEN();
   document.documentElement.lang = LANG;
   document.documentElement.dir = window.MQ_I18N ? MQ_I18N.dirOf(LANG) : (en ? 'ltr' : 'rtl');
   /* العنوان والوصف بيتغيّروا مع الوضع: صفحة الحاسبة لازم تظهر في البحث بعنوانها هي،
      مش بعنوان أداة الفواتير. */
-  const __scoreMode = !!(window.S && S.mode === 'score');
-  const __tTitle = __scoreMode
-    ? T('حاسبة مجموع الثانوية العامة والنسبة المئوية — تقدير', 'Secondary-school total and percentage calculator — Taqdeer')
-    : T('مدقق — فحص الملفات قبل الإرسال', 'Mudaqqiq — check your files before you submit');
-  document.title = __tTitle;
-  const __md = document.querySelector('meta[name="description"]');
-  if (__md) __md.setAttribute('content', __scoreMode
-    ? T('اكتب مجموعك والنهاية العظمى، واحسب نسبتك المئوية فورًا، وكم درجة تفصلك عن النسبة التي تريدها. حاسبة مجانية تعمل على الموبايل بدون تسجيل.', 'Enter your total and the maximum, see your percentage at once, and how many marks you need for the grade you want. Free, no sign-up, works on mobile.')
-    : __md.getAttribute('content'));
+  applyModeMeta();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   let n;
   while ((n = walker.nextNode())){
@@ -3457,6 +3467,7 @@ function setModeCopy(){
     const mc4 = $('modeChip'); if (mc4){ mc4.textContent = T('تقدير — حاسبة نسبة', 'Taqdeer — percentage calculator'); mc4.className = 'chip info'; }
     const mn4 = $('modeNote'); if (mn4) mn4.textContent = T('وضع تقدير: حاسبة نسبة مئوية لأي درجات — غير تحليل مالي. اكتب مجموعك والنهاية العظمى، وكام درجة ناقصة لنسبة معينة.', 'Taqdeer mode: a percentage calculator for any marks — not financial analysis. Enter your total and the maximum, and see the marks missing for a target percentage.');
     if (typeof renderScore === 'function') renderScore();
+    applyModeMeta();
     return;
   }
   if (S.mode === 'month'){
