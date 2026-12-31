@@ -2135,6 +2135,8 @@ function renderSheet(){
   }).join('');
 
   const dp = dpOf(inv), cur = curOf(inv), rateN = vatRateOf(inv), hasRate = rateN != null && rateN > 0;
+  /* لوحة الأرقام تختفي لحد ما يبقى فيه سطور مقروءة: صفر مش نتيجة، وصفر قبل الفحص بيوهم. */
+  const totalsBox = $('totals'); if (totalsBox) totalsBox.hidden = !inv.lines.length;
   const sumNet = inv.checked ? inv.sums.net : roundN(inv.lines.reduce((a, l) => a + lineNet(l), 0), dp);
   const sumVat = inv.checked ? (inv.sums.expVat != null ? inv.sums.expVat : inv.sums.vat) : (hasRate ? roundN(sumNet * rateN / 100, dp) : 0);
   const badRows = inv.checked ? inv.lines.filter(l => findingsForRow(inv, l.rowNo).length).length : 0;
@@ -2156,8 +2158,10 @@ function findingsHTML(findings, idx){
   const sec = (cls, title, sub, arr) => arr.length
     ? '<div class="fsplit ' + cls + '"><div class="fsplit-h"><b>' + esc(title) + '</b> <span class="chip ' + (cls === 'conf' ? 'bad' : 'warn') + '">' + arr.length + '</span><div class="fsplit-s">' + esc(sub) + '</div></div>' + arr.map(f => issueCard(f, idx)).join('') + '</div>'
     : '';
+  /* الحكم والأخطاء المؤكدة أولًا وظاهرين، والاشتباه مطويّ لحد ما العميل يطلبه. */
+  const susHtml = sec('sus', T('اشتباه للمراجعة', 'Suspected, please review'), T('ممكن تكون سليمة. راجعها بنفسك قبل ما تقرر.', 'They may be fine. Review them yourself before deciding.'), sus);
   return sec('conf', T('أخطاء مؤكدة', 'Confirmed errors'), T('الفحص أثبتها من الأرقام أو القواعد في ملفك. لازم تتصلح قبل الإرسال.', 'The check proved these from the numbers or rules in your file. Fix them before sending.'), bad)
-       + sec('sus', T('اشتباه للمراجعة', 'Suspected, please review'), T('ممكن تكون سليمة. راجعها بنفسك قبل ما تقرر.', 'They may be fine. Review them yourself before deciding.'), sus);
+       + (susHtml ? '<details class="fold"><summary>' + esc(T('اشتباه للمراجعة', 'Suspected, please review')) + ' <span class="chip warn">' + sus.length + '</span></summary>' + susHtml + '</details>' : '');
 }
 function issueCard(f, invIndex){
   const isH = f.scope === 'header';

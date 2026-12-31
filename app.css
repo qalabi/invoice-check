@@ -1107,3 +1107,10 @@ body.has-qnav{padding-bottom:62px}
   .topbar .navright .btn.link{justify-content:flex-start;text-align:start;padding:11px 12px;border-radius:9px}
   .topbar .navright .langsw{margin-top:6px}
 }
+
+/* قسم الاشتباه: مطويّ تحت الأخطاء المؤكدة، ويفتح بضغطة */
+details.fold{margin:14px 0}
+details.fold>summary{cursor:pointer;font-weight:600;padding:8px 2px;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▸";display:inline-block;margin-inline-end:6px;transition:transform .15s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
