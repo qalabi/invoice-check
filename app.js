@@ -754,9 +754,17 @@ function applyStaticLang(){
   const en = isEN();
   document.documentElement.lang = LANG;
   document.documentElement.dir = window.MQ_I18N ? MQ_I18N.dirOf(LANG) : (en ? 'ltr' : 'rtl');
-  document.title = window.MQ_I18N
-    ? MQ_I18N.tr('مدقق — فحص الملفات قبل الإرسال', 'Mudaqqiq — check your files before you submit', LANG)
-    : (en ? 'Mudaqqiq — check your files before you submit' : 'مدقق — فحص الملفات قبل الإرسال');
+  /* العنوان والوصف بيتغيّروا مع الوضع: صفحة الحاسبة لازم تظهر في البحث بعنوانها هي،
+     مش بعنوان أداة الفواتير. */
+  const __scoreMode = !!(window.S && S.mode === 'score');
+  const __tTitle = __scoreMode
+    ? T('حاسبة مجموع الثانوية العامة والنسبة المئوية — تقدير', 'Secondary-school total and percentage calculator — Taqdeer')
+    : T('مدقق — فحص الملفات قبل الإرسال', 'Mudaqqiq — check your files before you submit');
+  document.title = __tTitle;
+  const __md = document.querySelector('meta[name="description"]');
+  if (__md) __md.setAttribute('content', __scoreMode
+    ? T('اكتب مجموعك والنهاية العظمى، واحسب نسبتك المئوية فورًا، وكم درجة تفصلك عن النسبة التي تريدها. حاسبة مجانية تعمل على الموبايل بدون تسجيل.', 'Enter your total and the maximum, see your percentage at once, and how many marks you need for the grade you want. Free, no sign-up, works on mobile.')
+    : __md.getAttribute('content'));
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
   let n;
   while ((n = walker.nextNode())){
