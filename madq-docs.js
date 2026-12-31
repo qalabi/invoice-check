@@ -248,7 +248,7 @@
 
   function findAmounts(text) {
     var out = [], seen = {}, m;
-    var re = /(\d[\d.,]*)\s*(USD|EUR|SAR|AED|GBP|EGP|TRY|PLN|ريال|درهم|دينار|جنيه|دولار|يورو|\$|€|£|%)?/g;
+    var re = /(\d[\d.,]*)\s*(USD|EUR|SAR|AED|GBP|TRY|PLN|ريال|درهم|دينار|دولار|يورو|\$|€|£|%)?/g;
     while ((m = re.exec(text)) && out.length < 40) {
       var raw = m[1], v = raw.replace(/,/g, '').replace(/\.$/, '');
       if (!/^\d+(\.\d+)?$/.test(v)) continue;
