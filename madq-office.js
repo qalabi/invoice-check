@@ -387,7 +387,7 @@
     document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
     document.getElementById('s-client').classList.add('on');
     document.querySelectorAll('.step').forEach(function (s) { s.classList.remove('active'); });
-    var st = document.querySelector('.step[data-go="client"]');
+    var st = document.getElementById('ocStep');
     if (st) st.classList.add('active');
     try { S.lastView = 'client'; } catch (e) {}
     render();
@@ -588,10 +588,10 @@
     var revStep = steps && steps.querySelector('.step[data-go="review"]');
     if (steps) {
       var st = document.createElement('div');
-      st.className = 'step'; st.setAttribute('data-go', 'client'); st.setAttribute('data-mode', 'invoice');
+      st.className = 'step'; st.id = 'ocStep'; st.setAttribute('data-mode', 'invoice');
       st.textContent = tr('تقرير العميل', 'Client report');
       if (revStep) revStep.parentNode.insertBefore(st, revStep.nextSibling); else steps.appendChild(st);
-      st.addEventListener('click', function (e) { e.preventDefault(); open(); });
+      st.onclick = function (e) { e.preventDefault(); e.stopPropagation(); open(); };
     }
     /* زر في شاشة الدفعة */
     var checkAll = document.getElementById('btnCheckAll');
@@ -730,7 +730,7 @@
       if (typeof orig !== 'function' || orig.__ocWrapped) return;
       var patched = function () {
         orig.apply(this, arguments);
-        var st = document.querySelector('.step[data-go="client"]');
+        var st = document.getElementById('ocStep');
         if (!st) return;
         var hasInv = !!(G.S.invoices && G.S.invoices.length);
         st.classList.remove('locked');
