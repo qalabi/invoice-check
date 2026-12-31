@@ -537,6 +537,40 @@
     ta.remove();
   }
 
+
+  /* الطباعة: نخفي كل شيء غير ورقة التقرير — لا أدوات، ولا تذييل الموقع، ولا أقسام أخرى. */
+  function hideForPrint() {
+    var paper = document.getElementById('ocPaper');
+    if (!paper) return function () {};
+    var hidden = [];
+    function hide(sib) {
+      if (!sib || sib === paper || sib.contains(paper)) return;
+      if (sib.tagName === 'SCRIPT' || sib.tagName === 'STYLE' || sib.tagName === 'LINK') return;
+      hidden.push([sib, sib.style.display]);
+      sib.style.display = 'none';
+    }
+    var node = paper;
+    while (node && node.parentNode && node.parentNode !== document.body) {
+      Array.prototype.forEach.call(node.parentNode.children, function (sib) { hide(sib); });
+      node = node.parentNode;
+    }
+    Array.prototype.forEach.call(document.body.children, function (sib) { hide(sib); });
+    var restore = function () {
+      hidden.forEach(function (h) { h[0].style.display = h[1]; });
+      hidden = [];
+      window.removeEventListener('afterprint', restore);
+    };
+    return restore;
+  }
+  function printClient() {
+    var restore = hideForPrint();
+    window.addEventListener('afterprint', restore);
+    setTimeout(function () {
+      try { window.print(); } catch (e) {}
+      setTimeout(restore, 1500);
+    }, 50);
+  }
+
   /* ---------- سجل التقارير ---------- */
   function record(g, how) {
     var st = groupStats(g);
@@ -639,7 +673,9 @@
         '.oc-ul li{margin:2px 0}',
         '.oc-t td{font-size:12px}',
         '#ocPaper .mini td{vertical-align:top}',
-        '@media print{.oc-inv{page-break-inside:avoid;break-inside:avoid}}'
+        '@media print{.oc-inv{page-break-inside:avoid;break-inside:avoid;margin:6px 0 10px}',
+        '@media print{.oc-t td{padding:3px 6px;font-size:11.5px}.oc-t th{padding:3px 6px}}',
+        '@media print{#ocPaper h3.pt{margin:10px 0 4px}.oc-lead{margin:2px 0 8px}.oc-ok{padding:4px 8px}}'
       ].join('\n');
       document.head.appendChild(css);
     }
@@ -682,7 +718,7 @@
     if (pdf) pdf.addEventListener('click', function () {
       var g = curGroup(); if (!g) return;
       record(g, 'pdf');
-      setTimeout(function () { try { window.print(); } catch (e) {} }, 60);
+      setTimeout(printClient, 60);
     });
     var mail = document.getElementById('ocMail');
     if (mail) mail.addEventListener('click', function () { var g = curGroup(); if (g) mailto(g); });
@@ -771,6 +807,7 @@
   window.MQ_OFFICE = {
     open: open, office: office,
     message: function () { var g = curGroup(); return g ? messageText(g) : null; },
+    hideForPrint: hideForPrint,
     debug: function () { return { up: UP_FILES.slice(), missing: MISSING.slice(), err: LAST_ERR, invoices: (G.S.invoices || []).map(function (i) { return i.fileName; }) }; }
   };
 })();
