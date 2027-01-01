@@ -140,7 +140,16 @@
 
   /* ---------------- engine ---------------- */
 
-    var EN_LABELS = {
+    var EN_PARAM_MSG = {
+    'اسم الصنف مطلوب': 'The item name is required',
+    'الكمية مطلوبة': 'The quantity is required',
+    'رقم البند مطلوب': 'The line number is required',
+    'سعر الوحدة مطلوب': 'The unit price is required',
+    'صافي البند مطلوب': 'The line net amount is required',
+    'فترة بلا تاريخ بداية ولا نهاية': 'A period with neither a start date nor an end date',
+    'وحدة القياس مطلوبة كسمة unitCode': 'The unit of measure is required as the unitCode attribute'
+  };
+  var EN_LABELS = {
     iso4217: 'the ISO 4217 currency code list',
     iso3166: 'the ISO 3166-1 country code list',
     vatCategory: 'the UNCL5305 tax category list',
@@ -172,7 +181,7 @@ function validate(xmlText, pack) {
         ruleId: id,
         severity: (extra && extra.severity) || (r.flag === 'warning' ? 'warning' : 'error'),
         title_ar: (window.MADQ_FIXED_LANG === 'en' ? (r.text_en || r.ar) : r.ar) || id,
-        message_ar: iso((extra && extra.msg_ar) || ''),
+        message_ar: iso(EN_PARAM_MSG[(extra && extra.msg_ar)] || (extra && extra.msg_ar) || ''),
         path: path || '',
         official_flag: r.flag || 'fatal'
       };
