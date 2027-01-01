@@ -31,6 +31,10 @@
     var l = LOC[curLang()] || 'en-US';
     try { return new Intl.NumberFormat(l, o || {}); } catch (e) { return new Intl.NumberFormat('en-US', o || {}); }
   }
+  function pctRaw(v) {
+    try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
+    catch (e) { return (Math.round(v * 10) / 10) + '%'; }
+  }
   function pctFmt(v) {
     try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
     catch (e) { return (Math.round(v * 10) / 10) + '%'; }
@@ -147,7 +151,7 @@
     var r = mix(items, budget);
     var h = '<div class="kpis">' + kpi(num(r.spend), T('المصروف', 'spent')) + kpi(num(r.profit), T('الربح المتوقع', 'expected profit')) + kpi(num(r.left), T('ميزانية فاضلة', 'budget left')) + kpi(num(r.spend ? (r.profit / r.spend) * 100 : 0) + '٪', T('الربح على المصروف', 'profit on spend')) + '</div>';
     h += table([T('الصنف', 'Item'), T('الكمية', 'Quantity'), T('التكلفة', 'Cost'), T('الربح/وحدة', 'Profit/unit'), T('ربح على التكلفة', 'Profit per cost'), T('المصروف', 'Spend')],
-      r.rows.map(function (x) { return [x.name, x.qty, x.cost, x.profit, num(Math.round(x.ratio * 1000) / 10) + '٪', x.spend]; }));
+      r.rows.map(function (x) { return [x.name, x.qty, x.cost, x.profit, pctRaw(Math.round(x.ratio * 1000) / 10), x.spend]; }));
     h += '<p class="line">' + esc(T('الترتيب بالأعلى ربح لكل وحدة تكلفة، وهذا الأفضل لما الكميات تقدر تكون كسرية. لو الكميات لازم أعداد صحيحة، قرّب لتحت وزوّد الفرق بنفسك.',
       'Ordered by profit per unit of cost, which is optimal when quantities can be fractional. If quantities must be whole numbers, round down and adjust the difference yourself.')) + '</p>';
     out.innerHTML = h;

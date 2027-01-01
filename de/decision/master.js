@@ -31,6 +31,10 @@
     var l = LOC[curLang()] || 'en-US';
     try { return new Intl.NumberFormat(l, o || {}); } catch (e) { return new Intl.NumberFormat('en-US', o || {}); }
   }
+  function pctRaw(v) {
+    try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
+    catch (e) { return (Math.round(v * 10) / 10) + '%'; }
+  }
   function pctFmt(v) {
     try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
     catch (e) { return (Math.round(v * 10) / 10) + '%'; }
@@ -174,7 +178,7 @@
           var d = Math.abs(price2 - it.price) / it.price;
           if (d > 0.005) {
             status = status === 'ok' ? 'price' : status;
-            note = (note ? note + ' · ' : '') + T('السعر مختلف بـ ' + num(Math.round(d * 1000) / 10) + '٪', 'price differs by ' + num(Math.round(d * 1000) / 10) + '%');
+            note = (note ? note + ' · ' : '') + Tp('السعر مختلف بـ {d}', 'price differs by {d}', {d: pctRaw(Math.round(d * 1000) / 10)});
           }
         }
       }

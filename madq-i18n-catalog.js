@@ -8366,6 +8366,11 @@ window.MQ_I18N_CATALOG = {
     "الاتجاه الشهري": "Monatlicher Trend",
     "توقع ": "Prognose ",
     "توقع": "Prognose",
+    "أعلى من المتوسط بـ {d}": "{d} über dem Durchschnitt",
+    "أقل من المتوسط بـ {d}": "{d} unter dem Durchschnitt",
+    "أعلى شهر في السنة عندك: {peak}، بيبيع {pv} من المتوسط. وأضعف شهر: {trough}، بيبيع {tv} من المتوسط.": "Ihr stärkster Monat ist {peak} mit {pv} des Durchschnitts. Der schwächste ist {trough} mit {tv} des Durchschnitts.",
+    " (هامش {v})": " (Marge {v})",
+    "السعر مختلف بـ {d}": "Preis weicht um {d} ab",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",

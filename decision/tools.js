@@ -60,6 +60,10 @@
     var l = LOC[curLang()] || 'en-US';
     try { return new Intl.NumberFormat(l, o || {}); } catch (e) { return new Intl.NumberFormat('en-US', o || {}); }
   }
+  function pctRaw(v) {
+    try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
+    catch (e) { return (Math.round(v * 10) / 10) + '%'; }
+  }
   function pctFmt(v) {
     try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
     catch (e) { return (Math.round(v * 10) / 10) + '%'; }
@@ -282,15 +286,15 @@ function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? M
         var d = f.idx == null ? 0 : Math.round((f.idx - 1) * 1000) / 10;
         var cls = d > 5 ? 'warn' : d < -5 ? 'info' : 'ok';
         var txt = f.idx == null ? T('من غير موسمية محسوبة', 'no seasonality computed')
-          : d > 0 ? Tp('أعلى من المتوسط بـ {d}٪', '{d}% above average', {d: num(d)})
-            : d < 0 ? Tp('أقل من المتوسط بـ {d}٪', '{d}% below average', {d: num(Math.abs(d))})
+          : d > 0 ? Tp('أعلى من المتوسط بـ {d}', '{d} above average', {d: pctRaw(d)})
+            : d < 0 ? Tp('أقل من المتوسط بـ {d}', '{d} below average', {d: pctRaw(Math.abs(d))})
               : T('مثل المتوسط', 'in line with average');
         return '<li class="alert ' + cls + '"><b>' + esc(mName(f.cal) + ' ' + f.m.slice(0, 4)) + '</b>: ' + esc(txt) + ' · ' + esc(T('توقع ', 'forecast ') + num(f.v)) + '</li>';
       }).join('');
       h += '<h3>' + esc(T('التنبيه للشهور الجاية', 'Alert for the coming months')) + '</h3><ul class="alerts">' + alerts + '</ul>';
-      h += '<p class="line">' + esc(Tp('أعلى شهر في السنة عندك: {peak}، بيبيع {pv}٪ من المتوسط. وأضعف شهر: {trough}، بيبيع {tv}٪ من المتوسط.',
+      h += '<p class="line">' + esc(Tp('أعلى شهر في السنة عندك: {peak}، بيبيع {pv} من المتوسط. وأضعف شهر: {trough}، بيبيع {tv} من المتوسط.',
         'Your strongest month is {peak}, at {pv}% of the average. The weakest is {trough}, at {tv}% of the average.',
-        {peak: mName(+r.peak), pv: num(Math.round(r.idx[r.peak] * 1000) / 10), trough: mName(+r.trough), tv: num(Math.round(r.idx[r.trough] * 1000) / 10)})) + '</p>';
+        {peak: mName(+r.peak), pv: pctRaw(Math.round(r.idx[r.peak] * 1000) / 10), trough: mName(+r.trough), tv: pctRaw(Math.round(r.idx[r.trough] * 1000) / 10)})) + '</p>';
       var rowsHtml = '';
       for (var c = 1; c <= 12; c++) {
         var v = r.idx[c];
@@ -377,7 +381,7 @@ function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? M
     h += '</div>';
     h += '<p class="line">' + esc(Tp('الشهر هذا: دخل {inc}، مصروف {exp}، صافي {net}{m}.',
       'This month: income {inc}, expenses {exp}, net {net}{m}.',
-      {inc: num(L.inc), exp: num(L.exp), net: num(net), m: (margin == null ? '' : Tp(' (هامش {v}٪)', ' (margin {v}%)', {v: num(Math.round(margin * 10) / 10)}))})) + '</p>';
+      {inc: num(L.inc), exp: num(L.exp), net: num(net), m: (margin == null ? '' : Tp(' (هامش {v})', ' (margin {v})', {v: pctRaw(Math.round(margin * 10) / 10)}))})) + '</p>';
     if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر هذا: ' + topCat + ' بـ ' + num(lc[topCat]) + '، أي ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
 
     h += '<table class="rep"><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('الدخل', 'Income')) + '</th><th>' + esc(T('المصروفات', 'Expenses')) + '</th><th>' + esc(T('الصافي', 'Net')) + '</th><th>' + esc(T('التغيّر', 'Change')) + '</th></tr></thead><tbody>';
