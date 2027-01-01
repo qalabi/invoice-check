@@ -149,7 +149,7 @@
     if (!items.length) { out.innerHTML = '<div class="alert bad">' + esc(T('محتاج سطر لكل صنف: الاسم، التكلفة، الربح، أقصى كمية.', 'You need one line per item: name, cost, profit, maximum quantity.')) + '</div>'; return; }
     if (!isFinite(budget) || budget <= 0) { out.innerHTML = '<div class="alert bad">' + esc(T('اكتب الميزانية.', 'Enter the budget.')) + '</div>'; return; }
     var r = mix(items, budget);
-    var h = '<div class="kpis">' + kpi(num(r.spend), T('المصروف', 'spent')) + kpi(num(r.profit), T('الربح المتوقع', 'expected profit')) + kpi(num(r.left), T('ميزانية فاضلة', 'budget left')) + kpi(num(r.spend ? (r.profit / r.spend) * 100 : 0) + '٪', T('الربح على المصروف', 'profit on spend')) + '</div>';
+    var h = '<div class="kpis">' + kpi(num(r.spend), T('المصروف', 'spent')) + kpi(num(r.profit), T('الربح المتوقع', 'expected profit')) + kpi(num(r.left), T('ميزانية فاضلة', 'budget left')) + kpi(pctRaw(r.spend ? (r.profit / r.spend) * 100 : 0), T('الربح على المصروف', 'profit on spend')) + '</div>';
     h += table([T('الصنف', 'Item'), T('الكمية', 'Quantity'), T('التكلفة', 'Cost'), T('الربح/وحدة', 'Profit/unit'), T('ربح على التكلفة', 'Profit per cost'), T('المصروف', 'Spend')],
       r.rows.map(function (x) { return [x.name, x.qty, x.cost, x.profit, pctRaw(Math.round(x.ratio * 1000) / 10), x.spend]; }));
     h += '<p class="line">' + esc(T('الترتيب بالأعلى ربح لكل وحدة تكلفة، وهذا الأفضل لما الكميات تقدر تكون كسرية. لو الكميات لازم أعداد صحيحة، قرّب لتحت وزوّد الفرق بنفسك.',
@@ -212,7 +212,7 @@
     });
     var r2 = maxFlow(people, days, avail);
     var need = 0; days.forEach(function (d) { need += d.need; });
-    var h = '<div class="kpis">' + kpi(num(r2.flow), T('شيفتات اتغطت', 'shifts covered')) + kpi(num(need), T('مطلوب', 'needed')) + kpi(num(Math.max(0, need - r2.flow)), T('غير مغطى', 'uncovered')) + kpi(num(need ? Math.round((r2.flow / need) * 1000) / 10 : 0) + '٪', T('نسبة التغطية', 'coverage')) + '</div>';
+    var h = '<div class="kpis">' + kpi(num(r2.flow), T('شيفتات اتغطت', 'shifts covered')) + kpi(num(need), T('مطلوب', 'needed')) + kpi(num(Math.max(0, need - r2.flow)), T('غير مغطى', 'uncovered')) + kpi(pctRaw(need ? Math.round((r2.flow / need) * 1000) / 10 : 0), T('نسبة التغطية', 'coverage')) + '</div>';
     if (bad) h += '<div class="alert warn">' + esc(T('فيه ' + bad + ' سطر في قايمة التوفر اسم الشخص أو اليوم فيه غير مطابق للأسماء التي فوق، واتجاهل.', bad + ' lines in the availability list did not match the names above and were ignored.')) + '</div>';
     var head = [T('الشخص', 'Person')].concat(days.map(function (d) { return d.name; })).concat([T('المجموع', 'Total'), T('الحد', 'Max')]);
     var rows = people.map(function (p, i) {

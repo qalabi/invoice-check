@@ -8406,6 +8406,7 @@ window.MQ_I18N_CATALOG = {
     "مرتبة بالأولوية. الحالة هذه مقروءة من الموقع نفسه، غير من كلام.": "Nach Priorität geordnet. Dieser Status stammt von der Website selbst, nicht aus einer Aussage.",
     "مستحيل بدون سيرفر": "Ohne Server nicht möglich",
     "ذكاء الشركات،": "Wettbewerbsanalyse,",
+    "أكبر بند مصروف الشهر هذا: {cat} بـ {v}، أي {p} من مصروفات الشهر.": "Größter Ausgabenposten dieses Monats: {cat} mit {v}, also {p} der Monatsausgaben.",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",

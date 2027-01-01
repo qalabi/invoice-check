@@ -298,7 +298,7 @@ function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? M
       var rowsHtml = '';
       for (var c = 1; c <= 12; c++) {
         var v = r.idx[c];
-        rowsHtml += '<tr><td>' + esc(mName(c)) + '</td><td class="n">' + (v == null ? '·' : num(Math.round(v * 1000) / 1000)) + '</td><td class="n">' + (v == null ? '·' : num(Math.round(v * 1000) / 10) + '٪') + '</td></tr>';
+        rowsHtml += '<tr><td>' + esc(mName(c)) + '</td><td class="n">' + (v == null ? '·' : num(Math.round(v * 1000) / 1000)) + '</td><td class="n">' + (v == null ? '·' : pctRaw(Math.round(v * 1000) / 10)) + '</td></tr>';
       }
       h += '<details class="tbl"><summary>' + esc(T('جدول الموسمية لكل شهر', 'Seasonality table for every month')) + '</summary><table><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('المعامل', 'Index')) + '</th><th>' + esc(T('عن المتوسط', 'vs average')) + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></details>';
     } else {
@@ -382,7 +382,7 @@ function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? M
     h += '<p class="line">' + esc(Tp('الشهر هذا: دخل {inc}، مصروف {exp}، صافي {net}{m}.',
       'This month: income {inc}, expenses {exp}, net {net}{m}.',
       {inc: num(L.inc), exp: num(L.exp), net: num(net), m: (margin == null ? '' : Tp(' (هامش {v})', ' (margin {v})', {v: pctRaw(Math.round(margin * 10) / 10)}))})) + '</p>';
-    if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر هذا: ' + topCat + ' بـ ' + num(lc[topCat]) + '، أي ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
+    if (topCat) h += '<p class="line">' + esc(Tp('أكبر بند مصروف الشهر هذا: {cat} بـ {v}، أي {p} من مصروفات الشهر.', 'The biggest expense item this month: {cat} at {v}, which is {p} of the month’s expenses.', {cat: topCat, v: num(lc[topCat]), p: pctRaw(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10)})) + '</p>';
 
     h += '<table class="rep"><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('الدخل', 'Income')) + '</th><th>' + esc(T('المصروفات', 'Expenses')) + '</th><th>' + esc(T('الصافي', 'Net')) + '</th><th>' + esc(T('التغيّر', 'Change')) + '</th></tr></thead><tbody>';
     var maxAbs = 0;
