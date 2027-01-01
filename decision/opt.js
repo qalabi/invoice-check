@@ -3,7 +3,22 @@
 (function () {
   'use strict';
   function langNow() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0 ? 'ar' : 'en'; }
-  function T(ar, en) { return langNow() === 'ar' ? ar : en; }
+  function T(ar, en) {
+    try {
+      if (window.MQ_I18N && MQ_I18N.tr) {
+        var L = MQ_I18N.get ? MQ_I18N.get() : '';
+        var r = MQ_I18N.tr(ar, en);
+        if (L && L !== 'ar' && L !== 'en' && ar != null) {
+          var c = (window.MQ_I18N_CATALOG || {})[L] || {};
+          if (!Object.prototype.hasOwnProperty.call(c, ar)) {
+            try { console.warn('[i18n] missing key in ' + L + ': ' + ar); } catch (e) {}
+          }
+        }
+        return r;
+      }
+    } catch (e) {}
+    return langNow() === 'ar' ? ar : en;
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function num(n) {
     if (n == null || !isFinite(n)) return '·';

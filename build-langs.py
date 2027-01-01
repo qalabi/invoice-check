@@ -163,6 +163,8 @@ def build_page(src, lang):
     # صفحة الأدوات المترجمة يتيمة: كل لينك ليها من الصفحة الرئيسية يروح لنسخة اللغة نفسها.
     if lang != 'ar':
         h = re.sub(r'href="([^"]*?)tools\.html"', lambda m: 'href="%s/%s/tools.html"' % (BASE, lang), h)
+        if lang in TRANSLATED.get('decision', []):
+            h = re.sub(r'href="([^"]*?)decision/"', lambda m: 'href="%s/%s/decision/"' % (BASE, lang), h)
     h = re.sub(r'<link rel="canonical"[^>]*>', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', h)
     h = absolutize(h)
@@ -177,6 +179,34 @@ def build_page(src, lang):
     h = h.replace('</head>', redirect + '</head>', 1)
     h = localize_attrs(h, lang)
     return h
+
+
+# ---------- صفحات داخلية مترجمة (أدوات القرار …) ----------
+TRANSLATED = {'decision': ['de']}   # لغة واحدة كل مرة، بعد ما تتأكد حيًّا
+
+def build_decision(lang):
+    """نسخة اللغة من decision/: نفس المصدر، بمسارات مطلقة وتحميل الكتالوج.
+    العربي هو المصدر وما بيتغيّرش."""
+    import os as _os
+    src_dir = _os.path.join(ROOT, 'decision')
+    out_dir = _os.path.join(DIST, lang, 'decision')
+    _os.makedirs(out_dir, exist_ok=True)
+    for name in ('index.html', 'tools.js', 'opt.js', 'master.js'):
+        s = open(_os.path.join(src_dir, name), encoding='utf-8').read()
+        # مسارات مطلقة (الحارس هيرفض أي نسبي)
+        # ../X من جوّه decision/ يعني جذر الموقع
+        s = s.replace('"../', '"' + BASE + '/')
+        # الباقي نسبي لنفس المجلد -> مجلد اللغة
+        s = re.sub(r'(src|href)="(?!https?://|//|#|mailto:|data:|javascript:|/)', r'\1="' + BASE + '/' + lang + '/decision/', s)
+        if name == 'index.html':
+            d = 'rtl' if lang in RTL else 'ltr'
+            s = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), s, count=1)
+            head = ('<script>window.MADQ_FIXED_LANG="%s";</script>' % lang
+                    + '<script src="%s/madq-i18n.js?v=5"></script>' % BASE
+                    + '<script src="%s/cat.%s.js?v=4"></script>' % (BASE, lang))
+            s = s.replace('</head>', head + '</head>', 1)
+        assert_no_relative(s, lang, 'decision/' + name)
+        open(_os.path.join(out_dir, name), 'w', encoding='utf-8').write(s)
 
 
 def sitemap():
@@ -228,6 +258,10 @@ def main():
             assert_no_relative(html, lang, page)
             open(out, 'w', encoding='utf-8').write(html)
             n += 1
+    for _pg, _langs in TRANSLATED.items():
+        for _l in _langs:
+            build_decision(_l)
+            print('translated page:', _pg, _l)
     if BUNDLE_FILES:
         body = make_bundle(BUNDLE_FILES)
         open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(body)
