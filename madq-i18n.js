@@ -79,7 +79,9 @@
   function staticText(ar, key, lang, enDict) {
     var L = lang || current;
     if (L === 'ar') return ar;
-    var base = (enDict && enDict[key] != null) ? ar.replace(key, enDict[key]) : ar;
+    var _en = (enDict && enDict[key] != null) ? enDict[key]
+      : ((window.MQ_I18N_EN && window.MQ_I18N_EN[key] != null) ? window.MQ_I18N_EN[key] : null);
+    var base = (_en != null) ? ar.replace(key, _en) : ar;
     if (L === 'en') return base;
     var c = catalog(L);
     if (Object.prototype.hasOwnProperty.call(c, key)) return ar.replace(key, c[key]);

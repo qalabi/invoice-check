@@ -467,6 +467,12 @@ function reviewCount(n){ return counted('review', n, plCount(n, 'مراجعة و
 /* أسماء حقول التعيين بالعربي والإنجليزي */
 const FLD_EN = {code:'Item code', desc:'Item description', unit:'Unit', qty:'Quantity', price:'Unit price', discount:'Discount', lineTotal:'Line total', lineVat:'Line VAT', taxNo:'Tax number (if there is a column)'};
 const HDR_EN = {invoiceNo:'Invoice number', date:'Invoice date', customer:'Customer name', taxNo:'Customer tax number', vatRate:'VAT rate %', statedNet:'Subtotal (from file)', statedVat:'VAT (from file)', statedGross:'Amount due (from file)'};
+/* الإنجليزي: قاموس الصفحة + كتالوج الوحدات اللي بيوصل بعد التحميل (cat.madq.js) */
+function enOf(key){
+  try { if (EN && Object.prototype.hasOwnProperty.call(EN, key)) return EN[key]; } catch (e) {}
+  try { if (window.MQ_I18N_EN && Object.prototype.hasOwnProperty.call(window.MQ_I18N_EN, key)) return window.MQ_I18N_EN[key]; } catch (e) {}
+  return null;
+}
 function fLabel(f){ return T(f.label, FLD_EN[f.k] || f.label); }
 function hLabel(f){ return T(f.label, HDR_EN[f.k] || f.label); }
 
@@ -788,7 +794,7 @@ function applyStaticLang(){
     if (!key) continue;
     n.nodeValue = window.MQ_I18N
       ? MQ_I18N.staticText(ar, key, LANG, EN)
-      : (en ? (EN[key] ? ar.replace(key, EN[key]) : ar) : ar);
+      : (en ? (function(v){ return v ? ar.replace(key, v) : ar; })(enOf(key)) : ar);
   }
   /* الخصائص: placeholder / title / aria-label */
   Array.prototype.slice.call(document.querySelectorAll('[placeholder],[title],[aria-label]')).forEach(el => {
@@ -800,7 +806,7 @@ function applyStaticLang(){
       const ar = store[at];
       const key = String(ar || '').trim();
       if (!key) return;
-      el.setAttribute(at, window.MQ_I18N ? MQ_I18N.staticText(ar, key, LANG, EN) : (en ? (EN[key] || ar) : ar));
+      el.setAttribute(at, window.MQ_I18N ? MQ_I18N.staticText(ar, key, LANG, EN) : (en ? (enOf(key) || ar) : ar));
     });
   });
   $$('#langSw .lbtn').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
