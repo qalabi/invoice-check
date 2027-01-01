@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "23";
+  var OC_VER = "24";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -50,26 +50,6 @@
   }
   function h(s) {
     try { return G.esc(s); } catch (e) { return String(s == null ? '' : s); }
-  }
-  /* نصوص الصفحة المعلَّمة بـdata-i18n: لو لسه عربية على صفحة غير عربية،
-     وترجمتها موجودة في كتالوج مدقّق، نكتبها. لا نلمس عنصرًا فيه عناصر جواه. */
-  function patchStatic() {
-    var dbg = window.__mqPatch = window.__mqPatch || { runs: 0, changed: 0, lang: '', err: '', cat: '' };
-    dbg.runs++;
-    try {
-      var l = myLang();
-      dbg.lang = l;
-      dbg.cat = window.MADQ_CAT ? Object.keys(window.MADQ_CAT).length : 'none';
-      if (!l || l === 'ar') return;
-      var c = window.MADQ_CAT && window.MADQ_CAT[l];
-      if (!c) return;
-      var els = document.querySelectorAll('[data-i18n]');
-      for (var i = 0; i < els.length; i++) {
-        var el = els[i], k = el.getAttribute('data-i18n');
-        if (!k || !c[k] || el.children.length) continue;
-        if (el.textContent.trim() === k.trim()) { el.textContent = c[k]; dbg.changed++; }
-      }
-    } catch (e) { dbg.err = String(e && e.message || e); }
   }
   function fm(n, d) {
     try { return G.money(n, d); } catch (e) { return n == null ? '—' : String(n); }
@@ -1224,15 +1204,6 @@
     booted = inject();
     if (booted) { wrapLoader(); wrapSteps(); }
   }
-
-  /* نصوص الصفحة المعلَّمة: تُصحَّح حتى لو شاشة مدقّق مش موجودة في الصفحة دي.
-     الموقع بيعيد رسم القائمة بعد التحميل، فبنصحّح تاني مع كل تغيير في الصفحة
-     لمدة ٣٠ ثانية، وبعد كده بنفصل. التصحيح متكرر بلا ضرر: ما بيمسّش نصًّا اتترجم. */
-  patchStatic();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchStatic);
-  /* الموقع بيعيد رسم النصوص بعد التحميل (applyI18n) وبيرجّع العربي،
-     فبنصحّح كذا مرة على مدى أول ٢٥ ثانية — بلا مراقب DOM حتى لا ندخل في حلقة. */
-  [900, 2600, 4000, 6000, 9000, 13000, 18000, 25000].forEach(function (ms) { setTimeout(patchStatic, ms); });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

@@ -269,7 +269,7 @@
   var src = '';
   try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
   var cat = src ? src.replace(/app2\.js[^\/]*$/, 'cat.madq.js?v=3') : 'https://qalabi.github.io/invoice-check/cat.madq.js?v=3';
-  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=23') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=23';
+  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=24') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=24';
   var c = document.createElement('script');
   c.src = cat;
   c.async = false;
@@ -280,7 +280,7 @@
   document.head.appendChild(s);
   /* عرض «مراجعة ١٢ شهر» — وحدة منفصلة، مش محتاجة وحدة التقرير */
   var r = document.createElement('script');
-  r.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-review12.js?v=1');
+  r.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-review12.js?v=2');
   r.async = false;
   document.head.appendChild(r);
 })();

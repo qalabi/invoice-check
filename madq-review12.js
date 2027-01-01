@@ -9,6 +9,7 @@
 
   var SB = 'https://looepytttvyowhtenmnp.supabase.co';
   var KEY = 'sb_publishable_plh7kOsXIUyhygzfOLwrGA_udznt6Df';
+  var PV = 'https://looepytttvyowhtenmnp.supabase.co/rest/v1/pageviews';
   var MAILTO = 'dxm9611@gmail.com';   /* مؤقت: نفس بريد الطلبات المسجّل — يتبدّل لو اتحدد غيره */
 
   function lang() {
@@ -17,6 +18,20 @@
   }
   function isAr() { return lang() === 'ar'; }
   function T(ar, en) { return isAr() ? ar : en; }
+  /* حدث ضغطة: نفس جدول pageviews بنفس أعمدة العدّاد، بمسار مميّز وبلا أي بيانات شخصية */
+  function track(path) {
+    try {
+      var tz = '';
+      try { var t = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').split('/'); if (t[1]) tz = t[1].replace(/_/g, ' ').slice(0, 40); } catch (e) {}
+      fetch(PV, {
+        method: 'POST', keepalive: true,
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify([{ site: 'invoice-check', path: path, country: tz,
+          device: (window.matchMedia && matchMedia('(max-width: 640px)').matches) ? 'mobile' : 'desktop', referrer: '' }])
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -94,6 +109,7 @@
     SYSTEMS().forEach(function (t, i) { selS.appendChild(new Option(t, t)); });
 
     open.addEventListener('click', function () {
+      track('#review12-click');
       form.hidden = false;
       open.hidden = true;
       box.querySelector('#ocR12Mail').focus();
