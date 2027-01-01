@@ -7,6 +7,9 @@
   var lang = 'ar';
 
   function pick() {
+    /* لغة الصفحة مثبتة من المسار (/de/decision/ …) أو من طبقة اللغات المشتركة */
+    try { if (window.MADQ_FIXED_LANG) return String(window.MADQ_FIXED_LANG).toLowerCase().split('-')[0]; } catch (e) {}
+    try { if (window.MQ_I18N && MQ_I18N.get) { var g = MQ_I18N.get(); if (g) return g; } } catch (e) {}
     try {
       var q = new URLSearchParams(location.search).get('lang');
       if (q) return q.toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
@@ -440,7 +443,7 @@
   /* ---------- الترجمة للعناصر الثابتة ---------- */
   function paintStatic() {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = (window.MQ_I18N && MQ_I18N.dirOf) ? MQ_I18N.dirOf(lang) : (lang === 'ar' ? 'rtl' : 'ltr');
     Array.prototype.forEach.call(document.querySelectorAll('#langSw button'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === lang);
     });
