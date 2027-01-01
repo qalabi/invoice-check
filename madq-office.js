@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "10";
+  var OC_VER = "11";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -234,7 +234,7 @@
     var keys = Object.keys(byCur);
     if (!keys.length) return '—';
     return keys.map(function (c) {
-      return (c === '—' ? '' : h(c) + ' ') + fm(byCur[c], 2);
+      return (c ? h(c) + ' ' : '') + fm(byCur[c], 2);
     }).join(' · ');
   }
 
@@ -247,12 +247,14 @@
     desc: ['البيان', 'الوصف', 'التفاصيل', 'description', 'details', 'narrative', 'particulars'],
     debit: ['مدين', 'خصم', 'مسحوب', 'debit', 'withdrawal', 'paid out'],
     credit: ['دائن', 'إيداع', 'وارد', 'credit', 'deposit', 'paid in'],
-    balance: ['رصيد', 'الرصيد', 'balance']
+    balance: ['رصيد', 'الرصيد', 'balance'],
+    cur: ['العملة', 'عملة', 'currency', 'curr', 'ccy']
   };
   var HEAD_EXP = {
     date: ['تاريخ', 'التاريخ', 'date'],
     desc: ['البيان', 'الوصف', 'البند', 'التفاصيل', 'description', 'item', 'details', 'category'],
-    amount: ['المبلغ', 'مبلغ', 'القيمة', 'amount', 'value', 'total']
+    amount: ['المبلغ', 'مبلغ', 'القيمة', 'amount', 'value', 'total'],
+    cur: ['العملة', 'عملة', 'currency', 'curr', 'ccy']
   };
   function normCell(v) {
     return String(v == null ? '' : v).toLowerCase().replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/[\u064B-\u0652\u0640]/g, '').replace(/\s+/g, ' ').trim();
@@ -296,8 +298,24 @@
     if (exp && exp.idx.amount != null && exp.idx.desc != null) return { kind: 'expense', head: exp };
     return null;
   }
+  var CUR_RE = /\b(USD|EUR|SAR|EGP|AED|GBP|QAR|KWD|BHD|OMR|JOD|TRY|INR|PKR|IDR|MYR|CNY|RMB|JPY|CHF|CAD|AUD|MAD|DZD|TND|LYD|SDG|IQD|SYP|LBP|YER)\b/i;
+  var CUR_SYM = [['ر.س', 'SAR'], ['ج.م', 'EGP'], ['د.إ', 'AED'], ['$', 'USD'], ['€', 'EUR'], ['£', 'GBP'], ['¥', 'JPY']];
+  function curOfCells(cells, idx) {
+    if (idx != null && cells[idx] != null) {
+      var v = String(cells[idx]).trim().toUpperCase();
+      if (v && v.length <= 6) return v;
+    }
+    for (var i = 0; i < cells.length; i++) {
+      var t = String(cells[i] == null ? '' : cells[i]);
+      var m = CUR_RE.exec(t);
+      if (m) return m[1].toUpperCase();
+      for (var k = 0; k < CUR_SYM.length; k++) if (t.indexOf(CUR_SYM[k][0]) > -1) return CUR_SYM[k][1];
+    }
+    return '';
+  }
+  function addTo(map, cur, n) { if (n == null) return; map[cur || ''] = (map[cur || ''] || 0) + n; }
   function parseBank(rows, head) {
-    var out = { count: 0, debit: 0, credit: 0, opening: null, closing: null, dates: [], top: [] };
+    var out = { count: 0, debitBy: {}, creditBy: {}, openBy: {}, closeBy: {}, curs: [], dates: [], top: [] };
     for (var r = head.row + 1; r < rows.length; r++) {
       var c = rows[r] || [];
       if (!c.length) continue;
@@ -308,13 +326,15 @@
       var cr = head.idx.credit != null ? num(c[head.idx.credit]) : null;
       var bal = head.idx.balance != null ? num(c[head.idx.balance]) : null;
       if (dr == null && cr == null && bal == null) continue;
-      if (out.count === 0 && bal != null && (dr == null || dr === 0) && (cr == null || cr === 0)) { out.opening = bal; if (d) out.dates.push(d); continue; }
+      var cur = curOfCells(c, head.idx.cur);
+      if (cur && out.curs.indexOf(cur) < 0) out.curs.push(cur);
+      if (out.count === 0 && bal != null && (dr == null || dr === 0) && (cr == null || cr === 0)) { addTo(out.openBy, cur, bal); if (d) out.dates.push(d); continue; }
       out.count++;
-      if (dr) out.debit += dr;
-      if (cr) out.credit += cr;
-      if (bal != null) out.closing = bal;
+      if (dr) addTo(out.debitBy, cur, dr);
+      if (cr) addTo(out.creditBy, cur, cr);
+      if (bal != null) { out.closeBy = {}; addTo(out.closeBy, cur, bal); }
       if (d) out.dates.push(d);
-      if (desc) out.top.push({ desc: desc, amount: Math.abs((dr || 0) - (cr || 0)) || Math.abs(cr || dr || 0), d: d });
+      if (desc) out.top.push({ desc: desc, amount: Math.abs((dr || 0) - (cr || 0)) || Math.abs(cr || dr || 0), d: d, cur: cur });
     }
     out.top.sort(function (a, b) { return b.amount - a.amount; });
     out.top = out.top.slice(0, 5);
@@ -322,7 +342,7 @@
     return out;
   }
   function parseExpense(rows, head) {
-    var out = { count: 0, total: 0, dates: [], top: [] };
+    var out = { count: 0, totalBy: {}, curs: [], dates: [], top: [] };
     for (var r = head.row + 1; r < rows.length; r++) {
       var c = rows[r] || [];
       if (!c.length || isTotalRow(c)) continue;
@@ -330,10 +350,12 @@
       var desc = String(c[head.idx.desc] == null ? '' : c[head.idx.desc]).trim();
       if (amt == null && !desc) continue;
       if (amt == null) continue;
-      out.count++; out.total += amt;
+      var cur = curOfCells(c, head.idx.cur);
+      if (cur && out.curs.indexOf(cur) < 0) out.curs.push(cur);
+      out.count++; addTo(out.totalBy, cur, amt);
       var d = head.idx.date != null ? isoDate(c[head.idx.date]) : '';
       if (d) out.dates.push(d);
-      out.top.push({ desc: desc || '—', amount: amt, d: d });
+      out.top.push({ desc: desc || '—', amount: amt, d: d, cur: cur });
     }
     out.top.sort(function (a, b) { return b.amount - a.amount; });
     out.top = out.top.slice(0, 5);
@@ -379,16 +401,22 @@
         + '<div class="muted" style="font-size:11.5px;margin:-2px 0 6px">' + h(tr('الكشف ليس فيه اسم عميل، فأُلحق بتقرير العميل المفتوح. لو يخص عميلًا آخر فبدّل العميل من القائمة.', 'A statement carries no client name, so it is attached to the open client report. If it belongs to another client, switch the client from the list.')) + '</div>';
       out += banks.map(function (b) {
         var per = (b.dates && b.dates.length) ? (b.dates[0] + ' → ' + b.dates[b.dates.length - 1]) : '';
-        var rows = '<tr><td class="num">' + b.count + '</td>'
-          + '<td class="num">' + money0(b.debit) + '</td><td class="num">' + money0(b.credit) + '</td>'
-          + '<td class="num">' + (b.opening == null ? '—' : money0(b.opening)) + '</td>'
-          + '<td class="num">' + (b.closing == null ? '—' : money0(b.closing)) + '</td></tr>';
+        var keys = [];
+        [b.debitBy, b.creditBy, b.openBy, b.closeBy].forEach(function (m) { Object.keys(m || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+        if (!keys.length) keys.push('');
+        var rows = keys.map(function (k) {
+          return '<tr><td>' + (k ? h(k) : '—') + '</td>'
+            + '<td class="num">' + money0(b.debitBy[k] || 0) + '</td><td class="num">' + money0(b.creditBy[k] || 0) + '</td>'
+            + '<td class="num">' + (b.openBy[k] == null ? '—' : money0(b.openBy[k])) + '</td>'
+            + '<td class="num">' + (b.closeBy[k] == null ? '—' : money0(b.closeBy[k])) + '</td></tr>';
+        }).join('');
         var top = (b.top || []).length ? '<div class="muted" style="font-size:11.5px;margin-top:4px">' + h(tr('أكبر الحركات:', 'Largest movements:')) + ' '
-          + b.top.map(function (t) { return h(t.desc) + ' (' + money0(t.amount) + ')'; }).join(' · ') + '</div>' : '';
+          + b.top.map(function (t) { return h(t.desc) + ' (' + money0(t.amount) + (t.cur ? ' ' + h(t.cur) : '') + ')'; }).join(' · ') + '</div>' : '';
         return '<div class="oc-inv"><div class="oc-invh"><b>' + h(tr('كشف حساب', 'Bank statement')) + ' — ' + h(b.file) + '</b>'
-          + (per ? '<span class="muted">' + h(per) + '</span>' : '') + '</div>'
+          + '<span class="muted">' + h(tr(b.count === 1 ? 'حركة واحدة' : (b.count === 2 ? 'حركتان' : (b.count <= 10 ? b.count + ' حركات' : b.count + ' حركة')), b.count + (b.count === 1 ? ' movement' : ' movements'))) + (per ? ' · ' + h(per) : '') + '</span></div>'
+          + (keys.length > 1 ? '<div class="muted" style="font-size:11.5px;margin-bottom:4px">' + h(tr('الملف فيه أكثر من عملة — كل عملة في سطر مستقل، ولا يوجد مجموع بينها.', 'The file holds more than one currency: each currency is on its own row and there is no total across them.')) + '</div>' : '')
           + '<div class="table-wrap"><table class="mini oc-t"><thead><tr>'
-          + '<th>' + h(tr('الحركات', 'Movements')) + '</th>'
+          + '<th>' + h(tr('العملة', 'Currency')) + '</th>'
           + '<th>' + h(tr('مدين', 'Debit')) + '</th><th>' + h(tr('دائن', 'Credit')) + '</th>'
           + '<th>' + h(tr('الرصيد الافتتاحي', 'Opening balance')) + '</th><th>' + h(tr('الرصيد الختامي', 'Closing balance')) + '</th>'
           + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + top + '</div>';
@@ -399,10 +427,10 @@
       out += exps.map(function (e) {
         var per = (e.dates && e.dates.length) ? (e.dates[0] + ' → ' + e.dates[e.dates.length - 1]) : '';
         var top = (e.top || []).map(function (t) {
-          return '<tr><td>' + h(t.desc) + '</td><td class="num">' + (t.d ? h(t.d) : '—') + '</td><td class="num">' + money0(t.amount) + '</td></tr>';
+          return '<tr><td>' + h(t.desc) + '</td><td class="num">' + (t.d ? h(t.d) : '—') + '</td><td class="num">' + money0(t.amount) + (t.cur ? ' ' + h(t.cur) : '') + '</td></tr>';
         }).join('');
         return '<div class="oc-inv"><div class="oc-invh"><b>' + h(tr('مصروفات', 'Expenses')) + ' — ' + h(e.file) + '</b>'
-          + '<span class="muted">' + h(tr('الإجمالي', 'Total')) + ' ' + money0(e.total) + ' · ' + e.count + ' ' + h(tr(e.count >= 3 && e.count <= 10 ? 'بنود' : 'بندًا', 'items'))
+          + '<span class="muted">' + h(tr('الإجمالي', 'Total')) + ' ' + moneyByCur(e.totalBy) + ' · ' + e.count + ' ' + h(tr(e.count >= 3 && e.count <= 10 ? 'بنود' : 'بندًا', 'items'))
           + (per ? ' · ' + h(per) : '') + '</span></div>'
           + (top ? '<table class="mini oc-t"><thead><tr><th>' + h(tr('أكبر البنود', 'Largest items')) + '</th><th>' + h(tr('التاريخ', 'Date')) + '</th><th>' + h(tr('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + top + '</tbody></table>' : '')
           + '</div>';
