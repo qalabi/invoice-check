@@ -114,6 +114,16 @@ def absolutize(html):
     return re.sub(r'(href|src)="([^"]+)"', sub, html)
 
 
+REL_BAD = re.compile(r'(?:src|href)="(?!https?://|//|#|mailto:|data:|javascript:|tel:)([^"]*)"')
+
+def assert_no_relative(html, lang, page):
+    """حارس: أي مسار نسبي في صفحة لغة هيتحل جوّه مجلد اللغة ويرجع 404.
+    البناء يفشل بدل ما الصفحة تتنشر مكسورة."""
+    bad = sorted({m.group(1) for m in REL_BAD.finditer(html) if m.group(1).strip()})
+    if bad:
+        raise SystemExit('بناء مرفوض: مسار نسبي في %s/%s -> %s' % (lang, page, bad[:6]))
+
+
 def build_page(src, lang):
     h = src
     # الترجمات: ملف اللغة دي بس. العربي مش محتاج كتالوج.
@@ -215,6 +225,7 @@ def main():
             else:
                 os.makedirs(os.path.join(DIST, lang), exist_ok=True)
                 out = os.path.join(DIST, lang, page)
+            assert_no_relative(html, lang, page)
             open(out, 'w', encoding='utf-8').write(html)
             n += 1
     if BUNDLE_FILES:
