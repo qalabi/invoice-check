@@ -164,14 +164,26 @@
     });
   }
 
+  var EN_COVERAGE = [
+    'Digital signature (XAdES) validity and the certificate chain: these need cryptography libraries.',
+    'Membership of the party in the Peppol network, and its identifier in the provider directory: these need an external lookup.',
+    'Unit codes (UN/ECE Rec 20), EAS codes and the full ISO 6523 list: the lists are very large and are not bundled yet.',
+    'XML validity against the official XSD schema: the pack checks the rules and the elements in use, not the full schema.',
+    'Regional and national rules set by particular authorities: they exist in the official source and are not included here, because the pack is global.'
+  ];
+  var EN_EXCLUDED = 'The pack holds no country-specific or tax-authority-specific rule, and no default currency.';
+
   function renderCoverage(){
     var ul = $('coverage');
     ul.innerHTML = '';
-    (pack.pack.not_checkable_ar || []).forEach(function(t){
+    var en = (window.MADQ_FIXED_LANG === 'en');
+    var items = en ? EN_COVERAGE : (pack.pack.not_checkable_ar || []);
+    items.forEach(function(t){
       var li = document.createElement('li'); li.textContent = t; ul.appendChild(li);
     });
-    if(pack.pack.excluded_note_ar){
-      var li2 = document.createElement('li'); li2.textContent = pack.pack.excluded_note_ar; ul.appendChild(li2);
+    var note = en ? EN_EXCLUDED : pack.pack.excluded_note_ar;
+    if(note){
+      var li2 = document.createElement('li'); li2.textContent = note; ul.appendChild(li2);
     }
   }
 
