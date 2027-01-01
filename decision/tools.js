@@ -49,12 +49,27 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* تنسيق الأرقام بلغة الصفحة: ألماني 1.955,26 مش 1,955.26 */
+  var LOC = { ar: 'en-US', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', ru: 'ru-RU', zh: 'zh-CN', hi: 'hi-IN', id: 'id-ID', tr: 'tr-TR', ur: 'en-US' };
+  function curLang() {
+    try { if (window.MQ_I18N && MQ_I18N.get) { var g = MQ_I18N.get(); if (g) return g; } } catch (e) {}
+    try { if (window.MADQ_FIXED_LANG) return String(window.MADQ_FIXED_LANG).toLowerCase().split('-')[0]; } catch (e) {}
+    return 'ar';
+  }
+  function nfmt(o) {
+    var l = LOC[curLang()] || 'en-US';
+    try { return new Intl.NumberFormat(l, o || {}); } catch (e) { return new Intl.NumberFormat('en-US', o || {}); }
+  }
+  function pctFmt(v) {
+    try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
+    catch (e) { return (Math.round(v * 10) / 10) + '%'; }
+  }
   function num(n) {
     if (n == null || !isFinite(n)) return '·';
-    var s = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
+    var s = nfmt({ maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(n);
     return s;
   }
-  function pct(n) { return (n > 0 ? '+' : '') + num(Math.round(n * 10) / 10) + '%'; }
+  function pct(n) { return (n > 0 ? '+' : '') + pctFmt(Math.round(n * 10) / 10); }
 
   /* ---------- قراءة الملفات ---------- */
   function parseCSV(text) {
@@ -426,7 +441,7 @@ function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? M
     };
     var h = '<table class="rep"><thead><tr><th>' + esc(T('الوقت', 'Time')) + '</th><th>' + esc(T('الملف', 'File')) + '</th><th>' + esc(T('المراجع', 'Reviewer')) + '</th><th>' + esc(T('القرار', 'Decision')) + '</th><th>' + esc(T('المبلغ', 'Amount')) + '</th><th>' + esc(T('ملاحظة', 'Note')) + '</th><th></th></tr></thead><tbody>';
     list.forEach(function (e) {
-      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString('en-GB')) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '·' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
+      h += '<tr><td class="nowrap">' + esc(new Date(e.ts).toLocaleString((LOC[curLang()]||'en-GB'))) + '</td><td>' + esc(e.file) + '</td><td>' + esc(e.who) + '</td><td><span class="chip ' + (e.dec === 'approved' ? 'have' : e.dec === 'rejected' ? 'big' : 'quick') + '">' + esc(decName[e.dec] || e.dec) + '</span></td><td class="n">' + (e.amt == null ? '·' : num(e.amt)) + '</td><td>' + esc(e.note || '') + '</td><td><button type="button" class="del" data-id="' + esc(e.id) + '" title="' + esc(T('حذف', 'Delete')) + '">×</button></td></tr>';
     });
     h += '</tbody></table>';
     out.innerHTML = h;

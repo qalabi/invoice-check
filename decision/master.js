@@ -20,9 +20,24 @@
     return langNow() === 'ar' ? ar : en;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* تنسيق الأرقام بلغة الصفحة: ألماني 1.955,26 مش 1,955.26 */
+  var LOC = { ar: 'en-US', en: 'en-US', de: 'de-DE', fr: 'fr-FR', es: 'es-ES', pt: 'pt-BR', ru: 'ru-RU', zh: 'zh-CN', hi: 'hi-IN', id: 'id-ID', tr: 'tr-TR', ur: 'en-US' };
+  function curLang() {
+    try { if (window.MQ_I18N && MQ_I18N.get) { var g = MQ_I18N.get(); if (g) return g; } } catch (e) {}
+    try { if (window.MADQ_FIXED_LANG) return String(window.MADQ_FIXED_LANG).toLowerCase().split('-')[0]; } catch (e) {}
+    return 'ar';
+  }
+  function nfmt(o) {
+    var l = LOC[curLang()] || 'en-US';
+    try { return new Intl.NumberFormat(l, o || {}); } catch (e) { return new Intl.NumberFormat('en-US', o || {}); }
+  }
+  function pctFmt(v) {
+    try { return nfmt({ style: 'percent', maximumFractionDigits: 1 }).format(v / 100); }
+    catch (e) { return (Math.round(v * 10) / 10) + '%'; }
+  }
   function num(n) {
     if (n == null || !isFinite(n)) return '·';
-    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(n);
+    return nfmt({ maximumFractionDigits: 2 }).format(n);
   }
   function parseCSV(text) {
     var rows = [], row = [], cur = '', q = false;
