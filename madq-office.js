@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "20";
+  var OC_VER = "21";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -54,8 +54,12 @@
   /* نصوص الصفحة المعلَّمة بـdata-i18n: لو لسه عربية على صفحة غير عربية،
      وترجمتها موجودة في كتالوج مدقّق، نكتبها. لا نلمس عنصرًا فيه عناصر جواه. */
   function patchStatic() {
+    var dbg = window.__mqPatch = window.__mqPatch || { runs: 0, changed: 0, lang: '', err: '', cat: '' };
+    dbg.runs++;
     try {
       var l = myLang();
+      dbg.lang = l;
+      dbg.cat = window.MADQ_CAT ? Object.keys(window.MADQ_CAT).length : 'none';
       if (!l || l === 'ar') return;
       var c = window.MADQ_CAT && window.MADQ_CAT[l];
       if (!c) return;
@@ -63,9 +67,9 @@
       for (var i = 0; i < els.length; i++) {
         var el = els[i], k = el.getAttribute('data-i18n');
         if (!k || !c[k] || el.children.length) continue;
-        if (el.textContent.trim() === k.trim()) el.textContent = c[k];
+        if (el.textContent.trim() === k.trim()) { el.textContent = c[k]; dbg.changed++; }
       }
-    } catch (e) {}
+    } catch (e) { dbg.err = String(e && e.message || e); }
   }
   function fm(n, d) {
     try { return G.money(n, d); } catch (e) { return n == null ? '—' : String(n); }
