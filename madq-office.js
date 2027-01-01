@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "15";
+  var OC_VER = "16";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -28,7 +28,24 @@
   var booted = false;
 
   /* ---------- نص ---------- */
+  /* كتالوج مدقّق الخاص (cat.madq.js) يُقدَّم على الكتالوج المشترك.
+     أي مفتاح مش موجود فيه يمرّ للكتالوج المشترك كما كان. */
+  function myLang() {
+    try {
+      var l = String(document.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
+      if (l) return l;
+    } catch (e) {}
+    try { if (G.lang) return String(G.lang()).slice(0, 2).toLowerCase(); } catch (e) {}
+    return 'ar';
+  }
   function tr(ar, en) {
+    try {
+      var l = myLang();
+      if (l && l !== 'ar') {
+        var c = window.MADQ_CAT && window.MADQ_CAT[l];
+        if (c && typeof c[ar] === 'string') return c[ar];
+      }
+    } catch (e) {}
     try { return G.T(ar, en); } catch (e) { return ar; }
   }
   function h(s) {

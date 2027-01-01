@@ -268,7 +268,12 @@
   window.__mqOfficeLoaded = 1;
   var src = '';
   try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
-  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=15') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=15';
+  var cat = src ? src.replace(/app2\.js[^\/]*$/, 'cat.madq.js?v=1') : 'https://qalabi.github.io/invoice-check/cat.madq.js?v=1';
+  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=16') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=16';
+  var c = document.createElement('script');
+  c.src = cat;
+  c.async = false;
+  document.head.appendChild(c);
   var s = document.createElement('script');
   s.src = src;
   s.async = false;

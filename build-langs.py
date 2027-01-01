@@ -287,6 +287,22 @@ def main():
                         h = _re.sub(r'madq-bundle\.js\?v=[^"]*', 'madq-bundle.js?v=' + BUNDLE_VER, h)
                         open(fp, 'w', encoding='utf-8').write(h)
         print('bundle version:', BUNDLE_VER)
+    # بصمة app2.js: الملف بيتغيّر → الرابط بيتغيّر → الكاش بيتكسر لوحده.
+    # رقم بيتكتب بالإيد = باج بيستنى يحصل (زائر بموديول قديم وإحنا مش شايفينه).
+    import hashlib as _hl
+    _app2 = os.path.join(ROOT, 'app2.js')
+    if os.path.exists(_app2):
+        APP2_VER = _hl.md5(open(_app2, 'rb').read()).hexdigest()[:8]
+        for root_dir, _dirs, files in os.walk(DIST):
+            for fn in files:
+                if fn.endswith('.html'):
+                    fp = os.path.join(root_dir, fn)
+                    h = open(fp, encoding='utf-8').read()
+                    if 'app2.js?v=' in h:
+                        h2 = re.sub(r'app2\.js\?v=[^"\']*', 'app2.js?v=' + APP2_VER, h)
+                        if h2 != h:
+                            open(fp, 'w', encoding='utf-8').write(h2)
+        print('app2 version:', APP2_VER)
     # الخريطة الكاملة (٢٨ رابط) جاية من sitemap-source.xml — بتغلب المولَّد
     src_map = os.path.join(ROOT, 'sitemap-source.xml')
     if os.path.exists(src_map):
