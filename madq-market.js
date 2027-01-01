@@ -51,7 +51,21 @@
     }
     return num(n) + (n === 1 ? ' time' : ' times');
   }
-  function num(n) { try { return Number(n || 0).toLocaleString(isAr() ? 'ar-EG' : 'en-US'); } catch (e) { return String(n); } }
+  /* كل رقم في الورقة بيعدّي على Intl: الفاصلة العشرية وعلامة النسبة والجمع
+     بيتحددوا من اللغة، مش مكتوبين بالإيد. أرقام لاتينية عشان تطابق باقي الصفحة،
+     وعلامة النسبة العربية «٪» في العربي. */
+  function nf(opts) {
+    var loc = isAr() ? 'ar-EG-u-nu-latn' : 'en-US';
+    try { return new Intl.NumberFormat(loc, opts || {}); } catch (e) { return null; }
+  }
+  function num(n) {
+    var f = nf({});
+    return f ? f.format(Number(n) || 0) : String(n);
+  }
+  function pct(n) {
+    var f = nf({ style: 'percent', maximumFractionDigits: 1 });
+    return f ? f.format((Number(n) || 0) / 100) : String(n) + '%';
+  }
 
   /* معرّف ثابت لكل قاعدة — التسمية العربية هي المفتاح، والمخرَج إنجليزي ثابت */
   var RULE_ID = {
@@ -146,11 +160,11 @@
     var lines = [];
     lines.push(invoicesPhrase(st.invoices));
     if (st.invoices) {
-      var pctTxt = isAr() ? String(st.pct).replace('.', '٫') : st.pct;
+      var pctTxt = pct(st.pct);
       if (isAr()) {
-        lines.push(st.invoices === 1 ? ('فاتورة واحدة فيها خطأ (' + pctTxt + '٪)') : (num(st.bad) + ' فيها خطأ (' + pctTxt + '٪)'));
+        lines.push(st.invoices === 1 ? ('فاتورة واحدة فيها خطأ (' + pctTxt + ')') : (num(st.bad) + ' فيها خطأ (' + pctTxt + ')'));
       } else {
-        lines.push(num(st.bad) + ' with an error (' + pctTxt + '%)');
+        lines.push(num(st.bad) + ' with an error (' + pctTxt + ')');
       }
     }
     if (st.top) lines.push(isAr() ? 'أكتر خطأ متكرر: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')' : 'Most repeated: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')');
