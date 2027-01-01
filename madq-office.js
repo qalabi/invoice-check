@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "7";
+  var OC_VER = "8";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -374,7 +374,8 @@
     var exps = EXTRAS.filter(function (x) { return x.kind === 'expense'; });
     var out = '';
     if (banks.length) {
-      out += '<h3 class="pt">' + h(tr('كشوف حساب', 'Bank statements')) + '</h3>';
+      out += '<h3 class="pt">' + h(tr('كشوف حساب', 'Bank statements')) + '</h3>'
+        + '<div class="muted" style="font-size:11.5px;margin:-2px 0 6px">' + h(tr('الكشف ليس فيه اسم عميل، فأُلحق بتقرير العميل المفتوح. لو يخص عميلًا آخر فبدّل العميل من القائمة.', 'A statement carries no client name, so it is attached to the open client report. If it belongs to another client, switch the client from the list.')) + '</div>';
       out += banks.map(function (b) {
         var per = (b.dates && b.dates.length) ? (b.dates[0] + ' → ' + b.dates[b.dates.length - 1]) : '';
         var rows = '<tr><td class="num">' + b.count + '</td>'
@@ -409,7 +410,7 @@
     return out;
   }
 
-  function reportHTML(g) {
+  function reportHTML(g, withExtras) {
     var S = G.S, o = office(), st = groupStats(g);
     var cname = (clients()[g.key] && clients()[g.key].label) || g.name || tr('بدون اسم عميل في الملف', 'No customer name in the file');
     var today = todayISO(), seq = 1;
@@ -497,7 +498,7 @@
       + ((MISSING.length || (LAST_ERR && !EXTRAS.length)) ? '<div class="oc-box warn"><b>' + h(tr('ملفات في الرفع لم تصبح فاتورة:', 'Files in the upload that did not become an invoice:')) + '</b> '
           + (MISSING.length ? h(MISSING.join(' · ')) + ' — ' + h(tr('لم تُقرأ كجدول سطور، فلا تدخل في هذا التقرير.', 'they were not read as a line table, so they are not part of this report.')) : '')
           + (!MISSING.length && LAST_ERR ? h(LAST_ERR) : '') + '</div>' : '')
-      + extrasHTML()
+      + (withExtras ? extrasHTML() : '')
       + '<h3 class="pt">' + h(tr('ما لم يُفحص', 'What was not checked')) + '</h3>'
       + '<div class="oc-box"><ul class="oc-ul">'
       + '<li>' + h(tr('الفحص يغطي شكل البيانات والحسابات فقط. لا يتحقق من أن كود الصنف يطابق الصنف نفسه، ولا من أن الرقم الضريبي مسجل فعلًا.', 'The check covers the shape of the data and the arithmetic only. It does not verify that an item code matches the item itself, nor that the tax number is actually registered.')) + '</li>'
@@ -519,6 +520,7 @@
       + '  <select id="ocSel" style="padding:6px 10px;min-width:190px"></select>'
       + '  <button class="btn" id="ocSettings" type="button">' + h(tr('إعدادات المكتب', 'Office')) + '</button>'
       + '  <button class="btn" id="ocPdf" type="button">' + h(tr('حفظ PDF', 'Save PDF')) + '</button>'
+      + '  <button class="btn" id="ocPdfAll" type="button">' + h(tr('PDF لكل العملاء', 'PDF for every client')) + '</button>'
       + '  <button class="btn primary" id="ocMail" type="button">' + h(tr('بريد للعميل', 'Email the client')) + '</button>'
       + '  <button class="btn ghost" id="ocCopy" type="button">' + h(tr('نسخ الرسالة', 'Copy message')) + '</button>'
       + '</div>'
@@ -605,7 +607,9 @@
     var c = clients()[g.key] || {};
     if (cn && document.activeElement !== cn) cn.value = c.label || g.name || '';
     if (cm && document.activeElement !== cm) cm.value = c.email || '';
-    document.getElementById('ocPaper').innerHTML = reportHTML(g);
+    document.getElementById('ocPaper').innerHTML = reportHTML(g, true);
+    var allBtn = document.getElementById('ocPdfAll');
+    if (allBtn) allBtn.style.display = gs.length > 1 ? '' : 'none';
     fillSettings();
     renderReg();
   }
@@ -714,8 +718,8 @@
 
 
   /* الطباعة: نخفي كل شيء غير ورقة التقرير — لا أدوات، ولا تذييل الموقع، ولا أقسام أخرى. */
-  function hideForPrint() {
-    var paper = document.getElementById('ocPaper');
+  function hideForPrint(target) {
+    var paper = target || document.getElementById('ocPaper');
     if (!paper) return function () {};
     var hidden = [];
     function hide(sib) {
@@ -737,6 +741,34 @@
     };
     return restore;
   }
+  /* كل العملاء في ملف واحد: تقرير لكل عميل، وكل واحد يبدأ في صفحة جديدة. */
+  function buildAll() {
+    var gs = groups();
+    if (!gs.length) return null;
+    var host = document.getElementById('ocAll');
+    if (host) host.remove();
+    host = document.createElement('div');
+    host.id = 'ocAll';
+    host.className = 'paper';
+    host.setAttribute('style', 'background:#fff');
+    host.innerHTML = gs.map(function (g, i) {
+      return '<div class="oc-one"' + (i ? ' style="page-break-before:always;break-before:page"' : '') + '>' + reportHTML(g, g.key === sel) + '</div>';
+    }).join('');
+    document.body.appendChild(host);
+    gs.forEach(function (g) { record(g, 'pdf'); });
+    return { host: host, restore: hideForPrint(host) };
+  }
+  function printAllClients() {
+    var built = buildAll();
+    if (!built) return;
+    var host = built.host, restore = built.restore;
+    window.addEventListener('afterprint', restore);
+    setTimeout(function () {
+      try { window.print(); } catch (e) {}
+      setTimeout(function () { restore(); host.remove(); }, 1800);
+    }, 60);
+  }
+
   function printClient() {
     var restore = hideForPrint();
     window.addEventListener('afterprint', restore);
@@ -889,6 +921,8 @@
       if (msg) msg.textContent = tr('طُبّقت على {n} فاتورة.', 'Applied to {n} invoice(s).').replace('{n}', n);
       render();
     });
+    var pdfAll = document.getElementById('ocPdfAll');
+    if (pdfAll) pdfAll.addEventListener('click', function () { printAllClients(); });
     var pdf = document.getElementById('ocPdf');
     if (pdf) pdf.addEventListener('click', function () {
       var g = curGroup(); if (!g) return;
@@ -984,7 +1018,7 @@
   window.MQ_OFFICE = {
     open: open, office: office,
     message: function () { var g = curGroup(); return g ? messageText(g) : null; },
-    hideForPrint: hideForPrint,
+    hideForPrint: hideForPrint, buildAll: buildAll,
     debug: function () { return { up: UP_FILES.slice(), missing: MISSING.slice(), err: LAST_ERR, invoices: (G.S.invoices || []).map(function (i) { return i.fileName; }) }; }
   };
 })();
