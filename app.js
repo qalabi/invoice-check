@@ -3274,7 +3274,7 @@ function applyConstraint(out, nums){
   if (nums.textCount > nums.length){
     out.status = 'notEval';
     out.condOk = false;
-    out.why = T('الشرط رقمي، والعمود الذي طابقته فيه نص غير أرقام{e}، فمقدرتش أقيّم الشرط بدل ما أخمّن.', 'The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.', {e: nums.textSample ? T(' (مثال: «' + nums.textSample + '»)', ' (example: "' + nums.textSample + '")') : ''});
+    out.why = T('الشرط رقمي، والعمود الذي طابقته فيه نص غير أرقام{e}، فلم أتمكن من تقييم الشرط بدل أن أخمّن.', 'The condition is numeric but the matched column holds text{e}, so the condition was not evaluated rather than guessed.', {e: nums.textSample ? T(' (مثال: «' + nums.textSample + '»)', ' (example: "' + nums.textSample + '")') : ''});
     return;
   }
   if (!nums.length){
@@ -3982,7 +3982,7 @@ function coAnalyze(){
   if (!canQty) R.notes.push(T('قسم العجز والزيادة ماتحسبش: لازم عمود الكمية المسجلة وعمود الكمية المعدودة.', 'The shortage section was not computed: it needs both the recorded and the counted quantity columns.'));
   if (canQty && !has('date')) R.notes.push(T('لا يوجد عمود تاريخ جرد، فلا يوجد تتبع من أول جرد لآخره ولا مقارنة بين الجردات.', 'There is no count date column, so there is no trend from the first count to the last, and no comparison between counts.'));
   if (canQty && R.basis === 'none') R.notes.push(T('العجز اتعدّ بالوحدات فقط: لا يوجد عمود تكلفة ولا سعر يتحوّل بيه لأموال.', 'The shortage is counted in units only: there is no cost or price column to turn it into money.'));
-  if (canQty && R.basis === 'price') R.notes.push(T('قيمة العجز اتحسبت بسعر البيع (لا يوجد عمود تكلفة) — هذه قيمة بيع غير تكلفة.', 'The shortage value used the selling price (no cost column) — that is a sales value, not a cost.'));
+  if (canQty && R.basis === 'price') R.notes.push(T('حُسبت قيمة العجز بسعر البيع (لا يوجد عمود تكلفة) — وهذه قيمة بيع لا تكلفة.', 'The shortage value used the selling price (no cost column) — that is a sales value, not a cost.'));
   if (!R.canPrice) R.notes.push(T('فحص التسعير ماتحسبش: لا يوجد عمود سعر بيع.', 'Pricing was not checked: there is no selling price column.'));
   if (R.canPrice && !has('cost')) R.notes.push(T('الهامش والبيع تحت التكلفة ماتحسبوش: لا يوجد عمود تكلفة.', 'Margin and selling below cost were not computed: there is no cost column.'));
   if (!R.canBudget) R.notes.push(T('قسم الموازنة ماتحسبش: لازم عمود الموازنة وعمود الفعلي مع بعض.', 'The budget section was not computed: it needs the budget and actual columns together.'));
@@ -5427,7 +5427,7 @@ function anPlan(P, F){
     }
   }
   if (!A.length)
-    push(T('الملف نضيف من ناحية التكرار والخانات الفاضية. الخطوة ما عده: حدد إنت تريد تعرف ماذا منه (أكبر بند، الاتجاه الشهري، أو مقارنة بمتطلبات)، وأنا أحسبه من نفس الأرقام.', 'The file is clean of duplicates and empty cells. Next step: say what you want from it (biggest line, monthly trend, or a check against your requirements) and I work it out from the same numbers.'));
+    push(T('الملف نظيف من ناحية التكرار والخانات الفارغة. الخطوة التالية: حدّد ما تريد معرفته منه (أكبر بند، الاتجاه الشهري، أو مقارنة بمتطلبات)، وأحسبه لك من الأرقام نفسها.', 'The file is clean of duplicates and empty cells. Next step: say what you want from it (biggest line, monthly trend, or a check against your requirements) and I work it out from the same numbers.'));
   return A;
 }
 
@@ -5527,7 +5527,7 @@ function renderAny(){
   parts.push('<div class="budverdict ' + (F.some(f => f.sev === 'high') ? 'bad' : (F.length ? '' : 'ok')) + '">'
     + '<div class="vt">' + esc(F.some(f => f.sev === 'high')
       ? T('الملف فيه {n} شيء لازم تتصلح قبل ما تعتمد عليه.', 'The file has {n} things to fix before you rely on it.', {n: F.filter(f => f.sev === 'high').length})
-      : (F.length ? T('الملف مقروء، وفيه {n} شيء تتحسن.', 'The file reads fine, with {n} things worth improving.', {n: F.length}) : T('الملف نضيف من ناحية البيانات.', 'The data itself is clean.'))) + '</div>'
+      : (F.length ? T('الملف مقروء، وفيه {n} شيء تتحسن.', 'The file reads fine, with {n} things worth improving.', {n: F.length}) : T('الملف نظيف من ناحية البيانات.', 'The data itself is clean.'))) + '</div>'
     + '<div class="vs">' + esc(T('الأرقام كلها من الملف. لا يوجد أي رقم سوق أو متوسط قطاعي أو تخمين.', 'Every figure comes from the file. No market figure, sector average or guess.')) + '</div></div>');
 
   const planSec = anPlanSection(P, I);
@@ -6773,7 +6773,7 @@ function renderVerdictAny(){
   } else {
     kind = 'ok';
     head = VS('verdict.anyOk', {},
-      'الملف نضيف من ناحية البيانات: لا سطر إجمالي جوّه البيانات، ولا خانات فاضية مؤثرة.',
+      'الملف نظيف من ناحية البيانات: لا سطر إجمالي داخل البيانات، ولا خانات فارغة مؤثرة.',
       'The file is clean: no duplicates, no totals row inside the data, no empty cells that matter.');
     sub = VS('verdict.anyOkSub', {},
       'الخطوة ما عده: أخبرني تريد تعرف ماذا منه، وأنا أحسبه من نفس الأرقام.',
@@ -7306,7 +7306,7 @@ function renderAging(){
       };
       rec.onerror = function(){
         done();
-        alert(T('مقدرتش أسمع الصوت. اتأكد إن الميكروفون مسموح للموقع، أو اكتب سؤالك.', 'I could not hear the microphone. Check that the site is allowed to use it, or type your question.'));
+        alert(T('لم أستطع سماع الصوت. تأكد من السماح للموقع بالميكروفون، أو اكتب سؤالك.', 'I could not hear the microphone. Check that the site is allowed to use it, or type your question.'));
       };
       rec.onend = done;
       try { rec.start(); } catch(e){ done(); }
