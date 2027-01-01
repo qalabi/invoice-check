@@ -850,7 +850,7 @@ function ensureCatalog(l, done){
   const s = document.createElement('script');
   var _b = '';
   try { var _t = document.querySelector('script[src*="app.js"]'); if (_t && _t.src) _b = _t.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''); } catch (e) {}
-  s.src = _b + 'cat.' + l + '.js?v=4';
+  s.src = _b + 'cat.' + l + '.js?v=5';
   s.onload = function(){ done(); };
   s.onerror = function(){ done(); };
   document.head.appendChild(s);

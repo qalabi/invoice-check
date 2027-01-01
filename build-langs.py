@@ -203,7 +203,7 @@ def build_decision(lang):
             s = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), s, count=1)
             head = ('<script>window.MADQ_FIXED_LANG="%s";</script>' % lang
                     + '<script src="%s/madq-i18n.js?v=5"></script>' % BASE
-                    + '<script src="%s/cat.%s.js?v=4"></script>' % (BASE, lang)
+                    + '<script src="%s/cat.%s.js?v=5"></script>' % (BASE, lang)
                     + '<script>(function(){function go(){try{'
                       'var c=(window.MQ_I18N_CATALOG||{})["%s"]||{};'
                       'var nodes=document.querySelectorAll(".t-ar");'
