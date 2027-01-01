@@ -848,7 +848,9 @@ function refreshLang(){
 function ensureCatalog(l, done){
   if (!l || l === 'ar' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
   const s = document.createElement('script');
-  s.src = 'cat.' + l + '.js?v=3';
+  var _b = '';
+  try { var _t = document.querySelector('script[src*="app.js"]'); if (_t && _t.src) _b = _t.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''); } catch (e) {}
+  s.src = _b + 'cat.' + l + '.js?v=3';
   s.onload = function(){ done(); };
   s.onerror = function(){ done(); };
   document.head.appendChild(s);

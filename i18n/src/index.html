@@ -1343,7 +1343,7 @@ window.loadXLSX = function(){
   if (!window.__xlsxP){
     window.__xlsxP = new Promise(function(ok, fail){
       var s = document.createElement('script');
-      s.src = 'xlsx.full.min.js?v=2';
+      s.src = (function(){var t=document.querySelector('script[src*="app.js"]');var b=(t&&t.src)?t.src.replace(/[?#].*$/,'').replace(/[^\/]*$/,''):'';return b+'xlsx.full.min.js?v=2';})();
       s.onload = function(){ ok(window.XLSX); };
       s.onerror = function(){ window.__xlsxP = null; fail(new Error('SheetJS')); };
       document.head.appendChild(s);
@@ -1363,10 +1363,10 @@ window.loadXLSX = function(){
 <script src="madq-pdf.js?v=1" defer></script>
 <script src="madq-pay.js?v=4" defer></script>
 <script src="reader.js?v=4"></script>
-<script src="app.js?v=190"></script>
+<script src="app.js?v=191"></script>
 <script src="madq-dates.js?v=1"></script>
 
-<script src="app2.js?v=130"></script>
+<script src="app2.js?v=131"></script>
 
 <script src="madq-vatid.js?v=1"></script>
 <script src="madq-insights.js?v=3"></script>
@@ -1409,7 +1409,7 @@ window.loadXLSX = function(){
   }catch(e){}
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){var t=document.querySelector('script[src*="app.js"]');var b=(t&&t.src)?t.src.replace(/[?#].*$/,'').replace(/[^\/]*$/,''):'';try{navigator.serviceWorker.register(b+'sw.js',{scope:b||'/'}).catch(function(){});}catch(e){}});}</script>
 <script src="madq-filebtn.js?v=2" defer></script>
 <script src="https://qalabi.github.io/masar-mail.js?v=8" defer></script>
 <script>/* أي لينك قديم كان يصل لقسم اتنقل لصفحة الأدوات — لا يوجد ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="tools.html"+a.getAttribute("href");}},true);})();</script>
