@@ -118,7 +118,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       </div>
       <button class="navtog" id="navToggle" type="button" aria-expanded="false" aria-label="الأقسام">☰</button>
       <div class="navright">
-        <a class="btn link" href="https://qalabi.github.io/invoice-check/de/decision/"><span class="i18n-ar">أدوات القرار</span><span class="i18n-en">Decision tools</span></a>
+        <a class="btn link" href="https://qalabi.github.io/invoice-check/decision/"><span class="i18n-ar">أدوات القرار</span><span class="i18n-en">Decision tools</span></a>
         <a class="btn link" href="https://qalabi.github.io/invoice-check/competitors/"><span class="i18n-ar">المنافسون</span><span class="i18n-en">Competitors</span></a>
         <button class="btn link" id="btnArchive" type="button">الأرشيف</button>
         <button class="btn link" id="btnInsights" type="button">التحليل</button>
@@ -1494,7 +1494,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 <footer style="margin:22px 4px 0;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2)">
     <div>مدقق — أداة تفحص ملفاتك قبل اعتمادها: فواتير، متطلبات، أو ملف شركة كامل.</div>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/api/">API</a>
-    <a class="acclink" href="https://qalabi.github.io/invoice-check/de/decision/">أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد</a>
+    <a class="acclink" href="https://qalabi.github.io/invoice-check/decision/">أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد</a>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/competitors/"><span class="i18n-ar">ذكاء الشركات — قارن نفسك بمنافسينك</span><span class="i18n-en">Company intelligence: see how you compare</span></a>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/?mode=sav">حاسبة عائد الادخار</a>
       <div style="flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap"><span data-i18n="مواقع تانية مننا:"><span class="i18n-ar">مواقع تانية مننا:</span><span class="i18n-en">Our other sites:</span></span><a class="acclink" href="https://sakina-7ur.pages.dev/"><span class="i18n-ar">سكينة</span><span class="i18n-en">Sakina</span></a><a class="acclink" href="https://naseej.pages.dev/"><span class="i18n-ar">نَسيج</span><span class="i18n-en">Naseej</span></a><a class="acclink" href="https://qalabi.github.io/books-forum/"><span class="i18n-ar">منتدى</span><span class="i18n-en">Forum</span></a><a class="acclink" href="https://qalabi.github.io/rifqa/"><span class="i18n-ar">رِفقة</span><span class="i18n-en">Rifqa</span></a><a class="acclink" href="https://qalabi.github.io/tabaqa/"><span class="i18n-ar">طبقة</span><span class="i18n-en">Tabaqa</span></a></div>
@@ -1543,7 +1543,7 @@ window.loadXLSX = function(){
 <script src="https://qalabi.github.io/invoice-check/madq-xml.js?v=3"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-detect.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n.js?v=5"></script>
-<script src="https://qalabi.github.io/invoice-check/cat.de.js?v=3"></script>
+<script src="https://qalabi.github.io/invoice-check/cat.de.js?v=1"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-new.js?v=39"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-spans.js?v=15"></script>
 <script src="https://qalabi.github.io/invoice-check/madq-i18n-verdict.js?v=1"></script>
@@ -1579,7 +1579,7 @@ window.loadXLSX = function(){
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 <script src="https://qalabi.github.io/invoice-check/madq-filebtn.js?v=2" defer></script>
-<script src="https://qalabi.github.io/masar-mail.js?v=8" defer></script>
+<script src="https://qalabi.github.io/masar-mail.js?v=7" defer></script>
 <script>/* أي لينك قديم كان يصل لقسم اتنقل لصفحة الأدوات — لا يوجد ٤٠٤ */(function(){var h=(location.hash||"").toLowerCase();if(h==="#tools"||h==="#more"||h==="#extras"||h==="#modes"){location.replace("tools.html"+location.hash);}document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("a[href=\"#tools\"],a[href=\"#more\"],a[href=\"#extras\"]"):null;if(a){e.preventDefault();location.href="https://qalabi.github.io/invoice-check/de/tools.html"+a.getAttribute("href");}},true);})();</script>
 <script>
 /* موبايل: الأقسام جوّه زرار واحد. الديسكتوب ما بيتأثرش. */
@@ -1598,7 +1598,7 @@ window.loadXLSX = function(){
 </script>
 <script>(function(){document.querySelectorAll("[data-sec]").forEach(function(b){b.addEventListener("click",function(){var t=document.querySelector('.psegbtn[data-m="'+b.getAttribute("data-sec")+'"]');if(t){t.click();t.scrollIntoView({block:"center"});}});});})();</script>
 <script>(function(){var K="madq-biz-checklist",box=document.getElementById("bizChecklist");if(!box)return;var st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")||{};}catch(e){st={};}box.querySelectorAll(".bcl").forEach(function(c){var i=c.getAttribute("data-i");c.checked=!!st[i];c.addEventListener("change",function(){st[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});});var r=document.getElementById("bclReset");if(r)r.addEventListener("click",function(){st={};try{localStorage.setItem(K,"{}");}catch(e){}box.querySelectorAll(".bcl").forEach(function(c){c.checked=false;});});document.querySelectorAll('[data-cl="1"]').forEach(function(b){b.addEventListener("click",function(){box.hidden=false;box.scrollIntoView({block:"center"});});});})();</script>
-<script src="https://qalabi.github.io/invoice-check/madq-bundle.js?v=48fb12f7"></script>
+<script src="https://qalabi.github.io/invoice-check/madq-bundle.js?v=997d7940"></script>
 <nav class="langlinks" aria-label="Language"><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="ar">العربية</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="en">English</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="fr">Français</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="es">Español</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="de" aria-current="page">Deutsch</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="pt">Português</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="ru">Русский</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="zh">中文</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="hi">हिन्दी</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="id">Bahasa Indonesia</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="tr">Türkçe</a><a href="https://qalabi.github.io/invoice-check/de/tools.html" hreflang="ur">اردو</a></nav>
 </body>
 </html>

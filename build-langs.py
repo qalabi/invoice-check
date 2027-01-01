@@ -182,7 +182,7 @@ def build_page(src, lang):
 
 
 # ---------- صفحات داخلية مترجمة (أدوات القرار …) ----------
-TRANSLATED = {'decision': ['de']}   # لغة واحدة كل مرة، بعد ما تتأكد حيًّا
+TRANSLATED = {'decision': ['de'], 'competitors': ['de']}   # لغة واحدة كل مرة، بعد ما تتأكد حيًّا
 
 def build_decision(lang):
     """نسخة اللغة من decision/: نفس المصدر، بمسارات مطلقة وتحميل الكتالوج.
@@ -214,6 +214,39 @@ def build_decision(lang):
                       '}}catch(err){}}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);})();</script>' % lang)
             s = s.replace('</head>', head + '</head>', 1)
         assert_no_relative(s, lang, 'decision/' + name)
+        open(_os.path.join(out_dir, name), 'w', encoding='utf-8').write(s)
+
+
+TEXT_TRANS = """<script>(function(){function go(){try{
+var c=(window.MQ_I18N_CATALOG||{})["%s"]||{};
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),n,list=[];
+while((n=w.nextNode()))list.push(n);
+for(var i=0;i<list.length;i++){var v=list[i].nodeValue||"";var t=v.trim();
+if(t&&Object.prototype.hasOwnProperty.call(c,t)){list[i].nodeValue=v.replace(t,c[t]);}}
+}catch(e){}}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);})();</script>"""
+
+
+def build_competitors(lang):
+    """نسخة اللغة من competitors/: نفس المصدر، بمسارات مطلقة وترجمة من الكتالوج."""
+    import os as _os
+    src_dir = _os.path.join(ROOT, 'competitors')
+    out_dir = _os.path.join(DIST, lang, 'competitors')
+    _os.makedirs(out_dir, exist_ok=True)
+    for name in _os.listdir(src_dir):
+        if not name.endswith(('.html', '.js')):
+            continue
+        s = open(_os.path.join(src_dir, name), encoding='utf-8').read()
+        s = s.replace('"../', '"' + BASE + '/')
+        s = re.sub(r'(src|href)="(?!https?://|//|#|mailto:|data:|javascript:|/)', r'\1="' + BASE + '/' + lang + '/competitors/', s)
+        if name.endswith('.html'):
+            d = 'rtl' if lang in RTL else 'ltr'
+            s = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), s, count=1)
+            head = ('<script>window.MADQ_FIXED_LANG="%s";</script>' % lang
+                    + '<script src="%s/madq-i18n.js?v=5"></script>' % BASE
+                    + '<script src="%s/cat.%s.js?v=7"></script>' % (BASE, lang)
+                    + (TEXT_TRANS % lang))
+            s = s.replace('</head>', head + '</head>', 1)
+        assert_no_relative(s, lang, 'competitors/' + name)
         open(_os.path.join(out_dir, name), 'w', encoding='utf-8').write(s)
 
 
@@ -270,6 +303,9 @@ def main():
         for _l in _langs:
             build_decision(_l)
             print('translated page:', _pg, _l)
+    for _l in TRANSLATED.get('competitors', []):
+        build_competitors(_l)
+        print('translated page: competitors', _l)
     if BUNDLE_FILES:
         body = make_bundle(BUNDLE_FILES)
         open(os.path.join(DIST, 'madq-bundle.js'), 'w', encoding='utf-8').write(body)
