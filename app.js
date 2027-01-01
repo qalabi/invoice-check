@@ -6652,9 +6652,13 @@ function renderVerdictInv(){
       /* مع سطور فيها أخطاء، فيه كمان ملاحظات حرجة على بيانات الفاتورة نفسها — تتقال،
          وإلا الحكم يبان أصغر من المشكلة. */
       if (D.headerBad){
-        head += ' ' + (isEN()
-          ? (D.headerBad === 1 ? 'There is also one critical note on the invoice details themselves.' : 'There are also ' + D.headerBad + ' critical notes on the invoice details themselves.')
-          : (D.headerBad === 1 ? 'وفيه أيضًا ملاحظة حرجة واحدة على بيانات الفاتورة نفسها.' : 'وفيه أيضًا ' + D.headerBad + ' ملاحظات حرجة على بيانات الفاتورة نفسها.'));
+        head += ' ' + (D.headerBad === 1
+          ? VS('verdict.headerBadOne', {},
+              'وفيه أيضًا ملاحظة حرجة واحدة على بيانات الفاتورة نفسها.',
+              'There is also one critical note on the invoice details themselves.')
+          : VS('verdict.headerBadMany', {n: D.headerBad},
+              'وفيه أيضًا ' + D.headerBad + ' ملاحظات حرجة على بيانات الفاتورة نفسها.',
+              'There are also ' + D.headerBad + ' critical notes on the invoice details themselves.'));
       }
     } else {
       head = VS('verdict.headerBad', {notes: D.headerBad},
