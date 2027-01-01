@@ -478,6 +478,16 @@ function hLabel(f){ return T(f.label, HDR_EN[f.k] || f.label); }
 
 /* قاموس النصوص الثابتة في الصفحة (مفتاحه النص العربي مثل ما هو) */
 const EN = {
+  /* شريط الخطوات + نماذج الحساب (كانت عربي على /en/) */
+  'أدوات إضافية': 'More tools',
+  'الحساب': 'Account',
+  'العملة': 'Currency',
+  'المبلغ': 'Amount',
+  /* قراءة فاتورة من صورة (OCR) — مسار «مطابقة» */
+  'أو اقرا فاتورة من صورة (JPG/PNG)': 'Or read an invoice from a picture (JPG/PNG)',
+  'اقرا صورة الفاتورة': 'Read the invoice picture',
+  'صورة JPG أو PNG. القراءة بتحصل على جهازك، والصورة ما بتطلعش لأي سيرفر.': 'JPG or PNG image. Reading happens on your device; the picture is never sent to any server.',
+  'المحفوظ على جهازك فقط، وغير يُخرج لأي سيرفر.': 'Kept on your device only, and never sent to any server.',
   'الأرشيف': 'Archive',
   'التحليل': 'Analysis',
   'الفواتير': 'Invoices',
@@ -495,7 +505,7 @@ const EN = {
   /* فواتير الشحن + اقتراح كود HS */
   'فواتير الشحن': 'Freight invoices',
   'مقارنة بالسعر المتفق عليه': 'Compared with the agreed rate',
-  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن سطر بسطر، وتفصل المؤكد عن التي محتاج مراجعة. الملفات تُقرأ في المتصفح فقط.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
+  'ارفع فاتورة الناقل وورقة الأسعار المتفق عليها (CSV أو xlsx). الأداة تقارن بندًا ببند، وتفصل المؤكد عن الذي يحتاج مراجعة. الملفات تُقرأ في المتصفح فقط.': 'Upload the carrier invoice and the agreed rate sheet (CSV or xlsx). The tool compares line by line and separates what is certain from what needs a check. Files are read in the browser only.',
   'فاتورة الناقل': 'Carrier invoice',
   'ورقة الأسعار المتفق عليها': 'Agreed rate sheet',
   'قارن الفاتورة': 'Compare the invoice',
