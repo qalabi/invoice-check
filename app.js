@@ -1208,7 +1208,7 @@ async function loadFiles(fileList){
       const bn = document.createElement('div');
       bn.id = 'mqDupBanner';
       bn.style.cssText = 'margin:12px 0;padding:11px 13px;border-radius:12px;background:#fdecec;border:1px solid #f3c2c2;font-size:13.5px;color:#8c1c1c';
-      bn.textContent = T('الفاتورة هذه اترفعت قبل كذلك في نفس الجلسة — رقم ', 'This invoice was already uploaded in this session: no. ') + (dupInv.sessionDup || '');
+      bn.textContent = T('رُفعت هذه الفاتورة من قبل في الجلسة نفسها — رقم ', 'This invoice was already uploaded in this session: no. ') + (dupInv.sessionDup || '');
       host.insertBefore(bn, host.firstChild);
     }, 400);
   }
@@ -1656,7 +1656,7 @@ function runChecks(inv){
                  'The number starts with {p}; its documented structure is {n}. The number as given: {v}. This is a format check only — not a check that the number is registered.',
                  {p: vr.prefix, n: vr.note, v: inv.hdr.taxNo}),
           fix: T('راجع الرقم مع الطرف الآخر. لو الرقم سليم فعلاً، الشكل هنا ناقص.', 'Check the number with the other party. If the number is genuinely right, this format entry is incomplete.'),
-          ref: T('بنية أرقام ضريبة القيمة المضافة', 'VAT number structure'), src: vr.source});
+          ref: T('تركيب أرقام ضريبة القيمة المضافة', 'VAT number structure'), src: vr.source});
       }
     } catch (e) {}
   }
@@ -1806,8 +1806,8 @@ function runChecks(inv){
 
   /* PDF: النص المستخرج ليس دائمًا نقيًا — نقولها مرة واحدة بدل ما نعلّم كل سطر. */
   if (inv.pdfPartial){
-    findings.push({scope:'header', sev:'warn', type: T('الملف اتقرا جزئيًا', 'The file was read only in part'),
-      why: T('النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة اتحسبت، والناقص ما اتحسبش.',
+    findings.push({scope:'header', sev:'warn', type: T('قُرئ الملف جزئيًا', 'The file was read only in part'),
+      why: T('النص المستخرج من PDF غير نقي: بعض السطور وصلت دون كمية أو سعر. الأرقام الظاهرة حُسبت، والناقص لم يُحسب.',
               'The text taken from the PDF is not clean: some rows arrived without a quantity or a price. The visible figures were counted; the missing ones were not.'),
       fix: T('لو عندك نسخة Excel أو CSV من نفس الفاتورة، ارفعها لفحص كامل. أو راجع السطور الناقصة يدويًا.',
              'If you have an Excel or CSV copy of the same invoice, upload it for a full check. Or review the incomplete rows by hand.')});
@@ -1816,7 +1816,7 @@ function runChecks(inv){
   /* عمود سعر الوحدة غير موجود: نقولها بصراحة بدل ما نخترع عمود. */
   if (inv.mapping.price === '' || inv.mapping.price == null){
     findings.push({scope:'header', sev:'warn', type: T('لا يوجد عمود سعر وحدة', 'No unit price column'),
-      why: T('الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. باقي الفحوص اتنفذت.',
+      why: T('الملف ليس فيه عمود سعر وحدة واضح، فحساب إجمالي السطر من الكمية × السعر لم يُنفَّذ. ونُفِّذت بقية الفحوص.',
               'The file has no clear unit price column, so the quantity × price line-total check was skipped. The other checks ran.'),
       fix: T('أضف عمود سعر الوحدة إن كان موجودًا في ملفك الأصلي، ثم ارفع الملف مرة أخرى.',
              'Add a unit price column if your original file has one, then upload it again.')});
@@ -5509,7 +5509,7 @@ function renderAny(){
   const findHtml = F.length
     ? F.map(f => '<div class="cofind"><div class="h"><span class="chip ' + (f.sev === 'high' ? 'bad' : (f.sev === 'med' ? 'warn' : 'info')) + '">' + esc(sevLabel(f.sev)) + '</span> ' + esc(f.title) + '</div>'
         + '<div class="b">' + esc(f.body) + '</div><div class="m">' + esc(f.rule) + '</div></div>').join('')
-    : '<div class="note"><div>ℹ</div><div>' + esc(T('لا يوجد شيء غلط في البيانات نفسها: لا يوجد سطر إجمالي جوّه البيانات، ولا يوجد قيم شاذة واضحة.', 'Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.')) + '</div></div>';
+    : '<div class="note"><div>ℹ</div><div>' + esc(T('لا يوجد خطأ في البيانات نفسها: لا يوجد سطر إجمالي داخل البيانات، ولا توجد قيم شاذة واضحة.', 'Nothing wrong in the data itself: no duplicates, no totals row inside the data, and no obvious far-off values.')) + '</div></div>';
 
   const parts = [];
   parts.push('<div class="cohead"><div class="cot">' + esc(name) + '</div>'
@@ -6976,7 +6976,7 @@ function axCleanHTML(){
   return '<div class="axblk">'
     + '<h3 class="pt">' + esc(T('نضّف الملف من غير معادلات', 'Clean the file without formulas')) + '</h3>'
     + (nothing
-      ? '<div class="axsum">' + esc(T('لا مسافات زيادة ولا أعمدة مخلوطة. الملف نضيف مثل ما هو.', 'No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.')) + '</div>'
+      ? '<div class="axsum">' + esc(T('لا مسافات زائدة ولا أعمدة مختلطة. الملف نظيف كما هو.', 'No duplicates, no stray spaces, no mixed columns. The file is clean as it stands.')) + '</div>'
       : '<ul class="axlist">' + lines.map(l => '<li>' + esc(l) + '</li>').join('') + '</ul>')
     + '<div class="axrow" style="margin-top:10px">'
     + '<button class="btn" id="axDl" type="button">' + esc(T('نزّل نسخة منضّفة (CSV)', 'Download the cleaned copy (CSV)')) + '</button>'
@@ -7663,7 +7663,7 @@ function renderAging(){
     el.id = 'mqReaderCard';
     el.style.cssText = 'margin:16px 0;padding:14px 16px;border:1px solid #e2e2e2;border-radius:14px;background:#fff';
     el.innerHTML = '<div style="font-weight:700;font-size:16px">' + esc(T('ارفع أي ملف — شيت أو PDF أو صورة', 'Upload any file: spreadsheet, PDF or image')) + '</div>'
-      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('بنقراه هنا في المتصفح، ونعرض النص الذي فيه، وبنقول الناقص ماذا قبل أي تحليل. لا يوجد رفع لأي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
+      + '<div class="muted" style="font-size:13px;margin:4px 0 10px">' + esc(T('نقرأه هنا في المتصفح، ونعرض النص الذي فيه، ونبيّن ما ينقص قبل أي تحليل. ولا رفع إلى أي مكان.', 'Read here in the browser. We show the text inside and say what is missing before any analysis. Nothing is uploaded.')) + '</div>'
       + '<input id="mqReaderFile" type="file" accept=".pdf,.txt,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp" style="font:inherit">'
       + '<div id="mqReaderOut"></div>';
     /* بعد الهيرو وزر الرفع بالضبط، قبل منطقة السحب: أول شيء تحت الزرار، غير فوق العنوان */
@@ -7688,7 +7688,7 @@ function renderAging(){
         var secs = Math.round((Date.now() - t0) / 1000);
         out.innerHTML = '<div class="muted" style="margin-top:10px">'
           + esc(isImg
-              ? T('هذه صورة — هقراها بصريًا. أول مرة بتاخد شوية لأن محرك القراءة بيتحمّل، وبعدها تكون سريعة.', 'This is a picture, so I read it visually. The first time takes a while while the reader downloads; after that it is quick.')
+              ? T('هذه صورة — سأقرأها بصريًا. المرة الأولى تستغرق وقتًا لأن محرك القراءة يُحمَّل، وبعدها يكون سريعًا.', 'This is a picture, so I read it visually. The first time takes a while while the reader downloads; after that it is quick.')
               : T('بقرا…', 'Reading…'))
           + ' · ' + secs + ' ' + esc(T('ثانية', 's'))
           + (lastP ? ' · ' + Math.round(lastP * 100) + '%' : '') + '</div>';
@@ -7838,8 +7838,8 @@ function renderAging(){
               try {
                 if (navigator.clipboard) navigator.clipboard.writeText(txt);
                 else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-                b.textContent = T('اتنسخ', 'Copied');
-              } catch (e) { b.textContent = T('مقدرتش أنسخ', 'Could not copy'); }
+                b.textContent = T('نُسخ', 'Copied');
+              } catch (e) { b.textContent = T('لم أتمكن من النسخ', 'Could not copy'); }
             };
           }, 0);
         }
