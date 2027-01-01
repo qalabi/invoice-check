@@ -162,7 +162,10 @@
     if (st.invoices) {
       var pctTxt = pct(st.pct);
       if (isAr()) {
-        lines.push(st.invoices === 1 ? ('فاتورة واحدة فيها خطأ (' + pctTxt + ')') : (num(st.bad) + ' فيها خطأ (' + pctTxt + ')'));
+        if (st.invoices === 1) lines.push('فاتورة واحدة فيها خطأ (' + pctTxt + ')');
+        else if (st.bad === 1) lines.push('فاتورة واحدة فيها خطأ (' + pctTxt + ')');
+        else if (st.bad === 2) lines.push('فاتورتان فيهما خطأ (' + pctTxt + ')');
+        else lines.push(num(st.bad) + ' فيها خطأ (' + pctTxt + ')');
       } else {
         lines.push(num(st.bad) + ' with an error (' + pctTxt + ')');
       }
