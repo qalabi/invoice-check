@@ -278,4 +278,9 @@
   s.src = src;
   s.async = false;
   document.head.appendChild(s);
+  /* عرض «مراجعة ١٢ شهر» — وحدة منفصلة، مش محتاجة وحدة التقرير */
+  var r = document.createElement('script');
+  r.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-review12.js?v=1');
+  r.async = false;
+  document.head.appendChild(r);
 })();
