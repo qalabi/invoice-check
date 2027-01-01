@@ -61,11 +61,11 @@
     d.id = 'ocReview12';
     d.setAttribute('style', 'margin:18px auto;max-width:760px;padding:22px 24px;border:1px solid var(--line,#e3e6ee);border-radius:14px;background:#fff');
     d.innerHTML =
-      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهرًا من فواتير عملائك — مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
+      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهرًا من فواتير عملائك مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
       + '<p style="margin:0 0 14px;line-height:1.7;color:#39425a">' + esc(T(
         'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة اللي محدش سجّلها، وتغيّر بيانات بنك الموردين.',
         'One review that finds duplicate payments, credit notes nobody logged, and changed supplier bank details.')) + '</p>'
-      + '<button class="btn primary" id="ocR12Open" type="button">' + esc(T('اطلب مراجعة ١٢ شهر', 'Request a 12-month review')) + '</button>'
+      + '<button class="btn primary" id="ocR12Open" type="button">' + esc(T('اطلب مراجعة ١٢ شهرًا', 'Request a 12-month review')) + '</button>'
       + '<form id="ocR12Form" hidden style="margin-top:16px;display:grid;gap:10px;max-width:520px">'
       + '  <label>' + esc(T('إيميلك', 'Your email')) + ' <span style="color:#a33">*</span>'
       + '    <input id="ocR12Mail" type="email" required inputmode="email" placeholder="name@example.com" style="width:100%;padding:9px 10px;border:1px solid #cfd6e4;border-radius:8px;font:inherit"></label>'
@@ -75,15 +75,15 @@
       + '    <select id="ocR12Clients" style="width:100%;padding:9px 10px;border:1px solid #cfd6e4;border-radius:8px;font:inherit"></select></label>'
       + '  <label>' + esc(T('فواتير عملائك بتطلع من إيه؟', 'Where do your clients invoices come from?'))
       + '    <select id="ocR12System" style="width:100%;padding:9px 10px;border:1px solid #cfd6e4;border-radius:8px;font:inherit"></select></label>'
-      + '  <div style="font-size:13px;color:#5b6678">' + esc(T('مش بنطلب تليفون، ومش بنبعت أكتر من رسالة واحدة.', 'We do not ask for a phone number, and we send one message only.')) + '</div>'
+      + '  <div style="font-size:13px;color:#5b6678">' + esc(T('لا نطلب رقم هاتف، ولا نرسل أكثر من رسالة واحدة.', 'We do not ask for a phone number, and we send one message only.')) + '</div>'
       + '  <div style="font-size:13px;color:#5b6678">' + esc(T('ملفاتك بتتقري عشان المراجعة بس، ومش بتتشارك مع حد.', 'Your files are read for the review only and are not shared with anyone.')) + '</div>'
       + '  <div id="ocR12Msg" style="font-size:13px;color:#a33"></div>'
-      + '  <button class="btn primary" id="ocR12Send" type="submit">' + esc(T('اطلب مراجعة ١٢ شهر', 'Request a 12-month review')) + '</button>'
+      + '  <button class="btn primary" id="ocR12Send" type="submit">' + esc(T('اطلب مراجعة ١٢ شهرًا', 'Request a 12-month review')) + '</button>'
       + '</form>'
       + '<div id="ocR12Done" hidden style="margin-top:14px;line-height:1.8">'
       + '  <p style="margin:0 0 6px;font-weight:600">' + esc(T('وصلنا. بنرد في يوم عمل واحد.', 'We have it. We reply within one working day.')) + '</p>'
-      + '  <p style="margin:0 0 6px">' + esc(T('المراجعة مجانية: آخر ١٢ شهر فواتير، وبتاخد ٥ أيام عمل من يوم ما توصلنا الملفات.', 'The review is free: the last 12 months of invoices, and it takes 5 working days from the day your files reach us.')) + '</p>'
-      + '  <p style="margin:0 0 6px">' + esc(T('بتستلم: المدفوعات المكررة، الإشعارات الدائنة اللي مش متسجلة، تغيّرات بيانات بنك الموردين، وفروق الأسعار. كل بند بمبلغه ومرجعه في ملفك.', 'You get: duplicate payments, credit notes nobody logged, changed supplier bank details, and price gaps. Every item with its amount and its reference in your file.')) + '</p>'
+      + '  <p style="margin:0 0 6px">' + esc(T('المراجعة مجانية: آخر ١٢ شهرًا من الفواتير، وتستغرق ٥ أيام عمل من يوم وصول الملفات إلينا.', 'The review is free: the last 12 months of invoices, and it takes 5 working days from the day your files reach us.')) + '</p>'
+      + '  <p style="margin:0 0 6px">' + esc(T('تستلم: المدفوعات المكررة، والإشعارات الدائنة التي لم تُسجَّل، وتغيّرات بيانات بنك الموردين، وفروق الأسعار. كل بند بمبلغه ومرجعه في ملفك.', 'You get: duplicate payments, credit notes nobody logged, changed supplier bank details, and price gaps. Every item with its amount and its reference in your file.')) + '</p>'
       + '</div>';
     return d;
   }
