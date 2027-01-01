@@ -80,7 +80,7 @@ small,.note,.muted{font-size:13px}
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="https://qalabi.github.io/invoice-check/en/"><div class="logo">M</div><div class="bname">مدقّق</div></a>
+    <a class="brand" href="https://qalabi.github.io/invoice-check/en/"><div class="logo">M</div><div class="bname">Mudaqqiq</div></a>
     <div class="tools">
       <div class="langsw" role="group" aria-label="Language">
         <button type="button" data-l="ar" id="lAr">ع</button><button type="button" data-l="en" id="lEn">EN</button>
@@ -155,7 +155,7 @@ function pullCloud(s){
   return ready.then(function(n){
     return fetch(SB+'/rest/v1/madq_audits?select=rec_key,record&order=created_at.desc&limit=800',{headers:authHeaders(n.at)})
       .then(function(r){
-        if(r.status===401||r.status===403) throw new Error(T('الجلسة انتهت','session expired'));
+        if(r.status===401||r.status===403) throw new Error(T('The session has ended','session expired'));
         if(!r.ok) throw new Error('HTTP '+r.status);
         return r.json();
       })
@@ -172,22 +172,22 @@ function paint(){
   $('h1').textContent=T('Check archive','Check archive');
   $('lead').textContent=T('Every check the tool recorded, newest first.','Every check the tool recorded, newest first.');
   $('backL').textContent=T('← Back to Mudaqqiq','← Back to Mudaqqiq');
-  $('emptyA').textContent=T('افتح مدقّق وافحص فاتورة','Open Mudaqqiq and check an invoice');
-  $('emptyH').textContent=T('لا يوجد فحوصات في الأرشيف ما زال','Nothing in the archive yet');
-  $('emptyP').textContent=T('أول ما تفحص فاتورة أو ملف في مدقّق، الفحص بيتسجل هنا وبتشوفه في الصفحة هذه.','As soon as you check an invoice or a file in Mudaqqiq, the check is recorded and shows up on this page.');
+  $('emptyA').textContent=T('Open Mudaqqiq and check an invoice','Open Mudaqqiq and check an invoice');
+  $('emptyH').textContent=T('No checks in the archive yet','Nothing in the archive yet');
+  $('emptyP').textContent=T('As soon as you check an invoice or a file in Mudaqqiq, the check is recorded here and you see it on this page.','As soon as you check an invoice or a file in Mudaqqiq, the check is recorded and shows up on this page.');
 
   var s=$('src');
   if(state.source==='cloud'){
     s.className='src';
-    s.innerHTML=T('<b>Your account archive</b> ('+esc(state.email)+') مع أرشيف المتصفح هذا، مدموجين ومن غير تكرار.',
+    s.innerHTML=T('<b>Your account archive</b> ('+esc(state.email)+') merged with this browser archive, with no duplicates.',
                   '<b>Your account archive</b> ('+esc(state.email)+') together with this browser\'s archive, merged without duplicates.');
   }else if(state.err){
     s.className='src bad';
-    s.innerHTML=T('مقدرناش نجيب Your account archive الآن ('+esc(state.err)+'). التي تحت من أرشيف المتصفح هذا فقط، وممكن يكون ناقص فحوصات محفوظة على حسابك.',
+    s.innerHTML=T('We could not fetch Your account archive now ('+esc(state.err)+'). below are from this browser archive only, and checks saved on your account may be missing.',
                   'We could not load your account archive right now ('+esc(state.err)+'). Everything below is from this browser only, and may be missing checks saved to your account.');
   }else{
     s.className='src';
-    s.innerHTML=T('تقرأ هذه الصفحة أرشيف هذا المتصفح. سجّل دخولك في مدقّق وسترى Your account archive أيضًا على أي جهاز.',
+    s.innerHTML=T('This page reads this browser archive. Sign in to Mudaqqiq and you will also see them Your account archive on any device.',
                   'This page reads this browser\'s archive. Sign in on Mudaqqiq to see your account archive on any device too.');
   }
 
@@ -223,9 +223,9 @@ function paint(){
       + '<td>'+esc(r.invoiceNo||'—')+'</td><td>'+(Number(r.lines)||0)+'</td><td>'+f+'</td><td>'+chip+'</td></tr>';
   }).join('');
 
-  $('note').textContent=T('الفحص بيتسجل بالتاريخ والملف وعدد الملاحظات، من غير نصوص الفواتير نفسها.',
+  $('note').textContent=T('A check is recorded with the date, the file and the number of notes, without the invoice text itself.',
                           'A check is recorded with its date, file name and note count. The invoice text itself is not stored here.');
-  $('foot').innerHTML=T('الأرشيف محفوظ في المتصفح هذا، وبيتزامن مع حسابك لو سجلت دخول في مدقّق. الأرقام هذه سجل فحص، غير إقرار ضريبي. · <a href="https://qalabi.github.io/invoice-check/en/">مدقّق</a>',
+  $('foot').innerHTML=T('The archive is kept in this browser and syncs with your account if you sign in to Mudaqqiq. These figures are a check log, not a tax return. · <a href="https://qalabi.github.io/invoice-check/en/">مدقّق</a>',
                         'The archive is saved in this browser, and syncs to your account when you sign in on Mudaqqiq. These figures are a check log, not a tax filing. · <a href="https://qalabi.github.io/invoice-check/en/">Mudaqqiq</a>');
 }
 
@@ -247,7 +247,7 @@ function boot(){
     state.source='cloud'; state.email=res.email;
     paint();
   }).catch(function(e){
-    state.err=(e&&e.message)?e.message:T('خطأ','error');
+    state.err=(e&&e.message)?e.message:T('Error','error');
     paint();
   });
 }
