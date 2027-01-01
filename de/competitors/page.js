@@ -33,11 +33,14 @@
     }
   };
 
+  var CODES = ['ar', 'en', 'fr', 'es', 'de', 'pt', 'ru', 'zh', 'hi', 'id', 'tr', 'ur'];
   function norm(c) {
     var b = String(c || '').toLowerCase().replace('_', '-').split('-')[0];
-    return b === 'ar' ? 'ar' : 'en';
+    return CODES.indexOf(b) >= 0 ? b : 'en';
   }
   function pick() {
+    try { if (window.MADQ_FIXED_LANG) return norm(window.MADQ_FIXED_LANG); } catch (e) {}
+    try { if (window.MQ_I18N && MQ_I18N.get) { var g = MQ_I18N.get(); if (g) return norm(g); } } catch (e) {}
     try {
       var q = new URLSearchParams(location.search).get('lang');
       if (q) return norm(q);
@@ -50,6 +53,17 @@
   }
 
   var lang = pick();
+  /* أي لغة تانية: قاموس الواجهة من الكتالوج بمفتاح العربي */
+  function trCat(ar, en) {
+    try { if (window.MQ_I18N && MQ_I18N.tr) { var r = MQ_I18N.tr(ar, en); if (r != null) return r; } } catch (e) {}
+    return en == null ? ar : en;
+  }
+  ['fr','es','de','pt','ru','zh','hi','id','tr','ur'].forEach(function (c) {
+    if (T[c]) return;
+    var d = {};
+    Object.keys(T.ar).forEach(function (k) { d[k] = trCat(T.ar[k], T.en[k]); });
+    T[c] = d;
+  });
   var L = T[lang];
 
   function el(tag, cls, txt) {
@@ -273,7 +287,7 @@
   function paint() {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    L = T[lang];
+    L = T[lang] || T.en;
     Array.prototype.forEach.call(document.querySelectorAll('#langSw button'), function (b) {
       b.classList.toggle('on', b.getAttribute('data-lang') === lang);
     });
