@@ -60,8 +60,15 @@
     return 'other';
   }
 
+  /* حالة الفحص في الموقع معرَّفة باسم S في نطاق عام (let) — مش على window.
+     بنجرّبها بالاسم الأول، وبعدها window.S كاحتياط. */
+  function state() {
+    try { if (typeof S !== 'undefined' && S) return S; } catch (e) {}
+    return window.S || {};
+  }
+
   function stats() {
-    var S = window.S || {};
+    var S = state();
     var invs = (S.invoices || []).filter(function (i) { return i && !i.skip; });
     var lineCount = 0, bad = 0, byRule = {}, bySheet = {};
     invs.forEach(function (inv) {
