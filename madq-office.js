@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "19";
+  var OC_VER = "20";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -1221,12 +1221,21 @@
     if (booted) { wrapLoader(); wrapSteps(); }
   }
 
-  /* نصوص الصفحة المعلَّمة: تُصحَّح حتى لو شاشة مدقّق مش موجودة في الصفحة دي */
+  /* نصوص الصفحة المعلَّمة: تُصحَّح حتى لو شاشة مدقّق مش موجودة في الصفحة دي.
+     الموقع بيعيد رسم القائمة بعد التحميل، فبنصحّح تاني مع كل تغيير في الصفحة
+     لمدة ٣٠ ثانية، وبعد كده بنفصل. التصحيح متكرر بلا ضرر: ما بيمسّش نصًّا اتترجم. */
   patchStatic();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchStatic);
   setTimeout(patchStatic, 900);
   setTimeout(patchStatic, 2600);
-  setTimeout(patchStatic, 5200);
+  try {
+    var obsT = null, obs = new MutationObserver(function () {
+      if (obsT) clearTimeout(obsT);
+      obsT = setTimeout(patchStatic, 150);
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    setTimeout(function () { try { obs.disconnect(); } catch (e) {} }, 30000);
+  } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
