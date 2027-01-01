@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "22";
+  var OC_VER = "23";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -1230,8 +1230,9 @@
      لمدة ٣٠ ثانية، وبعد كده بنفصل. التصحيح متكرر بلا ضرر: ما بيمسّش نصًّا اتترجم. */
   patchStatic();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchStatic);
-  setTimeout(patchStatic, 900);
-  setTimeout(patchStatic, 2600);
+  /* الموقع بيعيد رسم النصوص بعد التحميل (applyI18n) وبيرجّع العربي،
+     فبنصحّح كذا مرة على مدى أول ٢٥ ثانية — بلا مراقب DOM حتى لا ندخل في حلقة. */
+  [900, 2600, 4000, 6000, 9000, 13000, 18000, 25000].forEach(function (ms) { setTimeout(patchStatic, ms); });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
