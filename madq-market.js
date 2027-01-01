@@ -24,6 +24,23 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* صيغة العدد في العربية: ١ مفرد، ٢ مثنى، ٣–١٠ جمع، ١١+ مفرد منصوب */
+  function arCount(n, one, two, few, many) {
+    n = Number(n) || 0;
+    if (!isAr()) return null;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    if (n >= 3 && n <= 10) return few;
+    return many;
+  }
+  function invoicesPhrase(n) {
+    if (isAr()) return num(n) + ' ' + arCount(n, 'فاتورة واحدة', 'فاتورتان', 'فواتير', 'فاتورة');
+    return num(n) + (n === 1 ? ' invoice' : ' invoices');
+  }
+  function timesPhrase(n) {
+    if (isAr()) return num(n) + ' ' + arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة');
+    return num(n) + (n === 1 ? ' time' : ' times');
+  }
   function num(n) { try { return Number(n || 0).toLocaleString(isAr() ? 'ar-EG' : 'en-US'); } catch (e) { return String(n); } }
 
   /* معرّف ثابت لكل قاعدة — التسمية العربية هي المفتاح، والمخرَج إنجليزي ثابت */
@@ -117,9 +134,9 @@
     d.id = 'ocMarket';
     d.setAttribute('style', 'margin:16px auto;max-width:820px;padding:20px 22px;border:1px solid var(--line,#e3e6ee);border-radius:14px;background:#fff');
     var lines = [];
-    lines.push(T(num(st.invoices) + ' فاتورة', num(st.invoices) + ' invoices'));
+    lines.push(invoicesPhrase(st.invoices));
     if (st.invoices) lines.push(T(num(st.bad) + ' فيها خطأ (' + (isAr() ? String(st.pct).replace('.', '٫') : st.pct) + '٪)', num(st.bad) + ' with an error (' + st.pct + '%)'));
-    if (st.top) lines.push(T('أكتر خطأ متكرر: ' + st.top.label + ' (' + num(st.top.n) + ' مرة)', 'Most repeated: ' + st.top.label + ' (' + num(st.top.n) + ' times)'));
+    if (st.top) lines.push(isAr() ? 'أكتر خطأ متكرر: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')' : 'Most repeated: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')');
     if (st.topSheet) lines.push(T('أعلى تركيز للأخطاء: ' + st.topSheet, 'Most errors in: ' + st.topSheet));
 
     d.innerHTML =
