@@ -50,8 +50,8 @@ CATALOG_TAG = '<script src="madq-i18n-catalog.js?v=144"></script>'
 
 def catalog_tag(lang):
     """الترجمات لكل لغة في ملف لوحدها: 810 كيلوبايت لكل زائر بقوا ~80 كيلوبايت."""
-    if lang == 'ar':
-        return ''  # العربية هي النص الأصلي، مش محتاجة كتالوج
+    if lang in ('ar', 'en'):
+        return ''  # العربي هو النص الأصلي، والإنجليزي هو الاحتياطي في الكود — مش محتاجين كتالوج
     return '<script src="cat.%s.js?v=3"></script>' % lang
 
 BUNDLE_FROM = 'madq-insights.js'   # من هنا لآخر الصفحة: وحدات تُدمج في ملف واحد

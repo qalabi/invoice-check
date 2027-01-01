@@ -846,7 +846,7 @@ function refreshLang(){
 
 /* كتالوج كل لغة في ملف لوحده. لو اللغة المطلوبة غير محمّلة، نجيبها الأول بعدين نطبّق. */
 function ensureCatalog(l, done){
-  if (!l || l === 'ar' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
+  if (!l || l === 'ar' || l === 'en' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
   const s = document.createElement('script');
   var _b = '';
   try { var _t = document.querySelector('script[src*="app.js"]'); if (_t && _t.src) _b = _t.src.replace(/[?#].*$/, '').replace(/[^\/]*$/, ''); } catch (e) {}
