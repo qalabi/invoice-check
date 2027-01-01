@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "26";
+  var OC_VER = "27";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -1158,6 +1158,44 @@
   }
 
   /* ---------- تحميل الملفات بمعايير المكتب ---------- */
+  /* ملف ما اتفهمش (صورة، PDF، ملف تالف): ممنوع نسيب نتيجة قديمة على الشاشة
+     ونمنع أي رسالة. لو مفيش ولا فاتورة من الرفعة دي، بنفضّي النتيجة ونقول السبب. */
+  function loadNote(msg) {
+    var host = document.getElementById('ocLoadNote');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'ocLoadNote';
+      host.setAttribute('style', 'margin:10px auto;max-width:820px;padding:12px 14px;border-radius:10px;'
+        + 'background:#fdecec;border:1px solid #f3c7c7;color:#8a2020;font-size:14px;line-height:1.7');
+      var box = document.getElementById('s-upload') || document.getElementById('s-review') || document.body;
+      if (box && box.insertBefore) box.insertBefore(host, box.firstChild); else document.body.appendChild(host);
+    }
+    host.textContent = msg || '';
+    host.style.display = msg ? '' : 'none';
+  }
+  function guardUnreadable() {
+    var S = G.S;
+    var names = UP_FILES.slice();
+    if (!names.length) return;
+    var parsed = (S.invoices || []).filter(function (i) { return names.indexOf(i.fileName) > -1; });
+    if (parsed.length) {
+      if (MISSING.length) loadNote(tr('هذه الملفات لم تُقرأ كفواتير: ', 'These files were not read as invoices: ') + MISSING.join('، ')
+        + tr(' — بقيّة الملفات فُحصت.', ' — the other files were checked.'));
+      else loadNote('');
+      return;
+    }
+    /* مفيش ولا فاتورة من الرفعة دي: نفضّي النتيجة القديمة */
+    try {
+      S.invoices = [];
+      S.mode = S.mode || 'invoice';
+    } catch (e) {}
+    LAST_ERR = '';
+    var names2 = names.length > 3 ? names.slice(0, 3).join('، ') + tr(' وغيره', ' and others') : names.join('، ');
+    loadNote(tr('هذا الملف ليس فواتير — استخدم CSV أو Excel. لم يُفحص أي شيء، وأُزيلت النتيجة السابقة. (' + names2 + ')',
+      'This file is not an invoice — try CSV or Excel. Nothing was checked, and the previous result was cleared. (' + names2 + ')'));
+    try { render(); } catch (e) {}
+  }
+
   function wrapLoader() {
     if (window.__ocLoadWrapped) return;
     try {
@@ -1186,6 +1224,7 @@
               (G.S.invoices || []).forEach(function (i) { have[i.fileName] = 1; });
               if (UP_FILES.length) MISSING = UP_FILES.filter(function (n) { return !have[n]; });
             } catch (e) {}
+            try { guardUnreadable(); } catch (e) {}
             try { readExtras().then(function () { if (document.getElementById('s-client') && document.getElementById('s-client').classList.contains('on')) render(); }); } catch (e) {}
           }, function () {});
         } catch (e) {}

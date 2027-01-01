@@ -193,7 +193,7 @@
     if (box) box.remove();
     box = card(st);
     box.setAttribute('data-sig', sig);
-    host.appendChild(box);
+    if (host.insertBefore) host.insertBefore(box, host.firstChild); else host.appendChild(box);
   }
 
   function boot() { try { mount(); } catch (e) {} }
