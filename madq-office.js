@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = '4';
+  var OC_VER = "5";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -21,6 +21,8 @@
   var LAST_ERR = '';      /* ملفات تعذّرت قراءتها في آخر رفع */
   var UP_FILES = [];      /* أسماء الملفات في آخر رفع */
   var MISSING = [];       /* ملفات في الرفع لم تصبح فاتورة */
+  var EXTRAS = [];        /* كشوف حساب ومصروفات مقروءة من الملفات نفسها */
+  var UP_OBJ = [];        /* كائنات الملفات في آخر رفع */
   var booted = false;
 
   /* ---------- نص ---------- */
@@ -235,6 +237,178 @@
     }).join(' · ');
   }
 
+
+  /* ============================================================
+     كشوف الحساب وشيتات المصروفات — تُقرأ في المتصفح من الملف نفسه
+     ============================================================ */
+  var HEAD_BANK = {
+    date: ['تاريخ', 'التاريخ', 'date', 'value date'],
+    desc: ['البيان', 'الوصف', 'التفاصيل', 'description', 'details', 'narrative', 'particulars'],
+    debit: ['مدين', 'خصم', 'مسحوب', 'debit', 'withdrawal', 'paid out'],
+    credit: ['دائن', 'إيداع', 'وارد', 'credit', 'deposit', 'paid in'],
+    balance: ['رصيد', 'الرصيد', 'balance']
+  };
+  var HEAD_EXP = {
+    date: ['تاريخ', 'التاريخ', 'date'],
+    desc: ['البيان', 'الوصف', 'البند', 'التفاصيل', 'description', 'item', 'details', 'category'],
+    amount: ['المبلغ', 'مبلغ', 'القيمة', 'amount', 'value', 'total']
+  };
+  function normCell(v) {
+    return String(v == null ? '' : v).toLowerCase().replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/[\u064B-\u0652\u0640]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function findHead(rows, spec) {
+    var best = null;
+    for (var r = 0; r < Math.min(rows.length, 20); r++) {
+      var cells = (rows[r] || []).map(normCell);
+      var idx = {}, hits = 0;
+      Object.keys(spec).forEach(function (k) {
+        for (var i = 0; i < cells.length; i++) {
+          if (!cells[i]) continue;
+          if (spec[k].some(function (w) { return cells[i] === normCell(w) || cells[i].indexOf(normCell(w)) > -1; })) { if (idx[k] == null) { idx[k] = i; hits++; } break; }
+        }
+      });
+      var need = Object.keys(spec).filter(function (k) { return k !== 'date'; }).length;
+      if (hits >= Math.min(need, 2) && (!best || hits > best.hits)) best = { row: r, idx: idx, hits: hits };
+    }
+    return best;
+  }
+  function isTotalRow(cells) {
+    var t = normCell((cells || []).join(' '));
+    return /(^|\s)(الاجمالي|اجمالي|المجموع|مجموع|total)(\s|$)/.test(t);
+  }
+  function num(v) {
+    try { return G.toNum ? G.toNum(v) : Number(String(v).replace(/[^0-9.\-]/g, '')); } catch (e) { return null; }
+  }
+  function isoDate(v) {
+    var s = String(v == null ? '' : v).trim();
+    var m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(s);
+    if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+    m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/.exec(s);
+    if (m) return m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+    return '';
+  }
+  function classify(rows) {
+    var bank = findHead(rows, HEAD_BANK);
+    if (bank && bank.idx.debit != null && bank.idx.credit != null) return { kind: 'bank', head: bank };
+    if (bank && bank.idx.balance != null && bank.idx.desc != null && bank.hits >= 3) return { kind: 'bank', head: bank };
+    var exp = findHead(rows, HEAD_EXP);
+    if (exp && exp.idx.amount != null && exp.idx.desc != null) return { kind: 'expense', head: exp };
+    return null;
+  }
+  function parseBank(rows, head) {
+    var out = { count: 0, debit: 0, credit: 0, opening: null, closing: null, dates: [], top: [] };
+    for (var r = head.row + 1; r < rows.length; r++) {
+      var c = rows[r] || [];
+      if (!c.length) continue;
+      if (isTotalRow(c)) continue;
+      var d = head.idx.date != null ? isoDate(c[head.idx.date]) : '';
+      var desc = head.idx.desc != null ? String(c[head.idx.desc] == null ? '' : c[head.idx.desc]).trim() : '';
+      var dr = head.idx.debit != null ? num(c[head.idx.debit]) : null;
+      var cr = head.idx.credit != null ? num(c[head.idx.credit]) : null;
+      var bal = head.idx.balance != null ? num(c[head.idx.balance]) : null;
+      if (dr == null && cr == null && bal == null) continue;
+      if (out.count === 0 && bal != null && (dr == null || dr === 0) && (cr == null || cr === 0)) { out.opening = bal; if (d) out.dates.push(d); continue; }
+      out.count++;
+      if (dr) out.debit += dr;
+      if (cr) out.credit += cr;
+      if (bal != null) out.closing = bal;
+      if (d) out.dates.push(d);
+      if (desc) out.top.push({ desc: desc, amount: Math.abs((dr || 0) - (cr || 0)) || Math.abs(cr || dr || 0), d: d });
+    }
+    out.top.sort(function (a, b) { return b.amount - a.amount; });
+    out.top = out.top.slice(0, 5);
+    out.dates.sort();
+    return out;
+  }
+  function parseExpense(rows, head) {
+    var out = { count: 0, total: 0, dates: [], top: [] };
+    for (var r = head.row + 1; r < rows.length; r++) {
+      var c = rows[r] || [];
+      if (!c.length || isTotalRow(c)) continue;
+      var amt = num(c[head.idx.amount]);
+      var desc = String(c[head.idx.desc] == null ? '' : c[head.idx.desc]).trim();
+      if (amt == null && !desc) continue;
+      if (amt == null) continue;
+      out.count++; out.total += amt;
+      var d = head.idx.date != null ? isoDate(c[head.idx.date]) : '';
+      if (d) out.dates.push(d);
+      out.top.push({ desc: desc || '—', amount: amt, d: d });
+    }
+    out.top.sort(function (a, b) { return b.amount - a.amount; });
+    out.top = out.top.slice(0, 5);
+    out.dates.sort();
+    return out;
+  }
+  function readExtras() {
+    EXTRAS = [];
+    var todo = UP_OBJ.filter(function (f) { return MISSING.indexOf(String(f && f.name || '')) > -1; });
+    if (!todo.length || typeof G.readWorkbook !== 'function') return Promise.resolve();
+    var jobs = todo.map(function (f) {
+      return G.readWorkbook(f).then(function (wb) {
+        if (!wb || wb.error) return null;
+        for (var i = 0; i < (wb.sheets || []).length; i++) {
+          var sh = wb.sheets[i];
+          var cls = classify(sh.rows || []);
+          if (!cls) continue;
+          var rec = { file: String(f.name || wb.name || ''), sheet: sh.name || '', kind: cls.kind };
+          if (cls.kind === 'bank') { var b = parseBank(sh.rows, cls.head); rec = Object.assign(rec, b); }
+          else { var e = parseExpense(sh.rows, cls.head); rec = Object.assign(rec, e); }
+          if (rec.count > 0) return rec;
+        }
+        return null;
+      }).catch(function () { return null; });
+    });
+    return Promise.all(jobs).then(function (res) {
+      EXTRAS = res.filter(Boolean);
+      if (EXTRAS.length) {
+        var named = {};
+        EXTRAS.forEach(function (x) { named[x.file] = 1; });
+        MISSING = MISSING.filter(function (n) { return !named[n]; });
+      }
+    }).catch(function () {});
+  }
+  function money0(n) { return fm(n == null ? 0 : n, 2); }
+  function extrasHTML() {
+    if (!EXTRAS.length) return '';
+    var banks = EXTRAS.filter(function (x) { return x.kind === 'bank'; });
+    var exps = EXTRAS.filter(function (x) { return x.kind === 'expense'; });
+    var out = '';
+    if (banks.length) {
+      out += '<h3 class="pt">' + h(tr('كشوف حساب', 'Bank statements')) + '</h3>';
+      out += banks.map(function (b) {
+        var per = (b.dates && b.dates.length) ? (b.dates[0] + ' → ' + b.dates[b.dates.length - 1]) : '';
+        var rows = '<tr><td class="num">' + b.count + '</td>'
+          + '<td class="num">' + money0(b.debit) + '</td><td class="num">' + money0(b.credit) + '</td>'
+          + '<td class="num">' + (b.opening == null ? '—' : money0(b.opening)) + '</td>'
+          + '<td class="num">' + (b.closing == null ? '—' : money0(b.closing)) + '</td></tr>';
+        var top = (b.top || []).length ? '<div class="muted" style="font-size:11.5px;margin-top:4px">' + h(tr('أكبر الحركات:', 'Largest movements:')) + ' '
+          + b.top.map(function (t) { return h(t.desc) + ' (' + money0(t.amount) + ')'; }).join(' · ') + '</div>' : '';
+        return '<div class="oc-inv"><div class="oc-invh"><b>' + h(tr('كشف حساب', 'Bank statement')) + ' — ' + h(b.file) + '</b>'
+          + (per ? '<span class="muted">' + h(per) + '</span>' : '') + '</div>'
+          + '<div class="table-wrap"><table class="mini oc-t"><thead><tr>'
+          + '<th>' + h(tr('الحركات', 'Movements')) + '</th>'
+          + '<th>' + h(tr('مدين', 'Debit')) + '</th><th>' + h(tr('دائن', 'Credit')) + '</th>'
+          + '<th>' + h(tr('الرصيد الافتتاحي', 'Opening balance')) + '</th><th>' + h(tr('الرصيد الختامي', 'Closing balance')) + '</th>'
+          + '</tr></thead><tbody>' + rows + '</tbody></table></div>' + top + '</div>';
+      }).join('');
+    }
+    if (exps.length) {
+      out += '<h3 class="pt">' + h(tr('المصروفات', 'Expenses')) + '</h3>';
+      out += exps.map(function (e) {
+        var per = (e.dates && e.dates.length) ? (e.dates[0] + ' → ' + e.dates[e.dates.length - 1]) : '';
+        var top = (e.top || []).map(function (t) {
+          return '<tr><td>' + h(t.desc) + '</td><td class="num">' + (t.d ? h(t.d) : '—') + '</td><td class="num">' + money0(t.amount) + '</td></tr>';
+        }).join('');
+        return '<div class="oc-inv"><div class="oc-invh"><b>' + h(tr('مصروفات', 'Expenses')) + ' — ' + h(e.file) + '</b>'
+          + '<span class="muted">' + h(tr('الإجمالي', 'Total')) + ' ' + money0(e.total) + ' · ' + e.count + ' ' + h(tr(e.count >= 3 && e.count <= 10 ? 'بنود' : 'بندًا', 'items'))
+          + (per ? ' · ' + h(per) : '') + '</span></div>'
+          + (top ? '<table class="mini oc-t"><thead><tr><th>' + h(tr('أكبر البنود', 'Largest items')) + '</th><th>' + h(tr('التاريخ', 'Date')) + '</th><th>' + h(tr('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + top + '</tbody></table>' : '')
+          + '</div>';
+      }).join('');
+    }
+    return out;
+  }
+
   function reportHTML(g) {
     var S = G.S, o = office(), st = groupStats(g);
     var cname = (clients()[g.key] && clients()[g.key].label) || g.name || tr('بدون اسم عميل في الملف', 'No customer name in the file');
@@ -323,6 +497,7 @@
       + ((MISSING.length || LAST_ERR) ? '<div class="oc-box warn"><b>' + h(tr('ملفات في الرفع لم تصبح فاتورة:', 'Files in the upload that did not become an invoice:')) + '</b> '
           + (MISSING.length ? h(MISSING.join(' · ')) + ' — ' + h(tr('لم تُقرأ كجدول سطور، فلا تدخل في هذا التقرير.', 'they were not read as a line table, so they are not part of this report.')) : '')
           + (!MISSING.length && LAST_ERR ? h(LAST_ERR) : '') + '</div>' : '')
+      + extrasHTML()
       + '<h3 class="pt">' + h(tr('ما لم يُفحص', 'What was not checked')) + '</h3>'
       + '<div class="oc-box"><ul class="oc-ul">'
       + '<li>' + h(tr('الفحص يغطي شكل البيانات والحسابات فقط. لا يتحقق من أن كود الصنف يطابق الصنف نفسه، ولا من أن الرقم الضريبي مسجل فعلًا.', 'The check covers the shape of the data and the arithmetic only. It does not verify that an item code matches the item itself, nor that the tax number is actually registered.')) + '</li>'
@@ -742,7 +917,7 @@
         MISSING = [];
         try {
           var names = Array.prototype.slice.call(list || []).map(function (f) { return String(f && f.name || ''); }).filter(Boolean);
-          if (names.length) UP_FILES = names;
+          if (names.length) { UP_FILES = names; UP_OBJ = Array.prototype.slice.call(list || []); }
         } catch (e) {}
         try {
           var o = office();
@@ -760,6 +935,7 @@
               (G.S.invoices || []).forEach(function (i) { have[i.fileName] = 1; });
               if (UP_FILES.length) MISSING = UP_FILES.filter(function (n) { return !have[n]; });
             } catch (e) {}
+            try { readExtras().then(function () { if (document.getElementById('s-client') && document.getElementById('s-client').classList.contains('on')) render(); }); } catch (e) {}
           }, function () {});
         } catch (e) {}
         return r;
@@ -793,7 +969,8 @@
         S: S, T: T, esc: esc, money: money, round2: round2, curOf: curOf, dpOf: dpOf,
         noteCount: noteCount, invCount: invCount, rowCount: rowCount, isEN: isEN,
         buildLines: buildLines, runChecks: runChecks,
-        profMerge: profMerge, profBlank: profBlank, go: go, nowStr: (typeof nowStr === 'function' ? nowStr : null)
+        profMerge: profMerge, profBlank: profBlank, go: go, nowStr: (typeof nowStr === 'function' ? nowStr : null),
+        toNum: (typeof toNum === 'function' ? toNum : null), readWorkbook: (typeof readWorkbook === 'function' ? readWorkbook : null)
       };
     } catch (e) { return; }
     if (!G.S || !document.getElementById('s-review')) return;
