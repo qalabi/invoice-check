@@ -203,7 +203,15 @@ def build_decision(lang):
             s = re.sub(r'<html[^>]*>', '<html lang="%s" dir="%s">' % (lang, d), s, count=1)
             head = ('<script>window.MADQ_FIXED_LANG="%s";</script>' % lang
                     + '<script src="%s/madq-i18n.js?v=5"></script>' % BASE
-                    + '<script src="%s/cat.%s.js?v=4"></script>' % (BASE, lang))
+                    + '<script src="%s/cat.%s.js?v=4"></script>' % (BASE, lang)
+                    + '<script>(function(){function go(){try{'
+                      'var c=(window.MQ_I18N_CATALOG||{})["%s"]||{};'
+                      'var nodes=document.querySelectorAll(".t-ar");'
+                      'for(var i=0;i<nodes.length;i++){var e=nodes[i];var k=(e.textContent||"").trim();'
+                      'if(Object.prototype.hasOwnProperty.call(c,k)){e.textContent=c[k];'
+                      'var sib=e.parentElement&&e.parentElement.querySelector(".t-en");if(sib)sib.style.display="none";}'
+                      'else{e.style.display="none";var s2=e.parentElement&&e.parentElement.querySelector(".t-en");if(s2)s2.style.display="";}'
+                      '}}catch(err){}}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);})();</script>' % lang)
             s = s.replace('</head>', head + '</head>', 1)
         assert_no_relative(s, lang, 'decision/' + name)
         open(_os.path.join(out_dir, name), 'w', encoding='utf-8').write(s)
