@@ -269,7 +269,7 @@
   var src = '';
   try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
   var cat = src ? src.replace(/app2\.js[^\/]*$/, 'cat.madq.js?v=c08e92d8') : 'https://qalabi.github.io/invoice-check/cat.madq.js?v=c08e92d8';
-  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=dbfb06ed') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=dbfb06ed';
+  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=b2ee9d64') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=b2ee9d64';
   var c = document.createElement('script');
   c.src = cat;
   c.async = false;

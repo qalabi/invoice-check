@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "24";
+  var OC_VER = "25";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -612,7 +612,24 @@
       + '<div class="pfoot"><div>' + h(tr('أُنشئ هذا التقرير من ملفات العميل داخل متصفح المكتب. لم تُرفع أي ملفات إلى أي خادم.', 'This report was produced from the client files inside the office browser. No file was uploaded to any server.')) + '</div>'
       + ((br && br.signer) ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(br.signer) + (br.name ? ' — ' + h(br.name) : '') + '</div>'
         : (o.name ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(o.name) + '</div>' : ''))
+      + '<div class="oc-qr">'
+      + '<div>' + h(tr('الورقة دي اتطلعت من مدقّق.', 'This sheet was produced by Mudaqqiq.')) + '</div>'
+      + '<div>' + h(tr('افحص ملفك في ٣٠ ثانية — ', 'Check your file in 30 seconds — ')) + 'qalabi.github.io/invoice-check</div>'
+      + '<img src="madq-qr.png" alt="qalabi.github.io/invoice-check" width="86" height="86">'
+      + '</div>'
       + '</div>';
+  }
+
+  /* فوتر الورقة: سطران تحت خالص + QR. لو شكلها إعلان، اللي يستلمها بيرميها. */
+  function injectCss() {
+    if (document.getElementById('ocQrCss')) return;
+    var st = document.createElement('style');
+    st.id = 'ocQrCss';
+    st.textContent = '.oc-qr{margin-top:10px;padding-top:8px;border-top:1px solid #e3e6ee;font-size:10.5px;color:#5b6678;'
+      + 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}'
+      + '.oc-qr img{width:86px;height:86px;display:block;margin-top:4px}'
+      + '@media print{.oc-qr{page-break-inside:avoid;break-inside:avoid}}';
+    document.head.appendChild(st);
   }
 
   /* ---------- الشاشة ---------- */
@@ -1202,7 +1219,7 @@
     } catch (e) { return; }
     if (!G.S || !document.getElementById('s-review')) return;
     booted = inject();
-    if (booted) { wrapLoader(); wrapSteps(); }
+    if (booted) { injectCss(); wrapLoader(); wrapSteps(); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
