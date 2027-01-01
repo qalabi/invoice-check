@@ -8356,6 +8356,13 @@ window.MQ_I18N_CATALOG = {
     "ادخّل نسخة JSON": "JSON-Kopie einlesen",
     "مدقّق: أدوات القرار. كل الحساب في المتصفح، ولا يُرفع أي ملف إلى سيرفر.": "Mudaqqiq: Entscheidungstools. Die gesamte Berechnung läuft im Browser; keine Datei wird auf einen Server geladen.",
     "افحص ملفك": "Ihre Datei prüfen",
+    "أعلى من المتوسط بـ {d}٪": "{d}% über dem Durchschnitt",
+    "أقل من المتوسط بـ {d}٪": "{d}% unter dem Durchschnitt",
+    "الموسمية محتاجة ٦ شهور على الأقل، والملف فيه {n}. ارفع تاريخ أطول.": "Die Saisonalität braucht mindestens 6 Monate; die Datei enthält {n}. Laden Sie einen längeren Verlauf.",
+    "أعلى شهر في السنة عندك: {peak}، بيبيع {pv}٪ من المتوسط. وأضعف شهر: {trough}، بيبيع {tv}٪ من المتوسط.": "Ihr stärkster Monat ist {peak} mit {pv}% des Durchschnitts. Der schwächste ist {trough} mit {tv}% des Durchschnitts.",
+    "المدى المتوقع للشهر الجاي (٨ من ١٠ مرات) بين {lo} و{hi}.": "Die wahrscheinliche Spanne für den nächsten Monat (8 von 10 Fällen) liegt zwischen {lo} und {hi}.",
+    "الشهر هذا: دخل {inc}، مصروف {exp}، صافي {net}{m}.": "Dieser Monat: Einnahmen {inc}, Ausgaben {exp}, Netto {net}{m}.",
+    " (هامش {v}٪)": " (Marge {v}%)",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
