@@ -285,7 +285,7 @@
   document.head.appendChild(r);
   /* «ملفك في سطور» + اختيار الموافقة على استخدام النتيجة مجهولة */
   var mk = document.createElement('script');
-  mk.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-market.js?v=e38be375');
+  mk.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-market.js?v=59d5c06f');
   mk.async = false;
   document.head.appendChild(mk);
 })();

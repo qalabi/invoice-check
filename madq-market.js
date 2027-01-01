@@ -189,5 +189,11 @@
   setTimeout(boot, 1500);
   setTimeout(boot, 4000);
   window.addEventListener('load', boot);
+  /* الفحص بيتم بعد اختيار الملف: نعيد المحاولة مع أي تغيير في الصفحة،
+     وبمعدّل ثابت أول دقيقتين — والكارت ما بيتبنيش مرتين (بصمة على الأرقام). */
+  document.addEventListener('change', function () { setTimeout(boot, 400); }, true);
+  document.addEventListener('click', function () { setTimeout(boot, 400); }, true);
+  var ticks = 0;
+  var iv = setInterval(function () { boot(); if (++ticks > 30) clearInterval(iv); }, 2000);
   window.MQ_MARKET = { stats: stats, payload: function () { return window.__mqMarketPayload || null; } };
 })();
