@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "16";
+  var OC_VER = "18";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -50,6 +50,22 @@
   }
   function h(s) {
     try { return G.esc(s); } catch (e) { return String(s == null ? '' : s); }
+  }
+  /* نصوص الصفحة المعلَّمة بـdata-i18n: لو لسه عربية على صفحة غير عربية،
+     وترجمتها موجودة في كتالوج مدقّق، نكتبها. لا نلمس عنصرًا فيه عناصر جواه. */
+  function patchStatic() {
+    try {
+      var l = myLang();
+      if (!l || l === 'ar') return;
+      var c = window.MADQ_CAT && window.MADQ_CAT[l];
+      if (!c) return;
+      var els = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], k = el.getAttribute('data-i18n');
+        if (!k || !c[k] || el.children.length) continue;
+        if (el.textContent.trim() === k.trim()) el.textContent = c[k];
+      }
+    } catch (e) {}
   }
   function fm(n, d) {
     try { return G.money(n, d); } catch (e) { return n == null ? '—' : String(n); }
@@ -631,6 +647,8 @@
       + '  <button class="btn ghost" id="ocCopy" type="button">' + h(tr('نسخ الرسالة', 'Copy message')) + '</button>'
       + '</div>'
       + '<div class="card noprint" id="ocBar" style="margin-bottom:12px;padding:12px 14px">'
+      + '  <div class="frmuted" style="margin-bottom:8px">' + h(tr('البريد لا يحمل ملفات: احفظ PDF وأرفقه في الرسالة قبل الإرسال.', 'Email carries no files: save the PDF and attach it to the message before sending.')) + '</div>'
+      + '  <div id="ocNote" class="frmuted" style="display:none;margin-bottom:8px;color:#a33"></div>'
       + '  <div class="frgrid">'
       + '    <div class="frfield"><label for="ocClientName">' + h(tr('اسم العميل في التقرير', 'Client name on the report')) + '</label><input type="text" id="ocClientName"></div>'
       + '    <div class="frfield"><label for="ocClientMail">' + h(tr('بريد العميل', 'Client email')) + '</label><input type="text" id="ocClientMail" inputmode="email" placeholder="name@example.com"></div>'
@@ -837,11 +855,31 @@
     if (o.phone) lines.push(o.phone);
     return { subject: tr('تقرير فحص ملفات — {c} — {d}', 'File check report — {c} — {d}').replace('{c}', cname).replace('{d}', todayISO()), body: lines.join('\n'), email: c.email || '' };
   }
+  /* البريد ما بيحملش ملفات: لا نفتح رسالة تقول «مرفق» قبل أن يكون هناك PDF محفوظ.
+     فلو التقرير لم يُصدر بعد، نحفظ الـPDF أولًا ثم نفتح الرسالة. */
+  var pendingMail = false;
+  function openMail(m) {
+    var url = 'mailto:' + String(m.email || '').trim() + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+    window.location.href = url;
+  }
   function mailto(g) {
     var m = messageText(g);
-    var url = 'mailto:' + String(m.email || '').trim() + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+    if (!String(m.email || '').trim()) {
+      note(tr('لا يوجد بريد محفوظ لهذا العميل. اكتبه في خانة «بريد العميل» أولًا.', 'No email saved for this client. Type it in the "Client email" field first.'));
+      var f = document.getElementById('ocClientMail');
+      if (f) { f.focus(); }
+      return;
+    }
+    if (!refs()[sigOf(g)]) { pendingMail = true; printClient(); return; }
     record(g, 'mail');
-    window.location.href = url;
+    openMail(m);
+  }
+  function note(msg) {
+    var el = document.getElementById('ocNote');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.display = msg ? '' : 'none';
+    if (msg) setTimeout(function () { if (el.textContent === msg) { el.textContent = ''; el.style.display = 'none'; } }, 7000);
   }
   function copyText(g) {
     var m = messageText(g);
@@ -921,7 +959,14 @@
     window.addEventListener('afterprint', restore);
     setTimeout(function () {
       try { window.print(); } catch (e) {}
-      setTimeout(function () { restore(); try { render(); } catch (e) {} }, 1500);
+      setTimeout(function () {
+        restore(); try { render(); } catch (e) {}
+        if (pendingMail) {
+          pendingMail = false;
+          var g2 = curGroup();
+          if (g2) { record(g2, 'mail'); openMail(messageText(g2)); }
+        }
+      }, 1500);
     }, 50);
   }
 
@@ -940,7 +985,7 @@
       all.push({
         sig: sig, ts: todayHuman(), client: c.label || g.name || tr('بدون اسم عميل', 'No customer name'),
         email: c.email || '', invoices: st.checked.length, notes: st.notes, files: st.files,
-        status: how === 'mail' ? 'sent' : 'pending',
+        status: 'pending',
         branch: (branchFor(g) || {}).name || '', ref: refObj.ref,
         html: htmlNow
       });
@@ -948,7 +993,7 @@
       all.forEach(function (r, idx) { if (idx < all.length - 40) delete r.html; });
       write(LS_REPORTS, all.slice(-100));
     } else if (how === 'mail') {
-      found.status = 'sent'; found.sentAt = todayHuman();
+      found.mailOpened = todayHuman();
       write(LS_REPORTS, all.slice(-100));
     }
     renderReg();
@@ -963,7 +1008,8 @@
       + '<th>' + h(tr('الحالة', 'Status')) + '</th><th></th></tr></thead><tbody>'
       + all.slice(0, 20).map(function (r, i) {
         return '<tr><td>' + h(r.client) + '</td><td class="frnum">' + h(r.ts) + '</td><td class="frnum">' + r.invoices + '</td><td class="frnum">' + r.notes + '</td>'
-          + '<td>' + (r.status === 'sent' ? '<span class="chip ok">' + h(tr('أُرسل', 'Sent')) + '</span>' : '<span class="chip warn">' + h(tr('لم يُرسل', 'Not sent')) + '</span>') + '</td>'
+          + '<td>' + (r.status === 'sent' ? '<span class="chip ok">' + h(tr('أُرسل', 'Sent')) + '</span>'
+            : (r.mailOpened ? '<span class="chip info">' + h(tr('فُتح البريد', 'Mail opened')) + '</span>' : '<span class="chip warn">' + h(tr('لم يُرسل', 'Not sent')) + '</span>')) + '</td>'
           + '<td><button class="btn ghost sm" data-reg="' + h(r.sig) + '" type="button">' + (r.status === 'sent' ? h(tr('رجّعه', 'Mark unsent')) : h(tr('تم الإرسال', 'Mark sent'))) + '</button> '
           + (r.html ? '<button class="btn sm" data-open="' + h(r.sig) + '" type="button">' + h(tr('افتح النسخة', 'Open the copy')) + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table>';
@@ -1173,6 +1219,9 @@
     if (!G.S || !document.getElementById('s-review')) return;
     booted = inject();
     if (booted) { wrapLoader(); wrapSteps(); }
+    patchStatic();
+    setTimeout(patchStatic, 900);
+    setTimeout(patchStatic, 2600);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

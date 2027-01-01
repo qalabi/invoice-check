@@ -11,6 +11,8 @@
 الاستخدام:
     python3 stamp-app2.py          # يحدّث الصفحات المخدومة + dist
     python3 stamp-app2.py --check  # يطبع الرقم الحالي ويقول فيه صفحات قديمة ولا لأ
+
+وبيختم كمان sw.js: اسم الكاش = madq-v<md5 أول ٨ حروف من محتوى ملفات الـSHELL>.
 """
 import os, re, sys, hashlib
 
@@ -44,6 +46,51 @@ def pages():
                             yield os.path.join(subdir, name)
 
 
+SW = os.path.join(ROOT, 'sw.js')
+
+
+def shell_files():
+    """ملفات الـSHELL المذكورة في sw.js نفسها — نفس القائمة اللي الكاش بيحفظها."""
+    try:
+        txt = open(SW, encoding='utf-8').read()
+    except OSError:
+        return []
+    m = re.search(r'const SHELL = \[(.*?)\];', txt, re.S)
+    if not m:
+        return []
+    names = re.findall(r"'([^']+)'", m.group(1))
+    out = []
+    for n in names:
+        if n in ('./', ''):
+            continue
+        fp = os.path.join(ROOT, n)
+        if os.path.isfile(fp):
+            out.append((n, fp))
+    return out
+
+
+def shell_fingerprint():
+    h = hashlib.md5()
+    for name, fp in sorted(shell_files()):
+        h.update(name.encode('utf-8'))
+        with open(fp, 'rb') as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:8]
+
+
+def stamp_sw():
+    """اسم كاش الـService Worker من محتوى ملفاته: أي نشر بيعمل كاش جديد ويمسح القديم."""
+    if not os.path.exists(SW):
+        return None
+    ver = 'madq-v' + shell_fingerprint()
+    txt = open(SW, encoding='utf-8').read()
+    new = re.sub(r"const VER = '[^']*';", "const VER = '%s';" % ver, txt, count=1)
+    if new != txt:
+        with open(SW, 'w', encoding='utf-8') as fh:
+            fh.write(new)
+    return ver
+
+
 def main():
     fp = fingerprint()
     check = '--check' in sys.argv
@@ -64,6 +111,8 @@ def main():
         elif found - {'app2.js?v=' + fp}:
             stale.append(os.path.relpath(fp_path, ROOT))
     print('app2 fingerprint:', fp)
+    swver = stamp_sw()
+    print('service worker cache:', swver)
     if check:
         print('stale pages:', len(stale))
         for p in stale:
