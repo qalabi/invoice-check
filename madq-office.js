@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "28";
+  var OC_VER = "29";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -513,6 +513,18 @@
     return out;
   }
 
+  /* تاريخ التقرير بلغة القارئ: «١ يناير ٢٠٢٧ — ١٢:١٨» في العربي */
+  function reportDate() {
+    var d = new Date();
+    try {
+      var l = String(document.documentElement.getAttribute('lang') || 'ar').slice(0, 2).toLowerCase();
+      var loc = (l === 'ar') ? 'ar-EG' : l;
+      var day = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      var tm = new Intl.DateTimeFormat(loc, { hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+      return day + ' — ' + tm;
+    } catch (e) { return todayHuman(); }
+  }
+
   function reportHTML(g, withExtras, allocate) {
     var S = G.S, o = office(), st = groupStats(g);
     var cname = (clients()[g.key] && clients()[g.key].label) || g.name || tr('بدون اسم عميل في الملف', 'No customer name in the file');
@@ -544,10 +556,10 @@
       if (!f.length) return head + '<div class="oc-ok">' + h(tr('لا ملاحظات على هذه الفاتورة.', 'No notes on this invoice.')) + '</div></div>';
       var rows = f.map(function (x) {
         var isH = x.scope === 'header';
-        return '<tr><td class="c">' + (isH ? '—' : h(x.row)) + '</td>'
+        return '<tr><td class="c">' + h(isH ? tr('الترويسة', 'Header') : (x.row || '—')) + '</td>'
           + '<td>' + h(isH ? tr('بيانات الفاتورة', 'Invoice details') : (x.desc || '—')) + '</td>'
-          + '<td>' + h(x.type || '') + '</td>'
-          + '<td>' + h(clientFix(x) || x.why || '') + '</td></tr>';
+          + '<td>' + h(x.type || '') + (x.why ? '<div class="oc-why" style="font-size:10.5px;color:#5b6678;margin-top:3px">' + h(x.why) + '</div>' : '') + '</td>'
+          + '<td>' + h(clientFix(x) || '') + '</td></tr>';
       }).join('');
       return head + '<table class="mini oc-t"><thead><tr><th style="width:8%">' + h(tr('السطر في الملف', 'Row in the file')) + '</th>'
         + '<th style="width:30%">' + h(tr('الصنف', 'Item')) + '</th>'
@@ -585,7 +597,7 @@
     return ''
       + '<div class="ph oc-ph">'
       + '  <div><h1>' + h(tr('تقرير فحص ملفات', 'File check report')) + '</h1>'
-      + '    <div class="ref">' + h(tr('مرجع التقرير', 'Report reference')) + ' <span class="num">' + h(repNo) + '</span>' + h(copyNote) + ' · ' + h(tr('تاريخ التقرير', 'Report date')) + ' ' + h(todayHuman()) + '</div></div>'
+      + '    <div class="ref">' + h(tr('مرجع التقرير', 'Report reference')) + ' <span class="num">' + h(repNo) + '</span>' + h(copyNote) + ' · ' + h(tr('تاريخ التقرير', 'Report date')) + ' ' + h(reportDate()) + '</div></div>'
       + '  <div class="oc-office">' + logo + '<div class="oc-office-n">' + h(officeName) + '</div>'
       + (contact ? '<div class="oc-office-c">' + h(contact) + '</div>' : '') + brLines + '</div>'
       + '</div>'
@@ -616,11 +628,11 @@
       + (skippedList.length ? '<li>' + h(tr('لم تُنفَّذ هذه الفحوص لأن معايير الفحص لم تحددها: ', 'These checks did not run because the check settings do not define them: ')) + h(skippedList.join('، ')) + '</li>' : '')
       + '<li>' + h(tr('اعتماد الفاتورة وإرسالها مسؤولية المكتب، وليست نتيجة هذا التقرير.', 'Approving and sending the invoice is the office responsibility, not a result of this report.')) + '</li>'
       + '</ul></div>'
-      + '<div class="pfoot"><div>' + h(tr('أُنشئ هذا التقرير من ملفات العميل داخل متصفح المكتب. لم تُرفع أي ملفات إلى أي خادم.', 'This report was produced from the client files inside the office browser. No file was uploaded to any server.')) + '</div>'
+      + '<div class="pfoot"><div>' + h(tr('أُنشئ بواسطة مدقّق داخل متصفح ' + (o.name || tr('المكتب', 'the office')) + ' — لم تُرفع أي ملفات إلى أي خادم.',
+        'Produced by Mudaqqiq inside the ' + (o.name || 'office') + ' browser — no files were uploaded to any server.')) + '</div>'
       + ((br && br.signer) ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(br.signer) + (br.name ? ' — ' + h(br.name) : '') + '</div>'
         : (o.name ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(o.name) + '</div>' : ''))
       + '<div class="oc-qr">'
-      + '<div>' + h(tr('أُنشئ هذا التقرير بواسطة مدقّق.', 'This report was produced by Mudaqqiq.')) + '</div>'
       + '<div>' + h(tr('افحص ملفك في ٣٠ ثانية — ', 'Check your file in 30 seconds — ')) + 'qalabi.github.io/invoice-check</div>'
       + '<img src="madq-qr.png" alt="qalabi.github.io/invoice-check" width="86" height="86">'
       + '</div>'
