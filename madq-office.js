@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "25";
+  var OC_VER = "26";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -58,6 +58,13 @@
   function cntNote(n){ try { return G.noteCount(n); } catch (e) { return String(n); } }
   function cntInv(n){ try { return G.invCount(n); } catch (e) { return String(n); } }
   function cntRow(n){ try { return G.rowCount(n); } catch (e) { return String(n); } }
+  /* صيغة العدد بلا اختراع: ١ · ٢ · ٣–١٠ · ١١+ */
+  function plCount(n, one, two, few, many) {
+    n = Number(n) || 0;
+    if (n === 1) return one;
+    if (n === 2) return two;
+    return String(n) + ' ' + ((n >= 3 && n <= 10) ? few : many);
+  }
 
   /* نص الإجراء بلغة العميل: فصحى، بلا مصطلحات الفحص */
   var CLIENT_FIX = {
@@ -497,7 +504,7 @@
           return '<tr><td>' + h(t.desc) + '</td><td class="num">' + (t.d ? h(t.d) : '—') + '</td><td class="num">' + money0(t.amount) + (t.cur ? ' ' + h(t.cur) : '') + '</td></tr>';
         }).join('');
         return '<div class="oc-inv"><div class="oc-invh"><b>' + h(tr('مصروفات', 'Expenses')) + ' — ' + h(e.file) + '</b>'
-          + '<span class="muted">' + h(tr('الإجمالي', 'Total')) + ' ' + moneyByCur(e.totalBy) + ' · ' + e.count + ' ' + h(tr(e.count >= 3 && e.count <= 10 ? 'بنود' : 'بندًا', 'items'))
+          + '<span class="muted">' + h(tr('الإجمالي', 'Total')) + ' ' + moneyByCur(e.totalBy) + ' · ' + h(plCount(e.count, tr('بند واحد', '1 item'), tr('بندان', '2 items'), tr('بنود', 'items'), tr('بندًا', 'items')))
           + (per ? ' · ' + h(per) : '') + '</span></div>'
           + (top ? '<table class="mini oc-t"><thead><tr><th>' + h(tr('أكبر البنود', 'Largest items')) + '</th><th>' + h(tr('التاريخ', 'Date')) + '</th><th>' + h(tr('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + top + '</tbody></table>' : '')
           + '</div>';
@@ -721,7 +728,7 @@
     selEl.innerHTML = gs.map(function (x) {
       var st = groupStats(x);
       var nm = (clients()[x.key] && clients()[x.key].label) || x.name || tr('بدون اسم عميل', 'No customer name');
-      return '<option value="' + h(x.key) + '"' + (x.key === g.key ? ' selected' : '') + '>' + h(nm) + ' — ' + st.checked.length + ' ' + h(tr('فاتورة', 'inv')) + '</option>';
+      return '<option value="' + h(x.key) + '"' + (x.key === g.key ? ' selected' : '') + '>' + h(nm) + ' — ' + h(plCount(st.checked.length, tr('فاتورة واحدة', '1 invoice'), tr('فاتورتان', '2 invoices'), tr('فواتير', 'invoices'), tr('فاتورة', 'invoices'))) + '</option>';
     }).join('');
     var bEl = document.getElementById('ocBranch');
     if (bEl) {
