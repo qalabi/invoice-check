@@ -21,6 +21,13 @@
     /* الموقع عربي: لغة المتصفح لا تقلب الصفحة إنجليزية. التبديل باختيار صريح فقط. */
     return 'ar';
   }
+  /* قالب بمتغيّرات: المفتاح العربي فيه {x} والكتالوج بيترجمه */
+  function Tp(key, en, p) {
+    var out = null;
+    try { if (window.MQ_I18N && MQ_I18N.tr) out = MQ_I18N.tr(key, en); } catch (e) {}
+    if (out == null) out = key;
+    return String(out).replace(/\{(\w+)\}/g, function (m, k) { return (p && p[k] != null) ? p[k] : m; });
+  }
   function T(ar, en) {
     try {
       if (window.MQ_I18N && MQ_I18N.tr) {
@@ -229,7 +236,8 @@
 
   var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : MONTHS_EN[c - 1]; }
+    var MONTHS_DE = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function mName(c) { return lang === 'ar' ? MONTHS_AR[c - 1] : (lang === 'de' ? MONTHS_DE[c - 1] : MONTHS_EN[c - 1]); }
 
   function renderSeason(miOverride, aiOverride) {
     var out = document.getElementById('seasonOut');
@@ -243,7 +251,7 @@
     }
     var r = seasonCompute(series);
     if (!r.ok) {
-      out.innerHTML = '<div class="alert warn">' + esc(T('الموسمية محتاجة ٦ شهور على الأقل، والملف فيه ' + series.length + '. ارفع تاريخ أطول.', 'Seasonality needs at least 6 months and the file has ' + series.length + '. Upload a longer history.')) + '</div>';
+      out.innerHTML = '<div class="alert warn">' + esc(Tp('الموسمية محتاجة ٦ شهور على الأقل، والملف فيه {n}. ارفع تاريخ أطول.', 'Seasonality needs at least 6 months and the file has {n}. Upload a longer history.', {n: series.length})) + '</div>';
       return;
     }
     var h = '';
@@ -259,14 +267,15 @@
         var d = f.idx == null ? 0 : Math.round((f.idx - 1) * 1000) / 10;
         var cls = d > 5 ? 'warn' : d < -5 ? 'info' : 'ok';
         var txt = f.idx == null ? T('من غير موسمية محسوبة', 'no seasonality computed')
-          : d > 0 ? T('أعلى من المتوسط بـ ' + num(d) + '٪', num(d) + '% above average')
-            : d < 0 ? T('أقل من المتوسط بـ ' + num(Math.abs(d)) + '٪', num(Math.abs(d)) + '% below average')
+          : d > 0 ? Tp('أعلى من المتوسط بـ {d}٪', '{d}% above average', {d: num(d)})
+            : d < 0 ? Tp('أقل من المتوسط بـ {d}٪', '{d}% below average', {d: num(Math.abs(d))})
               : T('مثل المتوسط', 'in line with average');
         return '<li class="alert ' + cls + '"><b>' + esc(mName(f.cal) + ' ' + f.m.slice(0, 4)) + '</b>: ' + esc(txt) + ' · ' + esc(T('توقع ', 'forecast ') + num(f.v)) + '</li>';
       }).join('');
       h += '<h3>' + esc(T('التنبيه للشهور الجاية', 'Alert for the coming months')) + '</h3><ul class="alerts">' + alerts + '</ul>';
-      h += '<p class="line">' + esc(T('أعلى شهر في السنة عندك: ' + mName(+r.peak) + '، بيبيع ' + num(Math.round(r.idx[r.peak] * 1000) / 10) + '٪ من المتوسط. وأضعف شهر: ' + mName(+r.trough) + '، بيبيع ' + num(Math.round(r.idx[r.trough] * 1000) / 10) + '٪ من المتوسط.',
-        'Your strongest month is ' + mName(+r.peak) + ', at ' + num(Math.round(r.idx[r.peak] * 1000) / 10) + '% of the average. The weakest is ' + mName(+r.trough) + ', at ' + num(Math.round(r.idx[r.trough] * 1000) / 10) + '% of the average.')) + '</p>';
+      h += '<p class="line">' + esc(Tp('أعلى شهر في السنة عندك: {peak}، بيبيع {pv}٪ من المتوسط. وأضعف شهر: {trough}، بيبيع {tv}٪ من المتوسط.',
+        'Your strongest month is {peak}, at {pv}% of the average. The weakest is {trough}, at {tv}% of the average.',
+        {peak: mName(+r.peak), pv: num(Math.round(r.idx[r.peak] * 1000) / 10), trough: mName(+r.trough), tv: num(Math.round(r.idx[r.trough] * 1000) / 10)})) + '</p>';
       var rowsHtml = '';
       for (var c = 1; c <= 12; c++) {
         var v = r.idx[c];
@@ -276,8 +285,9 @@
     } else {
       h += '<div class="alert warn">' + esc(T('الموسمية محتاجة ١٢ شهر على الأقل لكي تتحسب؛ التي عندك ' + r.n + ' شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have ' + r.n + ', so the forecast uses the trend only.')) + '</div>';
     }
-    h += '<p class="line">' + esc(T('المدى المتوقع للشهر الجاي (٨ من ١٠ مرات) بين ' + num(Math.max(0, r.fc[0].v - 1.28 * r.sd)) + ' و' + num(r.fc[0].v + 1.28 * r.sd) + '.',
-      'The likely range for next month (8 times out of 10) is between ' + num(Math.max(0, r.fc[0].v - 1.28 * r.sd)) + ' and ' + num(r.fc[0].v + 1.28 * r.sd) + '.')) + '</p>';
+    h += '<p class="line">' + esc(Tp('المدى المتوقع للشهر الجاي (٨ من ١٠ مرات) بين {lo} و{hi}.',
+      'The likely range for next month (8 times out of 10) is between {lo} and {hi}.',
+      {lo: num(Math.max(0, r.fc[0].v - 1.28 * r.sd)), hi: num(r.fc[0].v + 1.28 * r.sd)})) + '</p>';
     h += '<div class="row"><button type="button" class="btn" id="sToLog">' + esc(T('سجّل النتيجة في سجل الاعتماد', 'Record this in the approval log')) + '</button></div>';
     out.innerHTML = h;
     var b = document.getElementById('sToLog');
@@ -350,9 +360,9 @@
     h += kpi(cur + ' ' + num(net), T('الصافي', 'Net'));
     h += kpi(chg == null ? '·' : pct(chg), T('الصافي عن الشهر الذي فات', 'Net vs previous month'));
     h += '</div>';
-    h += '<p class="line">' + esc(T(
-      'الشهر هذا: دخل ' + num(L.inc) + '، مصروف ' + num(L.exp) + '، صافي ' + num(net) + (margin == null ? '' : ' (هامش ' + num(Math.round(margin * 10) / 10) + '٪)') + '.',
-      'This month: income ' + num(L.inc) + ', expenses ' + num(L.exp) + ', net ' + num(net) + (margin == null ? '' : ' (margin ' + num(Math.round(margin * 10) / 10) + '%)') + '.')) + '</p>';
+    h += '<p class="line">' + esc(Tp('الشهر هذا: دخل {inc}، مصروف {exp}، صافي {net}{m}.',
+      'This month: income {inc}, expenses {exp}, net {net}{m}.',
+      {inc: num(L.inc), exp: num(L.exp), net: num(net), m: (margin == null ? '' : Tp(' (هامش {v}٪)', ' (margin {v}%)', {v: num(Math.round(margin * 10) / 10)}))})) + '</p>';
     if (topCat) h += '<p class="line">' + esc(T('أكبر بند مصروف الشهر هذا: ' + topCat + ' بـ ' + num(lc[topCat]) + '، أي ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '٪ من مصروفات الشهر.', 'The biggest expense item this month: ' + topCat + ' at ' + num(lc[topCat]) + ', which is ' + num(Math.round((lc[topCat] / (L.exp || 1)) * 1000) / 10) + '% of the month\u2019s expenses.')) + '</p>';
 
     h += '<table class="rep"><thead><tr><th>' + esc(T('الشهر', 'Month')) + '</th><th>' + esc(T('الدخل', 'Income')) + '</th><th>' + esc(T('المصروفات', 'Expenses')) + '</th><th>' + esc(T('الصافي', 'Net')) + '</th><th>' + esc(T('التغيّر', 'Change')) + '</th></tr></thead><tbody>';
