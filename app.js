@@ -848,7 +848,7 @@ function refreshLang(){
 function ensureCatalog(l, done){
   if (!l || l === 'ar' || (window.MQ_I18N_CATALOG && window.MQ_I18N_CATALOG[l])) { done(); return; }
   const s = document.createElement('script');
-  s.src = 'cat.' + l + '.js?v=2';
+  s.src = 'cat.' + l + '.js?v=3';
   s.onload = function(){ done(); };
   s.onerror = function(){ done(); };
   document.head.appendChild(s);
