@@ -421,6 +421,13 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://qalabi.github.io/invoice-check/en/decision/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/decision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/en/decision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/invoice-check/en/decision/"/>
+  </url>
+  <url>
     <loc>https://qalabi.github.io/invoice-check/e-invoice/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>

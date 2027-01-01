@@ -392,6 +392,15 @@
   </url>
   <url>
     <loc>https://qalabi.github.io/invoice-check/decision/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/decision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/en/decision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/invoice-check/en/decision/"/>
+  </url>
+  <url>
+    <loc>https://qalabi.github.io/invoice-check/en/decision/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://qalabi.github.io/invoice-check/decision/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qalabi.github.io/invoice-check/en/decision/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/invoice-check/en/decision/"/>
   </url>
   <url>
     <loc>https://qalabi.github.io/invoice-check/e-invoice/</loc>
