@@ -478,6 +478,14 @@ function hLabel(f){ return T(f.label, HDR_EN[f.k] || f.label); }
 
 /* قاموس النصوص الثابتة في الصفحة (مفتاحه النص العربي مثل ما هو) */
 const EN = {
+  'الأرشيف': 'Archive',
+  'التحليل': 'Analysis',
+  'الفواتير': 'Invoices',
+  'اختر ملفات من جهازك': 'Choose files from your device',
+  'اختار ملفات من جهازك': 'Choose files from your device',
+  'اختر الوضع بنفسك': 'Pick the mode yourself',
+  'اختار الوضع بنفسك': 'Pick the mode yourself',
+
   /* فوتر: لينكات المجموعة */
   'أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد': 'Decision tools: seasonality, monthly report, sign-off log',
   'ذكاء الشركات، ٢٢ شركة نافسناها': 'Company intelligence: 22 competitors we studied',

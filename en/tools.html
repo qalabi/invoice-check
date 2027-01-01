@@ -184,13 +184,13 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card sheet hero" style="padding:26px 20px 22px">
       <div style="margin-bottom:14px">
         <h2 class="cardtitle" id="uploadTitle">ارفع ملفات الفواتير</h2>
-        <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكتر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
+        <div class="muted" style="font-size:13px" id="uploadSub">ملف أو أكثر، أو ملف فيه شيت لكل فاتورة. الأداة تفحص الأكواد والبيانات والحسابات، وتطلّع ورقة مراجعة تطبعها PDF.</div>
       </div>
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose invoice files">
         <div class="ic">↑</div>
         <h3 id="dropTitle">اسحب ملفات الفواتير هنا</h3>
-        <p id="dropSub">Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكتر من ملف مرة واحدة</p>
-        <button class="btn primary pick" id="pick" type="button">اختار ملفات من جهازك</button>
+        <p id="dropSub">Excel أو CSV أو XML أو JSON — xlsx / xls / csv / xml / json · أكثر من ملف مرة واحدة</p>
+        <button class="btn primary pick" id="pick" type="button">اختر ملفات من جهازك</button>
         <input type="file" id="file" accept=".xlsx,.xls,.csv,.pdf,.xml,.json,text/csv,text/xml,application/json,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" multiple hidden>
       </div>
       <div class="samples" id="samplesRow">
@@ -218,7 +218,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <input type="file" id="codesFile" accept=".xlsx,.xls,.csv" hidden>
         <button class="btn ghost sm" id="codesClear" type="button"><span class="i18n-ar">امسح القائمة</span><span class="i18n-en">Clear the list</span></button>
       </div>
-      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة بتتحفظ على جهازك فقط.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
+      <div class="muted" id="codesMsg" style="font-size:12.5px;margin-top:6px"><span class="i18n-ar">ملف فيه عمود كود وعمود وصف. الأداة تخبرك أي كود في الفاتورة غير مسجّل أو وصفه مختلف — والقائمة تُحفظ على جهازك فقط.</span><span class="i18n-en">A file with a code column and a description column. The tool shows which invoice codes are not registered or carry a different description — the list stays on your device.</span></div>
     </div>
 
   <!-- لماذا مدقق: أرقام من الأداة نفسها، لا يوجد رقم مقدّر -->
@@ -247,7 +247,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <span class="chip info" id="autoChip">تلقائي</span>
       <span class="muted" id="autoWhy" style="font-size:12.5px">ارفع الملف وسيختار الوضع المناسب تلقائيًا.</span>
       <div style="flex:1"></div>
-      <button class="btn ghost sm" id="btnModePanel" type="button">اختار الوضع بنفسك</button>
+      <button class="btn ghost sm" id="btnModePanel" type="button">اختر الوضع بنفسك</button>
     </div>
 <style>
 .secwrap-h b{font-size:16px}
@@ -386,7 +386,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <li><span class="n">3</span><span><b>التركيز</b> — العجز متجمّع في أي تصنيف أو مخزن، ونسبته من الإجمالي.</span></li>
         <li><span class="n">4</span><span><b>التسعير</b> — أصناف بتتباع تحت التكلفة، أسعار اتغيرت بشكل حاد، والهامش لكل صنف.</span></li>
         <li><span class="n">5</span><span><b>الموازنة</b> — الفعلي مقابل المخطط، وإجمالي العجز، والبنود التي عليها أكبر فرق.</span></li>
-        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ غير مفهومة، وكود بأكتر من اسم.</span></li>
+        <li><span class="n">6</span><span><b>أخطاء البيانات</b> — تكرار، خانات فاضية، كميات سالبة، تواريخ غير مفهومة، وكود بأكثر من اسم.</span></li>
       </ul>
       <div class="note" style="margin-top:12px">
         <div class="ni"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.05" fill="currentColor"/><rect x="9.15" y="8.9" width="1.7" height="5.6" rx=".85" fill="currentColor"/></svg></div>
@@ -412,7 +412,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <h2 class="sec">ما الذي نفحصه</h2>
       <ul class="checks">
         <li><span class="n">1</span><span><b>كود الصنف ناقص</b> — خانة الكود فاضية.</span></li>
-        <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكتر من سطر في نفس الفاتورة.</span></li>
+        <li><span class="n">2</span><span><b>كود مكرر</b> — نفس الكود في أكثر من سطر في نفس الفاتورة.</span></li>
         <li><span class="n">3</span><span><b>طول الكود</b> — غير مطابق لطول كود الصنف في معايير الفحص. <i class="pf">حسب الملف</i></span></li>
         <li><span class="n">4</span><span><b>رقم التحقق</b> — آخر خانة غير مطابقة لحساب رقم التحقق في معايير الفحص (GS1 أو Luhn). <i class="pf">حسب الملف</i></span></li>
         <li><span class="n">5</span><span><b>حروف أو رموز في الكود</b> — حرف O بدل صفر، مسافة، شرطة.</span></li>
@@ -456,7 +456,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
           <label>الشيت</label>
           <select id="sheetSel"></select>
         </div>
-        <button class="btn sm" id="btnOther" type="button">ملفات تانية</button>
+        <button class="btn sm" id="btnOther" type="button">ملفات أخرى</button>
       </div>
 
       <div class="subsec">
@@ -517,7 +517,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div class="card" id="cmpCard" style="margin-top:14px">
       <div class="toolbar"><h2 class="sec" id="cmpTitle">قارن بين فاتورتين</h2><div class="grow"></div></div>
       <div style="padding:12px 16px">
-        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختار نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود لا الترتيب، فلو الصفوف اتبدلت لا يوجد مشكلة.</div>
+        <div class="muted" id="cmpHint" style="margin-bottom:10px">اختر نسختين من نفس الفاتورة. المقارنة بتطابق السطور بالكود لا الترتيب، فلو الصفوف اتبدلت لا يوجد مشكلة.</div>
         <div class="toolbar" style="flex-wrap:wrap;gap:8px">
           <select id="cmpA"></select><select id="cmpB"></select>
           <button class="btn primary" id="cmpGo" type="button">قارن</button>
@@ -614,7 +614,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
       <button class="btn primary" data-go="review" type="button">اعمل ورقة المراجعة</button>
       <button class="btn" data-go="sheet" type="button">ارجع للفاتورة</button>
-      <button class="btn ghost" data-go="upload" type="button">افحص ملفات تانية</button>
+      <button class="btn ghost" data-go="upload" type="button">افحص ملفات أخرى</button>
     </div>
   </section>
 
@@ -1497,7 +1497,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
     <a class="acclink" href="https://qalabi.github.io/invoice-check/decision/">أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد</a>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/competitors/"><span class="i18n-ar">ذكاء الشركات — قارن نفسك بمنافسينك</span><span class="i18n-en">Company intelligence: see how you compare</span></a>
     <a class="acclink" href="https://qalabi.github.io/invoice-check/?mode=sav">حاسبة عائد الادخار</a>
-      <div style="flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap"><span data-i18n="مواقع تانية مننا:"><span class="i18n-ar">مواقع تانية مننا:</span><span class="i18n-en">Our other sites:</span></span><a class="acclink" href="https://sakina-7ur.pages.dev/"><span class="i18n-ar">سكينة</span><span class="i18n-en">Sakina</span></a><a class="acclink" href="https://naseej.pages.dev/"><span class="i18n-ar">نَسيج</span><span class="i18n-en">Naseej</span></a><a class="acclink" href="https://qalabi.github.io/books-forum/"><span class="i18n-ar">منتدى</span><span class="i18n-en">Forum</span></a><a class="acclink" href="https://qalabi.github.io/rifqa/"><span class="i18n-ar">رِفقة</span><span class="i18n-en">Rifqa</span></a><a class="acclink" href="https://qalabi.github.io/tabaqa/"><span class="i18n-ar">طبقة</span><span class="i18n-en">Tabaqa</span></a></div>
+      <div style="flex-basis:100%;display:flex;gap:10px;flex-wrap:wrap"><span data-i18n="مواقع أخرى مننا:"><span class="i18n-ar">مواقع أخرى مننا:</span><span class="i18n-en">Our other sites:</span></span><a class="acclink" href="https://sakina-7ur.pages.dev/"><span class="i18n-ar">سكينة</span><span class="i18n-en">Sakina</span></a><a class="acclink" href="https://naseej.pages.dev/"><span class="i18n-ar">نَسيج</span><span class="i18n-en">Naseej</span></a><a class="acclink" href="https://qalabi.github.io/books-forum/"><span class="i18n-ar">منتدى</span><span class="i18n-en">Forum</span></a><a class="acclink" href="https://qalabi.github.io/rifqa/"><span class="i18n-ar">رِفقة</span><span class="i18n-en">Rifqa</span></a><a class="acclink" href="https://qalabi.github.io/tabaqa/"><span class="i18n-ar">طبقة</span><span class="i18n-en">Tabaqa</span></a></div>
 
     <div id="masar-mail" style="flex-basis:100%;margin-top:14px"></div>
 <br><a href="https://qalabi.github.io/masar/account.html" style="color:inherit;font-weight:600">حسابك في كل المواقع</a></footer>
