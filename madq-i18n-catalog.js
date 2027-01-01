@@ -2703,6 +2703,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Impossible de copier",
     "ثقة القراءة: ": "Confiance de lecture : ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Tous les champs sont visibles — vérifiez-les avant le contrôle.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq est un outil qui vérifie vos fichiers et vos factures avant l'envoi, et calcule chaque chiffre à partir de votre propre fichier.",
   },
   es: {
     "فواتير الشحن": "Facturas de flete",
@@ -5406,6 +5407,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "No se pudo copiar",
     "ثقة القراءة: ": "Confianza de lectura: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Todos los campos están visibles — revíselos antes de la comprobación.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq es una herramienta que revisa sus archivos y facturas antes de enviarlos, y calcula cada cifra desde su propio archivo.",
   },
   de: {
     "فواتير الشحن": "Fracht-Rechnungen",
@@ -8110,6 +8112,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Kopieren nicht möglich",
     "ثقة القراءة: ": "Lese-Sicherheit: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Alle Felder sind sichtbar — prüfen Sie sie vor der Kontrolle.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq ist ein Werkzeug, das Ihre Dateien und Rechnungen vor dem Versand prüft und jede Zahl aus Ihrer eigenen Datei berechnet.",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
@@ -10813,6 +10816,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Não foi possível copiar",
     "ثقة القراءة: ": "Confiança de leitura: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Todos os campos estão visíveis — reveja-os antes da verificação.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq é uma ferramenta que verifica os seus ficheiros e faturas antes do envio, e calcula cada número a partir do seu próprio ficheiro.",
   },
   ru: {
     "فواتير الشحن": "Счета за фрахт",
@@ -13516,6 +13520,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Не удалось скопировать",
     "ثقة القراءة: ": "Уверенность чтения: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Все поля видны — проверьте их перед проверкой.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq — инструмент, который проверяет ваши файлы и счета перед отправкой и вычисляет каждую цифру из вашего собственного файла.",
   },
   zh: {
     "فواتير الشحن": "运费账单",
@@ -16219,6 +16224,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "无法复制",
     "ثقة القراءة: ": "读取置信度：",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "所有字段都可见 — 检查前请核对。",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq 是一款在发送前检查您的文件和发票的工具，每个数字都从您自己的文件中计算得出。",
   },
   hi: {
     "فواتير الشحن": "फ़्रेट चालान",
@@ -18922,6 +18928,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "प्रतिलिपि नहीं बन सकी",
     "ثقة القراءة: ": "पठन विश्वास: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "सभी फ़ील्ड दिख रहे हैं — जाँच से पहले उन्हें देखें।",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq एक ऐसा उपकरण है जो भेजने से पहले आपकी फ़ाइलों और बीजकों की जाँच करता है और हर संख्या आपकी अपनी फ़ाइल से निकालता है।",
   },
   id: {
     "فواتير الشحن": "Faktur pengiriman",
@@ -21625,6 +21632,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Tidak dapat menyalin",
     "ثقة القراءة: ": "Keyakinan bacaan: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Semua kolom terlihat — tinjau sebelum pemeriksaan.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq adalah alat yang memeriksa berkas dan faktur Anda sebelum dikirim, dan menghitung setiap angka dari berkas Anda sendiri.",
   },
   tr: {
     "فواتير الشحن": "Navlun faturaları",
@@ -24328,6 +24336,7 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "Kopyalanamadı",
     "ثقة القراءة: ": "Okuma güveni: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "Tüm alanlar görünür — denetimden önce gözden geçirin.",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq, dosyalarınızı ve faturalarınızı göndermeden önce denetleyen ve her sayıyı kendi dosyanızdan hesaplayan bir araçtır.",
   },
   ur: {
     "فواتير الشحن": "مال بردار بل",
@@ -27031,5 +27040,6 @@ window.MQ_I18N_CATALOG = {
     "مقدرتش أنسخ": "نقل نہ ہو سکی",
     "ثقة القراءة: ": "پڑھائی کا اعتماد: ",
     "كل الحقول ظاهرة — راجعها قبل الفحص.": "تمام فیلڈز نظر آ رہے ہیں — جانچ سے پہلے انہیں دیکھیں۔",
+    "مدقّق أداة تفحص ملفاتك وفواتيرك قبل الإرسال، وتحسب كل رقم من ملفك نفسه.": "Mudaqqiq ایک ایسا آلہ ہے جو بھیجنے سے پہلے آپ کی فائلوں اور انوائس کی جانچ کرتا ہے اور ہر عدد آپ کی اپنی فائل سے نکالتا ہے۔",
   },
 };
