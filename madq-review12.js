@@ -61,10 +61,10 @@
     d.id = 'ocReview12';
     d.setAttribute('style', 'margin:18px auto;max-width:760px;padding:22px 24px;border:1px solid var(--line,#e3e6ee);border-radius:14px;background:#fff');
     d.innerHTML =
-      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهر لفواتير عملائك', 'Check the last 12 months of your clients invoices')) + '</h2>'
+      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهر لفواتير عملائك — مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
       + '<p style="margin:0 0 14px;line-height:1.7;color:#39425a">' + esc(T(
-        'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة اللي محدش سجّلها، وتغيّر بيانات بنك الموردين. ١٤٩ دولار، مقابل تقرير. مفيش التزام بعده.',
-        'One review that finds duplicate payments, credit notes nobody logged, and changed supplier bank details. $149, for a report. No commitment after it.')) + '</p>'
+        'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة اللي محدش سجّلها، وتغيّر بيانات بنك الموردين.',
+        'One review that finds duplicate payments, credit notes nobody logged, and changed supplier bank details.')) + '</p>'
       + '<button class="btn primary" id="ocR12Open" type="button">' + esc(T('اطلب مراجعة ١٢ شهر', 'Request a 12-month review')) + '</button>'
       + '<form id="ocR12Form" hidden style="margin-top:16px;display:grid;gap:10px;max-width:520px">'
       + '  <label>' + esc(T('إيميلك', 'Your email')) + ' <span style="color:#a33">*</span>'
@@ -82,9 +82,8 @@
       + '</form>'
       + '<div id="ocR12Done" hidden style="margin-top:14px;line-height:1.8">'
       + '  <p style="margin:0 0 6px;font-weight:600">' + esc(T('وصلنا. بنرد في يوم عمل واحد.', 'We have it. We reply within one working day.')) + '</p>'
-      + '  <p style="margin:0 0 6px">' + esc(T('المراجعة ١٤٩ دولار، لمرة واحدة، وبتاخد ٥ أيام عمل من يوم ما توصلنا الملفات.', 'The review is $149, once, and takes 5 working days from the day your files reach us.')) + '</p>'
+      + '  <p style="margin:0 0 6px">' + esc(T('المراجعة مجانية: آخر ١٢ شهر فواتير، وبتاخد ٥ أيام عمل من يوم ما توصلنا الملفات.', 'The review is free: the last 12 months of invoices, and it takes 5 working days from the day your files reach us.')) + '</p>'
       + '  <p style="margin:0 0 6px">' + esc(T('بتستلم: المدفوعات المكررة، الإشعارات الدائنة اللي مش متسجلة، تغيّرات بيانات بنك الموردين، وفروق الأسعار. كل بند بمبلغه ومرجعه في ملفك.', 'You get: duplicate payments, credit notes nobody logged, changed supplier bank details, and price gaps. Every item with its amount and its reference in your file.')) + '</p>'
-      + '  <p style="margin:0">' + esc(T('بتستلم التقرير، وتقرر بعدها. مفيش التزام.', 'You get the report, then decide. No commitment.')) + '</p>'
       + '</div>';
     return d;
   }
