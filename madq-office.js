@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "8";
+  var OC_VER = "9";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -23,6 +23,7 @@
   var MISSING = [];       /* ملفات في الرفع لم تصبح فاتورة */
   var EXTRAS = [];        /* كشوف حساب ومصروفات مقروءة من الملفات نفسها */
   var UP_OBJ = [];        /* كائنات الملفات في آخر رفع */
+  var SAVED = null;       /* نسخة محفوظة مفتوحة من السجل */
   var booted = false;
 
   /* ---------- نص ---------- */
@@ -563,6 +564,7 @@
 
   function open() {
     if (!document.getElementById('s-client')) return;
+    SAVED = null;
     var S = G.S;
     if (!S.invoices || !S.invoices.length) {
       var ok = confirm(tr('لا توجد فواتير بعد. ارفع ملفات العميل أولًا ثم اضغط «افحص الكل». هل تريد الانتقال إلى الرفع؟', 'There are no invoices yet. Upload the client files and press “Check all”. Go to the upload screen?'));
@@ -607,6 +609,16 @@
     var c = clients()[g.key] || {};
     if (cn && document.activeElement !== cn) cn.value = c.label || g.name || '';
     if (cm && document.activeElement !== cm) cm.value = c.email || '';
+    if (SAVED && SAVED.html) {
+      document.getElementById('ocPaper').innerHTML =
+        '<div class="oc-saved noprint">' + h(tr('نسخة محفوظة من السجل — ', 'Saved copy from the register — ')) + h(SAVED.ts)
+        + ' <button class="btn ghost sm" id="ocSavedBack" type="button">' + h(tr('ارجع للتقرير الحالي', 'Back to the current report')) + '</button></div>'
+        + SAVED.html;
+      var bk = document.getElementById('ocSavedBack');
+      if (bk) bk.onclick = function () { SAVED = null; render(); };
+      fillSettings(); renderReg();
+      return;
+    }
     document.getElementById('ocPaper').innerHTML = reportHTML(g, true);
     var allBtn = document.getElementById('ocPdfAll');
     if (allBtn) allBtn.style.display = gs.length > 1 ? '' : 'none';
@@ -791,8 +803,11 @@
       all.push({
         sig: sig, ts: todayHuman(), client: c.label || g.name || tr('بدون اسم عميل', 'No customer name'),
         email: c.email || '', invoices: st.checked.length, notes: st.notes, files: st.files,
-        status: how === 'mail' ? 'sent' : 'pending'
+        status: how === 'mail' ? 'sent' : 'pending',
+        html: reportHTML(g, true)
       });
+      /* نحفظ آخر ٤٠ نسخة بنصّها؛ الأقدم يفضل سطره بلا نص حتى لا تمتلئ ذاكرة المتصفح */
+      all.forEach(function (r, idx) { if (idx < all.length - 40) delete r.html; });
       write(LS_REPORTS, all.slice(-100));
     } else if (how === 'mail') {
       found.status = 'sent'; found.sentAt = todayHuman();
@@ -811,8 +826,16 @@
       + all.slice(0, 20).map(function (r, i) {
         return '<tr><td>' + h(r.client) + '</td><td class="frnum">' + h(r.ts) + '</td><td class="frnum">' + r.invoices + '</td><td class="frnum">' + r.notes + '</td>'
           + '<td>' + (r.status === 'sent' ? '<span class="chip ok">' + h(tr('أُرسل', 'Sent')) + '</span>' : '<span class="chip warn">' + h(tr('لم يُرسل', 'Not sent')) + '</span>') + '</td>'
-          + '<td><button class="btn ghost sm" data-reg="' + h(r.sig) + '" type="button">' + (r.status === 'sent' ? h(tr('رجّعه', 'Mark unsent')) : h(tr('تم الإرسال', 'Mark sent'))) + '</button></td></tr>';
+          + '<td><button class="btn ghost sm" data-reg="' + h(r.sig) + '" type="button">' + (r.status === 'sent' ? h(tr('رجّعه', 'Mark unsent')) : h(tr('تم الإرسال', 'Mark sent'))) + '</button> '
+          + (r.html ? '<button class="btn sm" data-open="' + h(r.sig) + '" type="button">' + h(tr('افتح النسخة', 'Open the copy')) + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table>';
+    box.querySelectorAll('button[data-open]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var sig = b.getAttribute('data-open'), all2 = reports();
+        for (var i = 0; i < all2.length; i++) if (all2[i].sig === sig && all2[i].html) { SAVED = all2[i]; break; }
+        render();
+      });
+    });
     box.querySelectorAll('button[data-reg]').forEach(function (b) {
       b.addEventListener('click', function () {
         var all2 = reports(), s = b.getAttribute('data-reg');
@@ -880,6 +903,8 @@
         '.oc-ul li{margin:2px 0}',
         '.oc-t td{font-size:12px}',
         '#ocPaper .mini td{vertical-align:top}',
+        '.oc-saved{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;background:#FBF7EE;border:1px solid #EADFC6;border-radius:8px;padding:8px 12px;margin:0 0 10px}',
+        '@media print{.oc-saved{display:none!important}}',
         '@media print{.oc-inv{page-break-inside:avoid;break-inside:avoid;margin:6px 0 10px}',
         '@media print{.oc-t td{padding:3px 6px;font-size:11.5px}.oc-t th{padding:3px 6px}}',
         '@media print{#ocPaper h3.pt{margin:10px 0 4px}.oc-lead{margin:2px 0 8px}.oc-ok{padding:4px 8px}}'
@@ -888,7 +913,7 @@
     }
     /* الأحداث */
     var selEl = document.getElementById('ocSel');
-    if (selEl) selEl.addEventListener('change', function () { sel = selEl.value; render(); });
+    if (selEl) selEl.addEventListener('change', function () { sel = selEl.value; SAVED = null; render(); });
     var cn = document.getElementById('ocClientName');
     if (cn) cn.addEventListener('change', function () {
       var g = curGroup(); if (!g) return;
