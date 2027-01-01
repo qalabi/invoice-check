@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "12";
+  var OC_VER = "13";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -117,6 +117,32 @@
     return id ? branchById(id) : null;
   }
   function saveOffice(o) { write(LS_OFFICE, o); }
+  var LS_REFS = 'madq:refs:v1';
+  function refs() { var r = read(LS_REFS, {}); return (r && typeof r === 'object') ? r : {}; }
+  function sigOf(g) {
+    var st = groupStats(g);
+    return g.key + '|' + todayISO() + '|' + st.checked.map(function (i) { return i.hdr.invoiceNo || i.fileName; }).join(',');
+  }
+  /* مرجع ثابت لنفس التقرير (نفس العميل ونفس الملفات ونفس اليوم)، ويُخصَّص مرة واحدة فقط. */
+  function refFor(g) {
+    var all = refs(), sig = sigOf(g);
+    if (all[sig] && all[sig].ref) return all[sig];
+    var day = 'OC-' + todayISO().replace(/-/g, '');
+    var seq = 0;
+    Object.keys(all).forEach(function (k) { if (String(all[k].ref || '').indexOf(day + '-') === 0) seq++; });
+    all[sig] = { ref: day + '-' + String(seq + 1).padStart(2, '0'), copies: 0 };
+    write(LS_REFS, all);
+    return all[sig];
+  }
+  function bumpCopy(g) {
+    var all = refs(), sig = sigOf(g);
+    if (!all[sig]) refFor(g);
+    all = refs();
+    all[sig] = all[sig] || { ref: '', copies: 0 };
+    all[sig].copies = (all[sig].copies || 0) + 1;
+    write(LS_REFS, all);
+    return all[sig];
+  }
   function clients() { var c = read(LS_CLIENTS, {}); return (c && typeof c === 'object') ? c : {}; }
   function reports() { var r = read(LS_REPORTS, []); return Array.isArray(r) ? r : []; }
 
@@ -461,9 +487,9 @@
   function reportHTML(g, withExtras) {
     var S = G.S, o = office(), st = groupStats(g);
     var cname = (clients()[g.key] && clients()[g.key].label) || g.name || tr('بدون اسم عميل في الملف', 'No customer name in the file');
-    var today = todayISO(), seq = 1;
-    reports().forEach(function (r) { if (String(r.ts || '').indexOf(today) === 0) seq++; });
-    var repNo = 'OC-' + today.replace(/-/g, '') + '-' + String(seq).padStart(2, '0');
+    var refObj = refFor(g);
+    var repNo = refObj.ref;
+    var copyNote = refObj.copies > 0 ? tr(' · نسخة {n}', ' · copy {n}').replace('{n}', String(refObj.copies + 1)) : '';
     var verdict = st.checked.length === 0
       ? tr('لا توجد فاتورة مفحوصة بعد لهذا العميل.', 'No checked invoice for this client yet.')
       : (st.notes === 0
@@ -530,7 +556,7 @@
     return ''
       + '<div class="ph oc-ph">'
       + '  <div><h1>' + h(tr('تقرير فحص ملفات', 'File check report')) + '</h1>'
-      + '    <div class="ref">' + h(tr('مرجع التقرير', 'Report reference')) + ' <span class="num">' + h(repNo) + '</span> · ' + h(tr('تاريخ التقرير', 'Report date')) + ' ' + h(todayHuman()) + '</div></div>'
+      + '    <div class="ref">' + h(tr('مرجع التقرير', 'Report reference')) + ' <span class="num">' + h(repNo) + '</span>' + h(copyNote) + ' · ' + h(tr('تاريخ التقرير', 'Report date')) + ' ' + h(todayHuman()) + '</div></div>'
       + '  <div class="oc-office">' + logo + '<div class="oc-office-n">' + h(officeName) + '</div>'
       + (contact ? '<div class="oc-office-c">' + h(contact) + '</div>' : '') + brLines + '</div>'
       + '</div>'
@@ -864,7 +890,7 @@
     window.addEventListener('afterprint', restore);
     setTimeout(function () {
       try { window.print(); } catch (e) {}
-      setTimeout(function () { restore(); host.remove(); }, 1800);
+      setTimeout(function () { restore(); host.remove(); try { render(); } catch (e) {} }, 1800);
     }, 60);
   }
 
@@ -873,7 +899,7 @@
     window.addEventListener('afterprint', restore);
     setTimeout(function () {
       try { window.print(); } catch (e) {}
-      setTimeout(restore, 1500);
+      setTimeout(function () { restore(); try { render(); } catch (e) {} }, 1500);
     }, 50);
   }
 
@@ -883,7 +909,9 @@
     if (!st.checked.length) return;
     var c = clients()[g.key] || {};
     var all = reports();
-    var sig = g.key + '|' + todayISO() + '|' + st.checked.map(function (i) { return i.hdr.invoiceNo || i.fileName; }).join(',');
+    var sig = sigOf(g);
+    var htmlNow = reportHTML(g, true);
+    var refObj = bumpCopy(g);
     var found = null;
     for (var i = all.length - 1; i >= 0; i--) if (all[i].sig === sig) { found = all[i]; break; }
     if (!found) {
@@ -891,8 +919,8 @@
         sig: sig, ts: todayHuman(), client: c.label || g.name || tr('بدون اسم عميل', 'No customer name'),
         email: c.email || '', invoices: st.checked.length, notes: st.notes, files: st.files,
         status: how === 'mail' ? 'sent' : 'pending',
-        branch: (branchFor(g) || {}).name || '',
-        html: reportHTML(g, true)
+        branch: (branchFor(g) || {}).name || '', ref: refObj.ref,
+        html: htmlNow
       });
       /* نحفظ آخر ٤٠ نسخة بنصّها؛ الأقدم يفضل سطره بلا نص حتى لا تمتلئ ذاكرة المتصفح */
       all.forEach(function (r, idx) { if (idx < all.length - 40) delete r.html; });
@@ -1132,6 +1160,7 @@
     open: open, office: office,
     message: function () { var g = curGroup(); return g ? messageText(g) : null; },
     hideForPrint: hideForPrint, buildAll: buildAll,
+    issue: function () { var g = curGroup(); if (!g) return null; record(g, 'pdf'); render(); return refs(); },
     debug: function () { return { up: UP_FILES.slice(), missing: MISSING.slice(), err: LAST_ERR, invoices: (G.S.invoices || []).map(function (i) { return i.fileName; }) }; }
   };
 })();
