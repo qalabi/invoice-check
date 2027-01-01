@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "13";
+  var OC_VER = "14";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -121,7 +121,8 @@
   function refs() { var r = read(LS_REFS, {}); return (r && typeof r === 'object') ? r : {}; }
   function sigOf(g) {
     var st = groupStats(g);
-    return g.key + '|' + todayISO() + '|' + st.checked.map(function (i) { return i.hdr.invoiceNo || i.fileName; }).join(',');
+    var b = branchFor(g);
+    return g.key + '|' + todayISO() + '|' + (b ? b.id : '') + '|' + st.checked.map(function (i) { return i.hdr.invoiceNo || i.fileName; }).join(',');
   }
   /* مرجع ثابت لنفس التقرير (نفس العميل ونفس الملفات ونفس اليوم)، ويُخصَّص مرة واحدة فقط. */
   function refFor(g) {
