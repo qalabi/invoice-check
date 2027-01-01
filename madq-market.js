@@ -170,7 +170,7 @@
         lines.push(num(st.bad) + ' with an error (' + pctTxt + ')');
       }
     }
-    if (st.top) lines.push(isAr() ? 'أكتر خطأ متكرر: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')' : 'Most repeated: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')');
+    if (st.top) lines.push(isAr() ? 'أكثر خطأ تكرارًا: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')' : 'Most repeated: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')');
     if (st.topSheet) lines.push(T('أعلى تركيز للأخطاء: ' + st.topSheet, 'Most errors in: ' + st.topSheet));
 
     d.innerHTML =
@@ -178,7 +178,7 @@
       + '<ul style="margin:0 0 10px;padding-inline-start:20px;line-height:1.9">'
       + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('')
       + '</ul>'
-      + '<div style="font-weight:600;margin-bottom:14px">' + esc(T('ده ملفك. مفيش مقارنة بغيره لسه.', 'This is your file. There is no comparison with others yet.')) + '</div>'
+      + '<div style="font-weight:600;margin-bottom:14px">' + esc(T('هذا ملفك، ولا مقارنة بغيره بعد.', 'This is your file. There is no comparison with others yet.')) + '</div>'
     return d;
   }
 

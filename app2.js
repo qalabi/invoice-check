@@ -280,12 +280,12 @@
   document.head.appendChild(s);
   /* عرض «مراجعة ١٢ شهر» — وحدة منفصلة، مش محتاجة وحدة التقرير */
   var r = document.createElement('script');
-  r.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-review12.js?v=9313e746');
+  r.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-review12.js?v=b98cd869');
   r.async = false;
   document.head.appendChild(r);
   /* «ملفك في سطور» + اختيار الموافقة على استخدام النتيجة مجهولة */
   var mk = document.createElement('script');
-  mk.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-market.js?v=bb86616b');
+  mk.src = src.replace(/madq-office\.js[^\/]*$/, 'madq-market.js?v=7b567ae5');
   mk.async = false;
   document.head.appendChild(mk);
 })();

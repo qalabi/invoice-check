@@ -61,7 +61,7 @@
     d.id = 'ocReview12';
     d.setAttribute('style', 'margin:18px auto;max-width:760px;padding:22px 24px;border:1px solid var(--line,#e3e6ee);border-radius:14px;background:#fff');
     d.innerHTML =
-      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهر لفواتير عملائك — مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
+      '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهرًا من فواتير عملائك — مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
       + '<p style="margin:0 0 14px;line-height:1.7;color:#39425a">' + esc(T(
         'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة اللي محدش سجّلها، وتغيّر بيانات بنك الموردين.',
         'One review that finds duplicate payments, credit notes nobody logged, and changed supplier bank details.')) + '</p>'
