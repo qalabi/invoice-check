@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "6";
+  var OC_VER = "7";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -81,7 +81,7 @@
     var t = String(f.type || '');
     var m = CLIENT_FIX[t] || (t.indexOf('الضريبة غير') === 0 ? ['صحّح مبلغ الضريبة ليطابق النسبة المتفق عليها.', 'Correct the VAT amount so it matches the agreed rate.'] : null);
     if (!m) return f.fix || '';
-    var base = G.isEN() ? m[1] : m[0];
+    var base = tr(m[0], m[1]);
     var v = /:\s*([0-9A-Za-z][0-9A-Za-z\-]{3,})/.exec(String(f.fix || ''));
     if (v) base += ' ' + tr('القيمة الصحيحة:', 'Correct value:') + ' ' + v[1];
     return base;
