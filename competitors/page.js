@@ -107,7 +107,7 @@
     var ol = el('ol');
     items.forEach(function (it) {
       var li = el('li');
-      li.appendChild(el('b', null, lang === 'ar' ? it.ar : it.en));
+      li.appendChild(el('b', null, trCat(it.ar, it.en)));
       if (withWho) { var wv = field(it, 'who'); if (wv) li.appendChild(el('span', 'who', wv)); }
       ol.appendChild(li);
     });
@@ -124,7 +124,7 @@
     var ol = el('ol');
     M.gaps.forEach(function (g) {
       var li = el('li');
-      li.appendChild(el('b', null, lang === 'ar' ? g.ar : g.en));
+      li.appendChild(el('b', null, trCat(g.ar, g.en)));
       li.appendChild(document.createTextNode(' '));
       li.appendChild(chip(g.st));
       ol.appendChild(li);
@@ -137,7 +137,7 @@
     var nav = document.getElementById('jump');
     nav.textContent = '';
     M.groups.forEach(function (g) {
-      var a = el('a', null, lang === 'ar' ? g.ar : g.en);
+      var a = el('a', null, trCat(g.ar, g.en));
       a.href = '#' + g.id;
       nav.appendChild(a);
     });
@@ -152,10 +152,10 @@
       var sec = el('section', 'grp');
       sec.id = g.id;
       var h = el('div', 'grph');
-      h.appendChild(el('h2', null, lang === 'ar' ? g.ar : g.en));
+      h.appendChild(el('h2', null, trCat(g.ar, g.en)));
       h.appendChild(el('span', 'cnt', list.length + ' ' + L.comp));
       sec.appendChild(h);
-      sec.appendChild(el('p', 'grpd', lang === 'ar' ? g.d_ar : g.d_en));
+      sec.appendChild(el('p', 'grpd', trCat(g.d_ar, g.d_en)));
       var cards = el('div', 'cards');
       list.forEach(function (c) { cards.appendChild(card(c)); });
       sec.appendChild(cards);
@@ -167,14 +167,14 @@
     var d = el('article', 'card' + (c.hot ? ' hot' : '') + (c.self ? ' selfc' : ''));
     d.id = 'c-' + c.id;
     var head = el('div', 'ch');
-    head.appendChild(el('span', 'nm', lang === 'ar' ? c.ar : c.en));
+    head.appendChild(el('span', 'nm', trCat(c.ar, c.en)));
     if (c.hot) head.appendChild(el('span', 'badge', L.hot));
     if (c.self) head.appendChild(el('span', 'badge selfb', L.ours));
     d.appendChild(head);
 
     var ex = el('p', 'exc');
     ex.appendChild(el('b', null, L.excels + ': '));
-    ex.appendChild(document.createTextNode(lang === 'ar' ? c.exc_ar : c.exc_en));
+    ex.appendChild(document.createTextNode(trCat(c.exc_ar, c.exc_en)));
     d.appendChild(ex);
 
     var facts = el('ul', 'facts');
@@ -184,7 +184,7 @@
         f.mark === 'wn' ? '⚠️' : f.mark === 'qs' ? '❓' : '✅');
       li.appendChild(mk);
       var wrap = el('span');
-      wrap.appendChild(document.createTextNode((lang === 'ar' ? f.ar : f.en) + ' '));
+      wrap.appendChild(document.createTextNode((trCat(f.ar, f.en)) + ' '));
       var a = el('a', null, '[' + (f.lbl || L.src) + ']');
       a.href = f.src; a.target = '_blank'; a.rel = 'noopener nofollow';
       wrap.appendChild(a);
@@ -193,7 +193,7 @@
     });
     d.appendChild(facts);
 
-    var imgNote = lang === 'ar' ? c.img_ar : c.img_en;
+    var imgNote = trCat(c.img_ar, c.img_en);
     if (imgNote) {
       var im = el('p', 'imgnote');
       im.appendChild(el('b', null, L.fromFile + ': '));
@@ -221,7 +221,7 @@
       var tu = el('ul');
       c.take.forEach(function (t) {
         var li = el('li');
-        li.appendChild(el('span', null, lang === 'ar' ? t.ar : t.en));
+        li.appendChild(el('span', null, trCat(t.ar, t.en)));
         li.appendChild(chip(t.st, t));
         tu.appendChild(li);
       });
@@ -246,7 +246,7 @@
       var row = el('div', 's');
       var names = seen[url].map(function (id) {
         var c = C.filter(function (x) { return x.id === id; })[0];
-        return c ? (lang === 'ar' ? c.ar : c.en) : id;
+        return c ? (trCat(c.ar, c.en)) : id;
       });
       row.appendChild(el('span', 'co', names.join(' · ')));
       var a = el('a', null, url.replace(/^https?:\/\//, ''));
