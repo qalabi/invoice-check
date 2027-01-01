@@ -268,7 +268,7 @@
   window.__mqOfficeLoaded = 1;
   var src = '';
   try { if (document.currentScript && document.currentScript.src) src = document.currentScript.src; } catch (e) {}
-  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=14') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=14';
+  src = src ? src.replace(/app2\.js[^\/]*$/, 'madq-office.js?v=15') : 'https://qalabi.github.io/invoice-check/madq-office.js?v=15';
   var s = document.createElement('script');
   s.src = src;
   s.async = false;

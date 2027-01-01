@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "14";
+  var OC_VER = "15";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -124,20 +124,24 @@
     var b = branchFor(g);
     return g.key + '|' + todayISO() + '|' + (b ? b.id : '') + '|' + st.checked.map(function (i) { return i.hdr.invoiceNo || i.fileName; }).join(',');
   }
-  /* مرجع ثابت لنفس التقرير (نفس العميل ونفس الملفات ونفس اليوم)، ويُخصَّص مرة واحدة فقط. */
-  function refFor(g) {
+  /* مرجع ثابت لنفس التقرير (نفس العميل ونفس الملفات ونفس اليوم ونفس الفرع).
+     يُخصَّص فعليًا وقت الإصدار فقط؛ العرض على الشاشة يعرض الرقم التالي بلا حجز،
+     حتى لا تستهلك المراجعةُ أرقامًا لم تُطبع. */
+  function refFor(g, allocate) {
     var all = refs(), sig = sigOf(g);
     if (all[sig] && all[sig].ref) return all[sig];
     var day = 'OC-' + todayISO().replace(/-/g, '');
     var seq = 0;
     Object.keys(all).forEach(function (k) { if (String(all[k].ref || '').indexOf(day + '-') === 0) seq++; });
-    all[sig] = { ref: day + '-' + String(seq + 1).padStart(2, '0'), copies: 0 };
+    var next = { ref: day + '-' + String(seq + 1).padStart(2, '0'), copies: 0 };
+    if (!allocate) return next;
+    all[sig] = next;
     write(LS_REFS, all);
     return all[sig];
   }
   function bumpCopy(g) {
     var all = refs(), sig = sigOf(g);
-    if (!all[sig]) refFor(g);
+    if (!all[sig]) refFor(g, true);
     all = refs();
     all[sig] = all[sig] || { ref: '', copies: 0 };
     all[sig].copies = (all[sig].copies || 0) + 1;
