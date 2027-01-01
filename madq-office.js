@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "27";
+  var OC_VER = "28";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -513,10 +513,10 @@
     return out;
   }
 
-  function reportHTML(g, withExtras) {
+  function reportHTML(g, withExtras, allocate) {
     var S = G.S, o = office(), st = groupStats(g);
     var cname = (clients()[g.key] && clients()[g.key].label) || g.name || tr('بدون اسم عميل في الملف', 'No customer name in the file');
-    var refObj = refFor(g);
+    var refObj = refFor(g, !!allocate);
     var repNo = refObj.ref;
     var copyNote = refObj.copies > 0 ? tr(' · نسخة {n}', ' · copy {n}').replace('{n}', String(refObj.copies + 1)) : '';
     var verdict = st.checked.length === 0
@@ -945,7 +945,7 @@
     host.className = 'paper';
     host.setAttribute('style', 'background:#fff');
     host.innerHTML = gs.map(function (g, i) {
-      return '<div class="oc-one"' + (i ? ' style="page-break-before:always;break-before:page"' : '') + '>' + reportHTML(g, g.key === sel) + '</div>';
+      return '<div class="oc-one"' + (i ? ' style="page-break-before:always;break-before:page"' : '') + '>' + reportHTML(g, g.key === sel, true) + '</div>';
     }).join('');
     document.body.appendChild(host);
     gs.forEach(function (g) { record(g, 'pdf'); });
