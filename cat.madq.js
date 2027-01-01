@@ -203,3 +203,23 @@ window.MADQ_CAT = {
     "الفواتير": "انوائس"
   }
 };
+
+/* نكمّل الكتالوج المشترك بما ينقصه فقط — لا نستبدل ترجمة موجودة.
+   الكتالوج الإنجليزي (MQ_I18N_EN) مش موجود في الموقع أصلًا، وده سبب بقاء
+   بنود القائمة عربية على الصفحات الإنجليزية. */
+(function () {
+  var C = window.MADQ_CAT || {};
+  try {
+    window.MQ_I18N_EN = window.MQ_I18N_EN || {};
+    var en = C.en || {};
+    for (var k in en) if (!(k in window.MQ_I18N_EN)) window.MQ_I18N_EN[k] = en[k];
+  } catch (e) {}
+  try {
+    window.MQ_I18N_CATALOG = window.MQ_I18N_CATALOG || {};
+    for (var lang in C) {
+      if (lang === 'en') continue;
+      var box = window.MQ_I18N_CATALOG[lang] = window.MQ_I18N_CATALOG[lang] || {};
+      for (var key in C[lang]) if (!(key in box)) box[key] = C[lang][key];
+    }
+  } catch (e) {}
+})();

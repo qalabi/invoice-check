@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "21";
+  var OC_VER = "22";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -1232,14 +1232,6 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', patchStatic);
   setTimeout(patchStatic, 900);
   setTimeout(patchStatic, 2600);
-  try {
-    var obsT = null, obs = new MutationObserver(function () {
-      if (obsT) clearTimeout(obsT);
-      obsT = setTimeout(patchStatic, 150);
-    });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    setTimeout(function () { try { obs.disconnect(); } catch (e) {} }, 30000);
-  } catch (e) {}
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
