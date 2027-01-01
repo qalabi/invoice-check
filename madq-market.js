@@ -182,6 +182,30 @@
     return d;
   }
 
+
+  /* نموذج تقرير قبل الرفع: المكتب يشوف اللي هياخده قبل ما يسلّم أي ملف. */
+  function sampleCard() {
+    var d = document.createElement('section');
+    d.className = 'card';
+    d.id = 'ocSample';
+    d.setAttribute('style', 'margin:0 auto 14px;max-width:820px;padding:18px 20px;border:1px solid #e3e6ee;border-radius:14px;background:#fff');
+    d.innerHTML =
+      '<div style="font-size:13px;color:#5b6678;margin-bottom:8px">' + esc(T('مدقّق أداة من مجموعة مسار. الملفات تُقرأ في متصفحك ولا تُرفع لأي سيرفر.', 'Mudaqqiq is a Masar Group tool. Files are read in your browser and are not uploaded to any server.')) + '</div>'
+      + '<div style="font-weight:600;margin-bottom:10px">' + esc(T('شوف تقرير جاهز قبل ما ترفع', 'See a finished report before you upload')) + '</div>'
+      + '<a class="btn" id="ocSampleOpen" href="madq-sample-report.pdf" target="_blank" rel="noopener">' + esc(T('افتح نموذج التقرير', 'Open the sample report')) + '</a> '
+      + '<a class="btn ghost" id="ocSampleDl" href="madq-sample-report.pdf" download>' + esc(T('تحميل النموذج (PDF)', 'Download the sample (PDF)')) + '</a>'
+      + '<div style="font-size:12.5px;color:#5b6678;margin-top:8px">' + esc(T('ثلاث فواتير وهمية، فيها أخطاء حقيقية: مبلغ سطر غير مطابق، رقم ضريبي ناقص، وبند مكرر.', 'Three made-up invoices with real errors: a line total that does not match, a missing tax number, and a repeated line.')) + '</div>';
+    return d;
+  }
+  function mountSample() {
+    if (document.getElementById('ocSample')) return;
+    var host = document.getElementById('s-upload');
+    if (!host) return;
+    var box = sampleCard();
+    if (host.parentNode && host.parentNode.insertBefore) host.parentNode.insertBefore(box, host);
+    else if (host.insertBefore) host.insertBefore(box, host.firstChild);
+  }
+
   function mount() {
     var st = stats();
     if (!st.invoices) { var old = document.getElementById('ocMarket'); if (old) old.remove(); return; }
@@ -196,7 +220,7 @@
     if (host.insertBefore) host.insertBefore(box, host.firstChild); else host.appendChild(box);
   }
 
-  function boot() { try { mount(); } catch (e) {} }
+  function boot() { try { mountSample(); } catch (e) {} try { mount(); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   setTimeout(boot, 1500);
