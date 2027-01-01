@@ -76,12 +76,12 @@
       + '  <label>' + esc(T('فواتير عملائك بتطلع من إيه؟', 'Where do your clients invoices come from?'))
       + '    <select id="ocR12System" style="width:100%;padding:9px 10px;border:1px solid #cfd6e4;border-radius:8px;font:inherit"></select></label>'
       + '  <div style="font-size:13px;color:#5b6678">' + esc(T('لا نطلب رقم هاتف، ولا نرسل أكثر من رسالة واحدة.', 'We do not ask for a phone number, and we send one message only.')) + '</div>'
-      + '  <div style="font-size:13px;color:#5b6678">' + esc(T('ملفاتك بتتقري عشان المراجعة بس، ومش بتتشارك مع حد.', 'Your files are read for the review only and are not shared with anyone.')) + '</div>'
+      + '  <div style="font-size:13px;color:#5b6678">' + esc(T('تُقرأ ملفاتك للمراجعة فقط، ولا تُشارك مع أي جهة.', 'Your files are read for the review only and are not shared with anyone.')) + '</div>'
       + '  <div id="ocR12Msg" style="font-size:13px;color:#a33"></div>'
       + '  <button class="btn primary" id="ocR12Send" type="submit">' + esc(T('اطلب مراجعة ١٢ شهرًا', 'Request a 12-month review')) + '</button>'
       + '</form>'
       + '<div id="ocR12Done" hidden style="margin-top:14px;line-height:1.8">'
-      + '  <p style="margin:0 0 6px;font-weight:600">' + esc(T('وصلنا. بنرد في يوم عمل واحد.', 'We have it. We reply within one working day.')) + '</p>'
+      + '  <p style="margin:0 0 6px;font-weight:600">' + esc(T('وصلنا. نرد خلال يوم عمل واحد.', 'We have it. We reply within one working day.')) + '</p>'
       + '  <p style="margin:0 0 6px">' + esc(T('المراجعة مجانية: آخر ١٢ شهرًا من الفواتير، وتستغرق ٥ أيام عمل من يوم وصول الملفات إلينا.', 'The review is free: the last 12 months of invoices, and it takes 5 working days from the day your files reach us.')) + '</p>'
       + '  <p style="margin:0 0 6px">' + esc(T('تستلم: المدفوعات المكررة، والإشعارات الدائنة التي لم تُسجَّل، وتغيّرات بيانات بنك الموردين، وفروق الأسعار. كل بند بمبلغه ومرجعه في ملفك.', 'You get: duplicate payments, credit notes nobody logged, changed supplier bank details, and price gaps. Every item with its amount and its reference in your file.')) + '</p>'
       + '</div>';
