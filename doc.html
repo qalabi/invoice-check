@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدقق — خلاصة مستند</title>
 <meta name="description" content="مدقق — خلاصة مستند: ارفع عقدًا أو مستندًا فيقرأه مدقق على جهازك ويرجّع النقط الأساسية، وما في صالحك وما هو ضدك، والتناقضات، وما ينقص. الملف لا يخرج من جهازك.">
-<link rel="stylesheet" href="app.css?v=43">
-<link rel="stylesheet" href="restyle.css?v=21">
-<link rel="stylesheet" href="madq-theme.css?v=2">
+<link rel="stylesheet" href="app.css?v=a2893fbc">
+<link rel="stylesheet" href="restyle.css?v=b935f9a9">
+<link rel="stylesheet" href="madq-theme.css?v=0a9b41b6">
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="light dark">
 <style>
@@ -78,15 +78,15 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
   <p class="disc">قراءة آلية لنص المستند، وليست استشارة قانونية. كل بند في الخلاصة مربوط بسطره في النص، فراجع البند نفسه قبل التوقيع. وإذا كان النص غير مقروء فلن يعطيك مدقق خلاصة، بل يطلب النسخة الأصلية.</p>
 </main>
 
-<script src="madq-text.js?v=1"></script>
-<script src="madq-doc.js?v=1"></script>
-<script src="madq-ocr.js?v=1"></script>
+<script src="madq-text.js?v=ddd87ae8"></script>
+<script src="madq-doc.js?v=8b1180fd"></script>
+<script src="madq-ocr.js?v=3f62b0c9"></script>
 <script>
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
   var out = $('out'), msg = $('msg'), go = $('go'), demo = $('demo'), fileEl = $('file');
-  var PDF_SRC = 'vendor/pdf.min.js?v=1', PDF_WORKER = 'vendor/pdf.worker.min.js?v=1';
+  var PDF_SRC = 'vendor/pdf.min.js?v=4d9cc6ff', PDF_WORKER = 'vendor/pdf.worker.min.js?v=e583321c';
   var SAMPLES = ['tests/doc/lease-sample.pdf'];
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];}); }

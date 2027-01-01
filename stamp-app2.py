@@ -103,6 +103,100 @@ def stamp_sw(check=False):
     return ver, current, missing
 
 
+# ---------------------------------------------------------------- ?v= لكل ملف
+SITE = 'https://qalabi.github.io/invoice-check/'
+VER_REF = re.compile(r"((?:https?://)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:js|css|json|webmanifest|png|svg|woff2))\?v=([A-Za-z0-9._-]+)")
+# dist مخرَج بناء مش بيتخدم من الموقع: ?v= جواه بيحسب نسخة dist من الملف، والصفحات
+# الحقيقية بتحسب نسخة الجذر — فلو دخل هنا يبقى فيه مصدرين للحقيقة. app2 في dist بيتختم لوحده.
+SKIP_DIRS = {'.git', 'node_modules', 'vendor', '__pycache__', 'i18n/translations', 'dist'}
+_hash_cache = {}
+
+
+def file_hash(fp):
+    if fp not in _hash_cache:
+        with open(fp, 'rb') as fh:
+            _hash_cache[fp] = hashlib.md5(fh.read()).hexdigest()[:8]
+    return _hash_cache[fp]
+
+
+def catset_hash():
+    """cat.<lang>.js مش اسم واحد: app.js بيبني الاسم وقت التشغيل (cat.' + l + '.js).
+    البصمة على كل الكتالوجات مع بعض — أي كتالوج بيتغيّر، الرقم بيتغيّر."""
+    h = hashlib.md5()
+    for name in sorted(os.listdir(ROOT)):
+        if re.match(r'cat\.[a-z]{2}\.js$', name):
+            with open(os.path.join(ROOT, name), 'rb') as fh:
+                h.update(name.encode('utf-8'))
+                h.update(fh.read())
+    return h.hexdigest()[:8]
+
+
+def resolve_ref(ref, page_dir):
+    """None = مرجع خارجي مش بتاعنا (بيتساب زي ما هو). 'external' = مش لاقي الملف."""
+    if ref.startswith('http'):
+        if not ref.startswith(SITE):
+            return 'external'
+        ref = ref[len(SITE):]
+    for base in (page_dir, ROOT):
+        cand = os.path.normpath(os.path.join(base, ref))
+        if os.path.isfile(cand):
+            return cand
+    return None
+
+
+def versioned_files():
+    out = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        rel = os.path.relpath(dirpath, ROOT)
+        if rel != '.' and any(rel == d or rel.startswith(d + os.sep) for d in SKIP_DIRS):
+            dirnames[:] = []
+            continue
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith('.')]
+        for name in filenames:
+            if name.endswith('.html'):
+                out.append(os.path.join(dirpath, name))
+            elif name.endswith('.js') and dirpath == ROOT and not name.endswith('.min.js'):
+                out.append(os.path.join(dirpath, name))
+    return sorted(set(out))
+
+
+def stamp_versions(check=False):
+    """كل ?v= = بصمة محتوى الملف. مفيش رقم بيتكتب بالإيد.
+    بيرجّع (عدد الملفات اللي اتغيّرت، قايمة القديم، قايمة اللي مش قادر أحلّه)."""
+    changed, stale, unresolved = 0, [], []
+    for fp in versioned_files():
+        try:
+            txt = open(fp, encoding='utf-8').read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        page_dir = os.path.dirname(fp)
+        rel = os.path.relpath(fp, ROOT)
+
+        def sub(m):
+            ref, val = m.group(1), m.group(2)
+            if ref == '.js':
+                h = catset_hash()
+            else:
+                target = resolve_ref(ref, page_dir)
+                if target == 'external':
+                    return m.group(0)
+                if not target:
+                    if (rel, ref) not in unresolved:
+                        unresolved.append((rel, ref))
+                    return m.group(0)
+                h = file_hash(target)
+            if h != val:
+                stale.append((rel, ref, val, h))
+            return ref + '?v=' + h
+
+        new = VER_REF.sub(sub, txt)
+        if new != txt and not check:
+            with open(fp, 'w', encoding='utf-8') as fh:
+                fh.write(new)
+            changed += 1
+    return changed, stale, unresolved
+
+
 def main():
     fp = fingerprint()
     check = '--check' in sys.argv
@@ -125,11 +219,37 @@ def main():
     print('app2 fingerprint:', fp)
     ver, current, missing = stamp_sw(check)
     print('service worker cache:', current if check else ver, '(computed:', ver + ')')
+    if not check:
+        # ?v= بيغيّر محتوى الملفات اللي بنحسب بصمتها، والبصمة دي بتغيّر ?v= تاني.
+        # فبنكرّر لحد ما الحالة تثبت — نقطة ثابتة، مش ترتيب عشوائي.
+        for it in range(1, 7):
+            _hash_cache.clear()
+            vchanged, _vstale, _un = stamp_versions(False)
+            stamp_sw(False)
+            if not vchanged:
+                print('?v= stabilized after', it - 1, 'passes')
+                break
+        else:
+            print('WARN: ?v= لم يستقر بعد 6 مرات')
+    _hash_cache.clear()
+    vchanged, vstale, unresolved = stamp_versions(check)
+    print('?v= files changed:', vchanged, '| stale ?v= values:', len(vstale), '| unresolved refs:', len(unresolved))
     if check:
+        for rel, ref, old_v, new_v in vstale[:15]:
+            print('  ?v= %-28s %-30s %s -> %s' % (rel, ref, old_v, new_v))
+        if len(vstale) > 15:
+            print('  ... و %d غيرهم' % (len(vstale) - 15))
+        for rel, ref in unresolved[:10]:
+            print('  UNRESOLVED %s: %s' % (rel, ref))
         print('stale pages:', len(stale))
         for p in stale:
             print('  -', p)
         bad = 0
+        if vstale:
+            bad += 1
+            print('FAIL: %d ?v= مش مطابق لمحتوى الملف — شغّل python3 stamp-app2.py' % len(vstale))
+        if unresolved:
+            print('WARN: %d مرجع ?v= مش لاقي ملفه (مش بيفشل، بس لازم يتراجع)' % len(unresolved))
         if missing:
             bad += 1
             print('FAIL: ملفات في SHELL مش موجودة:', ', '.join(missing))

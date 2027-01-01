@@ -6576,8 +6576,8 @@ async function reportPdf(){
   const old = btn ? btn.textContent : '';
   try {
     if (btn) btn.textContent = T('بجهّز الملف…', 'Preparing the file…');
-    await loadScriptOnce('vendor/html2canvas.min.js?v=1');
-    await loadScriptOnce('vendor/jspdf.umd.min.js?v=1');
+    await loadScriptOnce('vendor/html2canvas.min.js?v=d7530aa0');
+    await loadScriptOnce('vendor/jspdf.umd.min.js?v=4b16d1b6');
     if (!window.html2canvas || !(window.jspdf && window.jspdf.jsPDF)) throw new Error('lib-missing');
     const html = buildReportHtml();
     const css = (html.match(/<style>([\s\S]*?)<\/style>/) || ['',''])[1];
