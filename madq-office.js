@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "11";
+  var OC_VER = "12";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -24,6 +24,7 @@
   var EXTRAS = [];        /* كشوف حساب ومصروفات مقروءة من الملفات نفسها */
   var UP_OBJ = [];        /* كائنات الملفات في آخر رفع */
   var SAVED = null;       /* نسخة محفوظة مفتوحة من السجل */
+  var SEL_BRANCH = null;  /* هوية الفرع المختارة الآن */
   var booted = false;
 
   /* ---------- نص ---------- */
@@ -97,6 +98,24 @@
     try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; }
   }
   function office() { var o = read(LS_OFFICE, {}); return (o && typeof o === 'object') ? o : {}; }
+  /* فروع المكتب: كل سطر «اسم الفرع | المسؤول | العنوان» */
+  function branches(o) {
+    var b = (o || office()).branches;
+    return Array.isArray(b) ? b.filter(function (x) { return x && String(x.name || '').trim(); }) : [];
+  }
+  function branchById(id) {
+    var bs = branches();
+    for (var i = 0; i < bs.length; i++) if (bs[i].id === id) return bs[i];
+    return null;
+  }
+  function branchFor(g) {
+    var id = SEL_BRANCH;
+    if (id == null) {
+      var c = g ? (clients()[g.key] || {}) : {};
+      id = c.branch || office().lastBranch || '';
+    }
+    return id ? branchById(id) : null;
+  }
   function saveOffice(o) { write(LS_OFFICE, o); }
   function clients() { var c = read(LS_CLIENTS, {}); return (c && typeof c === 'object') ? c : {}; }
   function reports() { var r = read(LS_REPORTS, []); return Array.isArray(r) ? r : []; }
@@ -498,14 +517,22 @@
       : '';
 
     var logo = o.logo ? '<img src="' + o.logo + '" alt="" class="oc-logo-img">' : '';
+    var br = branchFor(g);
+    var officeName = (br && br.name) ? br.name : (o.name || tr('مكتب المحاسبة', 'Accounting office'));
     var contact = [o.phone, o.email].filter(function (x) { return String(x || '').trim(); }).join(' · ');
+    var brLines = '';
+    if (br) {
+      if (br.signer) brLines += '<div class="oc-office-c">' + h(tr('المسؤول: ', 'Signer: ')) + h(br.signer) + '</div>';
+      if (br.address) brLines += '<div class="oc-office-c">' + h(br.address) + '</div>';
+      if (o.name && br.name !== o.name) brLines += '<div class="oc-office-c">' + h(o.name) + '</div>';
+    }
 
     return ''
       + '<div class="ph oc-ph">'
       + '  <div><h1>' + h(tr('تقرير فحص ملفات', 'File check report')) + '</h1>'
       + '    <div class="ref">' + h(tr('مرجع التقرير', 'Report reference')) + ' <span class="num">' + h(repNo) + '</span> · ' + h(tr('تاريخ التقرير', 'Report date')) + ' ' + h(todayHuman()) + '</div></div>'
-      + '  <div class="oc-office">' + logo + '<div class="oc-office-n">' + h(o.name || tr('مكتب المحاسبة', 'Accounting office')) + '</div>'
-      + (contact ? '<div class="oc-office-c">' + h(contact) + '</div>' : '') + '</div>'
+      + '  <div class="oc-office">' + logo + '<div class="oc-office-n">' + h(officeName) + '</div>'
+      + (contact ? '<div class="oc-office-c">' + h(contact) + '</div>' : '') + brLines + '</div>'
       + '</div>'
       + '<div class="pgrid">'
       + '  <div><div class="k">' + h(tr('العميل', 'Client')) + '</div><div class="v">' + h(cname) + '</div></div>'
@@ -535,7 +562,8 @@
       + '<li>' + h(tr('اعتماد الفاتورة وإرسالها مسؤولية المكتب، وليست نتيجة هذا التقرير.', 'Approving and sending the invoice is the office responsibility, not a result of this report.')) + '</li>'
       + '</ul></div>'
       + '<div class="pfoot"><div>' + h(tr('أُنشئ هذا التقرير من ملفات العميل داخل متصفح المكتب. لم تُرفع أي ملفات إلى أي خادم.', 'This report was produced from the client files inside the office browser. No file was uploaded to any server.')) + '</div>'
-      + (o.name ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(o.name) + '</div>' : '')
+      + ((br && br.signer) ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(br.signer) + (br.name ? ' — ' + h(br.name) : '') + '</div>'
+        : (o.name ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(o.name) + '</div>' : ''))
       + '</div>';
   }
 
@@ -547,6 +575,7 @@
       + '  <span class="chip info" id="ocChip">—</span>'
       + '  <div class="grow"></div>'
       + '  <select id="ocSel" style="padding:6px 10px;min-width:190px"></select>'
+      + '  <select id="ocBranch" style="padding:6px 10px;min-width:150px"></select>'
       + '  <button class="btn" id="ocSettings" type="button">' + h(tr('إعدادات المكتب', 'Office')) + '</button>'
       + '  <button class="btn" id="ocPdf" type="button">' + h(tr('حفظ PDF', 'Save PDF')) + '</button>'
       + '  <button class="btn" id="ocPdfAll" type="button">' + h(tr('PDF لكل العملاء', 'PDF for every client')) + '</button>'
@@ -565,6 +594,7 @@
       + '    <div class="frfield"><label for="ocName">' + h(tr('اسم المكتب', 'Office name')) + '</label><input type="text" id="ocName"></div>'
       + '    <div class="frfield"><label for="ocPhone">' + h(tr('الهاتف', 'Phone')) + '</label><input type="text" id="ocPhone"></div>'
       + '    <div class="frfield"><label for="ocMail">' + h(tr('البريد', 'Email')) + '</label><input type="text" id="ocMail" inputmode="email"></div>'
+      + '    <div class="frfield" style="flex:1 1 100%"><label for="ocBranches">' + h(tr('فروع المكتب — كل سطر: اسم الفرع | المسؤول | العنوان', 'Office branches — one per line: branch name | signer | address')) + '</label><textarea id="ocBranches" rows="3" style="width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px"></textarea></div>'
       + '    <div class="frfield"><label for="ocLogo">' + h(tr('شعار المكتب (اختياري)', 'Office logo (optional)')) + '</label><input type="file" id="ocLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div>'
       + '  </div>'
       + '  <h3 class="sec" style="margin-top:14px">' + h(tr('معايير الفحص الافتراضية', 'Default check settings')) + '</h3>'
@@ -592,7 +622,7 @@
 
   function open() {
     if (!document.getElementById('s-client')) return;
-    SAVED = null;
+    SAVED = null; SEL_BRANCH = null;
     var S = G.S;
     if (!S.invoices || !S.invoices.length) {
       var ok = confirm(tr('لا توجد فواتير بعد. ارفع ملفات العميل أولًا ثم اضغط «افحص الكل». هل تريد الانتقال إلى الرفع؟', 'There are no invoices yet. Upload the client files and press “Check all”. Go to the upload screen?'));
@@ -626,12 +656,32 @@
       var nm = (clients()[x.key] && clients()[x.key].label) || x.name || tr('بدون اسم عميل', 'No customer name');
       return '<option value="' + h(x.key) + '"' + (x.key === g.key ? ' selected' : '') + '>' + h(nm) + ' — ' + st.checked.length + ' ' + h(tr('فاتورة', 'inv')) + '</option>';
     }).join('');
+    var bEl = document.getElementById('ocBranch');
+    if (bEl) {
+      var bs = branches();
+      bEl.style.display = bs.length ? '' : 'none';
+      if (bs.length) {
+        var c0 = clients()[g.key] || {};
+        if (SEL_BRANCH == null) SEL_BRANCH = c0.branch || office().lastBranch || '';
+        if (SEL_BRANCH && !branchById(SEL_BRANCH)) SEL_BRANCH = '';
+        bEl.innerHTML = '<option value="">' + h(tr('هوية المكتب', 'Office identity')) + '</option>'
+          + bs.map(function (b) { return '<option value="' + h(b.id) + '"' + (b.id === SEL_BRANCH ? ' selected' : '') + '>' + h(b.name) + '</option>'; }).join('');
+      }
+    }
     var st = groupStats(g);
     var chip = document.getElementById('ocChip');
     if (chip) {
       chip.textContent = st.notes ? cntNote(st.notes) : tr('لا ملاحظات', 'No notes');
       chip.className = 'chip ' + (st.notes ? 'warn' : 'ok');
     }
+    var bSel = document.getElementById('ocBranch');
+    if (bSel) bSel.addEventListener('change', function () {
+      SEL_BRANCH = bSel.value;
+      var g2 = curGroup();
+      if (g2) { var all = clients(); all[g2.key] = all[g2.key] || {}; all[g2.key].branch = SEL_BRANCH; write(LS_CLIENTS, all); }
+      var o = office(); o.lastBranch = SEL_BRANCH; saveOffice(o);
+      render();
+    });
     var cn = document.getElementById('ocClientName');
     var cm = document.getElementById('ocClientMail');
     var c = clients()[g.key] || {};
@@ -661,6 +711,7 @@
     var o = office(), p = o.profile || {};
     var v = function (id, val) { var el = document.getElementById(id); if (el && document.activeElement !== el) el.value = val == null ? '' : val; };
     v('ocName', o.name); v('ocPhone', o.phone); v('ocMail', o.email);
+    v('ocBranches', branches(o).map(function (b) { return [b.name, b.signer || '', b.address || ''].join(' | '); }).join('\n'));
     v('ocVat', p.vatRate); v('ocTaxLen', p.taxNoLen); v('ocCodeLen', p.codeLen); v('ocCur', p.currency);
     var sc = document.getElementById('ocScheme');
     if (sc && document.activeElement !== sc) sc.value = p.checkScheme || 'none';
@@ -669,6 +720,12 @@
     var o = office();
     var val = function (id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
     o.name = val('ocName'); o.phone = val('ocPhone'); o.email = val('ocMail');
+    var bl = val('ocBranches');
+    o.branches = bl ? bl.split('\n').map(function (line, i) {
+      var parts = line.split('|').map(function (x) { return x.trim(); });
+      if (!parts[0]) return null;
+      return { id: 'b' + (i + 1) + '-' + parts[0].replace(/\s+/g, '').slice(0, 12), name: parts[0], signer: parts[1] || '', address: parts[2] || '' };
+    }).filter(Boolean) : [];
     var p = o.profile || {};
     var num = function (x) { var n = Number(String(x).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : 0; };
     p.vatRate = num(val('ocVat')); p.taxNoLen = num(val('ocTaxLen')); p.codeLen = num(val('ocCodeLen'));
@@ -834,6 +891,7 @@
         sig: sig, ts: todayHuman(), client: c.label || g.name || tr('بدون اسم عميل', 'No customer name'),
         email: c.email || '', invoices: st.checked.length, notes: st.notes, files: st.files,
         status: how === 'mail' ? 'sent' : 'pending',
+        branch: (branchFor(g) || {}).name || '',
         html: reportHTML(g, true)
       });
       /* نحفظ آخر ٤٠ نسخة بنصّها؛ الأقدم يفضل سطره بلا نص حتى لا تمتلئ ذاكرة المتصفح */
@@ -943,7 +1001,7 @@
     }
     /* الأحداث */
     var selEl = document.getElementById('ocSel');
-    if (selEl) selEl.addEventListener('change', function () { sel = selEl.value; SAVED = null; render(); });
+    if (selEl) selEl.addEventListener('change', function () { sel = selEl.value; SAVED = null; SEL_BRANCH = null; render(); });
     var cn = document.getElementById('ocClientName');
     if (cn) cn.addEventListener('change', function () {
       var g = curGroup(); if (!g) return;
