@@ -613,7 +613,7 @@
       + ((br && br.signer) ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(br.signer) + (br.name ? ' — ' + h(br.name) : '') + '</div>'
         : (o.name ? '<div>' + h(tr('أُعدّ بواسطة: ', 'Prepared by: ')) + h(o.name) + '</div>' : ''))
       + '<div class="oc-qr">'
-      + '<div>' + h(tr('الورقة دي اتطلعت من مدقّق.', 'This sheet was produced by Mudaqqiq.')) + '</div>'
+      + '<div>' + h(tr('أُنشئ هذا التقرير بواسطة مدقّق.', 'This report was produced by Mudaqqiq.')) + '</div>'
       + '<div>' + h(tr('افحص ملفك في ٣٠ ثانية — ', 'Check your file in 30 seconds — ')) + 'qalabi.github.io/invoice-check</div>'
       + '<img src="madq-qr.png" alt="qalabi.github.io/invoice-check" width="86" height="86">'
       + '</div>'
@@ -627,7 +627,7 @@
     st.id = 'ocQrCss';
     st.textContent = '.oc-qr{margin-top:10px;padding-top:8px;border-top:1px solid #e3e6ee;font-size:10.5px;color:#5b6678;'
       + 'display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}'
-      + '.oc-qr img{width:86px;height:86px;display:block;margin-top:4px}'
+      + '.oc-qr img{width:86px;height:86px;display:block;margin:10px 0 6px}'
       + '@media print{.oc-qr{page-break-inside:avoid;break-inside:avoid}}';
     document.head.appendChild(st);
   }
