@@ -171,7 +171,7 @@ function validate(xmlText, pack) {
       var f = {
         ruleId: id,
         severity: (extra && extra.severity) || (r.flag === 'warning' ? 'warning' : 'error'),
-        title_ar: r.ar || id,
+        title_ar: (window.MADQ_FIXED_LANG === 'en' ? (r.text_en || r.ar) : r.ar) || id,
         message_ar: iso((extra && extra.msg_ar) || ''),
         path: path || '',
         official_flag: r.flag || 'fatal'
