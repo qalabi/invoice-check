@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "30";
+  var OC_VER = "31";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -535,7 +535,7 @@
       ? tr('لا توجد فاتورة مفحوصة بعد لهذا العميل.', 'No checked invoice for this client yet.')
       : (st.notes === 0
         ? tr('كل الفواتير سليمة: لا شيء مطلوب من العميل.', 'Every invoice is clean: nothing is required from the client.')
-        : tr('الملفات تحتاج تعديلات قبل الإرسال: {n} في {m}.', 'The files need changes before sending: {n} in {m}.').replace('{n}', cntNote(st.notes)).replace('{m}', cntInv(st.checked.filter(function (i) { return (i.findings || []).length; }).length)));
+        : tr('الملفات تحتاج مراجعة قبل الإرسال: {n} في {m}.', 'The files need review before sending: {n} in {m}.').replace('{n}', cntNote(st.notes)).replace('{m}', cntInv(st.checked.filter(function (i) { return (i.findings || []).length; }).length)));
 
     var invRows = st.checked.map(function (inv) {
       var f = inv.findings || [], b = f.filter(function (x) { return x.sev === 'bad'; }).length;
@@ -614,7 +614,7 @@
       + '<div class="table-wrap"><table class="mini"><thead><tr>'
       + '<th>' + h(tr('رقم الفاتورة', 'Invoice number')) + '</th><th>' + h(tr('التاريخ', 'Date')) + '</th><th>' + h(tr('السطور', 'Rows')) + '</th><th>' + h(tr('الحالة', 'Status')) + '</th><th>' + h(tr('الإجمالي', 'Total')) + '</th>'
       + '</tr></thead><tbody>' + invRows + '</tbody></table></div>'
-      + (types.length ? '<h3 class="pt">' + h(tr('أكثر الملاحظات تكرارًا', 'Most repeated notes')) + '</h3>' + typeBlock : '')
+      + (types.length ? '<h3 class="pt">' + h(types[0].n > 1 ? tr('أكثر الملاحظات تكرارًا', 'Most repeated notes') : tr('ملخص الملاحظات', 'Notes summary')) + '</h3>' + typeBlock : '')
       + '<h3 class="pt">' + h(tr('التفصيل', 'Detail')) + '</h3>'
       + perInv
       + uncheckedBlock
