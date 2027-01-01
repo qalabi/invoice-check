@@ -163,8 +163,16 @@ def build_page(src, lang):
     # صفحة الأدوات المترجمة يتيمة: كل لينك ليها من الصفحة الرئيسية يروح لنسخة اللغة نفسها.
     if lang != 'ar':
         h = re.sub(r'href="([^"]*?)tools\.html"', lambda m: 'href="%s/%s/tools.html"' % (BASE, lang), h)
-        if lang in TRANSLATED.get('decision', []):
-            h = re.sub(r'href="([^"]*?)decision/"', lambda m: 'href="%s/%s/decision/"' % (BASE, lang), h)
+        # أي صفحة فرعية ليها نسخة حقيقية في مجلد اللغة → اللينك يروح عليها.
+        # الشرط على وجود المجلد نفسه، مش على قايمة مكتوبة بالإيد: القايمة كانت بتنسى لغة
+        # فالزائر بيدوس «Decision tools» فيلاقي صفحة عربية. المجلد موجود = النسخة موجودة.
+        for _sub in ('decision', 'competitors', 'e-invoice', 'api', 'accounts', 'certificate'):
+            if os.path.isdir(os.path.join(ROOT, lang, _sub)):
+                h = re.sub(r'href="([^"]*?)%s/"' % re.escape(_sub),
+                           lambda m, _s=_sub: 'href="%s/%s/%s/"' % (BASE, lang, _s), h)
+                h = re.sub(r'href="([^"]*?)%s/index\.html"' % re.escape(_sub),
+                           lambda m, _s=_sub: 'href="%s/%s/%s/"' % (BASE, lang, _s), h)
+        h = re.sub(r'href="([^"]*?)/\?mode=', lambda m: 'href="%s/%s/?mode=' % (BASE, lang), h)
     h = re.sub(r'<link rel="canonical"[^>]*>', '', h)
     h = re.sub(r'<link rel="alternate" hreflang="[^"]*"[^>]*>', '', h)
     h = absolutize(h)
