@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "5";
+  var OC_VER = "6";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -494,7 +494,7 @@
       + '<h3 class="pt">' + h(tr('التفصيل', 'Detail')) + '</h3>'
       + perInv
       + uncheckedBlock
-      + ((MISSING.length || LAST_ERR) ? '<div class="oc-box warn"><b>' + h(tr('ملفات في الرفع لم تصبح فاتورة:', 'Files in the upload that did not become an invoice:')) + '</b> '
+      + ((MISSING.length || (LAST_ERR && !EXTRAS.length)) ? '<div class="oc-box warn"><b>' + h(tr('ملفات في الرفع لم تصبح فاتورة:', 'Files in the upload that did not become an invoice:')) + '</b> '
           + (MISSING.length ? h(MISSING.join(' · ')) + ' — ' + h(tr('لم تُقرأ كجدول سطور، فلا تدخل في هذا التقرير.', 'they were not read as a line table, so they are not part of this report.')) : '')
           + (!MISSING.length && LAST_ERR ? h(LAST_ERR) : '') + '</div>' : '')
       + extrasHTML()
