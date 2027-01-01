@@ -34,11 +34,21 @@
     return many;
   }
   function invoicesPhrase(n) {
-    if (isAr()) return num(n) + ' ' + arCount(n, 'فاتورة واحدة', 'فاتورتان', 'فواتير', 'فاتورة');
+    n = Number(n) || 0;
+    if (isAr()) {
+      if (n === 1) return 'فاتورة واحدة';
+      if (n === 2) return 'فاتورتان';
+      return num(n) + ' ' + (n >= 3 && n <= 10 ? 'فواتير' : 'فاتورة');
+    }
     return num(n) + (n === 1 ? ' invoice' : ' invoices');
   }
   function timesPhrase(n) {
-    if (isAr()) return num(n) + ' ' + arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة');
+    n = Number(n) || 0;
+    if (isAr()) {
+      if (n === 1) return 'مرة واحدة';
+      if (n === 2) return 'مرتين';
+      return num(n) + ' ' + (n >= 3 && n <= 10 ? 'مرات' : 'مرة');
+    }
     return num(n) + (n === 1 ? ' time' : ' times');
   }
   function num(n) { try { return Number(n || 0).toLocaleString(isAr() ? 'ar-EG' : 'en-US'); } catch (e) { return String(n); } }
@@ -135,7 +145,14 @@
     d.setAttribute('style', 'margin:16px auto;max-width:820px;padding:20px 22px;border:1px solid var(--line,#e3e6ee);border-radius:14px;background:#fff');
     var lines = [];
     lines.push(invoicesPhrase(st.invoices));
-    if (st.invoices) lines.push(T(num(st.bad) + ' فيها خطأ (' + (isAr() ? String(st.pct).replace('.', '٫') : st.pct) + '٪)', num(st.bad) + ' with an error (' + st.pct + '%)'));
+    if (st.invoices) {
+      var pctTxt = isAr() ? String(st.pct).replace('.', '٫') : st.pct;
+      if (isAr()) {
+        lines.push(st.invoices === 1 ? ('فاتورة واحدة فيها خطأ (' + pctTxt + '٪)') : (num(st.bad) + ' فيها خطأ (' + pctTxt + '٪)'));
+      } else {
+        lines.push(num(st.bad) + ' with an error (' + pctTxt + '%)');
+      }
+    }
     if (st.top) lines.push(isAr() ? 'أكتر خطأ متكرر: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')' : 'Most repeated: ' + st.top.label + ' (' + timesPhrase(st.top.n) + ')');
     if (st.topSheet) lines.push(T('أعلى تركيز للأخطاء: ' + st.topSheet, 'Most errors in: ' + st.topSheet));
 
