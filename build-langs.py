@@ -191,7 +191,7 @@ def build_decision(lang):
     src_dir = _os.path.join(ROOT, 'decision')
     out_dir = _os.path.join(DIST, lang, 'decision')
     _os.makedirs(out_dir, exist_ok=True)
-    for name in ('index.html', 'tools.js', 'opt.js', 'master.js'):
+    for name in ('index.html', 'tools.css', 'tools.js', 'opt.js', 'master.js'):
         s = open(_os.path.join(src_dir, name), encoding='utf-8').read()
         # مسارات مطلقة (الحارس هيرفض أي نسبي)
         # ../X من جوّه decision/ يعني جذر الموقع
