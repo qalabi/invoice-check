@@ -8363,6 +8363,9 @@ window.MQ_I18N_CATALOG = {
     "المدى المتوقع للشهر الجاي (٨ من ١٠ مرات) بين {lo} و{hi}.": "Die wahrscheinliche Spanne für den nächsten Monat (8 von 10 Fällen) liegt zwischen {lo} und {hi}.",
     "الشهر هذا: دخل {inc}، مصروف {exp}، صافي {net}{m}.": "Dieser Monat: Einnahmen {inc}, Ausgaben {exp}, Netto {net}{m}.",
     " (هامش {v}٪)": " (Marge {v}%)",
+    "الاتجاه الشهري": "Monatlicher Trend",
+    "توقع ": "Prognose ",
+    "توقع": "Prognose",
   },
   pt: {
     "فواتير الشحن": "Faturas de frete",
