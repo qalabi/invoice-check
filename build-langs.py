@@ -356,5 +356,23 @@ def main():
     print('langs:', len(LANGS), '| files:', n, '| sitemap urls:', _urls)
 
 
+def stamp():
+    """اسم كاش sw.js و?v=app2.js مشتقين من محتوى الملفات — بيتحسبوا بعد كل بناء
+    عشان محدش ينسى، والقيمة حتمية فمفيش تصادم بين وكلاء."""
+    import subprocess, sys
+    sp = os.path.join(ROOT, 'stamp-app2.py')
+    if os.path.exists(sp):
+        try:
+            out = subprocess.run([sys.executable, sp], cwd=ROOT, capture_output=True, text=True)
+            for line in (out.stdout or '').splitlines():
+                if 'service worker cache' in line or 'app2 fingerprint' in line:
+                    print(line)
+            if out.returncode:
+                print(out.stderr.strip()[:500])
+        except Exception as e:
+            print('stamp skipped:', e)
+
+
 if __name__ == '__main__':
     main()
+    stamp()

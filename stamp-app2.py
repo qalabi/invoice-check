@@ -49,8 +49,10 @@ def pages():
 SW = os.path.join(ROOT, 'sw.js')
 
 
-def shell_files():
-    """ملفات الـSHELL المذكورة في sw.js نفسها — نفس القائمة اللي الكاش بيحفظها."""
+def shell_files(missing=None):
+    """ملفات الـSHELL المذكورة في sw.js نفسها — نفس القائمة اللي الكاش بيحفظها.
+    الملف الناقص ما يتخطاش في صمت: اسمه بيترجع في missing والبصمة بتفشل،
+    لأن بصمة على ملفات ناقصة = اسم كاش بيدّعي إنه مالكة وهو مش مالكها."""
     try:
         txt = open(SW, encoding='utf-8').read()
     except OSError:
@@ -66,29 +68,39 @@ def shell_files():
         fp = os.path.join(ROOT, n)
         if os.path.isfile(fp):
             out.append((n, fp))
+        elif missing is not None:
+            missing.append(n)
     return out
 
 
-def shell_fingerprint():
+def shell_fingerprint(missing=None):
+    """حتمية بالكامل: نفس محتوى الملفات = نفس الاسم بالحرف.
+    مفيش تاريخ، مفيش وقت، مفيش ترتيب من نظام الملفات (sorted)، مفيش عشوائية.
+    عشان كده أي وكيل يشغّل السكربت على نفس الشجرة بيطلع نفس sw.js."""
     h = hashlib.md5()
-    for name, fp in sorted(shell_files()):
+    for name, fp in sorted(shell_files(missing)):
         h.update(name.encode('utf-8'))
         with open(fp, 'rb') as fh:
             h.update(fh.read())
     return h.hexdigest()[:8]
 
 
-def stamp_sw():
-    """اسم كاش الـService Worker من محتوى ملفاته: أي نشر بيعمل كاش جديد ويمسح القديم."""
+def stamp_sw(check=False):
+    """اسم كاش الـService Worker من محتوى ملفاته: أي نشر بيعمل كاش جديد ويمسح القديم.
+    في وضع --check ما بيكتبش: بيقارن ويقول، ويرجّع (ver, current)."""
     if not os.path.exists(SW):
-        return None
-    ver = 'madq-v' + shell_fingerprint()
+        return None, None
+    missing = []
+    ver = 'madq-v' + shell_fingerprint(missing)
     txt = open(SW, encoding='utf-8').read()
-    new = re.sub(r"const VER = '[^']*';", "const VER = '%s';" % ver, txt, count=1)
-    if new != txt:
-        with open(SW, 'w', encoding='utf-8') as fh:
-            fh.write(new)
-    return ver
+    m = re.search(r"const VER = '([^']*)';", txt)
+    current = m.group(1) if m else None
+    if not check:
+        new = re.sub(r"const VER = '[^']*';", "const VER = '%s';" % ver, txt, count=1)
+        if new != txt:
+            with open(SW, 'w', encoding='utf-8') as fh:
+                fh.write(new)
+    return ver, current, missing
 
 
 def main():
@@ -111,14 +123,25 @@ def main():
         elif found - {'app2.js?v=' + fp}:
             stale.append(os.path.relpath(fp_path, ROOT))
     print('app2 fingerprint:', fp)
-    swver = stamp_sw()
-    print('service worker cache:', swver)
+    ver, current, missing = stamp_sw(check)
+    print('service worker cache:', current if check else ver, '(computed:', ver + ')')
     if check:
         print('stale pages:', len(stale))
         for p in stale:
             print('  -', p)
-    else:
-        print('updated pages:', changed)
+        bad = 0
+        if missing:
+            bad += 1
+            print('FAIL: ملفات في SHELL مش موجودة:', ', '.join(missing))
+        if current != ver:
+            bad += 1
+            print('FAIL: اسم الكاش في sw.js = %s، والمحسوب = %s — شغّل python3 stamp-app2.py' % (current, ver))
+        if stale:
+            bad += 1
+            print('FAIL: صفحات فيها app2.js?v= قديم — شغّل python3 stamp-app2.py')
+        print('RESULT:', 'OK' if not bad else 'STALE')
+        sys.exit(1 if bad else 0)
+    print('updated pages:', changed)
 
 
 if __name__ == '__main__':
