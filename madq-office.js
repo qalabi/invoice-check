@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "29";
+  var OC_VER = "30";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -556,7 +556,7 @@
       if (!f.length) return head + '<div class="oc-ok">' + h(tr('لا ملاحظات على هذه الفاتورة.', 'No notes on this invoice.')) + '</div></div>';
       var rows = f.map(function (x) {
         var isH = x.scope === 'header';
-        return '<tr><td class="c">' + h(isH ? tr('الترويسة', 'Header') : (x.row || '—')) + '</td>'
+        return '<tr><td class="c">' + h(x.row ? x.row : (isH ? tr('الترويسة', 'Header') : '—')) + '</td>'
           + '<td>' + h(isH ? tr('بيانات الفاتورة', 'Invoice details') : (x.desc || '—')) + '</td>'
           + '<td>' + h(x.type || '') + (x.why ? '<div class="oc-why" style="font-size:10.5px;color:#5b6678;margin-top:3px">' + h(x.why) + '</div>' : '') + '</td>'
           + '<td>' + h(clientFix(x) || '') + '</td></tr>';
