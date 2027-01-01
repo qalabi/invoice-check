@@ -210,7 +210,7 @@ def build_decision(lang):
                       'for(var i=0;i<nodes.length;i++){var e=nodes[i];var k=(e.textContent||"").trim();'
                       'if(Object.prototype.hasOwnProperty.call(c,k)){e.textContent=c[k];'
                       'var sib=e.parentElement&&e.parentElement.querySelector(".t-en");if(sib)sib.style.display="none";}'
-                      'else{e.style.display="none";var s2=e.parentElement&&e.parentElement.querySelector(".t-en");if(s2)s2.style.display="";}'
+                      'else{var s2=e.parentElement&&e.parentElement.querySelector(".t-en");if(s2){e.style.display="none";s2.style.display="";}}'
                       '}}catch(err){}}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);})();</script>' % lang)
             s = s.replace('</head>', head + '</head>', 1)
         assert_no_relative(s, lang, 'decision/' + name)
