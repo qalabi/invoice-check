@@ -67,14 +67,23 @@
      بنحفظ النص الأصلي لكي العربي والإنجليزي يرجعوا مثل ما كانوا. */
   function applyPlain() {
     var cat = window.MQ_I18N_CATALOG || {};
-    var dict = cat[currentLang()];
+    var lang = currentLang();
+    var dict = cat[lang];
+    /* الإنجليزي مالوش كتالوج في MQ_I18N_CATALOG (قاموسه EN في app.js + cat.madq.js)،
+       فقبل كده كان أي عنصر [data-i18n] بيرجع عربي على /en/. دلوقتي بنقرا MQ_I18N_EN. */
+    var enD = (!dict && lang === 'en' && window.MQ_I18N_EN) ? window.MQ_I18N_EN : null;
     var els = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < els.length; i++) {
       var el = els[i];
       var key = el.getAttribute('data-i18n') || '';
       var orig = el.getAttribute('data-i18n-orig');
       if (orig == null) { orig = el.textContent; el.setAttribute('data-i18n-orig', orig); }
-      if (!dict) { if (el.textContent !== orig) el.textContent = orig; continue; }
+      if (!dict) {
+        var ve = enD ? enD[key] : null;
+        if (typeof ve === 'string' && ve) { if (el.textContent !== ve) el.textContent = ve; }
+        else if (el.textContent !== orig) el.textContent = orig;
+        continue;
+      }
       var v = dict[key];
       if (typeof v === 'string' && v) el.textContent = v;
       else if (el.textContent !== orig) el.textContent = orig;
