@@ -128,44 +128,7 @@
       + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('')
       + '</ul>'
       + '<div style="font-weight:600;margin-bottom:14px">' + esc(T('ده ملفك. مفيش مقارنة بغيره لسه.', 'This is your file. There is no comparison with others yet.')) + '</div>'
-      + '<label style="display:flex;gap:8px;align-items:flex-start;line-height:1.7;cursor:pointer">'
-      + '<input type="checkbox" id="ocConsent" style="margin-top:4px">'
-      + '<span><b>' + esc(T('اسمح لنا نستخدم نتيجة الفحص مجهولة', 'Let us use the check result anonymously')) + '</b></span></label>'
-      + '<div style="font-size:13px;color:#5b6678;line-height:1.8;margin:6px 0 4px">'
-      + esc(T('بناخد الأرقام بس: أي قاعدة فشلت، وكام مرة، ونوع الملف، ولغتك. مش بناخد الملف، ولا اسمك، ولا اسم عميلك، ولا المبالغ.',
-        'We take the numbers only: which rule failed, how often, the file type and your language. We do not take the file, your name, your clients names or the amounts.')) + '</div>'
-      + '<div style="font-size:13px;color:#5b6678;line-height:1.8">'
-      + esc(T('الاختيار مش بيغيّر نتيجتك.', 'The choice does not change your result.')) + '</div>'
-      + '<div id="ocConsentMsg" style="font-size:12.5px;color:#5b6678;margin-top:6px"></div>';
     return d;
-  }
-
-  function wire(box, st) {
-    var cb = box.querySelector('#ocConsent');
-    var msg = box.querySelector('#ocConsentMsg');
-    if (!cb) return;
-    cb.addEventListener('change', function () {
-      if (!cb.checked) { msg.textContent = ''; return; }
-      var rows = [];
-      Object.keys(st.rules).forEach(function (k) {
-        rows.push({ rule_id: st.rules[k].id, fail_count: st.rules[k].n });
-      });
-      if (!rows.length) rows.push({ rule_id: 'none', fail_count: 0 });
-      var payload = rows.map(function (r) {
-        return {
-          rule_id: r.rule_id, fail_count: r.fail_count, line_count: st.lines,
-          file_type: st.fileType, locale: String(navigator.language || ''),
-          lang: lang(), ts: new Date().toISOString(), session_id: sid(),
-          consent: true, consent_version: CONSENT_VERSION
-        };
-      });
-      window.__mqMarketPayload = payload;   /* للتشخيص: نفس اللي بيتبعت بالحرف */
-      if (!ENDPOINT) { msg.textContent = T('الاختيار محفوظ على جهازك. الإرسال غير مفعّل بعد.', 'Your choice is kept on this device. Sending is not enabled yet.'); return; }
-      msg.textContent = T('جارٍ الإرسال…', 'Sending…');
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: payload }) })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); msg.textContent = T('شكرًا.', 'Thank you.'); })
-        .catch(function () { msg.textContent = T('الإرسال ما نجحش. اختيارك محفوظ على جهازك.', 'Sending failed. Your choice is kept on this device.'); });
-    });
   }
 
   function mount() {
@@ -180,7 +143,6 @@
     box = card(st);
     box.setAttribute('data-sig', sig);
     host.appendChild(box);
-    wire(box, st);
   }
 
   function boot() { try { mount(); } catch (e) {} }
