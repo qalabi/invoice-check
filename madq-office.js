@@ -2,7 +2,7 @@
    كل شيء في المتصفح: لا حساب، ولا رفع، ولا خادم. الملفات لا تغادر الجهاز. */
 (function () {
   'use strict';
-  var OC_VER = "9";
+  var OC_VER = "10";
   if (window.__mqOfficeStarted === OC_VER) return;
   window.__mqOfficeStarted = OC_VER;
   /* نسخة أقدم كانت محمّلة: نشيل واجهتها القديمة قبل ما نبني الجديدة */
@@ -611,14 +611,16 @@
     if (cm && document.activeElement !== cm) cm.value = c.email || '';
     if (SAVED && SAVED.html) {
       document.getElementById('ocPaper').innerHTML =
-        '<div class="oc-saved noprint">' + h(tr('نسخة محفوظة من السجل — ', 'Saved copy from the register — ')) + h(SAVED.ts)
+        '<div class="oc-saved noprint">' + h(tr('نسخة محفوظة من السجل — ', 'Saved copy from the register — ')) + h(SAVED.client || '') + ' · ' + h(SAVED.ts)
         + ' <button class="btn ghost sm" id="ocSavedBack" type="button">' + h(tr('ارجع للتقرير الحالي', 'Back to the current report')) + '</button></div>'
         + SAVED.html;
+      var bar = document.getElementById('ocBar'); if (bar) bar.style.display = 'none';
       var bk = document.getElementById('ocSavedBack');
-      if (bk) bk.onclick = function () { SAVED = null; render(); };
+      if (bk) bk.onclick = function () { SAVED = null; var b2 = document.getElementById('ocBar'); if (b2) b2.style.display = ''; render(); };
       fillSettings(); renderReg();
       return;
     }
+    var bar2 = document.getElementById('ocBar'); if (bar2) bar2.style.display = '';
     document.getElementById('ocPaper').innerHTML = reportHTML(g, true);
     var allBtn = document.getElementById('ocPdfAll');
     if (allBtn) allBtn.style.display = gs.length > 1 ? '' : 'none';
