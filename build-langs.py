@@ -182,7 +182,7 @@ def build_page(src, lang):
 
 
 # ---------- صفحات داخلية مترجمة (أدوات القرار …) ----------
-TRANSLATED = {'decision': ['de'], 'competitors': ['de']}   # لغة واحدة كل مرة، بعد ما تتأكد حيًّا
+TRANSLATED = {'decision': ['de'], 'competitors': []}   # competitors بيتخفي لحد ما الصفحة تخلص ١٠٠٪   # لغة واحدة كل مرة، بعد ما تتأكد حيًّا
 
 def build_decision(lang):
     """نسخة اللغة من decision/: نفس المصدر، بمسارات مطلقة وتحميل الكتالوج.
