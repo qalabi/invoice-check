@@ -1,0 +1,156 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings yield calculator | Mudaqqiq</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/?mode=sav">
+<meta property="og:url" content="https://qalabi.github.io/invoice-check/?mode=sav">
+<meta http-equiv="refresh" content="2; url=https://qalabi.github.io/invoice-check/?mode=sav">
+
+<meta name="description" content="Enter an amount, a currency and a rate, and see the yearly, monthly and quarterly yield and the total over the term. The calculation runs on your device.">
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-ar-400.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:400;font-display:swap;src:url(../brand/fonts/plex-lat-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+@font-face{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-ar-600.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-style:normal;font-weight:600;font-display:swap;src:url(../brand/fonts/plex-lat-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+:root{--bg:#fff;--card:#f4f6f8;--ink:#1a1d21;--ink2:#5b6470;--line:#dde2e8;--brand:#0b6b4d;--brand-soft:#e7f3ee}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif,system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.app{max-width:760px;margin:0 auto;padding:14px 14px 28px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.bname{font-weight:600;font-size:18px}
+.right{display:flex;align-items:center;gap:8px}
+.langsw{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.langsw button{border:0;background:transparent;font:inherit;font-size:13px;padding:5px 11px;cursor:pointer;color:var(--ink2)}
+.langsw button.on{background:var(--brand);color:#fff}
+.back{color:var(--ink2);font-size:14px;text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.back:hover{color:var(--ink)}
+h1{font-size:clamp(1.3rem,4.5vw,1.6rem);line-height:1.4;margin:22px 0 6px}
+h2{font-size:1.1rem;margin:26px 0 8px}
+.lead{color:var(--ink2);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+label{display:block;font-size:.9rem;color:var(--ink2);margin:12px 0 4px}
+label:first-child{margin-top:0}
+input,select{width:100%;font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+button.go{margin-top:16px;width:100%;min-height:46px;font-family:inherit;font-size:1rem;font-weight:600;color:#fff;background:var(--brand);border:1px solid var(--brand);border-radius:10px;cursor:pointer}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.res div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.res span{display:block;font-size:.82rem;color:var(--ink2)}
+.res b{font-size:1.08rem;color:var(--brand)}
+.res div.wide{grid-column:1/-1;background:var(--brand-soft);border-color:#c9e2d8}
+.note{color:var(--ink2);font-size:.85rem}
+footer{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink2)}
+html[lang="en"] .i18n-ar{display:none}
+html[lang="ar"] .i18n-en{display:none}
+@media(max-width:480px){.res{grid-template-columns:1fr}.res div.wide{grid-column:auto}}
+@media(prefers-color-scheme:dark){html{background:#fff;filter:invert(.92) hue-rotate(180deg)}}
+</style>
+<link rel="canonical" href="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:title" content="Savings yield calculator | Mudaqqiq"><meta property="og:description" content="Calculate عائد أي مبلغ ادخار بأي عملة وبأي سعر تكتبه. الحساب على جهازك."><meta property="og:url" content="https://qalabi.github.io/invoice-check/certificate/"><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:site_name" content="مدقّق"><link rel="stylesheet" href="https://qalabi.github.io/invoice-check/brand/identity.css?v=331ef070">
+<link rel="icon" href="https://qalabi.github.io/invoice-check/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="https://qalabi.github.io/invoice-check/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://qalabi.github.io/invoice-check/brand/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://qalabi.github.io/invoice-check/brand/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="https://qalabi.github.io/invoice-check/brand/apple-touch-icon.png">
+<style id="typeScale">/* مقياس تايبوغرافي واحد: ٦ أحجام عناوين + ٣ للنص */
+html{font-size:16px}
+body{font-size:15px;line-height:1.7}
+h1,h2,h3,h4,h5,h6{margin-block-start:0;line-height:1.25}
+h1{font-size:clamp(28px,2.4vw + 20px,52px) !important}
+h2{font-size:clamp(24px,1.9vw + 18px,40px) !important}
+h3{font-size:clamp(20px,1.3vw + 16px,30px) !important}
+h4{font-size:clamp(18px,0.9vw + 15px,24px) !important}
+h5{font-size:clamp(16px,0.5vw + 15px,20px) !important}
+h6{font-size:clamp(14.5px,0.3vw + 14px,17px) !important}
+.lead,.intro,.lede{font-size:clamp(15px,0.4vw + 14px,17px)}
+small,.note,.muted{font-size:13px}
+</style>
+</head>
+<body>
+<div id="movedNotice" style="margin:0;padding:14px 18px;background:#e8f5ee;border-bottom:1px solid #bfe3cd;color:#14532d;font:400 15px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;text-align:center">
+  <b>The yield calculator has moved inside Mudaqqiq.</b> The calculator itself is now the "Hasila — savings yield" mode inside Mudaqqiq. We are taking you there now — or
+  <a href="https://qalabi.github.io/invoice-check/?mode=sav" style="color:#0b6b4d;font-weight:700">Open the savings yield calculator in Mudaqqiq</a>.
+</div>
+<script>setTimeout(function(){try{location.replace('https://qalabi.github.io/invoice-check/?mode=sav');}catch(e){}},2000);</script>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="https://qalabi.github.io/invoice-check/en/"><div class="logo">M</div><div class="bname">مدقّق</div></a>
+    <div class="right">
+      <div class="langsw" role="group" aria-label="Language">
+        <button type="button" data-l="ar" class="on">ع</button>
+        <button type="button" data-l="en">EN</button>
+      </div>
+      <a class="back" href="https://qalabi.github.io/invoice-check/en/"><span class="i18n-ar">← Back to Mudaqqiq</span><span class="i18n-en">Back to Mudaqqiq →</span></a>
+    </div>
+  </header>
+  <main>
+    <h1><span class="i18n-ar">Savings yield calculator</span><span class="i18n-en">Savings yield calculator</span></h1>
+    <p class="lead"><span class="i18n-ar">Enter the amount, the currency and the rate you have, and the tool tells you the yearly, monthly and quarterly yield and the total over the term. No ready-made rates and no particular bank; the whole calculation runs on your device.</span><span class="i18n-en">Enter the amount, the currency and your own rate, and the tool shows the annual, monthly and quarterly yield and the total for the term. No preset rates and no particular bank; everything is computed on your device.</span></p>
+    <div class="card">
+      <label for="amt"><span class="i18n-ar">Amount</span><span class="i18n-en">Amount</span></label>
+      <input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="100000">
+      <label for="cur"><span class="i18n-ar">Currency (code or name, such as USD or EUR)</span><span class="i18n-en">Currency (a code or a name, such as USD or EUR)</span></label>
+      <input id="cur" type="text" maxlength="12" placeholder="USD">
+      <label for="rate"><span class="i18n-ar">Annual yield rate (%)</span><span class="i18n-en">Annual yield rate (%)</span></label>
+      <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5">
+      <label for="yrs"><span class="i18n-ar">Term (years)</span><span class="i18n-en">Term (years)</span></label>
+      <input id="yrs" type="number" inputmode="decimal" min="0" max="50" step="0.25" value="1">
+      <button class="go" id="go" type="button"><span class="i18n-ar">Calculate</span><span class="i18n-en">Calculate</span></button>
+      <div class="res" id="out" aria-live="polite"></div>
+    </div>
+    <h2><span class="i18n-ar">How is it calculated?</span><span class="i18n-en">How is it computed?</span></h2>
+    <p><span class="i18n-ar">Yearly yield = amount × rate ÷ 100. Monthly yield = yearly yield ÷ 12, and quarterly = yearly yield ÷ 4. Total over the term = yearly yield × number of years, and the principal comes back unchanged at the end.</span><span class="i18n-en">Annual yield = amount × rate ÷ 100. Monthly yield = annual ÷ 12, quarterly = annual ÷ 4. Total for the term = annual × the number of years, and the principal comes back unchanged at the end.</span></p>
+    <p class="note"><span class="i18n-ar">The calculation is simple: no interest on interest, no tax and no fees. If the rate changes over time, calculate each period separately at its own rate.</span><span class="i18n-en">The calculation is simple: no compounding, no tax and no fees. If the rate changes over time, calculate each period on its own with its own rate.</span></p>
+    <p class="note"><span class="i18n-ar">Example: 10,000 in any currency at 5% = 500 a year, that is 41.67 a month, and over two years = 1,000 of yield.</span><span class="i18n-en">Example: 10,000 in any currency at 5% = 500 a year, which is 41.67 a month, and over two years = 1,000 of yield.</span></p>
+  </main>
+  <footer><span class="i18n-ar">An approximate calculator for illustration only, not financial advice. The calculation is simple (no tax or fees) and runs on your device.</span><span class="i18n-en">An approximate calculator for information only, not financial advice. The calculation is simple (no tax or fees) and runs on your device.</span></footer>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var LANG='ar';
+  try{ LANG = localStorage.getItem('madq.calc.lang')==='en' ? 'en' : 'ar'; }catch(e){}
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.documentElement.dir = (LANG==='en') ? 'ltr' : 'rtl';
+    Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-l')===LANG);
+    });
+    try{ localStorage.setItem('madq.calc.lang', LANG); }catch(e){}
+    calc();
+  }
+  function fmt(n){
+    if(!isFinite(n)) return '—';
+    return Number(n).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function calc(){
+    var a=+$('amt').value||0, r=(+$('rate').value||0)/100, y=+$('yrs').value||0;
+    var cur=String($('cur').value||'').trim().toUpperCase();
+    var yearly=a*r, total=yearly*y;
+    var L=(LANG==='en')
+      ? {y:'Annual yield',m:'Monthly yield',q:'Quarterly yield',t:'Total yield over {y} year(s)',g:'Amount plus yield at the end',u:cur}
+      : {y:'العائد السنوي',m:'العائد الشهري',q:'العائد الربع سنوي',t:'إجمالي العائد على {y} سنة',g:'Amount + العائد في النهاية',u:cur};
+    var u = cur ? ' '+cur : '';
+    $('out').innerHTML='<div><span>'+L.y+'</span><b>'+fmt(yearly)+u+'</b></div>'
+      +'<div><span>'+L.m+'</span><b>'+fmt(yearly/12)+u+'</b></div>'
+      +'<div><span>'+L.q+'</span><b>'+fmt(yearly/4)+u+'</b></div>'
+      +'<div><span>'+L.t.replace('{y}', String(y))+'</span><b>'+fmt(total)+u+'</b></div>'
+      +'<div class="wide"><span>'+L.g+'</span><b>'+fmt(a+total)+u+'</b></div>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.langsw button'), function(b){
+    b.onclick=function(){ LANG=b.getAttribute('data-l'); applyLang(); };
+  });
+  ['amt','cur','rate','yrs'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  $('go').onclick=calc;
+  applyLang();
+})();
+</script>
+<div class="legal-notice" dir="auto" style="max-width:1100px;margin:26px auto 18px;padding:0 16px;font:400 12px/1.7 system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#8a8f99;text-align:center;line-height:1.7">© 2026 Mudaqqiq — All rights reserved. Copying, redesigning, or republishing this site or its data without written permission is not allowed.</div>
+</body>
+</html>
