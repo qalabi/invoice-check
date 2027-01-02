@@ -262,7 +262,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
 </style>
     <section class="card secwrap" id="platformSections" style="margin-bottom:14px;padding:14px">
       <div class="secwrap-h"><b><span class="i18n-ar">أقسام المنصة</span><span class="i18n-en">Platform sections</span></b><i><span class="i18n-ar">ستة أقسام. كل قسم يفتح الأداة التي تنفّذه فعليًا — لا شيء هنا للعرض فقط.</span><span class="i18n-en">Six sections. Each opens the tool that actually does the work — nothing here is for display only.</span></i></div>
-      <div class="secwrap-h" style="margin:0 0 10px"><b><span class="i18n-ar">فحص الفواتير</span><span class="i18n-en">Invoice checking</span></b><i><span class="i18n-ar">الأدوات اللي بتفحص فاتورة أو ملف قبل ما يتبعت.</span><span class="i18n-en">Tools that check an invoice or a file before it is sent.</span></i></div>
+      <div class="secwrap-h" style="margin:0 0 10px"><b><span class="i18n-ar">فحص الفواتير</span><span class="i18n-en">Invoice checking</span></b><i><span class="i18n-ar">الأدوات التي تفحص فاتورة أو ملفًا قبل إرساله.</span><span class="i18n-en">Tools that check an invoice or a file before it is sent.</span></i></div>
       <div class="secgrid">
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">كشف الاحتيال</span><span class="i18n-en">Fraud detection</span></b><i><span class="i18n-ar">سطر مكرر، كود مكرر، وفاتورة مكررة داخل الدفعة — من نفس فحص الفواتير.</span><span class="i18n-en">Duplicate lines, duplicate invoices, changed supplier details, unusual amounts — from the same invoice check.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">افحص فاتورة</span><span class="i18n-en">Check an invoice</span></button></div></div>
       <div class="sec"><div class="sec-h"><b><span class="i18n-ar">ذكاء الفواتير</span><span class="i18n-en">Invoice intelligence</span></b><i><span class="i18n-ar">فاتورة أو صورة أو PDF أو ملف إلكتروني، والحساب يتفحص من الملف نفسه.</span><span class="i18n-en">Invoice, photo, PDF or e-invoice file; the arithmetic is checked from the file itself.</span></i></div><div class="sec-b"><button type="button" class="secb" data-sec="invoice"><span class="i18n-ar">فحص فواتير</span><span class="i18n-en">Invoice check</span></button></div></div>
@@ -830,7 +830,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
         <button class="btn primary" id="btnSavRun" type="button">احسب العائد</button>
       </div>
       <div id="svOut" data-dyn aria-live="polite"></div>
-      <div class="muted" style="font-size:12px;margin-top:12px">كيف بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي يُعيد في نهاية المدة وغير بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.</div>
+      <div class="muted" style="font-size:12px;margin-top:12px">كيف نحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. ويُردّ المبلغ الأصلي في نهاية المدة، ولا يتأثر بالعائد المصروف. وتعرض الحاسبة العائد الإجمالي قبل أي ضرائب أو رسوم.</div>
     </div>
   </section>
 
@@ -1417,7 +1417,7 @@ body.pg-home.has-qnav{padding-bottom:0 !important}
       <form id="ptForm" class="frgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
         <div class="frfield"><label for="ptKind" id="ptLblKind">النوع</label><select id="ptKind"><option value="customer">عميل</option><option value="supplier">مورد</option></select></div>
         <div class="frfield"><label for="ptName" id="ptLblName">الاسم</label><input id="ptName" placeholder="شركة النيل للتجارة"></div>
-        <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+20 100 000 0000"></div>
+        <div class="frfield"><label for="ptPhone" id="ptLblPhone">التليفون</label><input id="ptPhone" dir="ltr" placeholder="+1 555 000 0000"></div>
         <div class="frfield"><label for="ptEmail" id="ptLblEmail">البريد (اختياري)</label><input id="ptEmail" dir="ltr" placeholder="name@company.com"></div>
         <div class="frfield"><label for="ptOpen" id="ptLblOpen">الرصيد الافتتاحي</label><input id="ptOpen" inputmode="decimal" placeholder="0"></div>
         <div class="frfield"><label for="ptCur" id="ptLblCur">العملة</label><input id="ptCur" placeholder="USD" maxlength="3" dir="ltr"></div>

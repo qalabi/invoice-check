@@ -732,7 +732,7 @@ const EN = {
   'سعر العائد السنوي (%)': 'Annual rate (%)',
   'مدة الشهادة (سنوات)': 'Certificate term (years)',
   'احسب العائد': 'Calculate the yield',
-  'كيف بنحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. المبلغ الأصلي يُعيد في نهاية المدة وغير بيتأثر بالعائد المصروف. الحاسبة بتعرض العائد الإجمالي قبل أي ضرائب أو رسوم.': 'How it is worked out: yearly yield = amount × rate ÷ 100. Monthly = yearly ÷ 12, quarterly = yearly ÷ 4. The principal comes back at maturity and is not affected by the yield paid out. The calculator shows the gross yield before any tax or fees.',
+  'كيف نحسب: العائد السنوي = المبلغ × النسبة ÷ 100. الشهري = السنوي ÷ 12، والربع سنوي = السنوي ÷ 4. ويُردّ المبلغ الأصلي في نهاية المدة، ولا يتأثر بالعائد المصروف. وتعرض الحاسبة العائد الإجمالي قبل أي ضرائب أو رسوم.': 'How it is worked out: yearly yield = amount × rate ÷ 100. Monthly = yearly ÷ 12, quarterly = yearly ÷ 4. The principal comes back at maturity and is not affected by the yield paid out. The calculator shows the gross yield before any tax or fees.',
   'تكتب المبلغ والنسبة والمدة، وتعرف العائد شهري وربع سنوي وسنوي وإجمالي المدة، بأي عملة.': 'Enter the amount, rate and term to see the monthly, quarterly, yearly and total yield, in any currency.'
 };
 
