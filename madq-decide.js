@@ -60,7 +60,7 @@
     Object.keys(types).forEach(function (k) { if (/مخزون|كمية|صنف|جرد|stock|quantit/i.test(k)) inventory += types[k]; });
     var decision, why;
     if (bad) { decision = T('متستلمش الفاتورة قبل التصحيح', 'Do not accept the invoice until it is corrected'); why = T('فيها {n} خطأ حرج بيغيّر المبلغ أو البيانات الأساسية.', '{n} hard errors that change the amount or the core details.', { n: bad }); }
-    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('لا توجد أخطاء حرجة، فقط فيه {n} تنبيه محتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
+    else if (warn) { decision = T('اعتمد بعد مراجعة البنود المعلّمة', 'Approve after checking the flagged lines'); why = T('لا توجد أخطاء حرجة، فقط فيه {n} تنبيه يحتاج عين بشر.', 'No hard errors, but {n} warnings need a human eye.', { n: warn }); }
     else { decision = T('اعتمد الفاتورة', 'Approve the invoice'); why = T('الفحص ملقاش أي ملاحظة.', 'The audit found nothing.'); }
 
     var h = '';

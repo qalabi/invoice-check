@@ -47,7 +47,7 @@
   }
 
   function adopt(j, email) {
-    if (!j || !j.access_token) throw new Error(t('الحساب اتعمل، فقط محتاج تأكيد البريد الأول.', 'Account created, but the email needs confirming first.'));
+    if (!j || !j.access_token) throw new Error(t('أُنشئ الحساب، ويحتاج فقط تأكيد البريد أولًا.', 'Account created, but the email needs confirming first.'));
     s = {
       at: j.access_token, rt: j.refresh_token,
       exp: Math.floor(Date.now() / 1000) + (j.expires_in || 3600),
@@ -168,7 +168,7 @@
     }
     var head, body, foot;
     if (!s || dead) {
-      head = dead ? t('سجّل دخولك تاني', 'Sign in again') : t('احفظ الأرشيف على حسابك', 'Keep the archive on your account');
+      head = dead ? t('سجّل دخولك مرة أخرى', 'Sign in again') : t('احفظ الأرشيف على حسابك', 'Keep the archive on your account');
       body = '<p>' + t('سجّل دخولك بالبريد وكلمة السر، وكل فحص يُحفَظ في حسابك ويلاقيك على أي جهاز. من غير حساب، الأرشيف فضل في المتصفح هذا فقط.',
         'Sign in with an email and password and every check is saved to your account and follows you to any device. Without an account the archive stays in this browser only.') + '</p>';
       foot = '<div class="f"><input id="mq-email" type="email" dir="ltr" placeholder="' + t('البريد', 'Email') + '">'
@@ -206,7 +206,7 @@
     if (inB) inB.addEventListener('click', function () {
       var c = creds();
       if (!c.email || !c.password) { msg(t('اكتب البريد وكلمة السر', 'Enter the email and password'), 'bad'); return; }
-      msg(t('بيدخل…', 'Signing in…'), '');
+      msg(t('جارٍ الدخول…', 'Signing in…'), '');
       authReq('token?grant_type=password', c).then(function (j) {
         adopt(j, c.email);
         return pull().then(function (n) { return pushRecords(loadArchive().slice(-40)).then(function () { return n; }); });

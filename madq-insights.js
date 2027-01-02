@@ -143,7 +143,7 @@
     }).join('');
     return '<div class="mi-cols">' + cols + '</div>'
       + '<div class="mi-legend"><span class="sw bad"></span>' + esc(T('خطأ في البيانات', 'Data error'))
-      + '<span class="sw warn"></span>' + esc(T('محتاج مراجعة', 'Needs review')) + '</div>';
+      + '<span class="sw warn"></span>' + esc(T('يحتاج مراجعة', 'Needs review')) + '</div>';
   }
 
   function barRows(rows, kind) {
@@ -214,7 +214,7 @@
     if (!st.n) {
       return head + src + emptyBox(
         T('ما زال لا يوجد فحوصات في الأرشيف', 'No checks in the archive yet'),
-        T('أول ما تفحص فاتورة، ستجد هنا الأرقام: كام فحص، وكام ملاحظة، وأنهي نوع بيتكرر، وأنهي اسم بيجيب ملاحظات أكتر.',
+        T('أول ما تفحص فاتورة، ستجد هنا الأرقام: كم فحص، وكم ملاحظة، وأي نوع يتكرر، وأي اسم يجلب ملاحظات أكثر.',
           'Once you check an invoice, the numbers show up here: how many checks, how many notes, which type repeats, and which name brings the most notes.'),
         true);
     }

@@ -209,7 +209,7 @@
     html += '</div>';
 
     html += '<div class="frnote">' + L(
-      'الفرق كله «للمراجعة» غير مبلغ مسترد. المؤكد هو الخطأ الحسابي فقط؛ فروق الأسعار والبنود غير في الاتفاق والتكرار محتاجة مراجعة أو موافقة.',
+      'الفرق كله «للمراجعة» غير مبلغ مسترد. المؤكد هو الخطأ الحسابي فقط؛ فروق الأسعار والبنود غير في الاتفاق والتكرار تحتاج مراجعة أو موافقة.',
       'Every difference is “to review”, not a refund. Only arithmetic errors are certain; rate differences, unagreed charges and duplicates need checking or approval.'
     ) + '</div>';
 
@@ -358,7 +358,7 @@
       })
       .catch(function () {
         out.innerHTML = '<div class="frnote warn">' + L(
-          'البحث محتاج اتصال بجدول التعريفة الرسمي. لو النت مقطوع، الأداة لن تقدر تجيب أكواد.',
+          'البحث يحتاج اتصالًا بجدول التعريفة الرسمي. وإن كان النت مقطوعًا، فلن تستطيع الأداة جلب أكواد.',
           'The lookup needs a connection to the official tariff. Offline, it cannot fetch codes.'
         ) + '</div>';
       });

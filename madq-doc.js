@@ -243,10 +243,10 @@
     if (chars < 120 || ratio < 0.45 || (ocrConf != null && ocrConf < 55)) {
       res.ok = false; res.needOriginal = true;
       res.reason = chars < 120
-        ? 'النص المستخرج قصير جدًا (' + chars + ' حرف) — الصورة أو الملف مش كفاية للحكم.'
+        ? 'النص المستخرج قصير جدًا (' + chars + ' حرف) — الصورة أو الملف ليست كافية للحكم.'
         : (ratio < 0.45
-          ? 'النص المستخرج أكثره رموز مش حروف (' + Math.round(ratio * 100) + '٪ حروف) — الطبقة النصية تالفة.'
-          : 'دقة قراءة الصورة ' + ocrConf + '٪ — أقل من الحد اللي ينفع عليه الحكم.');
+          ? 'النص المستخرج أكثره رموز لا حروف (' + Math.round(ratio * 100) + '٪ حروف) — الطبقة النصية تالفة.'
+          : 'دقة قراءة الصورة ' + ocrConf + '٪ — أقل من الحد الذي يمكن الحكم عنده.');
       return res;
     }
 
@@ -320,7 +320,7 @@
         kind: 'amount', label: 'مبلغ «' + slot + '» بشكلين',
         a: { value: num(arr[0].value) + (arr[0].currency ? ' ' + arr[0].currency : ''), n: arr[0].n, quote: clip(arr[0].line, 110) },
         b: { value: num(arr[vals.length - 1].value) + (arr[vals.length - 1].currency ? ' ' + arr[vals.length - 1].currency : ''), n: arr[vals.length - 1].n, quote: clip(arr[vals.length - 1].line, 110) },
-        note: 'نفس البند مذكور بمبلغين مختلفين — واحد منهم غالبًا تعديل مش متطبق في كل مكان.'
+        note: 'نفس البند مذكور بمبلغين مختلفين — أحدهما غالبًا تعديل لم يُطبَّق في كل مكان.'
       });
     });
 
@@ -393,7 +393,7 @@
 
     if (!res.points.length) {
       res.ok = false; res.needOriginal = true;
-      res.reason = 'النص مقروء لكن لا يوجد فيه أطراف ولا تواريخ ولا مبالغ — مش عقد أو الصفحة الأولى بس.';
+      res.reason = 'النص مقروء لكن لا يوجد فيه أطراف ولا تواريخ ولا مبالغ — ليس عقدًا أو الصفحة الأولى فقط.';
     }
     return res;
   }

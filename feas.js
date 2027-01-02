@@ -158,7 +158,7 @@
   var MISS = { price: 'سعر بيع الوحدة', varCost: 'التكلفة المتغيرة للوحدة', volume: 'الكمية المتوقعة شهريًا', capital: 'رأس المال المتاح', fixedCosts: 'المصروف الثابت شهريًا' };
   var BAND = {
     coherent: ['متّسق', 'pass', 'الأرقام ماشية مع بعضها، وكل المعايير التي اتقاست عدّت'],
-    conditional: ['مشروط', 'unk', 'فيه بند أو أكتر محتاج تعديل قبل ما تبدأ'],
+    conditional: ['مشروط', 'unk', 'فيه بند أو أكثر يحتاج تعديلًا قبل أن تبدأ'],
     weak: ['ضعيف', 'fail', 'أغلب المعايير غير ناجحة بالأرقام التي كتبتها'],
     fails: ['بيسقط', 'fail', 'فيه رقم بيمنع المشروع يشتغل مثل ما هو'],
     incomplete: ['ناقص بيانات', 'unk', 'لن نحكم قبل ما الخانات الأساسية تتكتب']
@@ -179,12 +179,12 @@
       capNote = r.minCash < 0 ? 'منهم ' + money(-r.minCash, cur) + ' عجز كاش في الشهر ' + r.fundingGapMonth : 'الكاش مبيغطاش تحت الصفر بالأرقام هذه';
     } else if (r.totals.startup) {
       capNeed = r.totals.startup;
-      capNote = 'تكاليف البدء فقط؛ العجز محتاج رأس المال والكمية';
+      capNote = 'تكاليف البدء فقط؛ والعجز يحتاج رأس المال والكمية';
     }
     rows.push(['رأس المال المطلوب', money(capNeed, cur), capNote, '']);
 
     /* نقطة التعادل */
-    var beNote = r.breakEven.units === null ? 'محتاج سعر وتكلفة متغيرة ومصروف ثابت' : 'في الشهر، ' + money(r.breakEven.revenue, cur) + ' إيراد';
+    var beNote = r.breakEven.units === null ? 'يحتاج سعرًا وتكلفة متغيرة ومصروفًا ثابتًا' : 'في الشهر، ' + money(r.breakEven.revenue, cur) + ' إيراد';
     rows.push(['نقطة التعادل', r.breakEven.units === null ? '—' : units(r.breakEven.units) + ' ' + (st.unitName || 'وحدة'), beNote, '']);
 
     /* هامش الوحدة والهامش % */
@@ -192,7 +192,7 @@
     rows.push(['هامش الربح', pct(r.totals.marginPct), 'من سعر البيع', r.totals.marginPct === null ? 'unk' : r.totals.marginPct >= 20 ? 'pass' : 'unk']);
 
     /* التعثر قبل أول دفعة */
-    var stall = '—', stallNote = 'محتاج رأس المال والكمية والسعر لكي نحسبها';
+    var stall = '—', stallNote = 'يحتاج رأس المال والكمية والسعر لحسابها';
     if (r.fundingGapMonth !== null) { stall = 'أيوه، الشهر ' + r.fundingGapMonth; stallNote = 'الكاش بينزل تحت الصفر قبل ما الإيراد يغطي'; }
     else if (r.projection) { stall = 'لأ'; stallNote = 'بالأرقام هذه الكاش مبيوصلش تحت الصفر في ' + r.horizon + ' شهر'; }
     rows.push(['يتعثر قبل أول دفعة؟', stall, stallNote, r.fundingGapMonth !== null ? 'fail' : r.projection ? 'pass' : 'unk']);
@@ -210,7 +210,7 @@
     }
 
     var extra = [];
-    if (r.sensitivity.priceFloor !== null) extra.push('أقل سعر تقدر تبيعه بيه: ' + money(r.sensitivity.priceFloor, cur));
+    if (r.sensitivity.priceFloor !== null) extra.push('أقل سعر يمكنك البيع به:  ' + money(r.sensitivity.priceFloor, cur));
     if (r.sensitivity.minVolumeCashPositive !== null) extra.push('أقل كمية تخلي الكاش ميغطاش تحت الصفر: ' + units(r.sensitivity.minVolumeCashPositive) + ' ' + (st.unitName || 'وحدة') + ' في الشهر');
     if (r.sensitivity.volumeCushionPct !== null) {
       extra.push(r.sensitivity.volumeCushionPct >= 0
@@ -261,7 +261,7 @@
 
   function save() {
     var study = read();
-    if (!study.name) { msg('اكتب اسم المشروع الأول لكي الدراسة تتعرف تاني.', 'bad'); $('fName').focus(); return; }
+    if (!study.name) { msg('اكتب اسم المشروع أولًا لتُعرَف الدراسة مرة أخرى.', 'bad'); $('fName').focus(); return; }
     var r = render();
     var sid = currentSid || ('f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
     var rec = { sid: sid, name: study.name, at: new Date().toISOString(), study: study };
@@ -349,7 +349,7 @@
         var sid = t.getAttribute('data-open');
         var rec = localList().filter(function (x) { return x.sid === sid; })[0];
         if (!rec) return;
-        fill(rec.study); currentSid = sid; render(); msg('فتحنا الدراسة. عدّل براحتك واحفظ تاني.', 'ok');
+        fill(rec.study); currentSid = sid; render(); msg('فُتحت الدراسة. عدّل كما تشاء واحفظ مرة أخرى.', 'ok');
         window.scrollTo(0, 0);
       } else if (t.hasAttribute('data-del')) {
         remove(t.getAttribute('data-del'));

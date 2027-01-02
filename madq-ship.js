@@ -5,7 +5,7 @@
   var KEY = 'madq:ship:v1';
   var STATUS = ['booked', 'loaded', 'in_transit', 'customs', 'delivered'];
   var LBL = {
-    ar: { booked: 'محجوز', loaded: 'اتحمّل', in_transit: 'في الطريق', customs: 'تخليص جمركي', delivered: 'اتسلّم' },
+    ar: { booked: 'محجوز', loaded: 'حُمّل', in_transit: 'في الطريق', customs: 'تخليص جمركي', delivered: 'اتسلّم' },
     en: { booked: 'Booked', loaded: 'Loaded', in_transit: 'In transit', customs: 'Customs', delivered: 'Delivered' }
   };
   var MODES = { ar: { sea: 'بحري', air: 'جوي', land: 'بري' }, en: { sea: 'Sea', air: 'Air', land: 'Land' } };

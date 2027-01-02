@@ -128,7 +128,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
   function render(res){
     var h = '';
     if (!res.ok || res.needOriginal) {
-      h += '<div class="need"><h2>محتاج النسخة الأصلية</h2><p>'+esc(res.reason || 'النص المستخرج من الملف غير كافٍ للحكم.')+'</p>'
+      h += '<div class="need"><h2>يحتاج النسخة الأصلية</h2><p>'+esc(res.reason || 'النص المستخرج من الملف غير كافٍ للحكم.')+'</p>'
         + '<p style="margin-top:8px;color:#6b5a34;font-size:13px">جرّب رفع نسخة أوضح، أو ملف PDF فيه نص قابل للتحديد بدل صورة ممسوحة.</p></div>';
       out.innerHTML = h; return;
     }
@@ -168,7 +168,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
     /* ٤) الناقص */
     h += section('الناقص للحكم', res.missing.length);
     if (!res.missing.length) {
-      h += '<div class="chips"><span class="chip ok">لا يوجد ناقص من اللي بنقدر نحكم عليه</span></div>';
+      h += '<div class="chips"><span class="chip ok">لا يوجد ناقص فيما نستطيع الحكم عليه</span></div>';
     } else {
       h += '<div class="chips">'+res.missing.map(function(m){ return '<span class="chip">'+esc(m.label)+'</span>'; }).join('')+'</div>';
     }
@@ -187,7 +187,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
   }
 
   function handle(file){
-    if (!file) { msg.textContent = 'اختار ملف الأول.'; return; }
+    if (!file) { msg.textContent = 'اختر ملفًا أولًا.'; return; }
     go.disabled = true; demo.disabled = true;
     out.innerHTML = '';
     var name = String(file.name || '').toLowerCase();
@@ -198,7 +198,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
         var chars = lines.reduce(function(a,l){ return a + l.text.replace(/\s+/g,'').length; }, 0);
         if (chars < 120) {
           msg.textContent = '';
-          render({ ok:false, needOriginal:true, reason:'الملف PDF لكن لا يوجد فيه طبقة نص (يبدو ممسوحًا ضوئيًا). ارفع الصفحة كصورة JPG أو PNG عشان تتقرأ، أو ارفع النسخة الأصلية.' });
+          render({ ok:false, needOriginal:true, reason:'الملف PDF لكن لا يوجد فيه طبقة نص (يبدو ممسوحًا ضوئيًا). ارفع الصفحة كصورة JPG أو PNG لتُقرأ، أو ارفع النسخة الأصلية.' });
         } else {
           msg.textContent = 'خلصت القراءة: ' + lines.length + ' سطر.';
           run(lines, null);
@@ -208,7 +208,7 @@ q{display:block;color:#3d4a45;font-size:13px;margin-top:4px;quotes:"«" "»"}
       return;
     }
     if (/\.(png|jpe?g|webp)$/.test(name)) {
-      if (!window.MQ_OCR || !window.MQ_OCR.read) { msg.textContent = 'قارئ الصور مش متاح الآن.'; go.disabled = false; demo.disabled = false; return; }
+      if (!window.MQ_OCR || !window.MQ_OCR.read) { msg.textContent = 'قارئ الصور غير متاح الآن.'; go.disabled = false; demo.disabled = false; return; }
       msg.textContent = 'بقرأ الصورة على جهازك… 0%';
       window.MQ_OCR.read(file, function(p){ if (p && p.progress != null) msg.textContent = 'بقرأ الصورة على جهازك… ' + Math.round(p.progress*100) + '%'; })
         .then(function(r){

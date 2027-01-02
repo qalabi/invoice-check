@@ -557,7 +557,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
 
     <div class="checkbar" id="checkbar">
       <div class="txt">
-        <b>الفحص بيدور على 11 شيء:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
+        <b>الفحص يبحث عن 11 شيئًا:</b> كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.
         <div class="bar" id="bar"><i></i></div>
       </div>
       <button class="btn primary" id="btnCheck2" type="button">افحص الفاتورة</button>
@@ -622,7 +622,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
         <h2 class="sec">ما هذا الملف؟</h2>
         <span class="chip info" data-dyn id="fileKind">—</span>
         <div style="flex:1"></div>
-        <button class="btn sm" id="btnFileOther" type="button">ملف تاني</button>
+        <button class="btn sm" id="btnFileOther" type="button">ملف آخر</button>
       </div>
       <div data-dyn id="fileSummary"></div>
     </div>
@@ -655,7 +655,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
           <label>الشيت</label>
           <select data-dyn id="coSheetSel"></select>
         </div>
-        <button class="btn sm" data-go="upload" type="button">ملف تاني</button>
+        <button class="btn sm" data-go="upload" type="button">ملف آخر</button>
       </div>
       <div class="subsec">
         <h2 class="sec">الأعمدة في ملفك <span class="muted" style="font-weight:400;font-size:12px">— قولّي كل خانة تقرا من أي عمود</span></h2>
@@ -688,7 +688,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
       <div class="grow"></div>
       <button class="btn sm" data-go="co-map" type="button">الأعمدة</button>
       <button class="btn" onclick="window.print()" type="button">طباعة / حفظ PDF</button>
-      <button class="btn ghost" data-go="upload" type="button">ملف تاني</button>
+      <button class="btn ghost" data-go="upload" type="button">ملف آخر</button>
     </div>
     <div class="review-wrap"><div class="paper" data-dyn id="coPaper"></div></div>
   </section>
@@ -778,7 +778,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
   <section id="s-any" class="screen">
     <div class="toolbar noprint" style="flex-wrap:wrap">
       <button class="btn" id="btnAnyPrint" type="button">طباعة / PDF</button>
-      <button class="btn ghost" id="btnAnyOther" type="button">ملف تاني</button>
+      <button class="btn ghost" id="btnAnyOther" type="button">ملف آخر</button>
       <div style="flex:1"></div>
       <div class="mapf" style="min-width:180px;margin:0">
         <label for="anySheetSel">الشيت</label>
@@ -1091,7 +1091,7 @@ body.pg-tools .hero-top, body.pg-tools #proofStrip, body.pg-tools #dash, body.pg
         <h2 class="sec" id="cshTitle">ورق الكاشير</h2>
         <span class="chip info" id="cshChip">في متصفحك فقط</span>
       </div>
-      <div class="muted" id="cshIntro" style="font-size:12.5px;margin:6px 0 12px">جهّز الإيصال من أصناف المخزون، اطبعه من المتصفح، والبيع بيتسجل ويخصم من المخزون.</div>
+      <div class="muted" id="cshIntro" style="font-size:12.5px;margin:6px 0 12px">جهّز الإيصال من أصناف المخزون، واطبعه من المتصفح، ويُسجَّل البيع ويُخصم من المخزون.</div>
       <h3 class="sec" id="cshLineHead" style="font-size:14px;margin:6px 0 8px">أضف صنف للإيصال</h3>
       <form id="cshLineForm" class="frgrid">
         <div class="frfield"><label for="cshItem" id="cshLblItem">الصنف</label><select id="cshItem"></select></div>

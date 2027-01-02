@@ -291,7 +291,7 @@
       }
       if (rec && rec.name && vName && similar(rec.name, vName) < 0.8) {
         out.push({ family: 'V', rule: 'V4', sev: 'bad', amount: amountOf(inv), currency: cur,
-          type: T('الرقم الضريبي باسم تاني', 'That tax number belongs to another name'),
+          type: T('الرقم الضريبي باسم آخر', 'That tax number belongs to another name'),
           why: T('الرقم {t} محفوظ عندك باسم «{a}»، والفاتورة باسم «{b}».', 'Tax number {t} is stored under "{a}", the invoice says "{b}".', { t: tax, a: rec.name, b: vName }),
           fix: T('اتأكد إن الفاتورة من نفس المورّد ما تتعامل معاه.', 'Confirm the invoice comes from the vendor you actually deal with.') });
       }

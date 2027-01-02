@@ -217,8 +217,8 @@ function detectHTML(){
       ? T('القواعد المطبقة الآن: معايير «', 'Rules now applied: "') + profName(pNow) + T('» — ', '" — ')
         + (savedNote ? T('محفوظة من ملف سابق بنفس الأعمدة، غير من التعرّف. ', 'saved from an earlier file with the same columns, not from detection. ')
                      : T('غير من التعرّف. ', 'not from detection. '))
-        + T('تقدر تغيّرها من القائمة أعلاه.', 'You can change it from the list above.')
-      : T('الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. تقدر تختار بلد من القائمة أعلاه.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.');
+        + T('يمكنك تغييرها من القائمة أعلاه.', 'You can change it from the list above.')
+      : T('الأداة ماشية على «عام / دولي»: لا يوجد نسبة ضريبة ولا طول رقم ضريبي مفروض. يمكنك اختيار بلد من القائمة أعلاه.', 'The tool is on "General / international": no VAT rate or tax-number length is assumed. You can pick a country from the list above.');
     return '<div class="dtcard unknown"><div class="dthead">'
       + '<span class="chip warn">' + esc(T('غير عارف بلد الفاتورة', 'Invoice country not detected')) + '</span>'
       + stdChip + '<div style="flex:1"></div>' + sel + '</div>'
@@ -492,9 +492,9 @@ const EN = {
   'التحليل': 'Analysis',
   'الفواتير': 'Invoices',
   'اختر ملفات من جهازك': 'Choose files from your device',
-  'اختار ملفات من جهازك': 'Choose files from your device',
+  'اختر ملفات من جهازك': 'Choose files from your device',
   'اختر الوضع بنفسك': 'Pick the mode yourself',
-  'اختار الوضع بنفسك': 'Pick the mode yourself',
+  'اختر الوضع بنفسك': 'Pick the mode yourself',
 
   /* فوتر: لينكات المجموعة */
   'أدوات القرار: الموسمية، التقرير الشهري، سجل الاعتماد': 'Decision tools: seasonality, monthly report, sign-off log',
@@ -582,7 +582,7 @@ const EN = {
   'ارفع أي ملف جدول': 'Upload any table file',
   'اسحب أي ملف هنا': 'Drop any file here',
   'الشيت': 'Sheet',
-  'ملف تاني': 'Another file',
+  'ملف آخر': 'Another file',
   'تغيير الدولة أو المعايير': 'Change country or parameters',
   'من ملف مصنع': 'From a factory file',
   'التكاليف التي ليست في الملف': 'Costs that are not in the file',
@@ -701,7 +701,7 @@ const EN = {
   'تعديل الأعمدة': 'Edit columns',
   'افحص الفاتورة': 'Check invoice',
   'اسحب الجدول لليسار تشوف باقي الأعمدة.': 'Scroll the table to see the remaining columns.',
-  'الفحص بيدور على 11 شيء:': 'The check looks for 11 things:',
+  'الفحص يبحث عن 11 شيئًا:': 'The check looks for 11 things:',
   'كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز في الكود، بيانات السطر، إجمالي السطر، ضريبة السطر، بيانات الفاتورة وشكل التاريخ، إجمالياتها، وحروف ومسافات غير طبيعية.': 'missing code, duplicate code, code length and check digit (per the country profile), letters or symbols in the code, line data, line total, line tax, invoice data and date format, invoice totals, and odd characters and spaces.',
   'أرقام السطور هذه هي أرقام الصفوف في ملفك بالضبط، لكي تلاقيها بسرعة في Excel.': 'These line numbers are the exact row numbers in your file, so you can find them quickly in Excel.',
   'الملاحظات بالتفصيل': 'The findings in detail',
@@ -714,7 +714,7 @@ const EN = {
   'ورقة المراجعة': 'Review sheet',
   'طباعة / حفظ PDF': 'Print / save PDF',
   'ارجع للنتائج': 'Back to findings',
-  'ملف تاني': 'Another file',
+  'ملف آخر': 'Another file',
   'عدّل المتطلبات': 'Edit requirements',
   'الأداة تقرأ الملف في المتصفح فقط. كل حكم يُؤخذ من الخلايا نفسها، ولا يوجد قاعدة تُضاف من عندنا. الحكم يُقال بالاسم الذي وجدناه في الملف.': 'The file is read in the browser only. Every judgement comes from the cells themselves, and no rule is added by us. Findings are worded with the names found in your file.',
   '— قولّي كل خانة تقرا من أي عمود': '— tell me which column each field reads from',
@@ -1045,7 +1045,7 @@ async function readWorkbook(file){
     if (!window.MADQ_PDF) return {name, error:T('قارئ الـPDF غير محمّل على الصفحة هذه.', 'The PDF reader is not loaded on this page.'), sheets:[]};
     try {
       const r = await window.MADQ_PDF.rows(file);
-      if (!r.chars) return {name, error:T('الـPDF هذا لا يوجد فيه نص قابل للتحديد — شكله مسح ضوئي (صورة). المسح محتاج قارئ صور، وهذا غير في النسخة هذه ما زال.', 'This PDF has no selectable text — it looks like a scan. Scans need the image reader, which this version does not have yet.'), sheets:[]};
+      if (!r.chars) return {name, error:T('هذا الـPDF لا يوجد فيه نص قابل للتحديد — يبدو مسحًا ضوئيًا (صورة). والمسح يحتاج قارئ صور، وهو غير متاح في هذه النسخة بعد.', 'This PDF has no selectable text — it looks like a scan. Scans need the image reader, which this version does not have yet.'), sheets:[]};
       return {name, sheets:[{name:'PDF', rows:r.rows, offset:0}]};
     } catch(e){
       return {name, error:T('غير قادر أقرا الـPDF هذا. جرّب تصدّره Excel، أو اتأكد إنه غير محمي بكلمة سر.', 'I cannot read this PDF. Try exporting it to Excel, or check that it is not password protected.'), sheets:[]};
@@ -1327,7 +1327,7 @@ function renderMap(){
     + (S.invoices.length > 1 ? ' · ' + T('فاتورة {a} من {b}', 'invoice {a} of {b}', {a: S.cur + 1, b: S.invoices.length}) : '');
   fillInvSelect($('mapInvSel'), S.cur, i => { S.cur = i; renderMap(); renderHdrForm(); });
   $('sheetWrap').classList.add('hidden');
-  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله لو محتاج.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
+  $('mapRemembered').textContent = inv.remembered ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله إن احتجت.', 'I used the column mapping you saved before for the same headers — change it if you need.') : '';
 
   const grid = $('mapGrid');
   grid.innerHTML = FIELDS.map(f => {
@@ -2027,7 +2027,7 @@ function renderBatch(){
     + (checked === 0 ? T('ما زال ما اتفحصتش', 'Not checked yet') : (withIssues ? '<span style="color:var(--red)">' + T('{n} فاتورة فيها ملاحظات', '{n} invoices with notes', {n: withIssues}, '{n} invoice with notes') + '</span>' : '<span style="color:var(--green)">' + T('كله سليم', 'All clean') + '</span>'))
     + '</div></div>';
   cmpFill();
-  $('btnCheckAll').textContent = checked ? T('افحص الكل تاني', 'Check all again') : T('افحص الكل ({n})', 'Check all ({n})', {n: n});
+  $('btnCheckAll').textContent = checked ? T('افحص الكل مرة أخرى', 'Check all again') : T('افحص الكل ({n})', 'Check all ({n})', {n: n});
 }
 
 
@@ -2449,7 +2449,7 @@ function renderPaper(){
    </div>
    <div class="pfoot">
      <div>${esc(T('الفحص بيغطي شكل البيانات والحسابات: كود ناقص، كود مكرر، طول الكود ورقم التحقق (حسب معايير الفحص)، حروف أو رموز غريبة، بيانات السطر، الرقم الضريبي، إجمالي السطر، ضريبة السطر، وإجماليات الفاتورة.', 'The check covers the shape of the data and the arithmetic: missing code, duplicate code, code length and check digit (per the country profile), unusual characters or symbols, line data, the tax number, the line total, the line VAT, and the invoice totals.'))}</div>
-     <div>${esc(T('الأداة لا تتأكد إن الكود الخاص الصنف الصح — هذا محتاج دليل الأصناف الرسمي للجهة ما تتعامل معاها. رفع الفاتورة على البوابة مسؤولية المحاسب.', 'The tool does not verify that a code belongs to the right item. That needs the official item list of the entity you deal with. Uploading the invoice to the portal is the accountant responsibility.'))}</div>
+     <div>${esc(T('الأداة لا تتأكد أن كود الصنف هو الصحيح — وهذا يحتاج دليل الأصناف الرسمي للجهة التي تتعامل معها. ورفع الفاتورة على البوابة مسؤولية المحاسب.', 'The tool does not verify that a code belongs to the right item. That needs the official item list of the entity you deal with. Uploading the invoice to the portal is the accountant responsibility.'))}</div>
    </div>`;
 }
 
@@ -2514,7 +2514,7 @@ function renderArchive(){
    </table>
    </div>
    <div class="pfoot">
-     <div>${esc(T('الأرشيف محفوظ في المتصفح هذا فقط، على الجهاز هذا. مسح بيانات المتصفح أو فتح الأداة من جهاز تاني لن يوريك الفحوصات هذه.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
+     <div>${esc(T('الأرشيف محفوظ في هذا المتصفح فقط، على هذا الجهاز. ومسح بيانات المتصفح أو فتح الأداة من جهاز آخر لن يُظهر لك هذه الفحوصات.', 'The archive is saved in this browser only, on this device. Clearing browser data or opening the tool on another device will not show these checks.'))}</div>
      <div>${esc(T('الأرقام هذه سجل فحص، غير إقرار ضريبي.', 'These figures are a check log, not a tax filing.'))}</div>
    </div>`;
 }
@@ -2634,7 +2634,7 @@ async function downloadTemplate(){
     ['طول كود الصنف', Number(p.codeLen) ? p.codeLen : '— (غير محدد)'],
     ['رقم التحقق', p.checkScheme === 'gs1' ? 'GS1 (مود 10)' : (p.checkScheme === 'luhn' ? 'Luhn' : '— (غير محدد)')],
     [],
-    ['معادلة الضريبة في القالب اتعملت بالنسبة التي فوق. لو غيّرت الملف في الأداة، نزّل القالب تاني.']
+    ['معادلة الضريبة في القالب اتعملت بالنسبة التي فوق. إن غيّرت الملف في الأداة، فنزّل القالب مرة أخرى.']
   ];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(profRows), 'معايير الفحص');
   const out = XLSX.write(wb, {type:'array', bookType:'xlsx'});
@@ -3417,7 +3417,7 @@ async function loadFileForReqs(fileList){
     return;
   }
   S.file = {name: wb.name || f.name, kind: ext, sheets: sheets};
-  if (files.length > 1) $('loadErr').textContent = T('اتفحص أول ملف فقط ({n}). لو تريد ملف تاني، ارفعه لوحده.', 'Only the first file was checked ({n}). For another file, upload it on its own.', {n: wb.name || f.name});
+  if (files.length > 1) $('loadErr').textContent = T('اتفحص أول ملف فقط ({n}). لو تريد ملف آخر، ارفعه لوحده.', 'Only the first file was checked ({n}). For another file, upload it on its own.', {n: wb.name || f.name});
   S.reqs = parseReqs($('reqBox').value);
   renderFileScreen();
   go('file');
@@ -3738,7 +3738,7 @@ function renderCoMap(){
   sel.innerHTML = co.sheets.map((s, i) => '<option value="' + i + '"' + (i === co.idx ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.rows + ' سطر)</option>').join('');
   sel.onchange = () => { coPickSheet(Number(sel.value)); renderCoMap(); };
   $('coMapRemembered').textContent = co.remembered
-    ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله لو محتاج.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
+    ? T('استخدمت تعيين الأعمدة الذي حفظته سابقًا لنفس العناوين — عدّله إن احتجت.', 'Reused the column mapping you saved before for the same headers — change it if needed.')
     : T('خمّنت التعيين من العناوين. راجع كل خانة وصحّحها لو غلط.', 'I guessed the mapping from the headers. Check every field and correct it if it is wrong.');
 
   const be = $('budFileExtra'); if (be) be.classList.toggle('hidden', S.mode !== 'bud');
@@ -3783,7 +3783,7 @@ function coCheckMap(){
     return;
   }
   if (!has('name') && !has('code')) notes.push(T('حدد عمود اسم الصنف أو كوده — من غيرهم لا يوجد تحليل أصناف.', 'Pick the item name or code column — without one there is no item analysis.'));
-  if (!has('rec') || !has('cnt')) notes.push(T('محتاج الكمية المسجلة والمعدودة لكي العجز والزيادة. من غيرهم هيفحص التسعير والموازنة فقط.', 'Recorded and counted quantities are needed for shortages. Without them only pricing and budget are checked.'));
+  if (!has('rec') || !has('cnt')) notes.push(T('يحتاج الكمية المسجلة والمعدودة لحساب العجز والزيادة. ومن دونهما سيفحص التسعير والموازنة فقط.', 'Recorded and counted quantities are needed for shortages. Without them only pricing and budget are checked.'));
   if (!has('cost') && !has('price')) notes.push(T('لا يوجد تكلفة ولا سعر — العجز سيُحسب بالوحدات فقط من غير أموال.', 'No cost and no price — the shortage will be counted in units only, without money.'));
   if (!has('date')) notes.push(T('لا يوجد تاريخ جرد — لا يوجد تتبع من جرد للتاني.', 'No count date — no count-to-count trend.'));
   const err = $('coMapErr');
@@ -4321,7 +4321,7 @@ function coPlans(R){
     t: T('ثبّت طريقة عدّ واحدة: نفس الأصناف، نفس اليوم من الشهر، نفس الترتيب. لا يوجد مقارنة بين جردين بطريقتين مختلفتين.',
       'Fix one counting method: same items, same day of the month, same order. You cannot compare two counts taken two different ways.'),
     who: T('ما يعدّ ينفّذ، والمحاسب يراجع الورقة قبل ما تتسجل.', 'The counter does it; the accountant reviews the sheet before it is recorded.'),
-    m: T('هل الأرقام بقت قابلة للمقارنة من جرد للتاني (فرق العجز بين الجردين)', 'whether the numbers are comparable count to count (the shortage change between counts)')
+    m: T('هل صارت الأرقام قابلة للمقارنة من جرد إلى آخر (فرق العجز بين الجردين)', 'whether the numbers are comparable count to count (the shortage change between counts)')
   });
   if (R.repeat.length){
     s1.push({
@@ -4880,7 +4880,7 @@ function renderBudForm(){
     + '</div>';
 
   html += '<div class="note" style="margin-top:14px"><div>ℹ</div><div>'
-    + esc(T('كل خانة اختيارية. الأداة تحسب ما تقدر عليه، وما لا تقدر على حسابه تخبرك بسبب نقصه بدل التخمين. الأرقام هذه تُحفظ في متصفحك فقط.',
+    + esc(T('كل خانة اختيارية. والأداة تحسب ما تستطيع، وما لا تستطيع حسابه تخبرك بسبب نقصه بدلًا من التخمين. وهذه الأرقام تُحفظ في متصفحك فقط.',
            'Every field is optional. The tool computes what it can and tells you what is missing instead of guessing. These numbers are saved in your browser only.'))
     + '</div></div>';
 
@@ -7190,7 +7190,7 @@ function renderAging(){
           + '</tr>';
       });
       h += '</tbody></table></div>';
-      if (rows.length > 12) h += '<p class="cosum">' + esc(T('بيتعرض أعلى ١٢ صنف بالقيمة. الإجمالي: ' + rows.length + ' صنف محتاج شراء.', 'Showing the top 12 by value. Total: ' + rows.length + ' items need buying.')) + '</p>';
+      if (rows.length > 12) h += '<p class="cosum">' + esc(T('بيتعرض أعلى ١٢ صنف بالقيمة. الإجمالي: ' + rows.length + '  صنف يحتاج شراء.', 'Showing the top 12 by value. Total: ' + rows.length + ' items need buying.')) + '</p>';
     }
     sec.innerHTML = h;
     host.appendChild(sec);
@@ -7260,7 +7260,7 @@ function renderAging(){
     card.className = 'mq-today';
     card.style.cssText = 'margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#fff8e6;border:1px solid #f0d9a8;font-size:14px';
     card.innerHTML = '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">'
-      + '<div><div style="font-weight:700;margin-bottom:6px">' + esc(T('النهاردة — محتاج انتباهك', 'Today — needs your attention')) + '</div>'
+      + '<div><div style="font-weight:700;margin-bottom:6px">' + esc(T('اليوم — يحتاج انتباهك', 'Today — needs your attention')) + '</div>'
       + '<ul style="margin:0;padding-inline-start:18px">' + lines.map(function(l){ return '<li style="margin:4px 0">' + esc(l) + '</li>'; }).join('') + '</ul>'
       + '<div style="margin-top:8px"><a href="#" id="mqTodayGo" style="font-weight:600">' + esc(T('افتح الأرشيف', 'Open the archive')) + '</a></div></div>'
       + '<button type="button" id="mqTodayX" aria-label="close" style="border:0;background:transparent;font-size:18px;cursor:pointer;line-height:1">&times;</button>'

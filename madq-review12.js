@@ -63,7 +63,7 @@
     d.innerHTML =
       '<h2 style="margin:0 0 8px;font-size:20px">' + esc(T('افحص آخر ١٢ شهرًا من فواتير عملائك مجانًا', 'Check the last 12 months of your clients invoices — free')) + '</h2>'
       + '<p style="margin:0 0 14px;line-height:1.7;color:#39425a">' + esc(T(
-        'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة اللي محدش سجّلها، وتغيّر بيانات بنك الموردين.',
+        'مراجعة واحدة تكشف المدفوعات المكررة، والإشعارات الدائنة التي لم يسجّلها أحد، وتغيّر بيانات بنك الموردين.',
         'One review that finds duplicate payments, credit notes nobody logged, and changed supplier bank details.')) + '</p>'
       + '<button class="btn primary" id="ocR12Open" type="button">' + esc(T('اطلب مراجعة ١٢ شهرًا', 'Request a 12-month review')) + '</button>'
       + '<form id="ocR12Form" hidden style="margin-top:16px;display:grid;gap:10px;max-width:520px">'

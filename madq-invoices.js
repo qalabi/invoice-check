@@ -232,7 +232,7 @@
         + '<button class="btn sm ghost" type="button" data-act="paid" data-id="' + esc(inv.id) + '">' + esc(T('مدفوعة', 'Paid')) + '</button>'
         + '</div></div>';
     }).join('');
-    return '<div class="mv-card mv-remind"><div class="mv-rh">' + esc(T('محتاج تذكير', 'Needs a reminder'))
+    return '<div class="mv-card mv-remind"><div class="mv-rh">' + esc(T('يحتاج تذكير', 'Needs a reminder'))
       + '<span class="mv-hs">' + esc(T(arCount(due.length, 'فاتورة واحدة', 'فاتورتين', 'فواتير', 'فاتورة'), due.length + (due.length === 1 ? ' invoice' : ' invoices'))) + '</span></div>'
       + '<div class="mv-rx">' + esc(T('مدقق جهّز الرسالة، وإنت ما تبعتها من بريدك.', 'Mudaqqiq prepares the message; you send it from your mail.')) + '</div>'
       + rows + '</div>';
@@ -261,7 +261,7 @@
 
     if (!list.length) {
       return head + note + '<div class="mv-card mv-empty"><div class="t">' + esc(T('لا يوجد فواتير ما زال', 'No invoices yet')) + '</div>'
-        + '<div class="x">' + esc(T('ابدأ بفاتورة جديدة: اكتب العميل والسطور، والأداة تحسب الإجمالي وتنزّلها كملف تقدر تفحصه.',
+        + '<div class="x">' + esc(T('ابدأ بفاتورة جديدة: اكتب العميل والسطور، والأداة تحسب الإجمالي وتنزّله كملف يمكنك فحصه.',
           'Start with a new invoice: enter the customer and the lines, and the tool totals it and downloads a file you can check.')) + '</div>'
         + '<button class="btn primary" type="button" data-act="new">' + esc(T('فاتورة جديدة', 'New invoice')) + '</button></div>'
         + moneyNote();
@@ -346,7 +346,7 @@
     var isNew = !list.some(function (x) { return x.id === inv.id; });
     var head = '<div class="mv-head"><div>'
       + '<h2 class="mv-title">' + esc(isNew ? T('فاتورة جديدة', 'New invoice') : T('تعديل الفاتورة', 'Edit invoice')) + '</h2>'
-      + '<div class="mv-sub">' + esc(T('الإجمالي يُحسب من السطور ما تكتبها. لا يوجد رقم بيتكتب لوحده.',
+      + '<div class="mv-sub">' + esc(T('الإجمالي يُحسب من السطور التي تكتبها. ولا رقم يُكتب وحده.',
         'The total is computed from the lines you type. No number is filled in for you.')) + '</div>'
       + '</div><button class="btn" type="button" data-act="back">' + esc(T('رجوع', 'Back')) + '</button></div>'
       + (flash ? '<div class="mv-flash">' + esc(flash) + '</div>' : '');
@@ -519,7 +519,7 @@
       return String(it.desc || '').trim() || String(it.code || '').trim()
         || (it.qty !== '' && it.qty != null) || (it.price !== '' && it.price != null);
     });
-    if (!items.length) { err = T('محتاج سطر واحد على الأقل فيه وصف أو كمية وسعر.', 'You need at least one line with a description, or a quantity and price.'); render(); return; }
+    if (!items.length) { err = T('يحتاج سطرًا واحدًا على الأقل فيه وصف أو كمية وسعر.', 'You need at least one line with a description, or a quantity and price.'); render(); return; }
     if (!String(inv.customer || '').trim()) { err = T('اكتب اسم العميل.', 'Enter the customer name.'); render(); return; }
     var bad = items.filter(function (it) { return it.qty === '' || it.price === '' || it.qty == null || it.price == null; })[0];
     if (bad) { err = T('فيه سطر من غير كمية أو سعر. كمّل السطور أو امسحها.', 'A line has no quantity or price. Complete it or remove it.'); render(); return; }

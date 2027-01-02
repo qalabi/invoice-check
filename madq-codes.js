@@ -97,7 +97,7 @@
       });
     });
     var h = '';
-    h += '<div class="dhead"><b>' + E(T('قائمة الأكواد المسجّلة', 'Your registered code list')) + '</b><span class="dchip ' + ((unreg.length || diff.length) ? 'bad' : 'ok') + '">' + ((unreg.length || diff.length) ? E(T('{n} كود محتاج مراجعة', '{n} codes to review', { n: unreg.length + diff.length })) : E(T('كل الأكواد مطابقة', 'All codes match'))) + '</span></div>';
+    h += '<div class="dhead"><b>' + E(T('قائمة الأكواد المسجّلة', 'Your registered code list')) + '</b><span class="dchip ' + ((unreg.length || diff.length) ? 'bad' : 'ok') + '">' + ((unreg.length || diff.length) ? E(T('{n} كود يحتاج مراجعة', '{n} codes to review', { n: unreg.length + diff.length })) : E(T('كل الأكواد مطابقة', 'All codes match'))) + '</span></div>';
     h += '<div class="dgrid">';
     h += '<div class="di"><span>' + E(T('أكواد غير مسجّلة', 'Not registered')) + '</span><b class="' + (unreg.length ? 'red' : 'ok') + '">' + unreg.length + '</b></div>';
     h += '<div class="di"><span>' + E(T('وصف مختلف', 'Description differs')) + '</span><b class="' + (diff.length ? 'red' : 'ok') + '">' + diff.length + '</b></div>';

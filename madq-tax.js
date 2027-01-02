@@ -817,8 +817,8 @@
     var rm = rulesMoney(i, rules);
     var head = '<div class="mi-kpis">'
       + kpi(t('قواعد مطابقة', 'Rules passed'), String(ok), t('من {n} قاعدة', 'of {n} rules', { n: rules.length }))
-      + kpi(t('مخالفة', 'Violations'), String(bad), t('محتاجة تعديل قبل الإرسال', 'fix before sending'))
-      + kpi(t('محتاجة مراجعة', 'To review'), String(warn), t('غير مخالفة صريحة', 'not a clear violation'))
+      + kpi(t('مخالفة', 'Violations'), String(bad), t('تحتاج تعديلًا قبل الإرسال', 'fix before sending'))
+      + kpi(t('تحتاج مراجعة', 'To review'), String(warn), t('غير مخالفة صريحة', 'not a clear violation'))
       + kpi(t('المال على المحك', 'Money at stake'), money2(rm.total, i), t('قيمة السطور أو الفروق التي القواعد شايفاها', 'line value or the gaps the rules see'))
       + kpi(t('الفترة المفحوصة', 'Period checked'), monthLabel(per), t('تاريخ الفاتورة لازم يكون جواها', 'the invoice date must fall inside it'))
       + '</div>';
@@ -832,7 +832,7 @@
       + '<input type="number" id="mtRate" min="0" max="100" step="0.01" value="' + E(st.rate == null || st.rate === '' ? '' : String(st.rate)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
       + '<label style="font-size:12px;color:var(--ink2)">' + E(t('طول الرقم الضريبي', 'Tax number length')) + '<br>'
       + '<input type="number" id="mtTaxLen" min="0" max="40" step="1" value="' + E(st.taxLen == null || st.taxLen === '' ? '' : String(st.taxLen)) + '" placeholder="' + E(t('مثال 15', 'e.g. 15')) + '" style="width:110px;font:inherit;padding:6px 9px;border:1px solid var(--line);border-radius:9px"></label>'
-      + '<div class="mi-cap" style="margin:0;max-width:48ch">' + E(t('الفحص شغال على أي فاتورة من أي بلد من غير أي افتراض. التي تسيبه فاضي، الفحص ما يعتمد عليه بيتكتب «ملاحظة» أو بيتخطى، غير «خطأ».',
+      + '<div class="mi-cap" style="margin:0;max-width:48ch">' + E(t('الفحص يعمل على أي فاتورة من أي بلد من دون أي افتراض. وما تتركه فارغًا ولا يعتمد عليه الفحص يُكتب «ملاحظة» أو يُتخطى، لا «خطأ».',
         'The check works on any invoice from anywhere with no assumptions. Anything you leave empty turns the dependent check into a note or a skip, never an error.')) + '</div>'
       + '</div></div>';
 
@@ -955,7 +955,7 @@
       else if (mine.above) head = '<div class="mi-note">' + E(t('رقم الفاتورة {n} بعد أعلى رقم متسجل ({m}) بفجوة · ممكن تكون أرقام ناقصة في السجل.', 'Invoice number {n} is above the highest recorded number ({m}) with a gap · there may be missing numbers in the record.', { n: mine.num, m: mine.max })) + '</div>';
     }
     if (!rep.length) {
-      return head + emptyBox(t('محتاج فاتورتين بنفس الشكل على الأقل', 'At least two invoices of the same shape'),
+      return head + emptyBox(t('يحتاج فاتورتين بالشكل نفسه على الأقل', 'At least two invoices of the same shape'),
         t('التسلسل يُحسب من الأرشيف الموجود على الجهاز هذا. افحص أكتر من فاتورة من نفس المورد والأداة تخبرك الناقص والمكرر والخارج عن التسلسل.',
           'The sequence is computed from the archive on this device. Check more than one invoice from the same supplier and the tool shows what is missing, repeated or out of order.'), false);
     }

@@ -69,7 +69,7 @@
             && String(o.hdr && o.hdr.date) === String(inv.hdr && inv.hdr.date)
             && Math.abs(grossOf(o) - g) < 0.01 && norm(o.hdr && o.hdr.invoiceNo) !== no;
         }).length;
-        if (twin) { hits.push({ w: 30, t: T('نفس العميل ونفس التاريخ ونفس المبلغ برقم فاتورة تاني — ممكن إعادة إصدار.', 'Same customer, same date, same amount with a different invoice number — possibly a re-issue.') }); score += 30; }
+        if (twin) { hits.push({ w: 30, t: T('نفس العميل ونفس التاريخ ونفس المبلغ برقم فاتورة آخر — ممكن إعادة إصدار.', 'Same customer, same date, same amount with a different invoice number — possibly a re-issue.') }); score += 30; }
       }
       /* ٤) تغيّر بيانات المورد: نفس الاسم برقم ضريبي مختلف */
       if (cust && tax) {
@@ -147,7 +147,7 @@
     });
     rows.sort(function (a, b) { return b.score - a.score; });
     var h = '';
-    h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة محتاجة مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('لا يوجد علامة خطر', 'No risk flag'))) + '</span></div>';
+    h += '<div class="dhead"><b>' + E(T('كشف الاحتيال', 'Fraud check')) + '</b><span class="dchip ' + (rows.length ? 'bad' : 'ok') + '">' + (rows.length ? E(T('{n} فاتورة تحتاج مراجعة', '{n} invoices to review', { n: rows.length })) : E(T('لا يوجد علامة خطر', 'No risk flag'))) + '</span></div>';
     if (!rows.length) {
       h += '<p class="dwhy">' + E(T('لا يوجد تكرار، ولا تغيّر في بيانات مورد، ولا مبلغ شاذ في الفواتير التي فُحصت.', 'No duplicates, no changed supplier details and no unusual amount in the invoices checked.')) + '</p>';
     } else {

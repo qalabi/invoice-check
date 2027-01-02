@@ -17,7 +17,7 @@
       conf: 'درجة الثقة', auto: 'مقروء آليًا — راجع كل رقم قبل ما تعتمده',
       fail: 'مقدرتش أقرا الصورة — الصق النص أو ارفع PDF نصّي.',
       loadfail: 'مكتبة القراءة غير اتحمّلت (يمكن الاتصال قطع). الصق النص أو ارفع PDF نصّي.',
-      need: 'اختار صورة الأول.'
+      need: 'اختر صورة أولًا.'
     },
     en: {
       btn: 'Read the invoice image', hint: 'A JPG or PNG. Recognition runs on your device; the image never leaves it.',

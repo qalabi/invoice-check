@@ -505,7 +505,7 @@
         if (qty == null) missing.push(T('كمية', 'qty'));
         if (price == null) missing.push(T('سعر', 'price'));
         var status;
-        if (missing.length) { status = T('محتاج إدخال منك: ', 'Needs your input: ') + missing.join('، '); needN++; }
+        if (missing.length) { status = T('يحتاج إدخالًا منك:  ', 'Needs your input: ') + missing.join('، '); needN++; }
         else if (notes.length) { status = T('اتصلح', 'Corrected'); fixedN++; }
         else { status = T('سليم', 'Clean'); okN++; }
         rows.push([l.rowNo, code, desc, unit, qty == null ? '' : qty, price == null ? '' : price, disc, lt == null ? '' : lt, vat == null ? '' : vat, status, notes.join(' · ')]);
@@ -536,9 +536,9 @@
       var name = 'mudaqqiq-fixed-' + (String(inv.hdr.invoiceNo || 'file').replace(/[^\w\-]+/g, '-').slice(0, 30)) + '.xlsx';
       XLSX.writeFile(wb, name);
       var done = document.getElementById('mvFixDone');
-      if (done) done.textContent = T('اتنزّل: {n} سطر اتصلح، {m} محتاج إدخال منك.', 'Downloaded: {n} rows corrected, {m} need your input.', { n: fixedN, m: needN });
+      if (done) done.textContent = T('نُزّل: {n} سطر صُلح، و{m} يحتاج إدخالًا منك.', 'Downloaded: {n} rows corrected, {m} need your input.', { n: fixedN, m: needN });
     }).catch(function () {
-      alert(T('غير قادر أجهّز الملف الآن. جرّب تاني.', 'Cannot prepare the file right now. Try again.'));
+      alert(T('لا أستطيع تجهيز الملف الآن. جرّب مرة أخرى.', 'Cannot prepare the file right now. Try again.'));
     });
   }
   MV.correctedFile = correctedFile;
@@ -571,7 +571,7 @@
     }).join('') || '<tr><td colspan="5" style="text-align:center;padding:10px">' + E(T('لا يوجد اعتماد مسجّل على الفاتورة هذه.', 'No sign-off recorded for this invoice.')) + '</td></tr>';
     return '<div class="mv-card" id="mvAuditCard" style="margin-top:14px">'
       + '<h3>' + E(T('سجل المراجعة والاعتماد', 'Review and approval log')) + '</h3>'
-      + '<div class="mv-sub">' + E(T('مين راجع، إمتى، ووافق ولا رفض. بيتسجل على الجهاز هذا فقط.', 'Who reviewed, when, and whether they approved or rejected. Stored on this device only.')) + '</div>'
+      + '<div class="mv-sub">' + E(T('من راجع، ومتى، وهل وافق أو رفض. يُسجَّل على هذا الجهاز فقط.', 'Who reviewed, when, and whether they approved or rejected. Stored on this device only.')) + '</div>'
       + '<div class="mv-audit-row mv-noprint">'
       + '<div class="f"><label>' + E(T('اسم المراجع', 'Reviewer name')) + '</label><input id="mvRev" type="text" placeholder="' + E(T('اكتب اسمك', 'Type your name')) + '"></div>'
       + '<div class="f" style="max-width:200px"><label>' + E(T('القرار', 'Decision')) + '</label><select id="mvDec">'
@@ -623,7 +623,7 @@
       + '<span class="chip ok">' + E(T('اعتمد {n}', 'Approved {n}', { n: appr })) + '</span>'
       + '<span class="chip bad">' + E(T('رفض {n}', 'Rejected {n}', { n: rej })) + '</span>'
       + '<div style="flex:1"></div><button class="btn ghost" data-go="issues" type="button">' + E(T('ارجع للنتائج', 'Back to results')) + '</button></div>'
-      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض بيتسجل بوقته واسم من راجع والمبلغ الذي كان على المحك. السجل على الجهاز هذا فقط.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
+      + '<div class="muted" style="font-size:12.5px;margin:6px 0 12px">' + E(T('كل اعتماد أو رفض يُسجَّل بوقته واسم من راجع والمبلغ الذي كان على المحك. والسجل على هذا الجهاز فقط.', 'Every approval or rejection is recorded with its time, the reviewer and the money at stake. The log lives on this device only.')) + '</div>'
       + '<div style="overflow:auto"><table class="mv-tbl"><thead><tr><th>' + E(T('الوقت', 'When')) + '</th><th>' + E(T('الفاتورة', 'Invoice')) + '</th><th>' + E(T('الملف', 'File')) + '</th><th>' + E(T('المراجع', 'Reviewer')) + '</th><th>' + E(T('القرار', 'Decision')) + '</th><th>' + E(T('ملاحظة', 'Note')) + '</th><th class="num">' + E(T('المبلغ', 'Amount')) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
       + '</div>';
     bindGoExt(el);
@@ -764,7 +764,7 @@
       + '<div class="foot">' + E(T('كل الأرقام محسوبة من ملفاتك داخل المتصفح. لا توجد بيانات طلعت من جهازك.', 'Every figure is computed from your files inside the browser. No data left your device.')) + '</div>'
       + '</body></html>';
     var w = window.open('', '_blank');
-    if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }
+    if (!w) { alert(T('المتصفح منع فتح صفحة التقرير. اسمح بالنوافذ المنبثقة وجرّب مرة أخرى.', 'The browser blocked the report window. Allow pop-ups and try again.')); return; }
     w.document.open(); w.document.write(html); w.document.close();
     setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 400);
   }
@@ -823,7 +823,7 @@
       ? T('خطتك الحالية هي الأفضل بين البدائل: ربح شهري {p}، ونقطة التعادل {b} وحدة. أي بديل تحتاج تزوّد الكمية أو تقلّل التكلفة لكي تكسب أكتر.',
         'Your current plan wins: monthly profit {p}, break-even at {b} units. Any alternative needs more volume or lower cost to beat it.',
         { p: fm(res[0].profit), b: res[0].beU == null ? '·' : res[0].beU })
-      : T('البديل «{n}» بيكسب أكتر من خطتك بـ{d} في الشهر: ربح {p} مقابل {c}. نقطة التعادل بتاعته {b} وحدة، أي محتاج تبيع {u} على الأقل.',
+      : T('البديل «{n}» بيكسب أكتر من خطتك بـ{d} في الشهر: ربح {p} مقابل {c}. ونقطة التعادل له {b} وحدة، أي يحتاج بيع {u} على الأقل.',
         'Option "{n}" beats your plan by {d} a month: profit {p} against {c}. Its break-even is {b} units, so you need at least {u} sales.',
         { n: st.rows[best].name, d: fm(diff), p: fm(res[best].profit), c: fm(cur.profit), b: res[best].beU == null ? '·' : res[best].beU, u: res[best].beU == null ? '·' : res[best].beU });
     el.innerHTML = '<div class="card" style="padding:16px 18px">'
@@ -922,7 +922,7 @@
     var res = fcCalc(pts);
     var out = '';
     if (!res.ok) {
-      out = '<div class="mv-verdict">' + E(T('محتاج {n} شهر على الأقل. اكتب كل شهر في سطر: 2026-01, 12000', 'Needs at least {n} months. One month per line: 2026-01, 12000', { n: res.need + pts.length })) + '</div>';
+      out = '<div class="mv-verdict">' + E(T('يحتاج {n} شهر على الأقل. اكتب كل شهر في سطر: 2026-01, 12000', 'Needs at least {n} months. One month per line: 2026-01, 12000', { n: res.need + pts.length })) + '</div>';
     } else {
       var maxV = Math.max.apply(null, pts.map(function (p) { return p.v; }).concat(res.fc.map(function (f) { return f.hi; })));
       var H = 96;
@@ -946,7 +946,7 @@
           'Seasonality is included: month {a} runs {p}% above trend and month {b} {q}% below.',
           { a: bestM, p: Math.round((res.seasonal[bestM] - 1) * 1000) / 10, b: worstM, q: Math.round((1 - res.seasonal[worstM]) * 1000) / 10 });
       } else {
-        se = T('الموسمية محتاجة 12 شهر على الأقل لكي تتحسب؛ لديك {n} شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
+        se = T('الموسمية تحتاج 12 شهرًا على الأقل لتُحسب؛ لديك {n} شهر، فالتوقع على الاتجاه فقط.', 'Seasonality needs at least 12 months; you have {n}, so the forecast uses the trend only.', { n: res.n });
       }
       out = '<div class="mv-bars">' + bars + '</div>'
         + '<div class="mv-verdict"><b>' + E(T('التوقع: ', 'Forecast: ')) + '</b>'
@@ -1144,7 +1144,7 @@
         + '<div class="mv-verdict"><b>' + E(T('الخطة: ', 'Plan: ')) + '</b>'
         + E(T('التكلفة {c} لتغطية {d} من الطلب.{s}', 'Cost {c} to cover {d} of the demand.{s}',
           { c: fm(so.cost), d: fm0(sh.demand.reduce(function (a, b) { return a + nz(b); }, 0) - shortT),
-            s: shortT > 0 ? T(' فيه نقص {x} غير متغطي — محتاج عامل زيادة أو ساعات إضافية.', ' A shortfall of {x} is uncovered — you need another worker or overtime.', { x: fm0(shortT) }) : T(' الطلب كله متغطي.', ' All demand is covered.') }))
+            s: shortT > 0 ? T('  فيه نقص {x} غير مغطى — يحتاج عاملًا إضافيًا أو ساعات إضافية.', ' A shortfall of {x} is uncovered — you need another worker or overtime.', { x: fm0(shortT) }) : T(' الطلب كله متغطي.', ' All demand is covered.') }))
         + '</div>';
     }
     el.innerHTML = '<div class="card" style="padding:16px 18px">'

@@ -75,8 +75,8 @@
     try {
       await loadXLSX();
       var out = build(invs);
-      if (!out.sheets) { alert(T('الملف هذا اتقرا من غير نسخة الصفوف الأصلية. ارفعه تاني وجرّب.', 'The original rows were not kept for this file. Upload it again and retry.')); return; }
-      if (!out.changes) { alert(T('لا يوجد شيء محتاجة تصليح تلقائي. الملاحظات الباقية لازم تتصلّح يدويًا.', 'Nothing to fix automatically. Remaining findings need a manual fix.')); return; }
+      if (!out.sheets) { alert(T('قُرئ هذا الملف من دون نسخة الصفوف الأصلية. ارفعه مرة أخرى وجرّب.', 'The original rows were not kept for this file. Upload it again and retry.')); return; }
+      if (!out.changes) { alert(T('لا يوجد شيء يحتاج تصليحًا تلقائيًا. والملاحظات الباقية يجب أن تُصلح يدويًا.', 'Nothing to fix automatically. Remaining findings need a manual fix.')); return; }
       var buf = XLSX.write(out.wb, { bookType: 'xlsx', type: 'array' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));

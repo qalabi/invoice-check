@@ -69,7 +69,7 @@
                  (noQty.length ? noQty.length + ' rows without a quantity' : '') + (noQty.length && noPrice.length ? ' and ' : '') + (noPrice.length ? noPrice.length + ' rows without a unit price' : '') + '.'),
         status: 'missing',
         value: String(Array.from(new Set(noQty.concat(noPrice))).length),
-        note: T('الخانات دي اتكتبت «ناقص» وما اتحسبتش صفر، فمجموع السطور تحت مش بيتضمنها.', 'These cells are marked missing and not counted as zero, so the line total below does not include them.'),
+        note: T('هذه الخانات كُتبت «ناقص» ولم تُحسب صفرًا، فمجموع السطور أدناه لا يتضمنها.', 'These cells are marked missing and not counted as zero, so the line total below does not include them.'),
         evidence: [
           noQty.length ? { label: T('كمية ناقصة', 'Missing quantity'), value: String(noQty.length), where: rowsLabel(noQty) } : null,
           noPrice.length ? { label: T('سعر ناقص', 'Missing unit price'), value: String(noPrice.length), where: rowsLabel(noPrice) } : null
@@ -84,10 +84,10 @@
     if (statedNet == null) {
       items.push({
         key: 'net',
-        title: T('صافي الفاتورة مش مكتوب في الملف.', 'The invoice net total is not in the file.'),
+        title: T('صافي الفاتورة غير مكتوب في الملف.', 'The invoice net total is not in the file.'),
         status: 'missing',
         value: missing(),
-        note: T('مجموع السطور اللي اتقرا: ' + n2(sumLt) + ' من ' + counted + ' سطر. ما ينفعش نقول مطابق ولا مخالف من غير الرقم اللي في الفاتورة.', 'Read line total: ' + n2(sumLt) + ' across ' + counted + ' rows. It cannot be called matching or different without the invoice figure.'),
+        note: T('مجموع السطور التي قُرئت:  ' + n2(sumLt) + ' من ' + counted + ' سطر. لا يمكن القول بمطابقة ولا بمخالفة من دون الرقم الذي في الفاتورة.', 'Read line total: ' + n2(sumLt) + ' across ' + counted + ' rows. It cannot be called matching or different without the invoice figure.'),
         evidence: [{ label: T('مجموع السطور', 'Sum of lines'), value: n2(sumLt), where: counted + ' ' + T('سطر فيه إجمالي', 'rows with a total') }]
       });
     } else if (!counted) {
